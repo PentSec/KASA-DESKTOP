@@ -1,0 +1,5 @@
+package com.tplinkra.tplink.appserver.impl;
+
+/* JADX INFO: loaded from: classes7.dex */
+public class RegisterResponse extends AppServerResponse {
+}

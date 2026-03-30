@@ -1,0 +1,68 @@
+package com.tplink.iot.databinding;
+
+import android.util.SparseIntArray;
+import android.view.View;
+import android.widget.FrameLayout;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.databinding.DataBindingComponent;
+import androidx.databinding.ViewDataBinding;
+
+/* JADX INFO: loaded from: classes4.dex */
+public class ActivityKasaKe110BindTrvBaseBindingImpl extends ActivityKasaKe110BindTrvBaseBinding {
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    @Nullable
+    private static final ViewDataBinding.IncludedLayouts f27338c = null;
+
+    /* JADX INFO: renamed from: d, reason: collision with root package name */
+    @Nullable
+    private static final SparseIntArray f27339d = null;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    private long f27340b;
+
+    public ActivityKasaKe110BindTrvBaseBindingImpl(@Nullable DataBindingComponent dataBindingComponent, @NonNull View view) {
+        this(dataBindingComponent, view, ViewDataBinding.mapBindings(dataBindingComponent, view, 1, f27338c, f27339d));
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    protected void executeBindings() {
+        synchronized (this) {
+            this.f27340b = 0L;
+        }
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    public boolean hasPendingBindings() {
+        synchronized (this) {
+            return this.f27340b != 0;
+        }
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    public void invalidateAll() {
+        synchronized (this) {
+            this.f27340b = 1L;
+        }
+        requestRebind();
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    protected boolean onFieldChange(int i11, Object obj, int i12) {
+        return false;
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    public boolean setVariable(int i11, @Nullable Object obj) {
+        return true;
+    }
+
+    private ActivityKasaKe110BindTrvBaseBindingImpl(DataBindingComponent dataBindingComponent, View view, Object[] objArr) {
+        super(dataBindingComponent, view, 0, (FrameLayout) objArr[0]);
+        this.f27340b = -1L;
+        this.f27337a.setTag(null);
+        setRootTag(view);
+        invalidateAll();
+    }
+}

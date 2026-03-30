@@ -1,0 +1,18 @@
+package com.tplinkra.video.sharing.impl;
+
+import com.tplinkra.iot.activities.Activity;
+import com.tplinkra.iot.common.Response;
+import java.util.List;
+
+/* JADX INFO: loaded from: classes7.dex */
+public class ViewSharedVideosResponse extends Response {
+    private List<Activity> activities;
+
+    public List<Activity> getActivities() {
+        return this.activities;
+    }
+
+    public void setActivities(List<Activity> list) {
+        this.activities = list;
+    }
+}

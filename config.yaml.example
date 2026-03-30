@@ -1,0 +1,16 @@
+camera:
+  ip: "10.10.10.114"
+  user: "emails@email.com"
+  password: "you need encrypted password(not plain text)"
+
+stream:
+  port: 19443
+  path: "/https/stream/mixed"
+  params:
+    video: "h264"
+    audio: "g711"
+    resolution: "1080P"
+
+command:
+  port: 10443
+  path: "/data/LINKIE2.json"

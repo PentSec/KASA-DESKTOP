@@ -1,0 +1,90 @@
+package com.hannesdorfmann.mosby3.mvi.layout;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.os.Parcelable;
+import android.util.AttributeSet;
+import android.widget.LinearLayout;
+import androidx.annotation.NonNull;
+import s4.h;
+import s4.i;
+import s4.j;
+import t4.d;
+import u4.b;
+
+/* JADX INFO: loaded from: classes2.dex */
+public abstract class MviLinearLayout<V extends b, P extends d<V, ?>> extends LinearLayout implements b, i<V, P> {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private boolean f9601a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    protected h<V, P> f9602b;
+
+    public MviLinearLayout(Context context) {
+        super(context);
+        this.f9601a = false;
+    }
+
+    @NonNull
+    protected h<V, P> getMvpDelegate() {
+        if (this.f9602b == null) {
+            this.f9602b = new j(this, this, true);
+        }
+        return this.f9602b;
+    }
+
+    @Override // s4.i
+    public final Parcelable o2() {
+        return super.onSaveInstanceState();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getMvpDelegate().onAttachedToWindow();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    protected void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        getMvpDelegate().onDetachedFromWindow();
+    }
+
+    @Override // android.view.View
+    @SuppressLint({"MissingSuperCall"})
+    protected void onRestoreInstanceState(Parcelable parcelable) {
+        getMvpDelegate().onRestoreInstanceState(parcelable);
+    }
+
+    @Override // android.view.View
+    @SuppressLint({"MissingSuperCall"})
+    protected Parcelable onSaveInstanceState() {
+        return getMvpDelegate().onSaveInstanceState();
+    }
+
+    @Override // s4.i
+    public final void qe(Parcelable parcelable) {
+        super.onRestoreInstanceState(parcelable);
+    }
+
+    @Override // s4.f
+    public void setRestoringViewState(boolean z11) {
+        this.f9601a = z11;
+    }
+
+    public MviLinearLayout(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.f9601a = false;
+    }
+
+    public MviLinearLayout(Context context, AttributeSet attributeSet, int i11) {
+        super(context, attributeSet, i11);
+        this.f9601a = false;
+    }
+
+    @Override // s4.f
+    public V getMvpView() {
+        return this;
+    }
+}

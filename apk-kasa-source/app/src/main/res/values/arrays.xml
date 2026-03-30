@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="WheelArrayDefault">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+    </array>
+    <array name="WheelArrayWeek">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
+    </array>
+    <array name="am_pm_array">
+        <item>AM</item>
+        <item>PM</item>
+    </array>
+    <array name="branch_integer_array">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+    </array>
+    <array name="branch_string_array">
+        <item>酉</item>
+        <item>戌</item>
+        <item>亥</item>
+        <item>子</item>
+        <item>丑</item>
+        <item>寅</item>
+        <item>卯</item>
+        <item>辰</item>
+        <item>巳</item>
+        <item>午</item>
+        <item>未</item>
+        <item>申</item>
+    </array>
+    <array name="com.google.firebase.crashlytics.build_ids_arch">
+        <item>aarch64</item>
+        <item>aarch64</item>
+        <item>arm</item>
+        <item>arm</item>
+    </array>
+    <array name="com.google.firebase.crashlytics.build_ids_build_id">
+        <item>c5ce218532b6a4fe290272dd1218173c51fbfcc6</item>
+        <item>f120ca4267b33461177a8a68f54d863f2a420735</item>
+        <item>4739ede30f9f062e56e6317ad7acc6a217377cfa</item>
+        <item>eecb50cf678e5228418599cdbb5853cf4032366d</item>
+    </array>
+    <array name="com.google.firebase.crashlytics.build_ids_lib">
+        <item>libmusicrhythm_process.so</item>
+        <item>libncnn.so</item>
+        <item>libmusicrhythm_process.so</item>
+        <item>libncnn.so</item>
+    </array>
+    <array name="email">
+        <item>@gmail.com</item>
+        <item>@hotmail.com</item>
+        <item>@outlook.com</item>
+        <item>@yahoo.com</item>
+        <item>@icloud.com</item>
+    </array>
+    <array name="exo_playback_speeds">
+        <item>0.25x</item>
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>@string/exo_controls_playback_speed_normal</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </array>
+    <array name="exo_speed_multiplied_by_100">
+        <item>25</item>
+        <item>50</item>
+        <item>75</item>
+        <item>100</item>
+        <item>125</item>
+        <item>150</item>
+        <item>200</item>
+    </array>
+    <array name="guard_mode_alarm_time_custom_sec">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+    </array>
+    <array name="hour_time">
+        <item>00:00</item>
+        <item>01:00</item>
+        <item>02:00</item>
+        <item>03:00</item>
+        <item>04:00</item>
+        <item>05:00</item>
+        <item>06:00</item>
+        <item>07:00</item>
+        <item>08:00</item>
+        <item>09:00</item>
+        <item>10:00</item>
+        <item>11:00</item>
+        <item>12:00</item>
+        <item>13:00</item>
+        <item>14:00</item>
+        <item>15:00</item>
+        <item>16:00</item>
+        <item>17:00</item>
+        <item>18:00</item>
+        <item>19:00</item>
+        <item>20:00</item>
+        <item>21:00</item>
+        <item>22:00</item>
+        <item>23:00</item>
+        <item>24:00</item>
+    </array>
+    <array name="lunar_first_of_month">
+        <item>春节</item>
+        <item>二月</item>
+        <item>三月</item>
+        <item>四月</item>
+        <item>五月</item>
+        <item>六月</item>
+        <item>七月</item>
+        <item>八月</item>
+        <item>九月</item>
+        <item>十月</item>
+        <item>冬月</item>
+        <item>腊月</item>
+    </array>
+    <array name="lunar_str">
+        <item>初一</item>
+        <item>初二</item>
+        <item>初三</item>
+        <item>初四</item>
+        <item>初五</item>
+        <item>初六</item>
+        <item>初七</item>
+        <item>初八</item>
+        <item>初九</item>
+        <item>初十</item>
+        <item>十一</item>
+        <item>十二</item>
+        <item>十三</item>
+        <item>十四</item>
+        <item>十五</item>
+        <item>十六</item>
+        <item>十七</item>
+        <item>十八</item>
+        <item>十九</item>
+        <item>二十</item>
+        <item>廿一</item>
+        <item>廿二</item>
+        <item>廿三</item>
+        <item>廿四</item>
+        <item>廿五</item>
+        <item>廿六</item>
+        <item>廿七</item>
+        <item>廿八</item>
+        <item>廿九</item>
+        <item>三十</item>
+    </array>
+    <array name="month_string_array">
+        <item>JAN</item>
+        <item>FEB</item>
+        <item>MAR</item>
+        <item>APR</item>
+        <item>MAY</item>
+        <item>JUN</item>
+        <item>JUL</item>
+        <item>AUG</item>
+        <item>SEP</item>
+        <item>OCT</item>
+        <item>NOV</item>
+        <item>DEC</item>
+    </array>
+    <array name="robot_detail_loading_tips_for_rv10">
+        <item>@string/robot_detail_loading_tips_1</item>
+        <item>@string/robot_detail_loading_tips_2</item>
+        <item>@string/robot_detail_loading_tips_3</item>
+        <item>@string/robot_detail_loading_tips_4</item>
+        <item>@string/robot_detail_loading_tips_5</item>
+        <item>@string/robot_detail_loading_tips_6</item>
+        <item>@string/robot_detail_loading_tips_7</item>
+    </array>
+    <array name="robot_detail_loading_tips_for_rv30">
+        <item>@string/robot_detail_loading_tips_1</item>
+        <item>@string/robot_detail_loading_tips_2</item>
+        <item>@string/robot_detail_loading_tips_3</item>
+        <item>@string/robot_detail_loading_tips_4</item>
+        <item>@string/robot_detail_loading_tips_5</item>
+        <item>@string/robot_detail_loading_tips_6</item>
+        <item>@string/robot_detail_loading_tips_7</item>
+        <item>@string/robot_detail_loading_tips_8</item>
+        <item>@string/robot_detail_loading_tips_9</item>
+        <item>@string/robot_detail_loading_tips_10</item>
+    </array>
+    <array name="robot_room_name_array">
+        <item>@string/robot_room_name_main_bedroom</item>
+        <item>@string/robot_room_name_secondary_bedroom</item>
+        <item>@string/robot_room_name_living_room</item>
+        <item>@string/robot_room_name_kitchen</item>
+        <item>@string/robot_room_name_bathroom</item>
+        <item>@string/common_custom</item>
+    </array>
+    <array name="robot_room_name_pre">
+        <item>@string/robot_room_name_main_bedroom</item>
+        <item>@string/robot_room_name_secondary_bedroom</item>
+        <item>@string/robot_room_name_kitchen</item>
+        <item>@string/robot_room_name_bathroom</item>
+        <item>@string/robot_room_name_laundry_room</item>
+        <item>@string/robot_room_name_balcony</item>
+        <item>@string/robot_room_name_dining_room</item>
+        <item>@string/robot_room_name_closet</item>
+        <item>@string/robot_room_name_hallway</item>
+        <item>@string/robot_room_name_study_room</item>
+    </array>
+    <array name="robot_schedule_alarm_levels">
+        <item>@string/robot_schedule_alarm_10_min_before</item>
+        <item>@string/robot_schedule_alarm_30_min_before</item>
+        <item>@string/robot_schedule_alarm_1_hour_before</item>
+        <item>@string/common_custom</item>
+    </array>
+    <array name="robot_schedule_cistern_levels">
+        <item>@string/robot_clean_setting_mop_level_1</item>
+        <item>@string/robot_clean_setting_mop_level_2</item>
+        <item>@string/robot_clean_setting_mop_level_3</item>
+        <item>@string/robot_clean_setting_mop_level_4</item>
+    </array>
+    <array name="robot_schedule_cleaning_modes">
+        <item>@string/robot_everywhere_cleaning</item>
+        <item>@string/robot_room_cleaning</item>
+    </array>
+    <array name="robot_schedule_repeat_levels">
+        <item>once</item>
+        <item>@string/schedule_every_day</item>
+        <item>@string/schedule_every_weekday</item>
+        <item>@string/schedule_every_weekend</item>
+    </array>
+    <array name="robot_schedule_suction_levels">
+        <item>@string/robot_clean_setting_sweep_level_1</item>
+        <item>@string/robot_clean_setting_sweep_level_2</item>
+        <item>@string/robot_clean_setting_sweep_level_3</item>
+        <item>@string/robot_clean_setting_sweep_level_4</item>
+        <item>@string/robot_clean_setting_sweep_level_5</item>
+    </array>
+    <array name="smart_action_condition_item">
+        <item>@string/smart_action_when_any_spinner</item>
+        <item>@string/smart_action_when_all_spinner</item>
+    </array>
+    <array name="smart_template_descriptions">
+        <item>@string/smart_template_descrip_1</item>
+        <item>@string/smart_template_descrip_2</item>
+        <item>@string/smart_template_descrip_3</item>
+        <item>@string/smart_template_descrip_4</item>
+        <item>@string/smart_template_descrip_5</item>
+    </array>
+    <array name="smart_template_names">
+        <item>@string/smart_template_name_1</item>
+        <item>@string/smart_template_name_2</item>
+        <item>@string/smart_template_name_3</item>
+        <item>@string/smart_template_name_4</item>
+        <item>@string/smart_template_name_5</item>
+    </array>
+    <array name="smart_template_titles">
+        <item>@string/smart_template_title_1</item>
+        <item>@string/smart_template_title_2</item>
+        <item>@string/smart_template_title_3</item>
+        <item>@string/smart_automation</item>
+        <item>@string/smart_automation</item>
+    </array>
+    <array name="solar_festival">
+        <item>0101元旦</item>
+        <item>0214情人节</item>
+        <item>0308妇女节</item>
+        <item>0312植树节</item>
+        <item>0315消权日</item>
+        <item>0401愚人节</item>
+        <item>0422地球日</item>
+        <item>0501劳动节</item>
+        <item>0504青年节</item>
+        <item>0601儿童节</item>
+        <item>0701建党节</item>
+        <item>0801建军节</item>
+        <item>0910教师节</item>
+        <item>1001国庆节</item>
+        <item>1031万圣节</item>
+        <item>1111光棍节</item>
+        <item>1224平安夜</item>
+        <item>1225圣诞节</item>
+    </array>
+    <array name="solar_term">
+        <item>春分</item>
+        <item>清明</item>
+        <item>谷雨</item>
+        <item>立夏</item>
+        <item>小满</item>
+        <item>芒种</item>
+        <item>夏至</item>
+        <item>小暑</item>
+        <item>大暑</item>
+        <item>立秋</item>
+        <item>处暑</item>
+        <item>白露</item>
+        <item>秋分</item>
+        <item>寒露</item>
+        <item>霜降</item>
+        <item>立冬</item>
+        <item>小雪</item>
+        <item>大雪</item>
+        <item>冬至</item>
+        <item>小寒</item>
+        <item>大寒</item>
+        <item>立春</item>
+        <item>雨水</item>
+        <item>惊蛰</item>
+    </array>
+    <array name="special_festivals">
+        <item>母亲节</item>
+        <item>父亲节</item>
+        <item>感恩节</item>
+    </array>
+    <array name="time_axis_hour_text">
+        <item>00:</item>
+        <item>01:</item>
+        <item>02:</item>
+        <item>03:</item>
+        <item>04:</item>
+        <item>05:</item>
+        <item>06:</item>
+        <item>07:</item>
+        <item>08:</item>
+        <item>09:</item>
+        <item>10:</item>
+        <item>11:</item>
+        <item>12:</item>
+        <item>13:</item>
+        <item>14:</item>
+        <item>15:</item>
+        <item>16:</item>
+        <item>17:</item>
+        <item>18:</item>
+        <item>19:</item>
+        <item>20:</item>
+        <item>21:</item>
+        <item>22:</item>
+        <item>23:</item>
+        <item>24:</item>
+    </array>
+    <array name="time_axis_line_num">
+        <item>12</item>
+        <item>24</item>
+        <item>288</item>
+        <item>288</item>
+        <item>288</item>
+        <item>1440</item>
+        <item>1440</item>
+        <item>1440</item>
+        <item>1440</item>
+    </array>
+    <array name="time_axis_line_num_25">
+        <item>12</item>
+        <item>24</item>
+        <item>300</item>
+        <item>300</item>
+        <item>300</item>
+        <item>1500</item>
+        <item>1500</item>
+        <item>1500</item>
+        <item>1500</item>
+        <item>3001</item>
+    </array>
+    <array name="time_axis_ratio">
+        <item>1</item>
+        <item>2</item>
+        <item>4</item>
+        <item>8</item>
+        <item>16</item>
+        <item>24</item>
+        <item>32</item>
+        <item>64</item>
+        <item>72</item>
+    </array>
+    <array name="time_axis_text_num">
+        <item>7</item>
+        <item>13</item>
+        <item>25</item>
+        <item>49</item>
+        <item>97</item>
+        <item>145</item>
+        <item>289</item>
+        <item>289</item>
+        <item>721</item>
+    </array>
+    <array name="time_axis_text_num_25">
+        <item>7</item>
+        <item>13</item>
+        <item>26</item>
+        <item>51</item>
+        <item>101</item>
+        <item>151</item>
+        <item>301</item>
+        <item>301</item>
+        <item>751</item>
+        <item>1501</item>
+    </array>
+    <array name="time_axis_vertical_line_height_land">
+        <item>4</item>
+        <item>4</item>
+        <item>2</item>
+        <item>2</item>
+        <item>2</item>
+        <item>1</item>
+    </array>
+    <array name="time_axis_vertical_line_height_port">
+        <item>12</item>
+        <item>12</item>
+        <item>6</item>
+        <item>6</item>
+        <item>6</item>
+        <item>6</item>
+    </array>
+    <array name="tradition_festival">
+        <item>除夕</item>
+        <item>0101春节</item>
+        <item>0115元宵</item>
+        <item>0505端午</item>
+        <item>0707七夕</item>
+        <item>0815中秋</item>
+        <item>0909重阳</item>
+    </array>
+    <array name="trunk_integer_array">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+    </array>
+    <array name="trunk_string_array">
+        <item>辛</item>
+        <item>壬</item>
+        <item>癸</item>
+        <item>甲</item>
+        <item>乙</item>
+        <item>丙</item>
+        <item>丁</item>
+        <item>戊</item>
+        <item>己</item>
+        <item>庚</item>
+    </array>
+    <array name="week_day">
+        <item>S</item>
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+    </array>
+    <array name="week_string_array">
+        <item>Sun</item>
+        <item>Mon</item>
+        <item>Tue</item>
+        <item>Wed</item>
+        <item>Thu</item>
+        <item>Fri</item>
+        <item>Sat</item>
+    </array>
+    <array name="weekday_abbr_array">
+        <item>@string/week_abbreviation_sunday</item>
+        <item>@string/week_abbreviation_monday</item>
+        <item>@string/week_abbreviation_tuesday</item>
+        <item>@string/week_abbreviation_wednesday</item>
+        <item>@string/week_abbreviation_thursday</item>
+        <item>@string/week_abbreviation_friday</item>
+        <item>@string/week_abbreviation_saturday</item>
+    </array>
+    <array name="weekday_array">
+        <item>@string/week_sun</item>
+        <item>@string/week_mon</item>
+        <item>@string/week_tue</item>
+        <item>@string/week_wed</item>
+        <item>@string/week_thu</item>
+        <item>@string/week_fri</item>
+        <item>@string/week_sat</item>
+    </array>
+    <array name="year_view_week_string_array">
+        <item>S</item>
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+    </array>
+</resources>

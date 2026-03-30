@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.AppCompat" parent="@style/Base.V26.Theme.AppCompat">
+    </style>
+    <style name="Base.Theme.AppCompat.Light" parent="@style/Base.V26.Theme.AppCompat.Light">
+    </style>
+    <style name="Base.V26.Theme.AppCompat" parent="@style/Base.V23.Theme.AppCompat">
+        <item name="colorError">?android:attr/colorError</item>
+    </style>
+    <style name="Base.V26.Theme.AppCompat.Light" parent="@style/Base.V23.Theme.AppCompat.Light">
+        <item name="colorError">?android:attr/colorError</item>
+    </style>
+    <style name="Base.V26.Widget.AppCompat.Toolbar" parent="@style/Base.V7.Widget.AppCompat.Toolbar">
+        <item name="android:touchscreenBlocksFocus">true</item>
+        <item name="android:keyboardNavigationCluster">true</item>
+    </style>
+    <style name="Base.Widget.AppCompat.Toolbar" parent="@style/Base.V26.Widget.AppCompat.Toolbar">
+    </style>
+    <style name="Widget.Design.AppBarLayout" parent="@android:style/Widget">
+        <item name="android:background">?attr/colorPrimary</item>
+        <item name="android:stateListAnimator">@animator/design_appbar_state_list_animator</item>
+        <item name="android:touchscreenBlocksFocus">true</item>
+        <item name="android:keyboardNavigationCluster">true</item>
+    </style>
+    <style name="Widget.TPDesign.Button.Iac" parent="@style/Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:ellipsize">3</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAlignment">4</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">14sp</item>
+        <item name="android:autoSizeMaxTextSize">16sp</item>
+        <item name="backgroundTint">@color/iac_btn_state_selector</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.TPDesign.Button</item>
+    </style>
+    <style name="base_iot_common_blue_button" parent="@style/Widget.AppCompat.Button">
+        <item name="android:textAppearance">@style/common_white_medium_text_18dp</item>
+        <item name="android:ellipsize">3</item>
+        <item name="android:gravity">0x11</item>
+        <item name="android:layout_gravity">0x1</item>
+        <item name="android:background">@drawable/common_button_blue_selector</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:layout_width">?unknown_ref: 7f0701ca</item>
+        <item name="android:layout_height">?unknown_ref: 7f0701c9</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:layout_centerHorizontal">true</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">?unknown_ref: 7f070206</item>
+        <item name="autoSizeMaxTextSize">?unknown_ref: 7f070206</item>
+        <item name="autoSizeMinTextSize">12sp</item>
+        <item name="autoSizeTextType">uniform</item>
+    </style>
+    <style name="base_iot_common_light_blue_button" parent="">
+        <item name="android:textAppearance">@style/common_text_blue_medium_14dp</item>
+        <item name="android:ellipsize">3</item>
+        <item name="android:gravity">0x11</item>
+        <item name="android:layout_gravity">0x1</item>
+        <item name="android:background">@drawable/common_button_light_blue_normal</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:layout_width">-1</item>
+        <item name="android:layout_height">-2</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:layout_centerHorizontal">true</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">@dimen/text_size_14</item>
+        <item name="autoSizeMaxTextSize">@dimen/text_size_14</item>
+        <item name="autoSizeMinTextSize">12sp</item>
+        <item name="autoSizeTextType">uniform</item>
+    </style>
+    <style name="iot_common_flat_green_text_button" parent="">
+        <item name="android:textAppearance">@style/common_white_medium_text_18dp</item>
+        <item name="android:textColor">@color/common_text_blue_selector</item>
+        <item name="android:ellipsize">3</item>
+        <item name="android:gravity">0x11</item>
+        <item name="android:layout_gravity">0x1</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:layout_width">?unknown_ref: 7f0701ca</item>
+        <item name="android:layout_height">?unknown_ref: 7f0701c9</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:layout_centerHorizontal">true</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">?unknown_ref: 7f070206</item>
+        <item name="autoSizeMaxTextSize">?unknown_ref: 7f070206</item>
+        <item name="autoSizeMinTextSize">12sp</item>
+        <item name="autoSizeTextType">uniform</item>
+    </style>
+    <style name="iot_common_flat_red_button" parent="@style/common_white_medium_text_18dp">
+        <item name="android:ellipsize">3</item>
+        <item name="android:gravity">0x11</item>
+        <item name="android:layout_gravity">0x1</item>
+        <item name="android:background">@drawable/common_button_red_stroke_selector</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:layout_width">?unknown_ref: 7f0701ca</item>
+        <item name="android:layout_height">?unknown_ref: 7f0701c9</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:layout_centerHorizontal">true</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">?unknown_ref: 7f070206</item>
+        <item name="autoSizeMaxTextSize">?unknown_ref: 7f070206</item>
+        <item name="autoSizeMinTextSize">12sp</item>
+        <item name="autoSizeTextType">uniform</item>
+    </style>
+    <style name="m6_common_blue_300_button" parent="@style/common_white_medium_text_18dp">
+        <item name="android:ellipsize">3</item>
+        <item name="android:gravity">0x11</item>
+        <item name="android:layout_gravity">0x1</item>
+        <item name="android:background">@drawable/common_button_blue_selector</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:layout_width">?unknown_ref: 7f0701ca</item>
+        <item name="android:layout_height">?unknown_ref: 7f0701c9</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:layout_centerHorizontal">true</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">12sp</item>
+        <item name="android:autoSizeMaxTextSize">?unknown_ref: 7f070206</item>
+        <item name="autoSizeMaxTextSize">?unknown_ref: 7f070206</item>
+        <item name="autoSizeMinTextSize">12sp</item>
+        <item name="autoSizeTextType">uniform</item>
+    </style>
+</resources>

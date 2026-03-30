@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="manager_item_username_maxwidth">180dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_first_device_height">54dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_first_device_m4_height">95dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_first_device_width">90dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_first_electric_height">91dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_first_electric_width">122dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_first_ethernet_cable_height">91dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_first_ethernet_cable_width">96dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_fourth_image_height">198dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_fourth_image_width">248dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_second_image_height">196dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_second_image_width">182dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_third_image_height">237dp</dimen>
+    <dimen name="quick_setup_first_part_introduce_third_image_width">227dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_first_device_bottom">65dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_first_device_height">59dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_first_device_width">98dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_first_electric_height">91dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_first_electric_width">121dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_first_margin">25dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_third_image_height">139dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_third_image_m3w_height">245dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_third_image_m3w_width">271dp</dimen>
+    <dimen name="quick_setup_second_part_introduce_third_image_width">271dp</dimen>
+</resources>

@@ -1,0 +1,9106 @@
+package com.tplink.iot;
+
+import android.util.SparseArray;
+import android.util.SparseIntArray;
+import android.view.View;
+import androidx.constraintlayout.solver.widgets.Optimizer;
+import androidx.core.app.FrameMetricsAggregator;
+import androidx.core.view.InputDeviceCompat;
+import androidx.core.view.PointerIconCompat;
+import androidx.databinding.DataBinderMapper;
+import androidx.databinding.DataBindingComponent;
+import androidx.databinding.ViewDataBinding;
+import androidx.databinding.library.baseAdapters.BR;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView;
+import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
+import com.google.android.gms.location.GeofenceStatusCodes;
+import com.google.android.gms.measurement.api.AppMeasurementSdk;
+import com.google.firebase.analytics.FirebaseAnalytics;
+import com.tplink.iot.databinding.ActivityAdvancedSettingNewIpcBindingImpl;
+import com.tplink.iot.databinding.ActivityAiDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityAlarmDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityAlarmEventSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityAlarmSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityAlarmSoundBindingImpl;
+import com.tplink.iot.databinding.ActivityAlarmSoundV2BindingImpl;
+import com.tplink.iot.databinding.ActivityAlarmTypeBindingImpl;
+import com.tplink.iot.databinding.ActivityAlarmVolumeSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityAlexaBindBindingImpl;
+import com.tplink.iot.databinding.ActivityAntiTheftFunctionBindingImpl;
+import com.tplink.iot.databinding.ActivityAreaIntrusionRegionSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityAreaIntrusionRegionSettingBindingLandImpl;
+import com.tplink.iot.databinding.ActivityAutoLightControlBindingImpl;
+import com.tplink.iot.databinding.ActivityAutoLightControlCustomBrightnessBindingImpl;
+import com.tplink.iot.databinding.ActivityAutoOffBindingImpl;
+import com.tplink.iot.databinding.ActivityAutoOffKasaUiBindingImpl;
+import com.tplink.iot.databinding.ActivityAutoRebootBindingImpl;
+import com.tplink.iot.databinding.ActivityAutoUpdateHintBindingImpl;
+import com.tplink.iot.databinding.ActivityAwayModeKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityBabyCryDetectionSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityBarkDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityBaseIotDeviceDetailBindingImpl;
+import com.tplink.iot.databinding.ActivityBaseIotDeviceDetailBottomBindingImpl;
+import com.tplink.iot.databinding.ActivityBaseIotDeviceInfoBindingImpl;
+import com.tplink.iot.databinding.ActivityBaseIotDeviceSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityBaseIotDeviceSettingsKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityBaseKasaDeviceSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityBaseOnboardingFlowBindingImpl;
+import com.tplink.iot.databinding.ActivityBatteryCamAlarmDurationSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityBatteryCamAlarmSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityBatteryCamAlarmSirenSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityBatteryCamAlarmTypeSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityBatteryClipsSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityBatteryPowerSaveSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityBatterySettingBindingImpl;
+import com.tplink.iot.databinding.ActivityBleResetHintBindingImpl;
+import com.tplink.iot.databinding.ActivityBleResetHintKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraAlarmDurationBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraCloudConnectBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraDeviceDebugBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraHubDetailBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraHubSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraHubSirenSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraHubSubDeviceManageBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraPreviewBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraPreviewCloudVideoServerBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraPreviewEmptyBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraPreviewModePartBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraRssiBitrateLowBindingImpl;
+import com.tplink.iot.databinding.ActivityCameraV2OnboardingBindingImpl;
+import com.tplink.iot.databinding.ActivityChargingPrivacyModeBindingImpl;
+import com.tplink.iot.databinding.ActivityChildCamAndHubStoreManageBindingImpl;
+import com.tplink.iot.databinding.ActivityChildCamRecordManageBindingImpl;
+import com.tplink.iot.databinding.ActivityColorPaintingMakeBindingImpl;
+import com.tplink.iot.databinding.ActivityConnectHubInfoBindingImpl;
+import com.tplink.iot.databinding.ActivityCustomAlertBindingImpl;
+import com.tplink.iot.databinding.ActivityCustomizedEffectsMakeBindingImpl;
+import com.tplink.iot.databinding.ActivityDailySummaryBindingImpl;
+import com.tplink.iot.databinding.ActivityDebugDevieLocalRequestBindingImpl;
+import com.tplink.iot.databinding.ActivityDetectSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityDetectionRectBindingImpl;
+import com.tplink.iot.databinding.ActivityDeviceDebugBindingImpl;
+import com.tplink.iot.databinding.ActivityDeviceDetailInfoNewIpcBindingImpl;
+import com.tplink.iot.databinding.ActivityDeviceNameEditorBindingImpl;
+import com.tplink.iot.databinding.ActivityDeviceSettingNewIpcBindingImpl;
+import com.tplink.iot.databinding.ActivityDiagnoseStatusBindingImpl;
+import com.tplink.iot.databinding.ActivityDimmerPlugConnectLampsBindingImpl;
+import com.tplink.iot.databinding.ActivityDiscoveredDevicesBindingImpl;
+import com.tplink.iot.databinding.ActivityDiscoveryDevicePairingFailedBindingImpl;
+import com.tplink.iot.databinding.ActivityDoorBellRingBindingImpl;
+import com.tplink.iot.databinding.ActivityDoorbellCallBindingImpl;
+import com.tplink.iot.databinding.ActivityDoorbellFloatBindingImpl;
+import com.tplink.iot.databinding.ActivityDoorbellHubRingBindingImpl;
+import com.tplink.iot.databinding.ActivityDoorbellHubRingSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityDoorbellRingSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityDoubleClickBindingImpl;
+import com.tplink.iot.databinding.ActivityEditEffectsNameBindingImpl;
+import com.tplink.iot.databinding.ActivityEffectiveTimeBindingImpl;
+import com.tplink.iot.databinding.ActivityEnergyDataLandBindingImpl;
+import com.tplink.iot.databinding.ActivityEnergyDataLandKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityEnergyPowerMonitoringBindingImpl;
+import com.tplink.iot.databinding.ActivityEnergyPowerMonitoringKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityEnergyUsageCalendarBindingImpl;
+import com.tplink.iot.databinding.ActivityEnergyUsageCalendarKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityEnhancedLocationBindingImpl;
+import com.tplink.iot.databinding.ActivityEnterNewMfaEmailBindingImpl;
+import com.tplink.iot.databinding.ActivityExpressionDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityFeaturedActionHostBindingImpl;
+import com.tplink.iot.databinding.ActivityFlAutoTriggerSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityFloodLightAutoDurationBindingImpl;
+import com.tplink.iot.databinding.ActivityFloodlightAutoOffBindingImpl;
+import com.tplink.iot.databinding.ActivityFloodlightAutoOnHelpBindingImpl;
+import com.tplink.iot.databinding.ActivityFloodlightBrightnessConfigBindingImpl;
+import com.tplink.iot.databinding.ActivityFloodlightScheduleBindingImpl;
+import com.tplink.iot.databinding.ActivityFloodlightSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityFragmentContainerBindingImpl;
+import com.tplink.iot.databinding.ActivityFragmentContainerHostBindingImpl;
+import com.tplink.iot.databinding.ActivityFragmentContainerNoToolbarBindingImpl;
+import com.tplink.iot.databinding.ActivityFrameRateSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityFurtherSelectDeviceModelBindingImpl;
+import com.tplink.iot.databinding.ActivityGeofecingAllowLocationBindingImpl;
+import com.tplink.iot.databinding.ActivityGeofencingDisableSmartListBindingImpl;
+import com.tplink.iot.databinding.ActivityGeofencingEnableSmartListBindingImpl;
+import com.tplink.iot.databinding.ActivityGeofencingFuncIntroduceBindingImpl;
+import com.tplink.iot.databinding.ActivityGeofencingSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityGeofencingSmartActionListBindingImpl;
+import com.tplink.iot.databinding.ActivityGlassDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityGroupKasaTrvNightModeBindingImpl;
+import com.tplink.iot.databinding.ActivityGroupKasaTrvSetAntiBlockBindingImpl;
+import com.tplink.iot.databinding.ActivityGroupKasaTrvSetChildProtectionBindingImpl;
+import com.tplink.iot.databinding.ActivityGroupKasaTrvSetShutDownModeBindingImpl;
+import com.tplink.iot.databinding.ActivityGroupLightingEffectsBindingImpl;
+import com.tplink.iot.databinding.ActivityGroupReportChooseTrvListBindingImpl;
+import com.tplink.iot.databinding.ActivityGroupSmartControlSyncBindingImpl;
+import com.tplink.iot.databinding.ActivityGroupSmartControlSyncRecordBindingImpl;
+import com.tplink.iot.databinding.ActivityHprDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityHubAlarmLogBindingImpl;
+import com.tplink.iot.databinding.ActivityHubAlarmSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityHubAlarmSoundBindingImpl;
+import com.tplink.iot.databinding.ActivityHubAlarmSoundSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityHumanDetectionSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityIntrusionScheduleSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityIotDefaultStatesBindingImpl;
+import com.tplink.iot.databinding.ActivityIotDefaultStatesKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityIotDeviceInfoBindingImpl;
+import com.tplink.iot.databinding.ActivityIotDeviceSetupCodeBindingImpl;
+import com.tplink.iot.databinding.ActivityIotFirmwareDownloadAndInstallMultiStatusBindingImpl;
+import com.tplink.iot.databinding.ActivityIotFirmwareLoadingBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaAutoUpdateHintBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaBaseIotDeviceInfoBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaForgotPasswordBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaHubAlarmSoundSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaHubDetailBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaHubSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaKe110BindDeviceListBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaKe110BindTrvBaseBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaKe110CopyScheduleBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaKe110DetailBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaKe110ScreenSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaLoginBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaModeAiDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaModeDetectSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaModeHumanDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaModeMotionDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaModeNotificationBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaModeSoundDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaModeTargetTrackBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaOnboardingQsFirmwareBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaOnboardingQsFirmwareFailBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaOnboardingQsFirmwareSuccessBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaOnboardingQsSuccessBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaSignUpBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaSoftapConnectingProgressBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaSoftapDeviceSsidEmptyBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaSoftapDeviceSsidListBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaSoftapWifiListBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvDetailNewBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvEarlyStartBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvEditRulesBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvNightModeBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvNightModeEffectiveTimeBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvNightModeOffsetSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvOpenWindowDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvScreenSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSelectAntiBlockingScheduleBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSetBoostTemperatureBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSetChildProtectionBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSetFrostProtectionBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSetHoldTemperatureBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSetPowerSaveBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSetProgressCalibrationBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSetShutdownModeBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSmartControlScheduleBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSmartControlSelectScheduleModeBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvSyncRuleBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvTempDetailReportsBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvTempOverallReportsBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvTemperatureCorrectionBindingImpl;
+import com.tplink.iot.databinding.ActivityKasaTrvTroubleShootingBindingImpl;
+import com.tplink.iot.databinding.ActivityKe110HistoryDataBindingImpl;
+import com.tplink.iot.databinding.ActivityLabFuncBindingImpl;
+import com.tplink.iot.databinding.ActivityLdcSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityLedBrightnessTypeBindingImpl;
+import com.tplink.iot.databinding.ActivityLedOffsetTimeKasaUiBindingImpl;
+import com.tplink.iot.databinding.ActivityLedScheduleKasaUiBindingImpl;
+import com.tplink.iot.databinding.ActivityLightAdjustBindingImpl;
+import com.tplink.iot.databinding.ActivityLightStripConnectPartsGuideBindingImpl;
+import com.tplink.iot.databinding.ActivityLightStripEffectsBindingImpl;
+import com.tplink.iot.databinding.ActivityLightStripPlacementGuideBindingImpl;
+import com.tplink.iot.databinding.ActivityLightStripSetDefaultStateBindingImpl;
+import com.tplink.iot.databinding.ActivityLightStripSetLengthBindingImpl;
+import com.tplink.iot.databinding.ActivityLightStripSoftApResetHintBindingImpl;
+import com.tplink.iot.databinding.ActivityLightStripUserGuideBindingImpl;
+import com.tplink.iot.databinding.ActivityLightingEffectDebugBindingImpl;
+import com.tplink.iot.databinding.ActivityLineCrossingRegionSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityLineCrossingRegionSettingBindingLandImpl;
+import com.tplink.iot.databinding.ActivityLineCrossingScheduleSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityLoginRecordBindingImpl;
+import com.tplink.iot.databinding.ActivityManageTrustedDevicesBindingImpl;
+import com.tplink.iot.databinding.ActivityMatterPairingFailedBindingImpl;
+import com.tplink.iot.databinding.ActivityMemoriesDisplayBindingImpl;
+import com.tplink.iot.databinding.ActivityMemoriesFilterBindingImpl;
+import com.tplink.iot.databinding.ActivityMemoriesImageBindingImpl;
+import com.tplink.iot.databinding.ActivityMemoriesVideoBindingImpl;
+import com.tplink.iot.databinding.ActivityMemoryDownloadBindingImpl;
+import com.tplink.iot.databinding.ActivityMeowDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityModeDetectSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityMotionDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityMotionRegionSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityMotionRegionSettingBindingLandImpl;
+import com.tplink.iot.databinding.ActivityMsgPushBindingImpl;
+import com.tplink.iot.databinding.ActivityMsgPushEventSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityNightVisionModeBindingImpl;
+import com.tplink.iot.databinding.ActivityNotDisturbAddDeviceBindingImpl;
+import com.tplink.iot.databinding.ActivityNotDisturbExcludeDeviceListBindingImpl;
+import com.tplink.iot.databinding.ActivityNotDisturbSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityNotificationAboutBindingImpl;
+import com.tplink.iot.databinding.ActivityNotificationCenterBindingImpl;
+import com.tplink.iot.databinding.ActivityNotificationCenterV2BindingImpl;
+import com.tplink.iot.databinding.ActivityNotificationDeviceAdvancedSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityNotificationDeviceManagementBindingImpl;
+import com.tplink.iot.databinding.ActivityNotificationSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityNotificationSystemBindingImpl;
+import com.tplink.iot.databinding.ActivityNotificationTypeBindingImpl;
+import com.tplink.iot.databinding.ActivityOsdNewIpcBindingImpl;
+import com.tplink.iot.databinding.ActivityPackageDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityPatrolModeBindingImpl;
+import com.tplink.iot.databinding.ActivityPatrolModeScheduleBindingImpl;
+import com.tplink.iot.databinding.ActivityPetDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityPirSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityPlaybackClipNotLocalBindingImpl;
+import com.tplink.iot.databinding.ActivityPlaybackNewIpcBindingImpl;
+import com.tplink.iot.databinding.ActivityPlugElectricityStatisticBindingImpl;
+import com.tplink.iot.databinding.ActivityPlugPowerStatisticBindingImpl;
+import com.tplink.iot.databinding.ActivityPowerDataLandBindingImpl;
+import com.tplink.iot.databinding.ActivityPowerDataLandKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityPowerProtectionBindingImpl;
+import com.tplink.iot.databinding.ActivityPowerProtectionKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityPowerStripDefaultStatesBindingImpl;
+import com.tplink.iot.databinding.ActivityPowerStripDefaultStatesKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityPowerStripDetailKasauiBindingImpl;
+import com.tplink.iot.databinding.ActivityPowerStripGroupSettingKasauiBindingImpl;
+import com.tplink.iot.databinding.ActivityPowerStripNameIconBindingImpl;
+import com.tplink.iot.databinding.ActivityPrivacyMaskBindingImpl;
+import com.tplink.iot.databinding.ActivityPrivacyMaskZonesBindingImpl;
+import com.tplink.iot.databinding.ActivityPrivacyMaskZonesBindingLandImpl;
+import com.tplink.iot.databinding.ActivityPrivacyModeBindingImpl;
+import com.tplink.iot.databinding.ActivityPrivacyPolicyBindingImpl;
+import com.tplink.iot.databinding.ActivityQsBulbLocationCustomBindingImpl;
+import com.tplink.iot.databinding.ActivityQsBulbNameInputBindingImpl;
+import com.tplink.iot.databinding.ActivityQsPlugIconSelectIconBindingImpl;
+import com.tplink.iot.databinding.ActivityQsPlugLocationSelectBindingImpl;
+import com.tplink.iot.databinding.ActivityRecordAudioSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotAddDeviceBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotAddWifiNetworkBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotAdvancedCleanConfigBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotAreaUnitBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotAutoUpdateBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotCarpetCleaningBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotChildLockBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotCloudConnectSuccessBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotCustomCleanDetailBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotCustomCleanListBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotDetailBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotDoNotDisturbModeBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotEmptyingSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotEnableRemoteControlBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotFirmwareUpdateBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotGeneralSettingsBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotInfoBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotLanguageBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotLedControlsBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotLocationBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotMaintenanceBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotMaintenanceDetailBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotMapManageBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotNameBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotNetworkManagementBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotRemoteControlBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotReportDetailBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotReportListBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotScheduleAlarmBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotScheduleBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotScheduleCleaningPreferencesBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotScheduleCustomBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotScheduleDetailBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotScheduleRepeatModeBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotSetupBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotSpotCleaningBindingImpl;
+import com.tplink.iot.databinding.ActivityRobotVolumeBindingImpl;
+import com.tplink.iot.databinding.ActivityRuntimeKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityScheduleAddOrEditKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityScheduleAddOrEditOldKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityScheduleEditBindingImpl;
+import com.tplink.iot.databinding.ActivityScheduleListKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityScheduleListOldKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityScheduleSettingBindingImpl;
+import com.tplink.iot.databinding.ActivitySelectAlterThSensorBindingImpl;
+import com.tplink.iot.databinding.ActivitySelectAwayModeKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivitySelectCategoryV2BindingImpl;
+import com.tplink.iot.databinding.ActivitySelectConcatSensorBindingImpl;
+import com.tplink.iot.databinding.ActivitySelectDeviceBindingImpl;
+import com.tplink.iot.databinding.ActivitySelectDeviceModelBindingImpl;
+import com.tplink.iot.databinding.ActivitySelectTrvToBindBindingImpl;
+import com.tplink.iot.databinding.ActivitySensorAlarmVolumeBindingImpl;
+import com.tplink.iot.databinding.ActivitySensorComfortConfigKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivitySensorEffectiveRangeBindingImpl;
+import com.tplink.iot.databinding.ActivitySensorEventsLogBindingImpl;
+import com.tplink.iot.databinding.ActivitySensorNotificationsBindingImpl;
+import com.tplink.iot.databinding.ActivitySensorNotificationsKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivitySensorSetReportIntervalBindingImpl;
+import com.tplink.iot.databinding.ActivitySensorSetSensitivityBindingImpl;
+import com.tplink.iot.databinding.ActivitySetLocationBindingImpl;
+import com.tplink.iot.databinding.ActivitySleepModeBindingImpl;
+import com.tplink.iot.databinding.ActivitySmartHlvideoQualityBindingImpl;
+import com.tplink.iot.databinding.ActivitySmartLightOptionBindingImpl;
+import com.tplink.iot.databinding.ActivitySmartSwitchBindingImpl;
+import com.tplink.iot.databinding.ActivitySoftApCommonGuideBindingImpl;
+import com.tplink.iot.databinding.ActivitySoftApCommonGuideKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivitySoftApResetHintBindingImpl;
+import com.tplink.iot.databinding.ActivityStoreManageBindingImpl;
+import com.tplink.iot.databinding.ActivityStripDetailKasauiBindingImpl;
+import com.tplink.iot.databinding.ActivitySubGOnBoardingBindingImpl;
+import com.tplink.iot.databinding.ActivitySummaryClipListBindingImpl;
+import com.tplink.iot.databinding.ActivitySummaryClipListBindingLandImpl;
+import com.tplink.iot.databinding.ActivitySummaryHistoryBindingImpl;
+import com.tplink.iot.databinding.ActivitySummaryPlayBindingImpl;
+import com.tplink.iot.databinding.ActivitySummaryPlayBindingLandImpl;
+import com.tplink.iot.databinding.ActivitySwitchSetDelayOffBindingImpl;
+import com.tplink.iot.databinding.ActivitySwitchSetDelayOffKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivitySwitchStripDefaultStatesKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivitySwitchStripGroupSettingKasauiBindingImpl;
+import com.tplink.iot.databinding.ActivityTapoBaseIotDeviceInfoBindingImpl;
+import com.tplink.iot.databinding.ActivityTapoBaseIotDeviceInfoKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityTapoCareFunctionBindingImpl;
+import com.tplink.iot.databinding.ActivityTapoDebugBindingImpl;
+import com.tplink.iot.databinding.ActivityTapoLabBindingImpl;
+import com.tplink.iot.databinding.ActivityTapoRemodelKasaSensorBindingImpl;
+import com.tplink.iot.databinding.ActivityTargetTrackBindingImpl;
+import com.tplink.iot.databinding.ActivityTemperatureUnitsBindingImpl;
+import com.tplink.iot.databinding.ActivityTemperatureUnitsKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityThirdPartLinkAppSelectBindingImpl;
+import com.tplink.iot.databinding.ActivityThsComfortConfigBindingImpl;
+import com.tplink.iot.databinding.ActivityThsEffectiveRangeTestBindingImpl;
+import com.tplink.iot.databinding.ActivityThsHistoryDataBindingImpl;
+import com.tplink.iot.databinding.ActivityThsPlacementGuideBindingImpl;
+import com.tplink.iot.databinding.ActivityThsReportModeBindingImpl;
+import com.tplink.iot.databinding.ActivityThsReportModeKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityThsTipsForUseBindingImpl;
+import com.tplink.iot.databinding.ActivityTimeZoneNewIpcBindingImpl;
+import com.tplink.iot.databinding.ActivityTimerKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityTriggerSmartActionListBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvEarlyStartBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvSetChildProtectionBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvSetFrostProtectionBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvSetProgressCalibrationBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvSetRemoveScaleBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvSetShutdownModeBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvSetTemperatureRangeBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvSetTemperatureUnitBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvSetWindowOpenBindingImpl;
+import com.tplink.iot.databinding.ActivityTrvTemperatureRecordBindingImpl;
+import com.tplink.iot.databinding.ActivityTurnOnMfaVerificationCodeBindingImpl;
+import com.tplink.iot.databinding.ActivityUiButtonsPreviewBindingImpl;
+import com.tplink.iot.databinding.ActivityUpnpSettingBindingImpl;
+import com.tplink.iot.databinding.ActivityUsageKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityVehicleDetectionBindingImpl;
+import com.tplink.iot.databinding.ActivityVerificationCodeBottomSheetBindingImpl;
+import com.tplink.iot.databinding.ActivityVerifyCurrentMfaEmailBindingImpl;
+import com.tplink.iot.databinding.ActivityVerifyLoginCodeBindingImpl;
+import com.tplink.iot.databinding.ActivityVerifyNewEmailVcBindingImpl;
+import com.tplink.iot.databinding.ActivityVerifyPasswordBindingImpl;
+import com.tplink.iot.databinding.ActivityVideoPlayNewIpcBindingImpl;
+import com.tplink.iot.databinding.ActivityVideoQualityBindingImpl;
+import com.tplink.iot.databinding.ActivityWeeklyReportHistoryBindingImpl;
+import com.tplink.iot.databinding.ActivityWeeklyReportWebBindingImpl;
+import com.tplink.iot.databinding.ActivityWhiteLampConfigBindingImpl;
+import com.tplink.iot.databinding.ActivityWhitelampBrightnessConfigBindingImpl;
+import com.tplink.iot.databinding.ActivityWhitelampConfigV3BindingImpl;
+import com.tplink.iot.databinding.ActivityWhitelampDurationConfigBindingImpl;
+import com.tplink.iot.databinding.ActivityWifiSwitchCalibrationCompleteBindingImpl;
+import com.tplink.iot.databinding.ActivityWifiSwitchDetailKasauiBindingImpl;
+import com.tplink.iot.databinding.ActivityWifiSwitchDimmingTestBindingImpl;
+import com.tplink.iot.databinding.ActivityWifiSwitchDimmingTestResultBindingImpl;
+import com.tplink.iot.databinding.ActivityWifiSwitchFindMinLightLevelBindingImpl;
+import com.tplink.iot.databinding.ActivityWifiSwitchLightOnOffGraduallyBindingImpl;
+import com.tplink.iot.databinding.ActivityWifiSwitchLightOnOffGraduallyKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ActivityWifiSwitchLightSetDurationBindingImpl;
+import com.tplink.iot.databinding.BottomDialogChangeCodeMethodBindingImpl;
+import com.tplink.iot.databinding.BottomDialogLoginRecordBindingImpl;
+import com.tplink.iot.databinding.BottomDialogReceiveCodeMethodBindingImpl;
+import com.tplink.iot.databinding.DialogCameraPlaybackFilterBindingImpl;
+import com.tplink.iot.databinding.DialogFormatProcessBindingImpl;
+import com.tplink.iot.databinding.DialogFragmentClipPlaybackBindingImpl;
+import com.tplink.iot.databinding.DialogFragmentPanoramaBindingImpl;
+import com.tplink.iot.databinding.DialogFragmentQuickRespBindingImpl;
+import com.tplink.iot.databinding.DialogHomeAwayModeLoadingBindingImpl;
+import com.tplink.iot.databinding.DialogHourMinuteTimePickerBindingImpl;
+import com.tplink.iot.databinding.DialogIntRangePickerBindingImpl;
+import com.tplink.iot.databinding.DialogLocationAccuracyPickerBindingImpl;
+import com.tplink.iot.databinding.DialogMarkPositionConfirmBindingImpl;
+import com.tplink.iot.databinding.DialogMemoryBottomDownloadOperationBindingImpl;
+import com.tplink.iot.databinding.DialogMemoryBottomOperationBindingImpl;
+import com.tplink.iot.databinding.DialogMemorySlideOperationBindingImpl;
+import com.tplink.iot.databinding.DialogMicrophoneControlBindingImpl;
+import com.tplink.iot.databinding.DialogMultiLiveDragBindingImpl;
+import com.tplink.iot.databinding.DialogMusicRhythmColorPickerSheetBindingImpl;
+import com.tplink.iot.databinding.DialogMusicRhythmFlowingBeamModeSettingSheetBindingImpl;
+import com.tplink.iot.databinding.DialogMusicRhythmFreqSensitivitySheetBindingImpl;
+import com.tplink.iot.databinding.DialogMusicRhythmLightStrengthSheetBindingImpl;
+import com.tplink.iot.databinding.DialogMusicRhythmPowerModeSettingSheetBindingImpl;
+import com.tplink.iot.databinding.DialogSelectDeviceBindingImpl;
+import com.tplink.iot.databinding.DialogVolumeControlBindingImpl;
+import com.tplink.iot.databinding.DialogVolumeControlFullScreenBindingImpl;
+import com.tplink.iot.databinding.ExoPlaybackControlViewBindingImpl;
+import com.tplink.iot.databinding.FragmentAbstractFeaturedActionBindingImpl;
+import com.tplink.iot.databinding.FragmentAbstractFeaturedActionChooseBindingImpl;
+import com.tplink.iot.databinding.FragmentAclAuthCancelFailBindingImpl;
+import com.tplink.iot.databinding.FragmentAclAuthCancelSuccessBindingImpl;
+import com.tplink.iot.databinding.FragmentAclAuthConfirmBindingImpl;
+import com.tplink.iot.databinding.FragmentAclAuthConfirmCancelBindingImpl;
+import com.tplink.iot.databinding.FragmentAclAuthFailBindingImpl;
+import com.tplink.iot.databinding.FragmentAclAuthGrantedBindingImpl;
+import com.tplink.iot.databinding.FragmentAclAuthSuccessBindingImpl;
+import com.tplink.iot.databinding.FragmentActionNameAndIconBindingImpl;
+import com.tplink.iot.databinding.FragmentActionNameAndIconCardUiBindingImpl;
+import com.tplink.iot.databinding.FragmentAlarmDurationBindingImpl;
+import com.tplink.iot.databinding.FragmentAlarmSoundSettingsBindingImpl;
+import com.tplink.iot.databinding.FragmentAutoLightControlHelpBindingImpl;
+import com.tplink.iot.databinding.FragmentAutoOffTimerSettingBindingImpl;
+import com.tplink.iot.databinding.FragmentBaseIotChildDeviceDetailKasauiBindingImpl;
+import com.tplink.iot.databinding.FragmentBaseIotDeviceDetailKasauiBindingImpl;
+import com.tplink.iot.databinding.FragmentBaseTapoRemodelDeviceBindingImpl;
+import com.tplink.iot.databinding.FragmentBillAllSetDoneKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentBillCustomizePeriodBindingImpl;
+import com.tplink.iot.databinding.FragmentBillCustomizePeriodKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentBillSeasonConfigBindingImpl;
+import com.tplink.iot.databinding.FragmentBillSeasonConfigKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentBillSettingBindingImpl;
+import com.tplink.iot.databinding.FragmentBillSettingKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentBillSyncToPlugsBindingImpl;
+import com.tplink.iot.databinding.FragmentBillSyncToPlugsKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentBillTypeBindingImpl;
+import com.tplink.iot.databinding.FragmentBillTypeKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentBindTrvListBindingImpl;
+import com.tplink.iot.databinding.FragmentBindTrvProcessBindingImpl;
+import com.tplink.iot.databinding.FragmentBoostDurationDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentBoostHeatingGuideDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentBottomScrollPicker2BindingImpl;
+import com.tplink.iot.databinding.FragmentBottomScrollPickerBindingImpl;
+import com.tplink.iot.databinding.FragmentBottomTimePickerBindingImpl;
+import com.tplink.iot.databinding.FragmentBrightnessPickerViewBindingImpl;
+import com.tplink.iot.databinding.FragmentButtonInstallGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentButtonReplaceBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentButtonResetDeviceGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentButtonRestartGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentButtonS200dInstallGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraAutoUpdateHintBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraC420MountToWallGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraC720InstallGuideSdcardLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraConnectRouterBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraConnectTypeBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraControlBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraControlTypeBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraD230MountWithAdhesiveGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraD230MountWithScrewsGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraEventTriggerBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraHubSirenDurationBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraHubSirenSettingBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraHubSirenSoundBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraHubTriggerBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraInstallGuideCommonBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraInstallGuideEquipmentItemLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraInstallGuideItemLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraInstallGuideSelectItemLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraLightingControlBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraOnboardingFwUpdateBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraPanTiltControlBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraPatrolModeControlBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraPreviewBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraPrivacyModeControlBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraSoundAlarmControlBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraSoundAlarmDurationBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraTargetTrackControlBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraTriggerBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraTriggerTypeBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2C500InstallGuideConnectPowerLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2CannotFindWifiBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2CheckStatusBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2CompleteBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2ConfiguredBeforeBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2ConnectApBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2ConnectToPairBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2ConnectingBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2IdentifyBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2IftttGuideItemLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2InputPwdBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2InstallGuideItemLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2InstallGuideWaterproofLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2InstallGuideWiresItemLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2InstructionBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2IntroduceTapoCareBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2IntroduceVideoplayItemBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2LocationPermissionBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2LocationSetBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2ManualInputPwdBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2NameBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2NotFoundBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2PairingFailedBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2RescanWifiBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2ResetBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2RoomCustomBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2RoomSelectBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2SaveSettingBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2SdHintBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2SearchAfterSetupBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2SsidListBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2TapoCareIntroduceItemBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2TapoCareOnboardingIntroduceItemBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2TroubleShootingBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraV2WifiListBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraWiredCompleteBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraWiredConnectApBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraWiredConnectingBindingImpl;
+import com.tplink.iot.databinding.FragmentCameraWiredSetWirelessFailedBindingImpl;
+import com.tplink.iot.databinding.FragmentCloudPasswordCheckBindingImpl;
+import com.tplink.iot.databinding.FragmentCloudTerraceControlBindingImpl;
+import com.tplink.iot.databinding.FragmentCloudTerracePresetBindingImpl;
+import com.tplink.iot.databinding.FragmentColorPickerDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentCommonRenameBottomBindingImpl;
+import com.tplink.iot.databinding.FragmentContactSensorInstallGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentContactSensorReplaceBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentContactSensorResetDeviceGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentContactSensorRestartGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentCustomSoundEditBindingImpl;
+import com.tplink.iot.databinding.FragmentCustomSoundListBindingImpl;
+import com.tplink.iot.databinding.FragmentDebugTextContentBindingImpl;
+import com.tplink.iot.databinding.FragmentDeleteViewpointBindingImpl;
+import com.tplink.iot.databinding.FragmentDevicePasswordCheckBindingImpl;
+import com.tplink.iot.databinding.FragmentDevicePasswordSettingBindingImpl;
+import com.tplink.iot.databinding.FragmentDeviceRemoveBindingImpl;
+import com.tplink.iot.databinding.FragmentDeviceRemoveKasaUiBindingImpl;
+import com.tplink.iot.databinding.FragmentDeviceSelectInheritInfoBindingImpl;
+import com.tplink.iot.databinding.FragmentDeviceTriggerContainerBindingImpl;
+import com.tplink.iot.databinding.FragmentDeviceTriggerContainerCardUiBindingImpl;
+import com.tplink.iot.databinding.FragmentDeviceTriggerSingleChoiceBindingImpl;
+import com.tplink.iot.databinding.FragmentDialogGetLostBindingImpl;
+import com.tplink.iot.databinding.FragmentDimmerDefaultStatesBindingImpl;
+import com.tplink.iot.databinding.FragmentDimmerSwitchKasauiBindingImpl;
+import com.tplink.iot.databinding.FragmentDoorbellLiveBindingImpl;
+import com.tplink.iot.databinding.FragmentDoorbellTalkBindingImpl;
+import com.tplink.iot.databinding.FragmentEditMaxPowerBindingImpl;
+import com.tplink.iot.databinding.FragmentEditViewpointBindingImpl;
+import com.tplink.iot.databinding.FragmentEnergyDataBindingImpl;
+import com.tplink.iot.databinding.FragmentEnergyDataKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentEnergyDataLandBindingImpl;
+import com.tplink.iot.databinding.FragmentEnergyDataSingleChartBindingImpl;
+import com.tplink.iot.databinding.FragmentEnergyDataSingleChartLandBindingImpl;
+import com.tplink.iot.databinding.FragmentEnergyExportAllDataBindingImpl;
+import com.tplink.iot.databinding.FragmentEnergyExportAllDataKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentEnergyMonitoringBindingImpl;
+import com.tplink.iot.databinding.FragmentEnergyMonitoringKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentFanDefaultStatesBindingImpl;
+import com.tplink.iot.databinding.FragmentFirmwareCheckBindingImpl;
+import com.tplink.iot.databinding.FragmentFirmwareUpdateNewIpcBindingImpl;
+import com.tplink.iot.databinding.FragmentGeofencingFuncDescriptionBindingImpl;
+import com.tplink.iot.databinding.FragmentGroupControlBindingImpl;
+import com.tplink.iot.databinding.FragmentGuardModeSetAlarmTimeBindingImpl;
+import com.tplink.iot.databinding.FragmentHeatingTimeReportHelpDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentHoldOnDurationDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentHomeOfflineDeviceActionBindingImpl;
+import com.tplink.iot.databinding.FragmentIotHubTriggerBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaAlarmDurationBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaDeviceRemoveBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaHubAlarmSoundSettingsBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaHubLoadMaxBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaKe110BindTrvBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaKe110InstallBaseLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaKe110InstallNotBlinkingHelpBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaKe110InstallPlaceDeviceBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaKe110SetupDoneBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSensorDetailBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSensorDetailNewBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgCompleteBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgDisplaySettingBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgHubEmptyBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgHubListBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgNoFoundBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgQsFirmwareBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgQsFirmwareDoneBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgQsFirmwareRestartGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgQsFirmwareTransferFailBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSubgSearchingDeviceBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaSwitchTriggerBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaThsDetailBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvBindKe110BindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvBindKe110GuideBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvBindSingleKe110BindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvInstallActivateNewValveBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvInstallBeforeYouStartBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvInstallChooseProperAdapterBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvInstallNewValveBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvInstallPowerOnValveBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvInstallWirelessLedNotBlinkingBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvReplaceBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvRestartGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvSetupDoneBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvSmartControlPreviewDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentKasaTrvStartBoostGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentKe110HistoryDataDayBindingImpl;
+import com.tplink.iot.databinding.FragmentKe110HistoryDataMonthAndYearBindingImpl;
+import com.tplink.iot.databinding.FragmentLightStripLightEffectsBindingImpl;
+import com.tplink.iot.databinding.FragmentLightStripLightSettingsDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentMarkPositionAddBindingImpl;
+import com.tplink.iot.databinding.FragmentMatterBindToMatterBindingImpl;
+import com.tplink.iot.databinding.FragmentMatterSetupCodeBindingImpl;
+import com.tplink.iot.databinding.FragmentMotionSensorInstallGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentMotionSensorReplaceBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentMotionSensorResetDeviceGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentMotionSensorRestartGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentMultiLiveVideoBindingImpl;
+import com.tplink.iot.databinding.FragmentNewFirmwareFoundBindingImpl;
+import com.tplink.iot.databinding.FragmentNewFunctionGuidanceBindingImpl;
+import com.tplink.iot.databinding.FragmentNewFunctionGuidanceDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentNewFunctionMoreUpdatesBindingImpl;
+import com.tplink.iot.databinding.FragmentNoExistingTrvBindingImpl;
+import com.tplink.iot.databinding.FragmentOperationShellBindingImpl;
+import com.tplink.iot.databinding.FragmentOverheatProtectionHelpBindingImpl;
+import com.tplink.iot.databinding.FragmentOverheatProtectionHelpKasaUiBindingImpl;
+import com.tplink.iot.databinding.FragmentPanoramaControlBindingImpl;
+import com.tplink.iot.databinding.FragmentPast30CalendarDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentPatrolModeUserGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentPhotosBindingImpl;
+import com.tplink.iot.databinding.FragmentPlayBackControlBindingImpl;
+import com.tplink.iot.databinding.FragmentPlayBackVideoBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerDataBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerDataKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerDataLandBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerMonitoringBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerMonitoringKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerProtectionHelpBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerProtectionHelpKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerStripChildBulbBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerStripChildPlugBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerStripChildPlugKasauiBindingImpl;
+import com.tplink.iot.databinding.FragmentPowerStripCustomizeBindingImpl;
+import com.tplink.iot.databinding.FragmentQuickResponseBindingImpl;
+import com.tplink.iot.databinding.FragmentRecordTypeDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotAboutMapBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotAboutMapDetailBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotAboutMapManagementBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotAddCustomCleanBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotAddWifiNetworkBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotAdvancedCleanGuidanceBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotAutoUpdateBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotBeforeYouStartBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotCannotFindWifiDetailBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotCheckStatusBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotChooseWifiBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotCleanOrderBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotCleanSettingBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotCompleteBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotConnectApBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotConnectApBleFailBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotConnectDeviceBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotConnectWifiPairBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotControlBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotDetailBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotEditRoomInfoBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotErrorStatusBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotFaqBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotFirmwareUpdateBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotFirstCleanGuidanceBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotGuideInstallBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotGuideRemoveStripsBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotGuideResetBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotInheritAfterSetQsInfoBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotJoinNetworkBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotMapExceptionBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotMapHintBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotMapIntroduceBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotMapSelectorBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotMappingGuidanceBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotMopLevelGuidanceBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotNotFoundBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotPairingFailedBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotPrepareBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotRemoteControlCleanSettingsBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotRoomCustomBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotRoomSelectBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotScheduleQuestionBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotSearchAfterSetupBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotSetAvatarBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotSetNameBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotTriggerBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotUpdateFwFailBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotUpdateFwSuccessBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotWifiCannotFindBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotWifiInputPwdBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotWifiListBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotWifiManualInputPwdBindingImpl;
+import com.tplink.iot.databinding.FragmentRobotWifiRescanBindingImpl;
+import com.tplink.iot.databinding.FragmentScheduleRuleClockBindingImpl;
+import com.tplink.iot.databinding.FragmentSecBottomScrollPickerBindingImpl;
+import com.tplink.iot.databinding.FragmentSelectCustomTimeBindingImpl;
+import com.tplink.iot.databinding.FragmentSelectTrvToBindBindingImpl;
+import com.tplink.iot.databinding.FragmentSensorInstallGuideCommonBindingImpl;
+import com.tplink.iot.databinding.FragmentSensorInstallGuideSelectItemLayoutBindingImpl;
+import com.tplink.iot.databinding.FragmentSmartActionDetailBindingImpl;
+import com.tplink.iot.databinding.FragmentSmartActionDetailCardUiBindingImpl;
+import com.tplink.iot.databinding.FragmentSmartActionDetailInfoBindingImpl;
+import com.tplink.iot.databinding.FragmentSmartActionDetailInfoCardUiBindingImpl;
+import com.tplink.iot.databinding.FragmentSmartAutomationListBindingImpl;
+import com.tplink.iot.databinding.FragmentSmartControlGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentSmartShortcutListBindingImpl;
+import com.tplink.iot.databinding.FragmentSmartSwitchKasauiBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraChargeBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraCheckLedStatusBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraCompleteBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraEnablePairingModeBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraFinalCompleteBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraInstallChargeBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraInstallInstallationOptionBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraInstallMountOnWallBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraInstallPlaceGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraInstallPrepareToolsBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraInstallPreviewAndTestSignalBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraInstallPreviewBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraInstallTestSignalBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraLedStillOffBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraPairingDeviceListBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraPowerUpBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraResetDeviceBindingImpl;
+import com.tplink.iot.databinding.FragmentSubCameraWpsQuickPairGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGCheckLedStatusBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGCompleteBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGHubEmptyBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGHubFirmwareUpdateBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGHubListBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGMoreHelpBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGNoFoundBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGPairingModeGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGPlayVideoBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGSaveSettingBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGSearchingDeviceBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGSetupAvatarBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGSetupLocationCustomBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGSetupLocationSelectBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGSetupNameBindingImpl;
+import com.tplink.iot.databinding.FragmentSubGT100CheckLedBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgCameraV2IntroduceTapoCareBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgEnablePairingModeBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgLedNotBlinkingHelpBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgLedNotBlinkingHelpV2BindingImpl;
+import com.tplink.iot.databinding.FragmentSubgPowerUpDeviceBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgQsFirmwareBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgQsFirmwareDoneBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgQsFirmwareRestartGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgQsFirmwareTransferFailBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgRemoveBatteryInsulationTabBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgRemoveCoverBindingImpl;
+import com.tplink.iot.databinding.FragmentSubgSwitchHowToInstallBindingImpl;
+import com.tplink.iot.databinding.FragmentSummaryGuidanceBottomBindingImpl;
+import com.tplink.iot.databinding.FragmentSummarySettingsBottomBindingImpl;
+import com.tplink.iot.databinding.FragmentSunsetSunriseOffsetPickerBindingImpl;
+import com.tplink.iot.databinding.FragmentSwitchCustomActionSettingBindingImpl;
+import com.tplink.iot.databinding.FragmentSwitchGentleOnOffSettingBindingImpl;
+import com.tplink.iot.databinding.FragmentSwitchInstallGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentSwitchQuicksetupGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentSwitchReplaceBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentSwitchResetDeviceBindingImpl;
+import com.tplink.iot.databinding.FragmentSwitchRestartGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentTalkBindingImpl;
+import com.tplink.iot.databinding.FragmentTapoCameraPreviewBindingImpl;
+import com.tplink.iot.databinding.FragmentTapoDeviceRemoveKasaPromptBindingImpl;
+import com.tplink.iot.databinding.FragmentTaskCameraHubControlBindingImpl;
+import com.tplink.iot.databinding.FragmentTaskDeviceControlContainerBindingImpl;
+import com.tplink.iot.databinding.FragmentTaskDeviceControlContainerCardUiBindingImpl;
+import com.tplink.iot.databinding.FragmentTaskHubControlBindingImpl;
+import com.tplink.iot.databinding.FragmentTempCoorectionTipsBindingImpl;
+import com.tplink.iot.databinding.FragmentTempHmdtSensorReplaceBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentTempHmdtSensorResetGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentTempHmdtSensorRestartGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentTerminalTriggerContainerBindingImpl;
+import com.tplink.iot.databinding.FragmentThermostatControlBindingImpl;
+import com.tplink.iot.databinding.FragmentThermostatTriggerBindingImpl;
+import com.tplink.iot.databinding.FragmentThsComfortConfigBindingImpl;
+import com.tplink.iot.databinding.FragmentThsComfortConfigKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentThsDownloadDataBindingImpl;
+import com.tplink.iot.databinding.FragmentThsHistoryDataBindingImpl;
+import com.tplink.iot.databinding.FragmentThsTriggerBindingImpl;
+import com.tplink.iot.databinding.FragmentTimeAmPmPickerBindingImpl;
+import com.tplink.iot.databinding.FragmentTriggerEffectiveRemindDialogBindingImpl;
+import com.tplink.iot.databinding.FragmentTrvErrorTroubleShootingBindingImpl;
+import com.tplink.iot.databinding.FragmentTrvReplaceBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentTssChooseNetworkBindingImpl;
+import com.tplink.iot.databinding.FragmentTssProvisioneeDeviceCardBindingImpl;
+import com.tplink.iot.databinding.FragmentTssProvisioneeDevicesBindingImpl;
+import com.tplink.iot.databinding.FragmentTurnOnCustomDurationBindingImpl;
+import com.tplink.iot.databinding.FragmentTurnOnCustomLightingBindingImpl;
+import com.tplink.iot.databinding.FragmentVoiceCallBindingImpl;
+import com.tplink.iot.databinding.FragmentWaterLeakSensorReplaceBatteryBindingImpl;
+import com.tplink.iot.databinding.FragmentWaterLeakSensorResetGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentWaterLeakSensorRestartGuideBindingImpl;
+import com.tplink.iot.databinding.FragmentWifiSwitchDimmerConfigurationBindingImpl;
+import com.tplink.iot.databinding.FragmentWifiSwitchDimmingJudgeBindingImpl;
+import com.tplink.iot.databinding.FragmentWifiSwitchDimmingSecondTestBindingImpl;
+import com.tplink.iot.databinding.FragmentWifiSwitchInstallGuideCommonBindingImpl;
+import com.tplink.iot.databinding.FragmentWifiSwitchInstallGuideCommonKasaStyleBindingImpl;
+import com.tplink.iot.databinding.FragmentWifiSwitchInstallGuideCommonStubPageBindingImpl;
+import com.tplink.iot.databinding.FragmentWifiSwitchWhatIsThisBindingImpl;
+import com.tplink.iot.databinding.FragmentWindowOpenTipsBindingImpl;
+import com.tplink.iot.databinding.ItemAclAuthDeviceBindingImpl;
+import com.tplink.iot.databinding.ItemAddPatrolMarkPointBindingImpl;
+import com.tplink.iot.databinding.ItemAiDetectionListBindingImpl;
+import com.tplink.iot.databinding.ItemAiDetectionListTitleBindingImpl;
+import com.tplink.iot.databinding.ItemAlarmTypeBindingImpl;
+import com.tplink.iot.databinding.ItemCameraCloudTerracePositionInfoBindingImpl;
+import com.tplink.iot.databinding.ItemCameraPlaybackListBindingImpl;
+import com.tplink.iot.databinding.ItemCameraPreviewBindingImpl;
+import com.tplink.iot.databinding.ItemCameraPreviewRatio43BindingImpl;
+import com.tplink.iot.databinding.ItemCameraPreviewSortBindingImpl;
+import com.tplink.iot.databinding.ItemCameraSelectDeviceBindingImpl;
+import com.tplink.iot.databinding.ItemCameraSelectDeviceFullScreenBindingImpl;
+import com.tplink.iot.databinding.ItemCameraSsidLayoutBindingImpl;
+import com.tplink.iot.databinding.ItemCameraStoreListBindingImpl;
+import com.tplink.iot.databinding.ItemCloudTerraceMarkPositionBindingImpl;
+import com.tplink.iot.databinding.ItemCloudVideoTypeFilterBindingImpl;
+import com.tplink.iot.databinding.ItemConfiguredSmartActionBindingImpl;
+import com.tplink.iot.databinding.ItemDebugInfoCardBindingImpl;
+import com.tplink.iot.databinding.ItemDebugLogFileBindingImpl;
+import com.tplink.iot.databinding.ItemDebugSettingCardBindingImpl;
+import com.tplink.iot.databinding.ItemFeatureGridBindingImpl;
+import com.tplink.iot.databinding.ItemFeaturedActionChooseBindingImpl;
+import com.tplink.iot.databinding.ItemGeofencingEnabledSmartActionBindingImpl;
+import com.tplink.iot.databinding.ItemGeofencingSmartActionBindingImpl;
+import com.tplink.iot.databinding.ItemGeofencingTerminalTriggerBindingImpl;
+import com.tplink.iot.databinding.ItemGroupFuncFailedDeviceBindingImpl;
+import com.tplink.iot.databinding.ItemGroupReportTrvBindingImpl;
+import com.tplink.iot.databinding.ItemGroupSyncSmartControlBindingImpl;
+import com.tplink.iot.databinding.ItemHomeAwayModeFailBindingImpl;
+import com.tplink.iot.databinding.ItemKasaCameraPreviewBindingImpl;
+import com.tplink.iot.databinding.ItemModeAddCameraBindingImpl;
+import com.tplink.iot.databinding.ItemModeSettingBindingImpl;
+import com.tplink.iot.databinding.ItemMultiLiveBindingImpl;
+import com.tplink.iot.databinding.ItemNetworkBindingImpl;
+import com.tplink.iot.databinding.ItemNotificationTypeBindingImpl;
+import com.tplink.iot.databinding.ItemPatrolMarkPointBindingImpl;
+import com.tplink.iot.databinding.ItemRadioListBindingImpl;
+import com.tplink.iot.databinding.ItemRadioListWithExplainBindingImpl;
+import com.tplink.iot.databinding.ItemRegionListContentBindingImpl;
+import com.tplink.iot.databinding.ItemRegionListTitleBindingImpl;
+import com.tplink.iot.databinding.ItemRobotAboutMapBindingImpl;
+import com.tplink.iot.databinding.ItemRobotCleanOrderBindingImpl;
+import com.tplink.iot.databinding.ItemRobotCleanSettingCardBindingImpl;
+import com.tplink.iot.databinding.ItemRobotCustomCleanPanelBindingImpl;
+import com.tplink.iot.databinding.ItemRobotCustomCleanShortcutBindingImpl;
+import com.tplink.iot.databinding.ItemRobotCustomCleanSortableBindingImpl;
+import com.tplink.iot.databinding.ItemRobotErrorStatusBindingImpl;
+import com.tplink.iot.databinding.ItemRobotLanguageBindingImpl;
+import com.tplink.iot.databinding.ItemRobotMaintenanceBindingImpl;
+import com.tplink.iot.databinding.ItemRobotMapInManageBindingImpl;
+import com.tplink.iot.databinding.ItemRobotMapShortcutBindingImpl;
+import com.tplink.iot.databinding.ItemRobotNetworkBindingImpl;
+import com.tplink.iot.databinding.ItemRobotPartitionIconBindingImpl;
+import com.tplink.iot.databinding.ItemRobotReportBindingImpl;
+import com.tplink.iot.databinding.ItemRobotReportPeriodBindingImpl;
+import com.tplink.iot.databinding.ItemRobotRoomCleanOrderBindingImpl;
+import com.tplink.iot.databinding.ItemRobotScheduleAlarmBindingImpl;
+import com.tplink.iot.databinding.ItemRobotScheduleBindingImpl;
+import com.tplink.iot.databinding.ItemSimpleDeviceInfoBindingImpl;
+import com.tplink.iot.databinding.ItemSirenTypeBindingImpl;
+import com.tplink.iot.databinding.ItemSmartAutomationBindingImpl;
+import com.tplink.iot.databinding.ItemSmartShortcutBindingImpl;
+import com.tplink.iot.databinding.ItemSmartShortcutResortBindingImpl;
+import com.tplink.iot.databinding.ItemSummaryClipTitleBindingImpl;
+import com.tplink.iot.databinding.ItemSummaryClipVideoBindingImpl;
+import com.tplink.iot.databinding.ItemSummaryHistoryBindingImpl;
+import com.tplink.iot.databinding.ItemSummaryHomeBindingImpl;
+import com.tplink.iot.databinding.ItemTriggerMultiChoiceBindingImpl;
+import com.tplink.iot.databinding.ItemTrustedDevicesItemBindingImpl;
+import com.tplink.iot.databinding.ItemTssProvisioneeDeviceBindingImpl;
+import com.tplink.iot.databinding.ItemTssProvisionerNetworkBindingImpl;
+import com.tplink.iot.databinding.LayoutAutoUpdateItemBindingImpl;
+import com.tplink.iot.databinding.LayoutBannerBindingImpl;
+import com.tplink.iot.databinding.LayoutBannerRecyclerBindingImpl;
+import com.tplink.iot.databinding.LayoutBottomActionSheetBindingImpl;
+import com.tplink.iot.databinding.LayoutBrightnessControllerBindingImpl;
+import com.tplink.iot.databinding.LayoutBubbleTipBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraHubDetailBottomBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraHubDetailContentBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraMenuButtonBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraMenuButtonDayNightModeBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraMenuButtonLampBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraMenuButtonWhiteLampBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraMenuDefinitionBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraMenuInfraredBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraMenuRefactorBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraMenuSettingsBindingImpl;
+import com.tplink.iot.databinding.LayoutCameraSdCardHintBindingImpl;
+import com.tplink.iot.databinding.LayoutCategoryMsgCenterHeadBindingImpl;
+import com.tplink.iot.databinding.LayoutCommonToolbarBindingImpl;
+import com.tplink.iot.databinding.LayoutDayNightModeBindingImpl;
+import com.tplink.iot.databinding.LayoutDebugFloatingWindowBindingImpl;
+import com.tplink.iot.databinding.LayoutDefaultStatesSettingBindingImpl;
+import com.tplink.iot.databinding.LayoutDefaultStatesSettingKasaStyleBindingImpl;
+import com.tplink.iot.databinding.LayoutDeviceOverheatTipsBindingImpl;
+import com.tplink.iot.databinding.LayoutDeviceOverheatTipsKasaStyleBindingImpl;
+import com.tplink.iot.databinding.LayoutDimmerPlugDetailBottomExtBindingImpl;
+import com.tplink.iot.databinding.LayoutDimmerPlugDetailContentExtBindingImpl;
+import com.tplink.iot.databinding.LayoutDimmerPlugSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LayoutEmptyBindingImpl;
+import com.tplink.iot.databinding.LayoutFailedToLoadDataBindingImpl;
+import com.tplink.iot.databinding.LayoutFullScreenBottomBarBindingImpl;
+import com.tplink.iot.databinding.LayoutFullScreenControlBindingImpl;
+import com.tplink.iot.databinding.LayoutFullScreenQualityBindingImpl;
+import com.tplink.iot.databinding.LayoutGeofencingIntroducePageBindingImpl;
+import com.tplink.iot.databinding.LayoutGeofencingLearnMoreDialogBindingImpl;
+import com.tplink.iot.databinding.LayoutHourMinuteTimePickerViewBindingImpl;
+import com.tplink.iot.databinding.LayoutHubConnectedDevicesBubbleBindingImpl;
+import com.tplink.iot.databinding.LayoutHubDetailBottomExtBindingImpl;
+import com.tplink.iot.databinding.LayoutHubDetailContentExtBindingImpl;
+import com.tplink.iot.databinding.LayoutHubSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LayoutHubSettingsOtherExtBindingImpl;
+import com.tplink.iot.databinding.LayoutHubVersionLowerTipCardBindingImpl;
+import com.tplink.iot.databinding.LayoutHubVersionLowerTipDetailCardBindingImpl;
+import com.tplink.iot.databinding.LayoutIftttHintBindingImpl;
+import com.tplink.iot.databinding.LayoutIftttLinkBindingImpl;
+import com.tplink.iot.databinding.LayoutItemKasaTrvReplaceBatteriesBindingImpl;
+import com.tplink.iot.databinding.LayoutItemKasaTrvTroubleShootingBindingImpl;
+import com.tplink.iot.databinding.LayoutItemTrvLeftTextRightCheckmarkBindingImpl;
+import com.tplink.iot.databinding.LayoutItemTrvLeftTextRightTextArrowBindingImpl;
+import com.tplink.iot.databinding.LayoutKasaCommonPageWithAnimationTemplateBindingImpl;
+import com.tplink.iot.databinding.LayoutKasaCommonPageWithAnimationTemplateProgressButtonBindingImpl;
+import com.tplink.iot.databinding.LayoutKasaHubConnectedDevicesBubbleBindingImpl;
+import com.tplink.iot.databinding.LayoutKasaOnboardingQsAvatarBindingImpl;
+import com.tplink.iot.databinding.LayoutKasaOnboardingQsLocationCustomBindingImpl;
+import com.tplink.iot.databinding.LayoutKasaOnboardingQsLocationSelectBindingImpl;
+import com.tplink.iot.databinding.LayoutKasaOnboardingQsNicknameBindingImpl;
+import com.tplink.iot.databinding.LayoutKasaOnboardingSelectInheritInfoBindingImpl;
+import com.tplink.iot.databinding.LayoutKasaTrvOneSelectSettingsBindingImpl;
+import com.tplink.iot.databinding.LayoutLabelSeekbarBindingImpl;
+import com.tplink.iot.databinding.LayoutLightStripDetailBottomExtBindingImpl;
+import com.tplink.iot.databinding.LayoutLightStripDetailContentExtBindingImpl;
+import com.tplink.iot.databinding.LayoutLightStripGuidePageBindingImpl;
+import com.tplink.iot.databinding.LayoutLightStripSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LayoutLightStripSettingsOtherExtBindingImpl;
+import com.tplink.iot.databinding.LayoutLightingEffectPresetBindingImpl;
+import com.tplink.iot.databinding.LayoutListAddNewItemBindingImpl;
+import com.tplink.iot.databinding.LayoutListItemPickDeviceBindingImpl;
+import com.tplink.iot.databinding.LayoutListItemPickDeviceForWindowBindingImpl;
+import com.tplink.iot.databinding.LayoutListItemPickTrvBindingImpl;
+import com.tplink.iot.databinding.LayoutLoginSecurityBindingImpl;
+import com.tplink.iot.databinding.LayoutLowerBatteryViewKasauiBindingImpl;
+import com.tplink.iot.databinding.LayoutMatterSetupInfoCardBindingImpl;
+import com.tplink.iot.databinding.LayoutMeNotificationSwitchCloseTipsBindingImpl;
+import com.tplink.iot.databinding.LayoutMultiLiveToolbarBottomBindingImpl;
+import com.tplink.iot.databinding.LayoutOptionNumberBindingImpl;
+import com.tplink.iot.databinding.LayoutPalybackFullBottomBindingImpl;
+import com.tplink.iot.databinding.LayoutPlayBackFullscreenCalendarBindingImpl;
+import com.tplink.iot.databinding.LayoutPlaybackToolbarBottomBindingImpl;
+import com.tplink.iot.databinding.LayoutPlaybackToolbarPopupBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripDefaultStatesItemBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripDetailBottomExtBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripDetailContentExtBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripFinishSetupBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripGroupSettingItemBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripQsItemBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripSettingsFeatureExtKasaStyleBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripSettingsItemBindingImpl;
+import com.tplink.iot.databinding.LayoutPowerStripSettingsItemKasaStyleBindingImpl;
+import com.tplink.iot.databinding.LayoutRePowerSettingBindingImpl;
+import com.tplink.iot.databinding.LayoutRePowerSettingKasaStyleBindingImpl;
+import com.tplink.iot.databinding.LayoutRectLoadingBindingImpl;
+import com.tplink.iot.databinding.LayoutRequestTwoMuchCodeBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotBatteryViewBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotCleanSettingBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotCustomTaskBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotDetailExtendedPanelBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotEditBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotMapManagerPanelBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotScheduleCleanConfigBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotScheduleCleanSettingsBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotScheduleCleaningSettingBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotScheduleCustomEmptyBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotScheduleMapConfigBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotTabOfflineBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotTypeBindingImpl;
+import com.tplink.iot.databinding.LayoutRobotWholeHomeCleanBindingImpl;
+import com.tplink.iot.databinding.LayoutScheduleViewBindingImpl;
+import com.tplink.iot.databinding.LayoutSecureAccountWithMfaBindingImpl;
+import com.tplink.iot.databinding.LayoutSelectReportIntervalBindingImpl;
+import com.tplink.iot.databinding.LayoutSensorDetailBottomExtBindingImpl;
+import com.tplink.iot.databinding.LayoutSensorDetailContentExtBindingImpl;
+import com.tplink.iot.databinding.LayoutSensorSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LayoutSensorSettingsFeatureExtKasaStyleBindingImpl;
+import com.tplink.iot.databinding.LayoutSignOutBottomSheetBindingImpl;
+import com.tplink.iot.databinding.LayoutSimpleScanningBindingImpl;
+import com.tplink.iot.databinding.LayoutStepTextTitleBindingImpl;
+import com.tplink.iot.databinding.LayoutSummaryTimeAxisBindingImpl;
+import com.tplink.iot.databinding.LayoutSwitchDetailBottomExtBindingImpl;
+import com.tplink.iot.databinding.LayoutSwitchDetailContentExtBindingImpl;
+import com.tplink.iot.databinding.LayoutSwitchSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LayoutSwitchStripSettingsFeatureExtKasaStyleBindingImpl;
+import com.tplink.iot.databinding.LayoutTempReportMarkViewBindingImpl;
+import com.tplink.iot.databinding.LayoutTemperatureSeekbarBindingImpl;
+import com.tplink.iot.databinding.LayoutThsDetailBottomExtBindingImpl;
+import com.tplink.iot.databinding.LayoutThsDetailContentExtBindingImpl;
+import com.tplink.iot.databinding.LayoutThsSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LayoutThsSettingsFeatureExtKasaStyleBindingImpl;
+import com.tplink.iot.databinding.LayoutTimeHmsPickerBindingImpl;
+import com.tplink.iot.databinding.LayoutTimeHmsPickerRtlBindingImpl;
+import com.tplink.iot.databinding.LayoutTitleListItemDeviceBindingImpl;
+import com.tplink.iot.databinding.LayoutToolbarMessageEditBindingImpl;
+import com.tplink.iot.databinding.LayoutToolbarTrvLeftArrowCenterTitleRightIvBindingImpl;
+import com.tplink.iot.databinding.LayoutToolbarTrvLeftArrowCenterTitleRightSaveBindingImpl;
+import com.tplink.iot.databinding.LayoutTrustedActivityBindingImpl;
+import com.tplink.iot.databinding.LayoutTrvDetailBottomExtBindingImpl;
+import com.tplink.iot.databinding.LayoutTrvDetailContentExtBindingImpl;
+import com.tplink.iot.databinding.LayoutTrvKasaSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LayoutTrvOneSelectSettingsBindingImpl;
+import com.tplink.iot.databinding.LayoutTrvSettingTitleItemBindingImpl;
+import com.tplink.iot.databinding.LayoutTrvSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LayoutTrvSunriseOffsetPickBindingImpl;
+import com.tplink.iot.databinding.LayoutTrvSunsetOffsetPickBindingImpl;
+import com.tplink.iot.databinding.LayoutTrvTimeCombinePickBindingImpl;
+import com.tplink.iot.databinding.LayoutTssScanningBindingImpl;
+import com.tplink.iot.databinding.LayoutTurnOnOffMfaGuideBindingImpl;
+import com.tplink.iot.databinding.LayoutUncomfortableTipsKasaBindingImpl;
+import com.tplink.iot.databinding.LayoutVariousImageViewBindingImpl;
+import com.tplink.iot.databinding.LayoutVoiceTalkPanelBindingImpl;
+import com.tplink.iot.databinding.LayoutWifiSwitchDetailBottomExtBindingImpl;
+import com.tplink.iot.databinding.LayoutWifiSwitchDetailContentExtBindingImpl;
+import com.tplink.iot.databinding.LayoutWifiSwitchSettingsExtKasaStyleBindingImpl;
+import com.tplink.iot.databinding.LayoutWifiSwitchSettingsFeatureExtBindingImpl;
+import com.tplink.iot.databinding.LoginRecordItemBindingImpl;
+import com.tplink.iot.databinding.MenuSaveBindingImpl;
+import com.tplink.iot.databinding.MenuSaveKasaBindingImpl;
+import com.tplink.iot.databinding.ModeSettingFooterViewBindingImpl;
+import com.tplink.iot.databinding.NumberWithUnitPickerBindingImpl;
+import com.tplink.iot.databinding.PlayBackDateSelectorBindingImpl;
+import com.tplink.iot.databinding.PlayBackRulerLayoutBindingImpl;
+import com.tplink.iot.databinding.PlayBackTimeRulerBindingImpl;
+import com.tplink.iot.databinding.PlayBackTopBarBindingImpl;
+import com.tplink.iot.databinding.ViewCloudTerraceControlSensitivityPanelBindingImpl;
+import com.tplink.iot.databinding.ViewEnergyCalendarBindingImpl;
+import com.tplink.iot.databinding.ViewEnergyCalendarKasaStyleBindingImpl;
+import com.tplink.iot.databinding.ViewEnergyMonitoringV2BindingImpl;
+import com.tplink.iot.databinding.ViewEnergyMonitoringV2KasaStyleBindingImpl;
+import com.tplink.iot.databinding.ViewFirmwareErrorStatusBindingImpl;
+import com.tplink.iot.databinding.ViewFirmwareErrorStatusKasauiBindingImpl;
+import com.tplink.iot.databinding.ViewFoundedDeviceItemBindingImpl;
+import com.tplink.iot.databinding.ViewHomeBatteryBindingImpl;
+import com.tplink.iot.databinding.ViewItemSettingTitleLayoutNewBindingImpl;
+import com.tplink.iot.databinding.ViewKasaTrvCurrentSelectRuleCardBindingImpl;
+import com.tplink.iot.databinding.ViewMultiFeaturesGridBindingImpl;
+import com.tplink.iot.databinding.ViewPreviewDisplayBindingImpl;
+import com.tplink.iot.databinding.ViewPreviewKasaDisplayBindingImpl;
+import com.tplink.iot.databinding.ViewTimeHourMinSecPickerBindingImpl;
+import com.tplink.iot.databinding.ViewVideoSurfaceLayoutBindingImpl;
+import com.tplink.iot.databinding.WidgetTipsBarBindingImpl;
+import com.tplink.kasa_android.R;
+import com.tplink.libtpcommonstream.stream.control.common.PreviewAudio;
+import com.tplink.nbu.exception.NbuCloudException;
+import com.tplinkra.iot.events.EventConstants;
+import com.tplinkra.tpcommon.discovery.tdp.TDPDefine;
+import io.netty.handler.codec.dns.DnsRecord;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import okhttp3.internal.http.StatusLine;
+
+/* JADX INFO: loaded from: classes2.dex */
+public class DataBinderMapperImpl extends DataBinderMapper {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private static final SparseIntArray f23036a = new SparseIntArray(1059);
+
+    private static class a {
+
+        /* JADX INFO: renamed from: a, reason: collision with root package name */
+        static final SparseArray<String> f23037a;
+
+        static {
+            SparseArray<String> sparseArray = new SparseArray<>(232);
+            f23037a = sparseArray;
+            sparseArray.put(1, "View");
+            sparseArray.put(0, "_all");
+            sparseArray.put(2, "actionSetupViewModel");
+            sparseArray.put(3, "actionViewModel");
+            sparseArray.put(4, "appIconDrawable");
+            sparseArray.put(5, "appLinkStates");
+            sparseArray.put(6, "authDateText");
+            sparseArray.put(7, "batteryLevel");
+            sparseArray.put(8, "batteryRes");
+            sparseArray.put(9, "batteryStatus");
+            sparseArray.put(10, "batteryText");
+            sparseArray.put(11, "callback");
+            sparseArray.put(12, "cameraDeviceIdMD5");
+            sparseArray.put(13, "cameraLocation");
+            sparseArray.put(14, "cameraName");
+            sparseArray.put(15, "cameraPreviewInfo");
+            sparseArray.put(16, "changeCodeMethodListener");
+            sparseArray.put(17, "changePasswordClickListener");
+            sparseArray.put(18, "checkChangedListener");
+            sparseArray.put(19, "checkedChangeListener");
+            sparseArray.put(20, "cleanMode");
+            sparseArray.put(21, "cleanModeDetail");
+            sparseArray.put(22, "cleanModeInfo");
+            sparseArray.put(23, "clickListener");
+            sparseArray.put(24, "clipItem");
+            sparseArray.put(25, "clipViewModel");
+            sparseArray.put(26, "closeClickListener");
+            sparseArray.put(27, "cloudTerraceVM");
+            sparseArray.put(28, "cloudVideoVM");
+            sparseArray.put(29, "codeInputFinish");
+            sparseArray.put(30, "connecting");
+            sparseArray.put(31, "curFocusPosition");
+            sparseArray.put(32, "data");
+            sparseArray.put(33, "dayNightVisible");
+            sparseArray.put(34, "deleteClickListener");
+            sparseArray.put(35, "detail");
+            sparseArray.put(36, "detectionSettingVM");
+            sparseArray.put(37, "deviceIdMD5");
+            sparseArray.put(38, "deviceIsShared");
+            sparseArray.put(39, "diagnoseVM");
+            sparseArray.put(40, PreviewAudio.AUDIO_DISABLE);
+            sparseArray.put(41, "disablePrivacyBtnText");
+            sparseArray.put(42, "dismiss");
+            sparseArray.put(43, "doubleClickListener");
+            sparseArray.put(44, "downloadViewModel");
+            sparseArray.put(45, "dustCollection");
+            sparseArray.put(46, EventConstants.RouterRule.NAME_ROUTER_RULE_ENABLED);
+            sparseArray.put(47, "errorCode");
+            sparseArray.put(48, "existMarkPoint");
+            sparseArray.put(49, "featureBtnVisible");
+            sparseArray.put(50, "fileOrBitmap");
+            sparseArray.put(51, "firstOfflinePosition");
+            sparseArray.put(52, "firstTime");
+            sparseArray.put(53, "fragment");
+            sparseArray.put(54, "fullScreen");
+            sparseArray.put(55, "getCodeListener");
+            sparseArray.put(56, "gotoClickListener");
+            sparseArray.put(57, "gotoTurnOnMfa");
+            sparseArray.put(58, "hideCloseBtn");
+            sparseArray.put(59, "id");
+            sparseArray.put(60, "inEditModel");
+            sparseArray.put(61, "inRearrangeStatus");
+            sparseArray.put(62, "inScaleMode");
+            sparseArray.put(63, "info");
+            sparseArray.put(64, "invalidText");
+            sparseArray.put(65, "isAutoMode");
+            sparseArray.put(66, "isBatteryViewVisible");
+            sparseArray.put(67, "isBatteryVisible");
+            sparseArray.put(68, "isBoundTerminal");
+            sparseArray.put(69, "isCameraLocked");
+            sparseArray.put(70, "isChecking");
+            sparseArray.put(71, "isCloudVideoServiceShow");
+            sparseArray.put(72, "isContentVisible");
+            sparseArray.put(73, "isCountDownVisible");
+            sparseArray.put(74, "isDayMode");
+            sparseArray.put(75, "isDeviceEmpty");
+            sparseArray.put(76, "isDeviceMoved");
+            sparseArray.put(77, "isDeviceOn");
+            sparseArray.put(78, "isEditMode");
+            sparseArray.put(79, "isFullScreen");
+            sparseArray.put(80, "isHq");
+            sparseArray.put(81, "isHqSelected");
+            sparseArray.put(82, "isInfoPanelVisible");
+            sparseArray.put(83, "isKasaBuild");
+            sparseArray.put(84, "isLightVisible");
+            sparseArray.put(85, "isLiveLoading");
+            sparseArray.put(86, "isLiveNetworkError");
+            sparseArray.put(87, "isMFATurnOn");
+            sparseArray.put(88, "isMainView");
+            sparseArray.put(89, "isMasked");
+            sparseArray.put(90, "isMultiScreen");
+            sparseArray.put(91, "isMultiVideo");
+            sparseArray.put(92, "isNightMode");
+            sparseArray.put(93, "isNotDeviceUserAndSupportCloud");
+            sparseArray.put(94, "isOnlyDeviceUser");
+            sparseArray.put(95, "isPanoramaCapturing");
+            sparseArray.put(96, "isRearranging");
+            sparseArray.put(97, "isRecording");
+            sparseArray.put(98, "isScheduleAlways");
+            sparseArray.put(99, "isScheduleDuringCustomTime");
+            sparseArray.put(100, "isScheduleDuringDay");
+            sparseArray.put(101, "isScheduleDuringNight");
+            sparseArray.put(102, "isSelected");
+            sparseArray.put(103, "isSirenAlarmVisible");
+            sparseArray.put(104, "isSmartModeEnabled");
+            sparseArray.put(105, "isSupportBrightness");
+            sparseArray.put(106, "isSupportDustCollection");
+            sparseArray.put(107, "isSupportMap");
+            sparseArray.put(108, "isSupportMopMode");
+            sparseArray.put(109, "isSupportSmartMode");
+            sparseArray.put(110, "isTapoDeviceEmpty");
+            sparseArray.put(111, "isUpToLimit");
+            sparseArray.put(112, "isUpdating");
+            sparseArray.put(113, "item");
+            sparseArray.put(114, "lampVisible");
+            sparseArray.put(115, "lastStep");
+            sparseArray.put(116, "layoverTime");
+            sparseArray.put(117, "ldcVM");
+            sparseArray.put(118, "leaveDockState");
+            sparseArray.put(119, "lensMaskVM");
+            sparseArray.put(120, "lightRes");
+            sparseArray.put(121, "lightText");
+            sparseArray.put(122, "linkHint1");
+            sparseArray.put(123, "linkHint2");
+            sparseArray.put(124, "linkInfo");
+            sparseArray.put(BR.listener, ServiceSpecificExtraArgs.CastExtraArgs.LISTENER);
+            sparseArray.put(BR.liveTagLiveData, "liveTagLiveData");
+            sparseArray.put(BR.liveTagVisible, "liveTagVisible");
+            sparseArray.put(128, "loading");
+            sparseArray.put(BR.location, FirebaseAnalytics.Param.LOCATION);
+            sparseArray.put(BR.longClickListener, "longClickListener");
+            sparseArray.put(BR.macAddress, "macAddress");
+            sparseArray.put(BR.mainViewModel, "mainViewModel");
+            sparseArray.put(BR.maintenance, "maintenance");
+            sparseArray.put(BR.maintenanceImgId, "maintenanceImgId");
+            sparseArray.put(BR.mapName, "mapName");
+            sparseArray.put(BR.mapNameVisible, "mapNameVisible");
+            sparseArray.put(BR.mapNumber, "mapNumber");
+            sparseArray.put(BR.mapValid, "mapValid");
+            sparseArray.put(BR.markPointName, "markPointName");
+            sparseArray.put(BR.maybeLater, "maybeLater");
+            sparseArray.put(BR.memoriesFilterViewModel, "memoriesFilterViewModel");
+            sparseArray.put(BR.memoriesViewModel, "memoriesViewModel");
+            sparseArray.put(BR.monthDateClickListener, "monthDateClickListener");
+            sparseArray.put(BR.monthSelectedListener, "monthSelectedListener");
+            sparseArray.put(BR.moveListener, "moveListener");
+            sparseArray.put(BR.multiVM, "multiVM");
+            sparseArray.put(BR.name, AppMeasurementSdk.ConditionalUserProperty.NAME);
+            sparseArray.put(BR.needCleaning, "needCleaning");
+            sparseArray.put(BR.nightModeSetting, "nightModeSetting");
+            sparseArray.put(BR.onBoardingViewModel, "onBoardingViewModel");
+            sparseArray.put(BR.onClickListener, "onClickListener");
+            sparseArray.put(BR.onItemClickListener, "onItemClickListener");
+            sparseArray.put(BR.onLongClickListener, "onLongClickListener");
+            sparseArray.put(BR.onTimeChangedListener, "onTimeChangedListener");
+            sparseArray.put(BR.openQuestion1, "openQuestion1");
+            sparseArray.put(BR.openQuestion2, "openQuestion2");
+            sparseArray.put(BR.openQuestion3, "openQuestion3");
+            sparseArray.put(BR.playProperly, "playProperly");
+            sparseArray.put(BR.playVM, "playVM");
+            sparseArray.put(BR.playbackViewModel, "playbackViewModel");
+            sparseArray.put(BR.position, "position");
+            sparseArray.put(BR.positionName, "positionName");
+            sparseArray.put(BR.presenter, "presenter");
+            sparseArray.put(BR.previewCoverEvent, "previewCoverEvent");
+            sparseArray.put(BR.previewCoverVisibility, "previewCoverVisibility");
+            sparseArray.put(BR.privacyOnHintText, "privacyOnHintText");
+            sparseArray.put(BR.privacyPolicyChecked, "privacyPolicyChecked");
+            sparseArray.put(BR.rearranging, "rearranging");
+            sparseArray.put(BR.recommendVisible, "recommendVisible");
+            sparseArray.put(BR.recordDuration, "recordDuration");
+            sparseArray.put(BR.relayEventSubject, "relayEventSubject");
+            sparseArray.put(BR.resolutionEventSubject, "resolutionEventSubject");
+            sparseArray.put(BR.resolutionVisible, "resolutionVisible");
+            sparseArray.put(BR.richNotificationStatus, "richNotificationStatus");
+            sparseArray.put(BR.rightBtnVisible, "rightBtnVisible");
+            sparseArray.put(BR.robotSetupViewModel, "robotSetupViewModel");
+            sparseArray.put(BR.scheduleDays, "scheduleDays");
+            sparseArray.put(BR.screenSetting, "screenSetting");
+            sparseArray.put(BR.sendClickListener, "sendClickListener");
+            sparseArray.put(180, "sensitivity");
+            sparseArray.put(BR.setting, "setting");
+            sparseArray.put(BR.settingEnabled, "settingEnabled");
+            sparseArray.put(BR.settingVM, "settingVM");
+            sparseArray.put(BR.showDivider, "showDivider");
+            sparseArray.put(BR.showNextDay, "showNextDay");
+            sparseArray.put(BR.sirenDuration, "sirenDuration");
+            sparseArray.put(BR.smartInfo, "smartInfo");
+            sparseArray.put(BR.sortMode, "sortMode");
+            sparseArray.put(BR.sortable, "sortable");
+            sparseArray.put(BR.specialFunctionVisiable, "specialFunctionVisiable");
+            sparseArray.put(BR.speedTagLiveData, "speedTagLiveData");
+            sparseArray.put(BR.speedTagValue, "speedTagValue");
+            sparseArray.put(BR.speedTagVisible, "speedTagVisible");
+            sparseArray.put(BR.ssid, "ssid");
+            sparseArray.put(BR.step, "step");
+            sparseArray.put(BR.stopTrackingListener, "stopTrackingListener");
+            sparseArray.put(BR.streamBitrateEventSubject, "streamBitrateEventSubject");
+            sparseArray.put(BR.subGViewModel, "subGViewModel");
+            sparseArray.put(BR.summary, "summary");
+            sparseArray.put(200, "supportAdjustVolume");
+            sparseArray.put(BR.supportLanguage, "supportLanguage");
+            sparseArray.put(BR.supportMap, "supportMap");
+            sparseArray.put(BR.tabIndex, "tabIndex");
+            sparseArray.put(BR.talkVM, "talkVM");
+            sparseArray.put(BR.talkViewModel, "talkViewModel");
+            sparseArray.put(BR.text, "text");
+            sparseArray.put(BR.textWatcher, "textWatcher");
+            sparseArray.put(BR.timeChangedListener, "timeChangedListener");
+            sparseArray.put(BR.tip, "tip");
+            sparseArray.put(BR.turnOnMFAClickListener, "turnOnMFAClickListener");
+            sparseArray.put(BR.tvEndTime, "tvEndTime");
+            sparseArray.put(BR.tvStartTime, "tvStartTime");
+            sparseArray.put(BR.type, "type");
+            sparseArray.put(BR.untrustDeviceClickListener, "untrustDeviceClickListener");
+            sparseArray.put(BR.verifyClickListener, "verifyClickListener");
+            sparseArray.put(BR.videoPlayViewModel, "videoPlayViewModel");
+            sparseArray.put(BR.videoResolution, "videoResolution");
+            sparseArray.put(BR.viewChangeEventSubject, "viewChangeEventSubject");
+            sparseArray.put(BR.viewHolder, "viewHolder");
+            sparseArray.put(BR.viewListener, "viewListener");
+            sparseArray.put(BR.viewModel, "viewModel");
+            sparseArray.put(BR.viewState, "viewState");
+            sparseArray.put(BR.viewmodel, "viewmodel");
+            sparseArray.put(BR.visible, "visible");
+            sparseArray.put(BR.visibleOfFloodLight, "visibleOfFloodLight");
+            sparseArray.put(BR.visibleSmartHqLq, "visibleSmartHqLq");
+            sparseArray.put(BR.f785vm, "vm");
+            sparseArray.put(BR.vodViewModel, "vodViewModel");
+            sparseArray.put(BR.volumeHintProgress, "volumeHintProgress");
+            sparseArray.put(BR.weeklyReportStatus, "weeklyReportStatus");
+            sparseArray.put(BR.wirelessInfo, "wirelessInfo");
+        }
+    }
+
+    private static class b {
+
+        /* JADX INFO: renamed from: a, reason: collision with root package name */
+        static final HashMap<String, Integer> f23038a = new HashMap<>(1065);
+
+        static {
+            a();
+            b();
+            c();
+        }
+
+        private static void a() {
+            HashMap<String, Integer> map = f23038a;
+            map.put("layout/activity_advanced_setting_new_ipc_0", Integer.valueOf(R.layout.activity_advanced_setting_new_ipc));
+            map.put("layout/activity_ai_detection_0", Integer.valueOf(R.layout.activity_ai_detection));
+            map.put("layout/activity_alarm_detection_0", Integer.valueOf(R.layout.activity_alarm_detection));
+            map.put("layout/activity_alarm_event_setting_0", Integer.valueOf(R.layout.activity_alarm_event_setting));
+            map.put("layout/activity_alarm_setting_0", Integer.valueOf(R.layout.activity_alarm_setting));
+            map.put("layout/activity_alarm_sound_0", Integer.valueOf(R.layout.activity_alarm_sound));
+            map.put("layout/activity_alarm_sound_v2_0", Integer.valueOf(R.layout.activity_alarm_sound_v2));
+            map.put("layout/activity_alarm_type_0", Integer.valueOf(R.layout.activity_alarm_type));
+            map.put("layout/activity_alarm_volume_settings_0", Integer.valueOf(R.layout.activity_alarm_volume_settings));
+            map.put("layout/activity_alexa_bind_0", Integer.valueOf(R.layout.activity_alexa_bind));
+            map.put("layout/activity_anti_theft_function_0", Integer.valueOf(R.layout.activity_anti_theft_function));
+            Integer numValueOf = Integer.valueOf(R.layout.activity_area_intrusion_region_setting);
+            map.put("layout-land/activity_area_intrusion_region_setting_0", numValueOf);
+            map.put("layout/activity_area_intrusion_region_setting_0", numValueOf);
+            map.put("layout/activity_auto_light_control_0", Integer.valueOf(R.layout.activity_auto_light_control));
+            map.put("layout/activity_auto_light_control_custom_brightness_0", Integer.valueOf(R.layout.activity_auto_light_control_custom_brightness));
+            map.put("layout/activity_auto_off_0", Integer.valueOf(R.layout.activity_auto_off));
+            map.put("layout/activity_auto_off_kasa_ui_0", Integer.valueOf(R.layout.activity_auto_off_kasa_ui));
+            map.put("layout/activity_auto_reboot_0", Integer.valueOf(R.layout.activity_auto_reboot));
+            map.put("layout/activity_auto_update_hint_0", Integer.valueOf(R.layout.activity_auto_update_hint));
+            map.put("layout/activity_away_mode_kasa_style_0", Integer.valueOf(R.layout.activity_away_mode_kasa_style));
+            map.put("layout/activity_baby_cry_detection_setting_0", Integer.valueOf(R.layout.activity_baby_cry_detection_setting));
+            map.put("layout/activity_bark_detection_0", Integer.valueOf(R.layout.activity_bark_detection));
+            map.put("layout/activity_base_iot_device_detail_0", Integer.valueOf(R.layout.activity_base_iot_device_detail));
+            map.put("layout/activity_base_iot_device_detail_bottom_0", Integer.valueOf(R.layout.activity_base_iot_device_detail_bottom));
+            map.put("layout/activity_base_iot_device_info_0", Integer.valueOf(R.layout.activity_base_iot_device_info));
+            map.put("layout/activity_base_iot_device_settings_0", Integer.valueOf(R.layout.activity_base_iot_device_settings));
+            map.put("layout/activity_base_iot_device_settings_kasa_style_0", Integer.valueOf(R.layout.activity_base_iot_device_settings_kasa_style));
+            map.put("layout/activity_base_kasa_device_settings_0", Integer.valueOf(R.layout.activity_base_kasa_device_settings));
+            map.put("layout/activity_base_onboarding_flow_0", Integer.valueOf(R.layout.activity_base_onboarding_flow));
+            map.put("layout/activity_battery_cam_alarm_duration_setting_0", Integer.valueOf(R.layout.activity_battery_cam_alarm_duration_setting));
+            map.put("layout/activity_battery_cam_alarm_setting_0", Integer.valueOf(R.layout.activity_battery_cam_alarm_setting));
+            map.put("layout/activity_battery_cam_alarm_siren_setting_0", Integer.valueOf(R.layout.activity_battery_cam_alarm_siren_setting));
+            map.put("layout/activity_battery_cam_alarm_type_setting_0", Integer.valueOf(R.layout.activity_battery_cam_alarm_type_setting));
+            map.put("layout/activity_battery_clips_setting_0", Integer.valueOf(R.layout.activity_battery_clips_setting));
+            map.put("layout/activity_battery_power_save_setting_0", Integer.valueOf(R.layout.activity_battery_power_save_setting));
+            map.put("layout/activity_battery_setting_0", Integer.valueOf(R.layout.activity_battery_setting));
+            map.put("layout/activity_ble_reset_hint_0", Integer.valueOf(R.layout.activity_ble_reset_hint));
+            map.put("layout/activity_ble_reset_hint_kasa_style_0", Integer.valueOf(R.layout.activity_ble_reset_hint_kasa_style));
+            map.put("layout/activity_camera_alarm_duration_0", Integer.valueOf(R.layout.activity_camera_alarm_duration));
+            map.put("layout/activity_camera_cloud_connect_0", Integer.valueOf(R.layout.activity_camera_cloud_connect));
+            map.put("layout/activity_camera_device_debug_0", Integer.valueOf(R.layout.activity_camera_device_debug));
+            map.put("layout/activity_camera_hub_detail_0", Integer.valueOf(R.layout.activity_camera_hub_detail));
+            map.put("layout/activity_camera_hub_settings_0", Integer.valueOf(R.layout.activity_camera_hub_settings));
+            map.put("layout/activity_camera_hub_siren_setting_0", Integer.valueOf(R.layout.activity_camera_hub_siren_setting));
+            map.put("layout/activity_camera_hub_sub_device_manage_0", Integer.valueOf(R.layout.activity_camera_hub_sub_device_manage));
+            map.put("layout/activity_camera_preview_0", Integer.valueOf(R.layout.activity_camera_preview));
+            map.put("layout/activity_camera_preview_cloud_video_server_0", Integer.valueOf(R.layout.activity_camera_preview_cloud_video_server));
+            map.put("layout/activity_camera_preview_empty_0", Integer.valueOf(R.layout.activity_camera_preview_empty));
+            map.put("layout/activity_camera_preview_mode_part_0", Integer.valueOf(R.layout.activity_camera_preview_mode_part));
+            map.put("layout/activity_camera_rssi_bitrate_low_0", Integer.valueOf(R.layout.activity_camera_rssi_bitrate_low));
+            map.put("layout/activity_camera_v2_onboarding_0", Integer.valueOf(R.layout.activity_camera_v2_onboarding));
+            map.put("layout/activity_charging_privacy_mode_0", Integer.valueOf(R.layout.activity_charging_privacy_mode));
+            map.put("layout/activity_child_cam_and_hub_store_manage_0", Integer.valueOf(R.layout.activity_child_cam_and_hub_store_manage));
+            map.put("layout/activity_child_cam_record_manage_0", Integer.valueOf(R.layout.activity_child_cam_record_manage));
+            map.put("layout/activity_color_painting_make_0", Integer.valueOf(R.layout.activity_color_painting_make));
+            map.put("layout/activity_connect_hub_info_0", Integer.valueOf(R.layout.activity_connect_hub_info));
+            map.put("layout/activity_custom_alert_0", Integer.valueOf(R.layout.activity_custom_alert));
+            map.put("layout/activity_customized_effects_make_0", Integer.valueOf(R.layout.activity_customized_effects_make));
+            map.put("layout/activity_daily_summary_0", Integer.valueOf(R.layout.activity_daily_summary));
+            map.put("layout/activity_debug_devie_local_request_0", Integer.valueOf(R.layout.activity_debug_devie_local_request));
+            map.put("layout/activity_detect_setting_0", Integer.valueOf(R.layout.activity_detect_setting));
+            map.put("layout/activity_detection_rect_0", Integer.valueOf(R.layout.activity_detection_rect));
+            map.put("layout/activity_device_debug_0", Integer.valueOf(R.layout.activity_device_debug));
+            map.put("layout/activity_device_detail_info_new_ipc_0", Integer.valueOf(R.layout.activity_device_detail_info_new_ipc));
+            map.put("layout/activity_device_name_editor_0", Integer.valueOf(R.layout.activity_device_name_editor));
+            map.put("layout/activity_device_setting_new_ipc_0", Integer.valueOf(R.layout.activity_device_setting_new_ipc));
+            map.put("layout/activity_diagnose_status_0", Integer.valueOf(R.layout.activity_diagnose_status));
+            map.put("layout/activity_dimmer_plug_connect_lamps_0", Integer.valueOf(R.layout.activity_dimmer_plug_connect_lamps));
+            map.put("layout/activity_discovered_devices_0", Integer.valueOf(R.layout.activity_discovered_devices));
+            map.put("layout/activity_discovery_device_pairing_failed_0", Integer.valueOf(R.layout.activity_discovery_device_pairing_failed));
+            map.put("layout/activity_door_bell_ring_0", Integer.valueOf(R.layout.activity_door_bell_ring));
+            map.put("layout/activity_doorbell_call_0", Integer.valueOf(R.layout.activity_doorbell_call));
+            map.put("layout/activity_doorbell_float_0", Integer.valueOf(R.layout.activity_doorbell_float));
+            map.put("layout/activity_doorbell_hub_ring_0", Integer.valueOf(R.layout.activity_doorbell_hub_ring));
+            map.put("layout/activity_doorbell_hub_ring_setting_0", Integer.valueOf(R.layout.activity_doorbell_hub_ring_setting));
+            map.put("layout/activity_doorbell_ring_setting_0", Integer.valueOf(R.layout.activity_doorbell_ring_setting));
+            map.put("layout/activity_double_click_0", Integer.valueOf(R.layout.activity_double_click));
+            map.put("layout/activity_edit_effects_name_0", Integer.valueOf(R.layout.activity_edit_effects_name));
+            map.put("layout/activity_effective_time_0", Integer.valueOf(R.layout.activity_effective_time));
+            map.put("layout/activity_energy_data_land_0", Integer.valueOf(R.layout.activity_energy_data_land));
+            map.put("layout/activity_energy_data_land_kasa_style_0", Integer.valueOf(R.layout.activity_energy_data_land_kasa_style));
+            map.put("layout/activity_energy_power_monitoring_0", Integer.valueOf(R.layout.activity_energy_power_monitoring));
+            map.put("layout/activity_energy_power_monitoring_kasa_style_0", Integer.valueOf(R.layout.activity_energy_power_monitoring_kasa_style));
+            map.put("layout/activity_energy_usage_calendar_0", Integer.valueOf(R.layout.activity_energy_usage_calendar));
+            map.put("layout/activity_energy_usage_calendar_kasa_style_0", Integer.valueOf(R.layout.activity_energy_usage_calendar_kasa_style));
+            map.put("layout/activity_enhanced_location_0", Integer.valueOf(R.layout.activity_enhanced_location));
+            map.put("layout/activity_enter_new_mfa_email_0", Integer.valueOf(R.layout.activity_enter_new_mfa_email));
+            map.put("layout/activity_expression_detection_0", Integer.valueOf(R.layout.activity_expression_detection));
+            map.put("layout/activity_featured_action_host_0", Integer.valueOf(R.layout.activity_featured_action_host));
+            map.put("layout/activity_fl_auto_trigger_setting_0", Integer.valueOf(R.layout.activity_fl_auto_trigger_setting));
+            map.put("layout/activity_flood_light_auto_duration_0", Integer.valueOf(R.layout.activity_flood_light_auto_duration));
+            map.put("layout/activity_floodlight_auto_off_0", Integer.valueOf(R.layout.activity_floodlight_auto_off));
+            map.put("layout/activity_floodlight_auto_on_help_0", Integer.valueOf(R.layout.activity_floodlight_auto_on_help));
+            map.put("layout/activity_floodlight_brightness_config_0", Integer.valueOf(R.layout.activity_floodlight_brightness_config));
+            map.put("layout/activity_floodlight_schedule_0", Integer.valueOf(R.layout.activity_floodlight_schedule));
+            map.put("layout/activity_floodlight_setting_0", Integer.valueOf(R.layout.activity_floodlight_setting));
+            map.put("layout/activity_fragment_container_0", Integer.valueOf(R.layout.activity_fragment_container));
+            map.put("layout/activity_fragment_container_host_0", Integer.valueOf(R.layout.activity_fragment_container_host));
+            map.put("layout/activity_fragment_container_no_toolbar_0", Integer.valueOf(R.layout.activity_fragment_container_no_toolbar));
+            map.put("layout/activity_frame_rate_setting_0", Integer.valueOf(R.layout.activity_frame_rate_setting));
+            map.put("layout/activity_further_select_device_model_0", Integer.valueOf(R.layout.activity_further_select_device_model));
+            map.put("layout/activity_geofecing_allow_location_0", Integer.valueOf(R.layout.activity_geofecing_allow_location));
+            map.put("layout/activity_geofencing_disable_smart_list_0", Integer.valueOf(R.layout.activity_geofencing_disable_smart_list));
+            map.put("layout/activity_geofencing_enable_smart_list_0", Integer.valueOf(R.layout.activity_geofencing_enable_smart_list));
+            map.put("layout/activity_geofencing_func_introduce_0", Integer.valueOf(R.layout.activity_geofencing_func_introduce));
+            map.put("layout/activity_geofencing_setting_0", Integer.valueOf(R.layout.activity_geofencing_setting));
+            map.put("layout/activity_geofencing_smart_action_list_0", Integer.valueOf(R.layout.activity_geofencing_smart_action_list));
+            map.put("layout/activity_glass_detection_0", Integer.valueOf(R.layout.activity_glass_detection));
+            map.put("layout/activity_group_kasa_trv_night_mode_0", Integer.valueOf(R.layout.activity_group_kasa_trv_night_mode));
+            map.put("layout/activity_group_kasa_trv_set_anti_block_0", Integer.valueOf(R.layout.activity_group_kasa_trv_set_anti_block));
+            map.put("layout/activity_group_kasa_trv_set_child_protection_0", Integer.valueOf(R.layout.activity_group_kasa_trv_set_child_protection));
+            map.put("layout/activity_group_kasa_trv_set_shut_down_mode_0", Integer.valueOf(R.layout.activity_group_kasa_trv_set_shut_down_mode));
+            map.put("layout/activity_group_lighting_effects_0", Integer.valueOf(R.layout.activity_group_lighting_effects));
+            map.put("layout/activity_group_report_choose_trv_list_0", Integer.valueOf(R.layout.activity_group_report_choose_trv_list));
+            map.put("layout/activity_group_smart_control_sync_0", Integer.valueOf(R.layout.activity_group_smart_control_sync));
+            map.put("layout/activity_group_smart_control_sync_record_0", Integer.valueOf(R.layout.activity_group_smart_control_sync_record));
+            map.put("layout/activity_hpr_detection_0", Integer.valueOf(R.layout.activity_hpr_detection));
+            map.put("layout/activity_hub_alarm_log_0", Integer.valueOf(R.layout.activity_hub_alarm_log));
+            map.put("layout/activity_hub_alarm_setting_0", Integer.valueOf(R.layout.activity_hub_alarm_setting));
+            map.put("layout/activity_hub_alarm_sound_0", Integer.valueOf(R.layout.activity_hub_alarm_sound));
+            map.put("layout/activity_hub_alarm_sound_settings_0", Integer.valueOf(R.layout.activity_hub_alarm_sound_settings));
+            map.put("layout/activity_human_detection_setting_0", Integer.valueOf(R.layout.activity_human_detection_setting));
+            map.put("layout/activity_intrusion_schedule_setting_0", Integer.valueOf(R.layout.activity_intrusion_schedule_setting));
+            map.put("layout/activity_iot_default_states_0", Integer.valueOf(R.layout.activity_iot_default_states));
+            map.put("layout/activity_iot_default_states_kasa_style_0", Integer.valueOf(R.layout.activity_iot_default_states_kasa_style));
+            map.put("layout/activity_iot_device_info_0", Integer.valueOf(R.layout.activity_iot_device_info));
+            map.put("layout/activity_iot_device_setup_code_0", Integer.valueOf(R.layout.activity_iot_device_setup_code));
+            map.put("layout/activity_iot_firmware_download_and_install__multi_status_0", Integer.valueOf(R.layout.activity_iot_firmware_download_and_install__multi_status));
+            map.put("layout/activity_iot_firmware_loading_0", Integer.valueOf(R.layout.activity_iot_firmware_loading));
+            map.put("layout/activity_kasa_auto_update_hint_0", Integer.valueOf(R.layout.activity_kasa_auto_update_hint));
+            map.put("layout/activity_kasa_base_iot_device_info_0", Integer.valueOf(R.layout.activity_kasa_base_iot_device_info));
+            map.put("layout/activity_kasa_forgot_password_0", Integer.valueOf(R.layout.activity_kasa_forgot_password));
+            map.put("layout/activity_kasa_hub_alarm_sound_settings_0", Integer.valueOf(R.layout.activity_kasa_hub_alarm_sound_settings));
+            map.put("layout/activity_kasa_hub_detail_0", Integer.valueOf(R.layout.activity_kasa_hub_detail));
+            map.put("layout/activity_kasa_hub_settings_0", Integer.valueOf(R.layout.activity_kasa_hub_settings));
+            map.put("layout/activity_kasa_ke110_bind_device_list_0", Integer.valueOf(R.layout.activity_kasa_ke110_bind_device_list));
+            map.put("layout/activity_kasa_ke110_bind_trv_base_0", Integer.valueOf(R.layout.activity_kasa_ke110_bind_trv_base));
+            map.put("layout/activity_kasa_ke110_copy_schedule_0", Integer.valueOf(R.layout.activity_kasa_ke110_copy_schedule));
+            map.put("layout/activity_kasa_ke110_detail_0", Integer.valueOf(R.layout.activity_kasa_ke110_detail));
+            map.put("layout/activity_kasa_ke110_screen_setting_0", Integer.valueOf(R.layout.activity_kasa_ke110_screen_setting));
+            map.put("layout/activity_kasa_login_0", Integer.valueOf(R.layout.activity_kasa_login));
+            map.put("layout/activity_kasa_mode_ai_detection_0", Integer.valueOf(R.layout.activity_kasa_mode_ai_detection));
+            map.put("layout/activity_kasa_mode_detect_setting_0", Integer.valueOf(R.layout.activity_kasa_mode_detect_setting));
+            map.put("layout/activity_kasa_mode_human_detection_0", Integer.valueOf(R.layout.activity_kasa_mode_human_detection));
+            map.put("layout/activity_kasa_mode_motion_detection_0", Integer.valueOf(R.layout.activity_kasa_mode_motion_detection));
+            map.put("layout/activity_kasa_mode_notification_0", Integer.valueOf(R.layout.activity_kasa_mode_notification));
+            map.put("layout/activity_kasa_mode_sound_detection_0", Integer.valueOf(R.layout.activity_kasa_mode_sound_detection));
+            map.put("layout/activity_kasa_mode_target_track_0", Integer.valueOf(R.layout.activity_kasa_mode_target_track));
+            map.put("layout/activity_kasa_onboarding_qs_firmware_0", Integer.valueOf(R.layout.activity_kasa_onboarding_qs_firmware));
+            map.put("layout/activity_kasa_onboarding_qs_firmware_fail_0", Integer.valueOf(R.layout.activity_kasa_onboarding_qs_firmware_fail));
+            map.put("layout/activity_kasa_onboarding_qs_firmware_success_0", Integer.valueOf(R.layout.activity_kasa_onboarding_qs_firmware_success));
+            map.put("layout/activity_kasa_onboarding_qs_success_0", Integer.valueOf(R.layout.activity_kasa_onboarding_qs_success));
+            map.put("layout/activity_kasa_sign_up_0", Integer.valueOf(R.layout.activity_kasa_sign_up));
+            map.put("layout/activity_kasa_softap_connecting_progress_0", Integer.valueOf(R.layout.activity_kasa_softap_connecting_progress));
+            map.put("layout/activity_kasa_softap_device_ssid_empty_0", Integer.valueOf(R.layout.activity_kasa_softap_device_ssid_empty));
+            map.put("layout/activity_kasa_softap_device_ssid_list_0", Integer.valueOf(R.layout.activity_kasa_softap_device_ssid_list));
+            map.put("layout/activity_kasa_softap_wifi_list_0", Integer.valueOf(R.layout.activity_kasa_softap_wifi_list));
+            map.put("layout/activity_kasa_trv_detail_new_0", Integer.valueOf(R.layout.activity_kasa_trv_detail_new));
+            map.put("layout/activity_kasa_trv_early_start_0", Integer.valueOf(R.layout.activity_kasa_trv_early_start));
+            map.put("layout/activity_kasa_trv_edit_rules_0", Integer.valueOf(R.layout.activity_kasa_trv_edit_rules));
+            map.put("layout/activity_kasa_trv_night_mode_0", Integer.valueOf(R.layout.activity_kasa_trv_night_mode));
+            map.put("layout/activity_kasa_trv_night_mode_effective_time_0", Integer.valueOf(R.layout.activity_kasa_trv_night_mode_effective_time));
+            map.put("layout/activity_kasa_trv_night_mode_offset_setting_0", Integer.valueOf(R.layout.activity_kasa_trv_night_mode_offset_setting));
+            map.put("layout/activity_kasa_trv_open_window_detection_0", Integer.valueOf(R.layout.activity_kasa_trv_open_window_detection));
+            map.put("layout/activity_kasa_trv_screen_setting_0", Integer.valueOf(R.layout.activity_kasa_trv_screen_setting));
+            map.put("layout/activity_kasa_trv_select_anti_blocking_schedule_0", Integer.valueOf(R.layout.activity_kasa_trv_select_anti_blocking_schedule));
+            map.put("layout/activity_kasa_trv_set_boost_temperature_0", Integer.valueOf(R.layout.activity_kasa_trv_set_boost_temperature));
+            map.put("layout/activity_kasa_trv_set_child_protection_0", Integer.valueOf(R.layout.activity_kasa_trv_set_child_protection));
+            map.put("layout/activity_kasa_trv_set_frost_protection_0", Integer.valueOf(R.layout.activity_kasa_trv_set_frost_protection));
+            map.put("layout/activity_kasa_trv_set_hold_temperature_0", Integer.valueOf(R.layout.activity_kasa_trv_set_hold_temperature));
+            map.put("layout/activity_kasa_trv_set_power_save_0", Integer.valueOf(R.layout.activity_kasa_trv_set_power_save));
+            map.put("layout/activity_kasa_trv_set_progress_calibration_0", Integer.valueOf(R.layout.activity_kasa_trv_set_progress_calibration));
+            map.put("layout/activity_kasa_trv_set_shutdown_mode_0", Integer.valueOf(R.layout.activity_kasa_trv_set_shutdown_mode));
+            map.put("layout/activity_kasa_trv_smart_control_schedule_0", Integer.valueOf(R.layout.activity_kasa_trv_smart_control_schedule));
+            map.put("layout/activity_kasa_trv_smart_control_select_schedule_mode_0", Integer.valueOf(R.layout.activity_kasa_trv_smart_control_select_schedule_mode));
+            map.put("layout/activity_kasa_trv_sync_rule_0", Integer.valueOf(R.layout.activity_kasa_trv_sync_rule));
+            map.put("layout/activity_kasa_trv_temp_detail_reports_0", Integer.valueOf(R.layout.activity_kasa_trv_temp_detail_reports));
+            map.put("layout/activity_kasa_trv_temp_overall_reports_0", Integer.valueOf(R.layout.activity_kasa_trv_temp_overall_reports));
+            map.put("layout/activity_kasa_trv_temperature_correction_0", Integer.valueOf(R.layout.activity_kasa_trv_temperature_correction));
+            map.put("layout/activity_kasa_trv_trouble_shooting_0", Integer.valueOf(R.layout.activity_kasa_trv_trouble_shooting));
+            map.put("layout/activity_ke110_history_data_0", Integer.valueOf(R.layout.activity_ke110_history_data));
+            map.put("layout/activity_lab_func_0", Integer.valueOf(R.layout.activity_lab_func));
+            map.put("layout/activity_ldc_setting_0", Integer.valueOf(R.layout.activity_ldc_setting));
+            map.put("layout/activity_led_brightness_type_0", Integer.valueOf(R.layout.activity_led_brightness_type));
+            map.put("layout/activity_led_offset_time_kasa_ui_0", Integer.valueOf(R.layout.activity_led_offset_time_kasa_ui));
+            map.put("layout/activity_led_schedule_kasa_ui_0", Integer.valueOf(R.layout.activity_led_schedule_kasa_ui));
+            map.put("layout/activity_light_adjust_0", Integer.valueOf(R.layout.activity_light_adjust));
+            map.put("layout/activity_light_strip_connect_parts_guide_0", Integer.valueOf(R.layout.activity_light_strip_connect_parts_guide));
+            map.put("layout/activity_light_strip_effects_0", Integer.valueOf(R.layout.activity_light_strip_effects));
+            map.put("layout/activity_light_strip_placement_guide_0", Integer.valueOf(R.layout.activity_light_strip_placement_guide));
+            map.put("layout/activity_light_strip_set_default_state_0", Integer.valueOf(R.layout.activity_light_strip_set_default_state));
+            map.put("layout/activity_light_strip_set_length_0", Integer.valueOf(R.layout.activity_light_strip_set_length));
+            map.put("layout/activity_light_strip_soft_ap_reset_hint_0", Integer.valueOf(R.layout.activity_light_strip_soft_ap_reset_hint));
+            map.put("layout/activity_light_strip_user_guide_0", Integer.valueOf(R.layout.activity_light_strip_user_guide));
+            map.put("layout/activity_lighting_effect_debug_0", Integer.valueOf(R.layout.activity_lighting_effect_debug));
+            Integer numValueOf2 = Integer.valueOf(R.layout.activity_line_crossing_region_setting);
+            map.put("layout/activity_line_crossing_region_setting_0", numValueOf2);
+            map.put("layout-land/activity_line_crossing_region_setting_0", numValueOf2);
+            map.put("layout/activity_line_crossing_schedule_setting_0", Integer.valueOf(R.layout.activity_line_crossing_schedule_setting));
+            map.put("layout/activity_login_record_0", Integer.valueOf(R.layout.activity_login_record));
+            map.put("layout/activity_manage_trusted_devices_0", Integer.valueOf(R.layout.activity_manage_trusted_devices));
+            map.put("layout/activity_matter_pairing_failed_0", Integer.valueOf(R.layout.activity_matter_pairing_failed));
+            map.put("layout/activity_memories_display_0", Integer.valueOf(R.layout.activity_memories_display));
+            map.put("layout/activity_memories_filter_0", Integer.valueOf(R.layout.activity_memories_filter));
+            map.put("layout/activity_memories_image_0", Integer.valueOf(R.layout.activity_memories_image));
+            map.put("layout/activity_memories_video_0", Integer.valueOf(R.layout.activity_memories_video));
+            map.put("layout/activity_memory_download_0", Integer.valueOf(R.layout.activity_memory_download));
+            map.put("layout/activity_meow_detection_0", Integer.valueOf(R.layout.activity_meow_detection));
+            map.put("layout/activity_mode_detect_setting_0", Integer.valueOf(R.layout.activity_mode_detect_setting));
+            map.put("layout/activity_motion_detection_0", Integer.valueOf(R.layout.activity_motion_detection));
+            Integer numValueOf3 = Integer.valueOf(R.layout.activity_motion_region_setting);
+            map.put("layout-land/activity_motion_region_setting_0", numValueOf3);
+            map.put("layout/activity_motion_region_setting_0", numValueOf3);
+            map.put("layout/activity_msg_push_0", Integer.valueOf(R.layout.activity_msg_push));
+            map.put("layout/activity_msg_push_event_setting_0", Integer.valueOf(R.layout.activity_msg_push_event_setting));
+            map.put("layout/activity_night_vision_mode_0", Integer.valueOf(R.layout.activity_night_vision_mode));
+            map.put("layout/activity_not_disturb_add_device_0", Integer.valueOf(R.layout.activity_not_disturb_add_device));
+            map.put("layout/activity_not_disturb_exclude_device_list_0", Integer.valueOf(R.layout.activity_not_disturb_exclude_device_list));
+            map.put("layout/activity_not_disturb_setting_0", Integer.valueOf(R.layout.activity_not_disturb_setting));
+            map.put("layout/activity_notification_about_0", Integer.valueOf(R.layout.activity_notification_about));
+            map.put("layout/activity_notification_center_0", Integer.valueOf(R.layout.activity_notification_center));
+            map.put("layout/activity_notification_center_v2_0", Integer.valueOf(R.layout.activity_notification_center_v2));
+            map.put("layout/activity_notification_device_advanced_settings_0", Integer.valueOf(R.layout.activity_notification_device_advanced_settings));
+            map.put("layout/activity_notification_device_management_0", Integer.valueOf(R.layout.activity_notification_device_management));
+            map.put("layout/activity_notification_setting_0", Integer.valueOf(R.layout.activity_notification_setting));
+            map.put("layout/activity_notification_system_0", Integer.valueOf(R.layout.activity_notification_system));
+            map.put("layout/activity_notification_type_0", Integer.valueOf(R.layout.activity_notification_type));
+            map.put("layout/activity_osd_new_ipc_0", Integer.valueOf(R.layout.activity_osd_new_ipc));
+            map.put("layout/activity_package_detection_0", Integer.valueOf(R.layout.activity_package_detection));
+            map.put("layout/activity_patrol_mode_0", Integer.valueOf(R.layout.activity_patrol_mode));
+            map.put("layout/activity_patrol_mode_schedule_0", Integer.valueOf(R.layout.activity_patrol_mode_schedule));
+            map.put("layout/activity_pet_detection_0", Integer.valueOf(R.layout.activity_pet_detection));
+            map.put("layout/activity_pir_setting_0", Integer.valueOf(R.layout.activity_pir_setting));
+            map.put("layout/activity_playback_clip_not_local_0", Integer.valueOf(R.layout.activity_playback_clip_not_local));
+            map.put("layout/activity_playback_new_ipc_0", Integer.valueOf(R.layout.activity_playback_new_ipc));
+            map.put("layout/activity_plug_electricity_statistic_0", Integer.valueOf(R.layout.activity_plug_electricity_statistic));
+            map.put("layout/activity_plug_power_statistic_0", Integer.valueOf(R.layout.activity_plug_power_statistic));
+            map.put("layout/activity_power_data_land_0", Integer.valueOf(R.layout.activity_power_data_land));
+            map.put("layout/activity_power_data_land_kasa_style_0", Integer.valueOf(R.layout.activity_power_data_land_kasa_style));
+            map.put("layout/activity_power_protection_0", Integer.valueOf(R.layout.activity_power_protection));
+            map.put("layout/activity_power_protection_kasa_style_0", Integer.valueOf(R.layout.activity_power_protection_kasa_style));
+            map.put("layout/activity_power_strip_default_states_0", Integer.valueOf(R.layout.activity_power_strip_default_states));
+            map.put("layout/activity_power_strip_default_states_kasa_style_0", Integer.valueOf(R.layout.activity_power_strip_default_states_kasa_style));
+            map.put("layout/activity_power_strip_detail_kasaui_0", Integer.valueOf(R.layout.activity_power_strip_detail_kasaui));
+            map.put("layout/activity_power_strip_group_setting_kasaui_0", Integer.valueOf(R.layout.activity_power_strip_group_setting_kasaui));
+            map.put("layout/activity_power_strip_name_icon_0", Integer.valueOf(R.layout.activity_power_strip_name_icon));
+            map.put("layout/activity_privacy_mask_0", Integer.valueOf(R.layout.activity_privacy_mask));
+            Integer numValueOf4 = Integer.valueOf(R.layout.activity_privacy_mask_zones);
+            map.put("layout/activity_privacy_mask_zones_0", numValueOf4);
+            map.put("layout-land/activity_privacy_mask_zones_0", numValueOf4);
+            map.put("layout/activity_privacy_mode_0", Integer.valueOf(R.layout.activity_privacy_mode));
+            map.put("layout/activity_privacy_policy_0", Integer.valueOf(R.layout.activity_privacy_policy));
+            map.put("layout/activity_qs_bulb_location_custom_0", Integer.valueOf(R.layout.activity_qs_bulb_location_custom));
+            map.put("layout/activity_qs_bulb_name_input_0", Integer.valueOf(R.layout.activity_qs_bulb_name_input));
+            map.put("layout/activity_qs_plug_icon_select_icon_0", Integer.valueOf(R.layout.activity_qs_plug_icon_select_icon));
+            map.put("layout/activity_qs_plug_location_select_0", Integer.valueOf(R.layout.activity_qs_plug_location_select));
+            map.put("layout/activity_record_audio_setting_0", Integer.valueOf(R.layout.activity_record_audio_setting));
+            map.put("layout/activity_robot_add_device_0", Integer.valueOf(R.layout.activity_robot_add_device));
+            map.put("layout/activity_robot_add_wifi_network_0", Integer.valueOf(R.layout.activity_robot_add_wifi_network));
+            map.put("layout/activity_robot_advanced_clean_config_0", Integer.valueOf(R.layout.activity_robot_advanced_clean_config));
+            map.put("layout/activity_robot_area_unit_0", Integer.valueOf(R.layout.activity_robot_area_unit));
+            map.put("layout/activity_robot_auto_update_0", Integer.valueOf(R.layout.activity_robot_auto_update));
+            map.put("layout/activity_robot_carpet_cleaning_0", Integer.valueOf(R.layout.activity_robot_carpet_cleaning));
+            map.put("layout/activity_robot_child_lock_0", Integer.valueOf(R.layout.activity_robot_child_lock));
+            map.put("layout/activity_robot_cloud_connect_success_0", Integer.valueOf(R.layout.activity_robot_cloud_connect_success));
+            map.put("layout/activity_robot_custom_clean_detail_0", Integer.valueOf(R.layout.activity_robot_custom_clean_detail));
+            map.put("layout/activity_robot_custom_clean_list_0", Integer.valueOf(R.layout.activity_robot_custom_clean_list));
+            map.put("layout/activity_robot_detail_0", Integer.valueOf(R.layout.activity_robot_detail));
+            map.put("layout/activity_robot_do_not_disturb_mode_0", Integer.valueOf(R.layout.activity_robot_do_not_disturb_mode));
+            map.put("layout/activity_robot_emptying_settings_0", Integer.valueOf(R.layout.activity_robot_emptying_settings));
+            map.put("layout/activity_robot_enable_remote_control_0", Integer.valueOf(R.layout.activity_robot_enable_remote_control));
+            map.put("layout/activity_robot_firmware_update_0", Integer.valueOf(R.layout.activity_robot_firmware_update));
+            map.put("layout/activity_robot_general_settings_0", Integer.valueOf(R.layout.activity_robot_general_settings));
+            map.put("layout/activity_robot_info_0", Integer.valueOf(R.layout.activity_robot_info));
+            map.put("layout/activity_robot_language_0", Integer.valueOf(R.layout.activity_robot_language));
+            map.put("layout/activity_robot_led_controls_0", Integer.valueOf(R.layout.activity_robot_led_controls));
+            map.put("layout/activity_robot_location_0", Integer.valueOf(R.layout.activity_robot_location));
+            map.put("layout/activity_robot_maintenance_0", Integer.valueOf(R.layout.activity_robot_maintenance));
+            map.put("layout/activity_robot_maintenance_detail_0", Integer.valueOf(R.layout.activity_robot_maintenance_detail));
+            map.put("layout/activity_robot_map_manage_0", Integer.valueOf(R.layout.activity_robot_map_manage));
+            map.put("layout/activity_robot_name_0", Integer.valueOf(R.layout.activity_robot_name));
+            map.put("layout/activity_robot_network_management_0", Integer.valueOf(R.layout.activity_robot_network_management));
+            map.put("layout/activity_robot_remote_control_0", Integer.valueOf(R.layout.activity_robot_remote_control));
+            map.put("layout/activity_robot_report_detail_0", Integer.valueOf(R.layout.activity_robot_report_detail));
+            map.put("layout/activity_robot_report_list_0", Integer.valueOf(R.layout.activity_robot_report_list));
+            map.put("layout/activity_robot_schedule_0", Integer.valueOf(R.layout.activity_robot_schedule));
+            map.put("layout/activity_robot_schedule_alarm_0", Integer.valueOf(R.layout.activity_robot_schedule_alarm));
+            map.put("layout/activity_robot_schedule_cleaning_preferences_0", Integer.valueOf(R.layout.activity_robot_schedule_cleaning_preferences));
+            map.put("layout/activity_robot_schedule_custom_0", Integer.valueOf(R.layout.activity_robot_schedule_custom));
+            map.put("layout/activity_robot_schedule_detail_0", Integer.valueOf(R.layout.activity_robot_schedule_detail));
+            map.put("layout/activity_robot_schedule_repeat_mode_0", Integer.valueOf(R.layout.activity_robot_schedule_repeat_mode));
+            map.put("layout/activity_robot_setting_0", Integer.valueOf(R.layout.activity_robot_setting));
+            map.put("layout/activity_robot_setup_0", Integer.valueOf(R.layout.activity_robot_setup));
+            map.put("layout/activity_robot_spot_cleaning_0", Integer.valueOf(R.layout.activity_robot_spot_cleaning));
+            map.put("layout/activity_robot_volume_0", Integer.valueOf(R.layout.activity_robot_volume));
+            map.put("layout/activity_runtime_kasa_style_0", Integer.valueOf(R.layout.activity_runtime_kasa_style));
+            map.put("layout/activity_schedule_add_or_edit_kasa_style_0", Integer.valueOf(R.layout.activity_schedule_add_or_edit_kasa_style));
+            map.put("layout/activity_schedule_add_or_edit_old_kasa_style_0", Integer.valueOf(R.layout.activity_schedule_add_or_edit_old_kasa_style));
+            map.put("layout/activity_schedule_edit_0", Integer.valueOf(R.layout.activity_schedule_edit));
+            map.put("layout/activity_schedule_list_kasa_style_0", Integer.valueOf(R.layout.activity_schedule_list_kasa_style));
+            map.put("layout/activity_schedule_list_old_kasa_style_0", Integer.valueOf(R.layout.activity_schedule_list_old_kasa_style));
+            map.put("layout/activity_schedule_setting_0", Integer.valueOf(R.layout.activity_schedule_setting));
+            map.put("layout/activity_select_alter_th_sensor_0", Integer.valueOf(R.layout.activity_select_alter_th_sensor));
+            map.put("layout/activity_select_away_mode_kasa_style_0", Integer.valueOf(R.layout.activity_select_away_mode_kasa_style));
+            map.put("layout/activity_select_category_v2_0", Integer.valueOf(R.layout.activity_select_category_v2));
+            map.put("layout/activity_select_concat_sensor_0", Integer.valueOf(R.layout.activity_select_concat_sensor));
+            map.put("layout/activity_select_device_0", Integer.valueOf(R.layout.activity_select_device));
+            map.put("layout/activity_select_device_model_0", Integer.valueOf(R.layout.activity_select_device_model));
+            map.put("layout/activity_select_trv_to_bind_0", Integer.valueOf(R.layout.activity_select_trv_to_bind));
+            map.put("layout/activity_sensor_alarm_volume_0", Integer.valueOf(R.layout.activity_sensor_alarm_volume));
+            map.put("layout/activity_sensor_comfort_config_kasa_style_0", Integer.valueOf(R.layout.activity_sensor_comfort_config_kasa_style));
+            map.put("layout/activity_sensor_effective_range_0", Integer.valueOf(R.layout.activity_sensor_effective_range));
+            map.put("layout/activity_sensor_events_log_0", Integer.valueOf(R.layout.activity_sensor_events_log));
+            map.put("layout/activity_sensor_notifications_0", Integer.valueOf(R.layout.activity_sensor_notifications));
+            map.put("layout/activity_sensor_notifications_kasa_style_0", Integer.valueOf(R.layout.activity_sensor_notifications_kasa_style));
+            map.put("layout/activity_sensor_set_report_interval_0", Integer.valueOf(R.layout.activity_sensor_set_report_interval));
+            map.put("layout/activity_sensor_set_sensitivity_0", Integer.valueOf(R.layout.activity_sensor_set_sensitivity));
+            map.put("layout/activity_set_location_0", Integer.valueOf(R.layout.activity_set_location));
+            map.put("layout/activity_sleep_mode_0", Integer.valueOf(R.layout.activity_sleep_mode));
+            map.put("layout/activity_smart_hlvideo_quality_0", Integer.valueOf(R.layout.activity_smart_hlvideo_quality));
+            map.put("layout/activity_smart_light_option_0", Integer.valueOf(R.layout.activity_smart_light_option));
+            map.put("layout/activity_smart_switch_0", Integer.valueOf(R.layout.activity_smart_switch));
+            map.put("layout/activity_soft_ap_common_guide_0", Integer.valueOf(R.layout.activity_soft_ap_common_guide));
+            map.put("layout/activity_soft_ap_common_guide_kasa_style_0", Integer.valueOf(R.layout.activity_soft_ap_common_guide_kasa_style));
+            map.put("layout/activity_soft_ap_reset_hint_0", Integer.valueOf(R.layout.activity_soft_ap_reset_hint));
+            map.put("layout/activity_store_manage_0", Integer.valueOf(R.layout.activity_store_manage));
+            map.put("layout/activity_strip_detail_kasaui_0", Integer.valueOf(R.layout.activity_strip_detail_kasaui));
+            map.put("layout/activity_sub_g_on_boarding_0", Integer.valueOf(R.layout.activity_sub_g_on_boarding));
+            Integer numValueOf5 = Integer.valueOf(R.layout.activity_summary_clip_list);
+            map.put("layout-land/activity_summary_clip_list_0", numValueOf5);
+            map.put("layout/activity_summary_clip_list_0", numValueOf5);
+            map.put("layout/activity_summary_history_0", Integer.valueOf(R.layout.activity_summary_history));
+            Integer numValueOf6 = Integer.valueOf(R.layout.activity_summary_play);
+            map.put("layout/activity_summary_play_0", numValueOf6);
+            map.put("layout-land/activity_summary_play_0", numValueOf6);
+            map.put("layout/activity_switch_set_delay_off_0", Integer.valueOf(R.layout.activity_switch_set_delay_off));
+            map.put("layout/activity_switch_set_delay_off_kasa_style_0", Integer.valueOf(R.layout.activity_switch_set_delay_off_kasa_style));
+            map.put("layout/activity_switch_strip_default_states_kasa_style_0", Integer.valueOf(R.layout.activity_switch_strip_default_states_kasa_style));
+            map.put("layout/activity_switch_strip_group_setting_kasaui_0", Integer.valueOf(R.layout.activity_switch_strip_group_setting_kasaui));
+            map.put("layout/activity_tapo_base_iot_device_info_0", Integer.valueOf(R.layout.activity_tapo_base_iot_device_info));
+            map.put("layout/activity_tapo_base_iot_device_info_kasa_style_0", Integer.valueOf(R.layout.activity_tapo_base_iot_device_info_kasa_style));
+            map.put("layout/activity_tapo_care_function_0", Integer.valueOf(R.layout.activity_tapo_care_function));
+            map.put("layout/activity_tapo_debug_0", Integer.valueOf(R.layout.activity_tapo_debug));
+            map.put("layout/activity_tapo_lab_0", Integer.valueOf(R.layout.activity_tapo_lab));
+            map.put("layout/activity_tapo_remodel_kasa_sensor_0", Integer.valueOf(R.layout.activity_tapo_remodel_kasa_sensor));
+            map.put("layout/activity_target_track_0", Integer.valueOf(R.layout.activity_target_track));
+            map.put("layout/activity_temperature_units_0", Integer.valueOf(R.layout.activity_temperature_units));
+            map.put("layout/activity_temperature_units_kasa_style_0", Integer.valueOf(R.layout.activity_temperature_units_kasa_style));
+            map.put("layout/activity_third_part_link_app_select_0", Integer.valueOf(R.layout.activity_third_part_link_app_select));
+            map.put("layout/activity_ths_comfort_config_0", Integer.valueOf(R.layout.activity_ths_comfort_config));
+            map.put("layout/activity_ths_effective_range_test_0", Integer.valueOf(R.layout.activity_ths_effective_range_test));
+            map.put("layout/activity_ths_history_data_0", Integer.valueOf(R.layout.activity_ths_history_data));
+            map.put("layout/activity_ths_placement_guide_0", Integer.valueOf(R.layout.activity_ths_placement_guide));
+            map.put("layout/activity_ths_report_mode_0", Integer.valueOf(R.layout.activity_ths_report_mode));
+            map.put("layout/activity_ths_report_mode_kasa_style_0", Integer.valueOf(R.layout.activity_ths_report_mode_kasa_style));
+            map.put("layout/activity_ths_tips_for_use_0", Integer.valueOf(R.layout.activity_ths_tips_for_use));
+            map.put("layout/activity_time_zone_new_ipc_0", Integer.valueOf(R.layout.activity_time_zone_new_ipc));
+            map.put("layout/activity_timer_kasa_style_0", Integer.valueOf(R.layout.activity_timer_kasa_style));
+            map.put("layout/activity_trigger_smart_action_list_0", Integer.valueOf(R.layout.activity_trigger_smart_action_list));
+            map.put("layout/activity_trv_early_start_0", Integer.valueOf(R.layout.activity_trv_early_start));
+            map.put("layout/activity_trv_set_child_protection_0", Integer.valueOf(R.layout.activity_trv_set_child_protection));
+            map.put("layout/activity_trv_set_frost_protection_0", Integer.valueOf(R.layout.activity_trv_set_frost_protection));
+            map.put("layout/activity_trv_set_progress_calibration_0", Integer.valueOf(R.layout.activity_trv_set_progress_calibration));
+            map.put("layout/activity_trv_set_remove_scale_0", Integer.valueOf(R.layout.activity_trv_set_remove_scale));
+            map.put("layout/activity_trv_set_shutdown_mode_0", Integer.valueOf(R.layout.activity_trv_set_shutdown_mode));
+            map.put("layout/activity_trv_set_temperature_range_0", Integer.valueOf(R.layout.activity_trv_set_temperature_range));
+            map.put("layout/activity_trv_set_temperature_unit_0", Integer.valueOf(R.layout.activity_trv_set_temperature_unit));
+            map.put("layout/activity_trv_set_window_open_0", Integer.valueOf(R.layout.activity_trv_set_window_open));
+            map.put("layout/activity_trv_temperature_record_0", Integer.valueOf(R.layout.activity_trv_temperature_record));
+            map.put("layout/activity_turn_on_mfa_verification_code_0", Integer.valueOf(R.layout.activity_turn_on_mfa_verification_code));
+            map.put("layout/activity_ui_buttons_preview_0", Integer.valueOf(R.layout.activity_ui_buttons_preview));
+            map.put("layout/activity_upnp_setting_0", Integer.valueOf(R.layout.activity_upnp_setting));
+            map.put("layout/activity_usage_kasa_style_0", Integer.valueOf(R.layout.activity_usage_kasa_style));
+            map.put("layout/activity_vehicle_detection_0", Integer.valueOf(R.layout.activity_vehicle_detection));
+            map.put("layout/activity_verification_code_bottom_sheet_0", Integer.valueOf(R.layout.activity_verification_code_bottom_sheet));
+            map.put("layout/activity_verify_current_mfa_email_0", Integer.valueOf(R.layout.activity_verify_current_mfa_email));
+            map.put("layout/activity_verify_login_code_0", Integer.valueOf(R.layout.activity_verify_login_code));
+            map.put("layout/activity_verify_new_email_vc_0", Integer.valueOf(R.layout.activity_verify_new_email_vc));
+            map.put("layout/activity_verify_password_0", Integer.valueOf(R.layout.activity_verify_password));
+            map.put("layout/activity_video_play_new_ipc_0", Integer.valueOf(R.layout.activity_video_play_new_ipc));
+            map.put("layout/activity_video_quality_0", Integer.valueOf(R.layout.activity_video_quality));
+            map.put("layout/activity_weekly_report_history_0", Integer.valueOf(R.layout.activity_weekly_report_history));
+            map.put("layout/activity_weekly_report_web_0", Integer.valueOf(R.layout.activity_weekly_report_web));
+            map.put("layout/activity_white_lamp_config_0", Integer.valueOf(R.layout.activity_white_lamp_config));
+            map.put("layout/activity_whitelamp_brightness_config_0", Integer.valueOf(R.layout.activity_whitelamp_brightness_config));
+            map.put("layout/activity_whitelamp_config_v3_0", Integer.valueOf(R.layout.activity_whitelamp_config_v3));
+            map.put("layout/activity_whitelamp_duration_config_0", Integer.valueOf(R.layout.activity_whitelamp_duration_config));
+            map.put("layout/activity_wifi_switch_calibration_complete_0", Integer.valueOf(R.layout.activity_wifi_switch_calibration_complete));
+            map.put("layout/activity_wifi_switch_detail_kasaui_0", Integer.valueOf(R.layout.activity_wifi_switch_detail_kasaui));
+            map.put("layout/activity_wifi_switch_dimming_test_0", Integer.valueOf(R.layout.activity_wifi_switch_dimming_test));
+            map.put("layout/activity_wifi_switch_dimming_test_result_0", Integer.valueOf(R.layout.activity_wifi_switch_dimming_test_result));
+            map.put("layout/activity_wifi_switch_find_min_light_level_0", Integer.valueOf(R.layout.activity_wifi_switch_find_min_light_level));
+            map.put("layout/activity_wifi_switch_light_on_off_gradually_0", Integer.valueOf(R.layout.activity_wifi_switch_light_on_off_gradually));
+            map.put("layout/activity_wifi_switch_light_on_off_gradually_kasa_style_0", Integer.valueOf(R.layout.activity_wifi_switch_light_on_off_gradually_kasa_style));
+            map.put("layout/activity_wifi_switch_light_set_duration_0", Integer.valueOf(R.layout.activity_wifi_switch_light_set_duration));
+            map.put("layout/bottom_dialog_change_code_method_0", Integer.valueOf(R.layout.bottom_dialog_change_code_method));
+            map.put("layout/bottom_dialog_login_record_0", Integer.valueOf(R.layout.bottom_dialog_login_record));
+            map.put("layout/bottom_dialog_receive_code_method_0", Integer.valueOf(R.layout.bottom_dialog_receive_code_method));
+            map.put("layout/dialog_camera_playback_filter_0", Integer.valueOf(R.layout.dialog_camera_playback_filter));
+            map.put("layout/dialog_format_process_0", Integer.valueOf(R.layout.dialog_format_process));
+            map.put("layout/dialog_fragment_clip_playback_0", Integer.valueOf(R.layout.dialog_fragment_clip_playback));
+            map.put("layout/dialog_fragment_panorama_0", Integer.valueOf(R.layout.dialog_fragment_panorama));
+            map.put("layout/dialog_fragment_quick_resp_0", Integer.valueOf(R.layout.dialog_fragment_quick_resp));
+            map.put("layout/dialog_home_away_mode_loading_0", Integer.valueOf(R.layout.dialog_home_away_mode_loading));
+            map.put("layout/dialog_hour_minute_time_picker_0", Integer.valueOf(R.layout.dialog_hour_minute_time_picker));
+            map.put("layout/dialog_int_range_picker_0", Integer.valueOf(R.layout.dialog_int_range_picker));
+            map.put("layout/dialog_location_accuracy_picker_0", Integer.valueOf(R.layout.dialog_location_accuracy_picker));
+            map.put("layout/dialog_mark_position_confirm_0", Integer.valueOf(R.layout.dialog_mark_position_confirm));
+            map.put("layout/dialog_memory_bottom_download_operation_0", Integer.valueOf(R.layout.dialog_memory_bottom_download_operation));
+            map.put("layout/dialog_memory_bottom_operation_0", Integer.valueOf(R.layout.dialog_memory_bottom_operation));
+            map.put("layout/dialog_memory_slide_operation_0", Integer.valueOf(R.layout.dialog_memory_slide_operation));
+            map.put("layout/dialog_microphone_control_0", Integer.valueOf(R.layout.dialog_microphone_control));
+            map.put("layout/dialog_multi_live_drag_0", Integer.valueOf(R.layout.dialog_multi_live_drag));
+            map.put("layout/dialog_music_rhythm_color_picker_sheet_0", Integer.valueOf(R.layout.dialog_music_rhythm_color_picker_sheet));
+            map.put("layout/dialog_music_rhythm_flowing_beam_mode_setting_sheet_0", Integer.valueOf(R.layout.dialog_music_rhythm_flowing_beam_mode_setting_sheet));
+            map.put("layout/dialog_music_rhythm_freq_sensitivity_sheet_0", Integer.valueOf(R.layout.dialog_music_rhythm_freq_sensitivity_sheet));
+            map.put("layout/dialog_music_rhythm_light_strength_sheet_0", Integer.valueOf(R.layout.dialog_music_rhythm_light_strength_sheet));
+            map.put("layout/dialog_music_rhythm_power_mode_setting_sheet_0", Integer.valueOf(R.layout.dialog_music_rhythm_power_mode_setting_sheet));
+            map.put("layout/dialog_select_device_0", Integer.valueOf(R.layout.dialog_select_device));
+            map.put("layout/dialog_volume_control_0", Integer.valueOf(R.layout.dialog_volume_control));
+            map.put("layout/dialog_volume_control_full_screen_0", Integer.valueOf(R.layout.dialog_volume_control_full_screen));
+            map.put("layout/exo_playback_control_view_0", Integer.valueOf(R.layout.exo_playback_control_view));
+            map.put("layout/fragment_abstract_featured_action_0", Integer.valueOf(R.layout.fragment_abstract_featured_action));
+            map.put("layout/fragment_abstract_featured_action_choose_0", Integer.valueOf(R.layout.fragment_abstract_featured_action_choose));
+            map.put("layout/fragment_acl_auth_cancel_fail_0", Integer.valueOf(R.layout.fragment_acl_auth_cancel_fail));
+            map.put("layout/fragment_acl_auth_cancel_success_0", Integer.valueOf(R.layout.fragment_acl_auth_cancel_success));
+            map.put("layout/fragment_acl_auth_confirm_0", Integer.valueOf(R.layout.fragment_acl_auth_confirm));
+            map.put("layout/fragment_acl_auth_confirm_cancel_0", Integer.valueOf(R.layout.fragment_acl_auth_confirm_cancel));
+            map.put("layout/fragment_acl_auth_fail_0", Integer.valueOf(R.layout.fragment_acl_auth_fail));
+            map.put("layout/fragment_acl_auth_granted_0", Integer.valueOf(R.layout.fragment_acl_auth_granted));
+            map.put("layout/fragment_acl_auth_success_0", Integer.valueOf(R.layout.fragment_acl_auth_success));
+            map.put("layout/fragment_action_name_and_icon_0", Integer.valueOf(R.layout.fragment_action_name_and_icon));
+            map.put("layout/fragment_action_name_and_icon_card_ui_0", Integer.valueOf(R.layout.fragment_action_name_and_icon_card_ui));
+            map.put("layout/fragment_alarm_duration_0", Integer.valueOf(R.layout.fragment_alarm_duration));
+            map.put("layout/fragment_alarm_sound_settings_0", Integer.valueOf(R.layout.fragment_alarm_sound_settings));
+            map.put("layout/fragment_auto_light_control_help_0", Integer.valueOf(R.layout.fragment_auto_light_control_help));
+            map.put("layout/fragment_auto_off_timer_setting_0", Integer.valueOf(R.layout.fragment_auto_off_timer_setting));
+            map.put("layout/fragment_base_iot_child_device_detail_kasaui_0", Integer.valueOf(R.layout.fragment_base_iot_child_device_detail_kasaui));
+            map.put("layout/fragment_base_iot_device_detail_kasaui_0", Integer.valueOf(R.layout.fragment_base_iot_device_detail_kasaui));
+            map.put("layout/fragment_base_tapo_remodel_device_0", Integer.valueOf(R.layout.fragment_base_tapo_remodel_device));
+            map.put("layout/fragment_bill_all_set_done_kasa_style_0", Integer.valueOf(R.layout.fragment_bill_all_set_done_kasa_style));
+            map.put("layout/fragment_bill_customize_period_0", Integer.valueOf(R.layout.fragment_bill_customize_period));
+            map.put("layout/fragment_bill_customize_period_kasa_style_0", Integer.valueOf(R.layout.fragment_bill_customize_period_kasa_style));
+            map.put("layout/fragment_bill_season_config_0", Integer.valueOf(R.layout.fragment_bill_season_config));
+            map.put("layout/fragment_bill_season_config_kasa_style_0", Integer.valueOf(R.layout.fragment_bill_season_config_kasa_style));
+            map.put("layout/fragment_bill_setting_0", Integer.valueOf(R.layout.fragment_bill_setting));
+            map.put("layout/fragment_bill_setting_kasa_style_0", Integer.valueOf(R.layout.fragment_bill_setting_kasa_style));
+            map.put("layout/fragment_bill_sync_to_plugs_0", Integer.valueOf(R.layout.fragment_bill_sync_to_plugs));
+            map.put("layout/fragment_bill_sync_to_plugs_kasa_style_0", Integer.valueOf(R.layout.fragment_bill_sync_to_plugs_kasa_style));
+            map.put("layout/fragment_bill_type_0", Integer.valueOf(R.layout.fragment_bill_type));
+            map.put("layout/fragment_bill_type_kasa_style_0", Integer.valueOf(R.layout.fragment_bill_type_kasa_style));
+            map.put("layout/fragment_bind_trv_list_0", Integer.valueOf(R.layout.fragment_bind_trv_list));
+            map.put("layout/fragment_bind_trv_process_0", Integer.valueOf(R.layout.fragment_bind_trv_process));
+            map.put("layout/fragment_boost_duration_dialog_0", Integer.valueOf(R.layout.fragment_boost_duration_dialog));
+            map.put("layout/fragment_boost_heating_guide_dialog_0", Integer.valueOf(R.layout.fragment_boost_heating_guide_dialog));
+            map.put("layout/fragment_bottom_scroll_picker_0", Integer.valueOf(R.layout.fragment_bottom_scroll_picker));
+            map.put("layout/fragment_bottom_scroll_picker2_0", Integer.valueOf(R.layout.fragment_bottom_scroll_picker2));
+            map.put("layout/fragment_bottom_time_picker_0", Integer.valueOf(R.layout.fragment_bottom_time_picker));
+            map.put("layout/fragment_brightness_picker_view_0", Integer.valueOf(R.layout.fragment_brightness_picker_view));
+            map.put("layout/fragment_button_install_guide_0", Integer.valueOf(R.layout.fragment_button_install_guide));
+            map.put("layout/fragment_button_replace_battery_0", Integer.valueOf(R.layout.fragment_button_replace_battery));
+            map.put("layout/fragment_button_reset_device_guide_0", Integer.valueOf(R.layout.fragment_button_reset_device_guide));
+            map.put("layout/fragment_button_restart_guide_0", Integer.valueOf(R.layout.fragment_button_restart_guide));
+            map.put("layout/fragment_button_s200d_install_guide_0", Integer.valueOf(R.layout.fragment_button_s200d_install_guide));
+            map.put("layout/fragment_camera_auto_update_hint_0", Integer.valueOf(R.layout.fragment_camera_auto_update_hint));
+            map.put("layout/fragment_camera_c420_mount_to_wall_guide_0", Integer.valueOf(R.layout.fragment_camera_c420_mount_to_wall_guide));
+            map.put("layout/fragment_camera_c720_install_guide_sdcard_layout_0", Integer.valueOf(R.layout.fragment_camera_c720_install_guide_sdcard_layout));
+            map.put("layout/fragment_camera_connect_router_0", Integer.valueOf(R.layout.fragment_camera_connect_router));
+            map.put("layout/fragment_camera_connect_type_0", Integer.valueOf(R.layout.fragment_camera_connect_type));
+            map.put("layout/fragment_camera_control_0", Integer.valueOf(R.layout.fragment_camera_control));
+            map.put("layout/fragment_camera_control_type_0", Integer.valueOf(R.layout.fragment_camera_control_type));
+            map.put("layout/fragment_camera_d230_mount_with_adhesive_guide_0", Integer.valueOf(R.layout.fragment_camera_d230_mount_with_adhesive_guide));
+            map.put("layout/fragment_camera_d230_mount_with_screws_guide_0", Integer.valueOf(R.layout.fragment_camera_d230_mount_with_screws_guide));
+            map.put("layout/fragment_camera_event_trigger_0", Integer.valueOf(R.layout.fragment_camera_event_trigger));
+            map.put("layout/fragment_camera_hub_siren_duration_0", Integer.valueOf(R.layout.fragment_camera_hub_siren_duration));
+            map.put("layout/fragment_camera_hub_siren_setting_0", Integer.valueOf(R.layout.fragment_camera_hub_siren_setting));
+            map.put("layout/fragment_camera_hub_siren_sound_0", Integer.valueOf(R.layout.fragment_camera_hub_siren_sound));
+            map.put("layout/fragment_camera_hub_trigger_0", Integer.valueOf(R.layout.fragment_camera_hub_trigger));
+            map.put("layout/fragment_camera_install_guide_common_0", Integer.valueOf(R.layout.fragment_camera_install_guide_common));
+            map.put("layout/fragment_camera_install_guide_equipment_item_layout_0", Integer.valueOf(R.layout.fragment_camera_install_guide_equipment_item_layout));
+            map.put("layout/fragment_camera_install_guide_item_layout_0", Integer.valueOf(R.layout.fragment_camera_install_guide_item_layout));
+            map.put("layout/fragment_camera_install_guide_select_item_layout_0", Integer.valueOf(R.layout.fragment_camera_install_guide_select_item_layout));
+            map.put("layout/fragment_camera_lighting_control_0", Integer.valueOf(R.layout.fragment_camera_lighting_control));
+            map.put("layout/fragment_camera_onboarding_fw_update_0", Integer.valueOf(R.layout.fragment_camera_onboarding_fw_update));
+            map.put("layout/fragment_camera_pan_tilt_control_0", Integer.valueOf(R.layout.fragment_camera_pan_tilt_control));
+            map.put("layout/fragment_camera_patrol_mode_control_0", Integer.valueOf(R.layout.fragment_camera_patrol_mode_control));
+            map.put("layout/fragment_camera_preview_0", Integer.valueOf(R.layout.fragment_camera_preview));
+            map.put("layout/fragment_camera_privacy_mode_control_0", Integer.valueOf(R.layout.fragment_camera_privacy_mode_control));
+            map.put("layout/fragment_camera_sound_alarm_control_0", Integer.valueOf(R.layout.fragment_camera_sound_alarm_control));
+            map.put("layout/fragment_camera_sound_alarm_duration_0", Integer.valueOf(R.layout.fragment_camera_sound_alarm_duration));
+            map.put("layout/fragment_camera_target_track_control_0", Integer.valueOf(R.layout.fragment_camera_target_track_control));
+            map.put("layout/fragment_camera_trigger_0", Integer.valueOf(R.layout.fragment_camera_trigger));
+            map.put("layout/fragment_camera_trigger_type_0", Integer.valueOf(R.layout.fragment_camera_trigger_type));
+            map.put("layout/fragment_camera_v2_c500_install_guide_connect_power_layout_0", Integer.valueOf(R.layout.fragment_camera_v2_c500_install_guide_connect_power_layout));
+            map.put("layout/fragment_camera_v2_cannot_find_wifi_0", Integer.valueOf(R.layout.fragment_camera_v2_cannot_find_wifi));
+            map.put("layout/fragment_camera_v2_check_status_0", Integer.valueOf(R.layout.fragment_camera_v2_check_status));
+            map.put("layout/fragment_camera_v2_complete_0", Integer.valueOf(R.layout.fragment_camera_v2_complete));
+            map.put("layout/fragment_camera_v2_configured_before_0", Integer.valueOf(R.layout.fragment_camera_v2_configured_before));
+            map.put("layout/fragment_camera_v2_connect_ap_0", Integer.valueOf(R.layout.fragment_camera_v2_connect_ap));
+            map.put("layout/fragment_camera_v2_connect_to_pair_0", Integer.valueOf(R.layout.fragment_camera_v2_connect_to_pair));
+            map.put("layout/fragment_camera_v2_connecting_0", Integer.valueOf(R.layout.fragment_camera_v2_connecting));
+            map.put("layout/fragment_camera_v2_identify_0", Integer.valueOf(R.layout.fragment_camera_v2_identify));
+            map.put("layout/fragment_camera_v2_ifttt_guide_item_layout_0", Integer.valueOf(R.layout.fragment_camera_v2_ifttt_guide_item_layout));
+            map.put("layout/fragment_camera_v2_input_pwd_0", Integer.valueOf(R.layout.fragment_camera_v2_input_pwd));
+            map.put("layout/fragment_camera_v2_install_guide_item_layout_0", Integer.valueOf(R.layout.fragment_camera_v2_install_guide_item_layout));
+        }
+
+        private static void b() {
+            HashMap<String, Integer> map = f23038a;
+            map.put("layout/fragment_camera_v2_install_guide_waterproof_layout_0", Integer.valueOf(R.layout.fragment_camera_v2_install_guide_waterproof_layout));
+            map.put("layout/fragment_camera_v2_install_guide_wires_item_layout_0", Integer.valueOf(R.layout.fragment_camera_v2_install_guide_wires_item_layout));
+            map.put("layout/fragment_camera_v2_instruction_0", Integer.valueOf(R.layout.fragment_camera_v2_instruction));
+            map.put("layout/fragment_camera_v2_introduce_tapo_care_0", Integer.valueOf(R.layout.fragment_camera_v2_introduce_tapo_care));
+            map.put("layout/fragment_camera_v2_introduce_videoplay_item_0", Integer.valueOf(R.layout.fragment_camera_v2_introduce_videoplay_item));
+            map.put("layout/fragment_camera_v2_location_permission_0", Integer.valueOf(R.layout.fragment_camera_v2_location_permission));
+            map.put("layout/fragment_camera_v2_location_set_0", Integer.valueOf(R.layout.fragment_camera_v2_location_set));
+            map.put("layout/fragment_camera_v2_manual_input_pwd_0", Integer.valueOf(R.layout.fragment_camera_v2_manual_input_pwd));
+            map.put("layout/fragment_camera_v2_name_0", Integer.valueOf(R.layout.fragment_camera_v2_name));
+            map.put("layout/fragment_camera_v2_not_found_0", Integer.valueOf(R.layout.fragment_camera_v2_not_found));
+            map.put("layout/fragment_camera_v2_pairing_failed_0", Integer.valueOf(R.layout.fragment_camera_v2_pairing_failed));
+            map.put("layout/fragment_camera_v2_rescan_wifi_0", Integer.valueOf(R.layout.fragment_camera_v2_rescan_wifi));
+            map.put("layout/fragment_camera_v2_reset_0", Integer.valueOf(R.layout.fragment_camera_v2_reset));
+            map.put("layout/fragment_camera_v2_room_custom_0", Integer.valueOf(R.layout.fragment_camera_v2_room_custom));
+            map.put("layout/fragment_camera_v2_room_select_0", Integer.valueOf(R.layout.fragment_camera_v2_room_select));
+            map.put("layout/fragment_camera_v2_save_setting_0", Integer.valueOf(R.layout.fragment_camera_v2_save_setting));
+            map.put("layout/fragment_camera_v2_sd_hint_0", Integer.valueOf(R.layout.fragment_camera_v2_sd_hint));
+            map.put("layout/fragment_camera_v2_search_after_setup_0", Integer.valueOf(R.layout.fragment_camera_v2_search_after_setup));
+            map.put("layout/fragment_camera_v2_ssid_list_0", Integer.valueOf(R.layout.fragment_camera_v2_ssid_list));
+            map.put("layout/fragment_camera_v2_tapo_care_introduce_item_0", Integer.valueOf(R.layout.fragment_camera_v2_tapo_care_introduce_item));
+            map.put("layout/fragment_camera_v2_tapo_care_onboarding_introduce_item_0", Integer.valueOf(R.layout.fragment_camera_v2_tapo_care_onboarding_introduce_item));
+            map.put("layout/fragment_camera_v2_trouble_shooting_0", Integer.valueOf(R.layout.fragment_camera_v2_trouble_shooting));
+            map.put("layout/fragment_camera_v2_wifi_list_0", Integer.valueOf(R.layout.fragment_camera_v2_wifi_list));
+            map.put("layout/fragment_camera_wired_complete_0", Integer.valueOf(R.layout.fragment_camera_wired_complete));
+            map.put("layout/fragment_camera_wired_connect_ap_0", Integer.valueOf(R.layout.fragment_camera_wired_connect_ap));
+            map.put("layout/fragment_camera_wired_connecting_0", Integer.valueOf(R.layout.fragment_camera_wired_connecting));
+            map.put("layout/fragment_camera_wired_set_wireless_failed_0", Integer.valueOf(R.layout.fragment_camera_wired_set_wireless_failed));
+            map.put("layout/fragment_cloud_password_check_0", Integer.valueOf(R.layout.fragment_cloud_password_check));
+            map.put("layout/fragment_cloud_terrace_control_0", Integer.valueOf(R.layout.fragment_cloud_terrace_control));
+            map.put("layout/fragment_cloud_terrace_preset_0", Integer.valueOf(R.layout.fragment_cloud_terrace_preset));
+            map.put("layout/fragment_color_picker_dialog_0", Integer.valueOf(R.layout.fragment_color_picker_dialog));
+            map.put("layout/fragment_common_rename_bottom_0", Integer.valueOf(R.layout.fragment_common_rename_bottom));
+            map.put("layout/fragment_contact_sensor_install_guide_0", Integer.valueOf(R.layout.fragment_contact_sensor_install_guide));
+            map.put("layout/fragment_contact_sensor_replace_battery_0", Integer.valueOf(R.layout.fragment_contact_sensor_replace_battery));
+            map.put("layout/fragment_contact_sensor_reset_device_guide_0", Integer.valueOf(R.layout.fragment_contact_sensor_reset_device_guide));
+            map.put("layout/fragment_contact_sensor_restart_guide_0", Integer.valueOf(R.layout.fragment_contact_sensor_restart_guide));
+            map.put("layout/fragment_custom_sound_edit_0", Integer.valueOf(R.layout.fragment_custom_sound_edit));
+            map.put("layout/fragment_custom_sound_list_0", Integer.valueOf(R.layout.fragment_custom_sound_list));
+            map.put("layout/fragment_debug_text_content_0", Integer.valueOf(R.layout.fragment_debug_text_content));
+            map.put("layout/fragment_delete_viewpoint_0", Integer.valueOf(R.layout.fragment_delete_viewpoint));
+            map.put("layout/fragment_device_password_check_0", Integer.valueOf(R.layout.fragment_device_password_check));
+            map.put("layout/fragment_device_password_setting_0", Integer.valueOf(R.layout.fragment_device_password_setting));
+            map.put("layout/fragment_device_remove_0", Integer.valueOf(R.layout.fragment_device_remove));
+            map.put("layout/fragment_device_remove_kasa_ui_0", Integer.valueOf(R.layout.fragment_device_remove_kasa_ui));
+            map.put("layout/fragment_device_select_inherit_info_0", Integer.valueOf(R.layout.fragment_device_select_inherit_info));
+            map.put("layout/fragment_device_trigger_container_0", Integer.valueOf(R.layout.fragment_device_trigger_container));
+            map.put("layout/fragment_device_trigger_container_card_ui_0", Integer.valueOf(R.layout.fragment_device_trigger_container_card_ui));
+            map.put("layout/fragment_device_trigger_single_choice_0", Integer.valueOf(R.layout.fragment_device_trigger_single_choice));
+            map.put("layout/fragment_dialog_get_lost_0", Integer.valueOf(R.layout.fragment_dialog_get_lost));
+            map.put("layout/fragment_dimmer_default_states_0", Integer.valueOf(R.layout.fragment_dimmer_default_states));
+            map.put("layout/fragment_dimmer_switch_kasaui_0", Integer.valueOf(R.layout.fragment_dimmer_switch_kasaui));
+            map.put("layout/fragment_doorbell_live_0", Integer.valueOf(R.layout.fragment_doorbell_live));
+            map.put("layout/fragment_doorbell_talk_0", Integer.valueOf(R.layout.fragment_doorbell_talk));
+            map.put("layout/fragment_edit_max_power_0", Integer.valueOf(R.layout.fragment_edit_max_power));
+            map.put("layout/fragment_edit_viewpoint_0", Integer.valueOf(R.layout.fragment_edit_viewpoint));
+            map.put("layout/fragment_energy_data_0", Integer.valueOf(R.layout.fragment_energy_data));
+            map.put("layout/fragment_energy_data_kasa_style_0", Integer.valueOf(R.layout.fragment_energy_data_kasa_style));
+            map.put("layout/fragment_energy_data_land_0", Integer.valueOf(R.layout.fragment_energy_data_land));
+            map.put("layout/fragment_energy_data_single_chart_0", Integer.valueOf(R.layout.fragment_energy_data_single_chart));
+            map.put("layout/fragment_energy_data_single_chart_land_0", Integer.valueOf(R.layout.fragment_energy_data_single_chart_land));
+            map.put("layout/fragment_energy_export_all_data_0", Integer.valueOf(R.layout.fragment_energy_export_all_data));
+            map.put("layout/fragment_energy_export_all_data_kasa_style_0", Integer.valueOf(R.layout.fragment_energy_export_all_data_kasa_style));
+            map.put("layout/fragment_energy_monitoring_0", Integer.valueOf(R.layout.fragment_energy_monitoring));
+            map.put("layout/fragment_energy_monitoring_kasa_style_0", Integer.valueOf(R.layout.fragment_energy_monitoring_kasa_style));
+            map.put("layout/fragment_fan_default_states_0", Integer.valueOf(R.layout.fragment_fan_default_states));
+            map.put("layout/fragment_firmware_check_0", Integer.valueOf(R.layout.fragment_firmware_check));
+            map.put("layout/fragment_firmware_update_new_ipc_0", Integer.valueOf(R.layout.fragment_firmware_update_new_ipc));
+            map.put("layout/fragment_geofencing_func_description_0", Integer.valueOf(R.layout.fragment_geofencing_func_description));
+            map.put("layout/fragment_group_control_0", Integer.valueOf(R.layout.fragment_group_control));
+            map.put("layout/fragment_guard_mode_set_alarm_time_0", Integer.valueOf(R.layout.fragment_guard_mode_set_alarm_time));
+            map.put("layout/fragment_heating_time_report_help_dialog_0", Integer.valueOf(R.layout.fragment_heating_time_report_help_dialog));
+            map.put("layout/fragment_hold_on_duration_dialog_0", Integer.valueOf(R.layout.fragment_hold_on_duration_dialog));
+            map.put("layout/fragment_home_offline_device_action_0", Integer.valueOf(R.layout.fragment_home_offline_device_action));
+            map.put("layout/fragment_iot_hub_trigger_0", Integer.valueOf(R.layout.fragment_iot_hub_trigger));
+            map.put("layout/fragment_kasa_alarm_duration_0", Integer.valueOf(R.layout.fragment_kasa_alarm_duration));
+            map.put("layout/fragment_kasa_device_remove_0", Integer.valueOf(R.layout.fragment_kasa_device_remove));
+            map.put("layout/fragment_kasa_hub_alarm_sound_settings_0", Integer.valueOf(R.layout.fragment_kasa_hub_alarm_sound_settings));
+            map.put("layout/fragment_kasa_hub_load_max_0", Integer.valueOf(R.layout.fragment_kasa_hub_load_max));
+            map.put("layout/fragment_kasa_ke110_bind_trv_0", Integer.valueOf(R.layout.fragment_kasa_ke110_bind_trv));
+            map.put("layout/fragment_kasa_ke110_install_base_layout_0", Integer.valueOf(R.layout.fragment_kasa_ke110_install_base_layout));
+            map.put("layout/fragment_kasa_ke110_install_not_blinking_help_0", Integer.valueOf(R.layout.fragment_kasa_ke110_install_not_blinking_help));
+            map.put("layout/fragment_kasa_ke110_install_place_device_0", Integer.valueOf(R.layout.fragment_kasa_ke110_install_place_device));
+            map.put("layout/fragment_kasa_ke110_setup_done_0", Integer.valueOf(R.layout.fragment_kasa_ke110_setup_done));
+            map.put("layout/fragment_kasa_sensor_detail_0", Integer.valueOf(R.layout.fragment_kasa_sensor_detail));
+            map.put("layout/fragment_kasa_sensor_detail_new_0", Integer.valueOf(R.layout.fragment_kasa_sensor_detail_new));
+            map.put("layout/fragment_kasa_subg_complete_0", Integer.valueOf(R.layout.fragment_kasa_subg_complete));
+            map.put("layout/fragment_kasa_subg_display_setting_0", Integer.valueOf(R.layout.fragment_kasa_subg_display_setting));
+            map.put("layout/fragment_kasa_subg_hub_empty_0", Integer.valueOf(R.layout.fragment_kasa_subg_hub_empty));
+            map.put("layout/fragment_kasa_subg_hub_list_0", Integer.valueOf(R.layout.fragment_kasa_subg_hub_list));
+            map.put("layout/fragment_kasa_subg_no_found_0", Integer.valueOf(R.layout.fragment_kasa_subg_no_found));
+            map.put("layout/fragment_kasa_subg_qs_firmware_0", Integer.valueOf(R.layout.fragment_kasa_subg_qs_firmware));
+            map.put("layout/fragment_kasa_subg_qs_firmware_done_0", Integer.valueOf(R.layout.fragment_kasa_subg_qs_firmware_done));
+            map.put("layout/fragment_kasa_subg_qs_firmware_restart_guide_0", Integer.valueOf(R.layout.fragment_kasa_subg_qs_firmware_restart_guide));
+            map.put("layout/fragment_kasa_subg_qs_firmware_transfer_fail_0", Integer.valueOf(R.layout.fragment_kasa_subg_qs_firmware_transfer_fail));
+            map.put("layout/fragment_kasa_subg_searching_device_0", Integer.valueOf(R.layout.fragment_kasa_subg_searching_device));
+            map.put("layout/fragment_kasa_switch_trigger_0", Integer.valueOf(R.layout.fragment_kasa_switch_trigger));
+            map.put("layout/fragment_kasa_ths_detail_0", Integer.valueOf(R.layout.fragment_kasa_ths_detail));
+            map.put("layout/fragment_kasa_trv_bind_ke110_0", Integer.valueOf(R.layout.fragment_kasa_trv_bind_ke110));
+            map.put("layout/fragment_kasa_trv_bind_ke110_guide_0", Integer.valueOf(R.layout.fragment_kasa_trv_bind_ke110_guide));
+            map.put("layout/fragment_kasa_trv_bind_single_ke110_0", Integer.valueOf(R.layout.fragment_kasa_trv_bind_single_ke110));
+            map.put("layout/fragment_kasa_trv_install_activate_new_valve_0", Integer.valueOf(R.layout.fragment_kasa_trv_install_activate_new_valve));
+            map.put("layout/fragment_kasa_trv_install_before_you_start_0", Integer.valueOf(R.layout.fragment_kasa_trv_install_before_you_start));
+            map.put("layout/fragment_kasa_trv_install_choose_proper_adapter_0", Integer.valueOf(R.layout.fragment_kasa_trv_install_choose_proper_adapter));
+            map.put("layout/fragment_kasa_trv_install_new_valve_0", Integer.valueOf(R.layout.fragment_kasa_trv_install_new_valve));
+            map.put("layout/fragment_kasa_trv_install_power_on_valve_0", Integer.valueOf(R.layout.fragment_kasa_trv_install_power_on_valve));
+            map.put("layout/fragment_kasa_trv_install_wireless_led_not_blinking_0", Integer.valueOf(R.layout.fragment_kasa_trv_install_wireless_led_not_blinking));
+            map.put("layout/fragment_kasa_trv_replace_battery_0", Integer.valueOf(R.layout.fragment_kasa_trv_replace_battery));
+            map.put("layout/fragment_kasa_trv_restart_guide_0", Integer.valueOf(R.layout.fragment_kasa_trv_restart_guide));
+            map.put("layout/fragment_kasa_trv_setup_done_0", Integer.valueOf(R.layout.fragment_kasa_trv_setup_done));
+            map.put("layout/fragment_kasa_trv_smart_control_preview_dialog_0", Integer.valueOf(R.layout.fragment_kasa_trv_smart_control_preview_dialog));
+            map.put("layout/fragment_kasa_trv_start_boost_guide_0", Integer.valueOf(R.layout.fragment_kasa_trv_start_boost_guide));
+            map.put("layout/fragment_ke110_history_data_day_0", Integer.valueOf(R.layout.fragment_ke110_history_data_day));
+            map.put("layout/fragment_ke110_history_data_month_and_year_0", Integer.valueOf(R.layout.fragment_ke110_history_data_month_and_year));
+            map.put("layout/fragment_light_strip_light_effects_0", Integer.valueOf(R.layout.fragment_light_strip_light_effects));
+            map.put("layout/fragment_light_strip_light_settings_dialog_0", Integer.valueOf(R.layout.fragment_light_strip_light_settings_dialog));
+            map.put("layout/fragment_mark_position_add_0", Integer.valueOf(R.layout.fragment_mark_position_add));
+            map.put("layout/fragment_matter_bind_to_matter_0", Integer.valueOf(R.layout.fragment_matter_bind_to_matter));
+            map.put("layout/fragment_matter_setup_code_0", Integer.valueOf(R.layout.fragment_matter_setup_code));
+            map.put("layout/fragment_motion_sensor_install_guide_0", Integer.valueOf(R.layout.fragment_motion_sensor_install_guide));
+            map.put("layout/fragment_motion_sensor_replace_battery_0", Integer.valueOf(R.layout.fragment_motion_sensor_replace_battery));
+            map.put("layout/fragment_motion_sensor_reset_device_guide_0", Integer.valueOf(R.layout.fragment_motion_sensor_reset_device_guide));
+            map.put("layout/fragment_motion_sensor_restart_guide_0", Integer.valueOf(R.layout.fragment_motion_sensor_restart_guide));
+            map.put("layout/fragment_multi_live_video_0", Integer.valueOf(R.layout.fragment_multi_live_video));
+            map.put("layout/fragment_new_firmware_found_0", Integer.valueOf(R.layout.fragment_new_firmware_found));
+            map.put("layout/fragment_new_function_guidance_0", Integer.valueOf(R.layout.fragment_new_function_guidance));
+            map.put("layout/fragment_new_function_guidance_dialog_0", Integer.valueOf(R.layout.fragment_new_function_guidance_dialog));
+            map.put("layout/fragment_new_function_more_updates_0", Integer.valueOf(R.layout.fragment_new_function_more_updates));
+            map.put("layout/fragment_no_existing_trv_0", Integer.valueOf(R.layout.fragment_no_existing_trv));
+            map.put("layout/fragment_operation_shell_0", Integer.valueOf(R.layout.fragment_operation_shell));
+            map.put("layout/fragment_overheat_protection_help_0", Integer.valueOf(R.layout.fragment_overheat_protection_help));
+            map.put("layout/fragment_overheat_protection_help_kasa_ui_0", Integer.valueOf(R.layout.fragment_overheat_protection_help_kasa_ui));
+            map.put("layout/fragment_panorama_control_0", Integer.valueOf(R.layout.fragment_panorama_control));
+            map.put("layout/fragment_past30_calendar_dialog_0", Integer.valueOf(R.layout.fragment_past30_calendar_dialog));
+            map.put("layout/fragment_patrol_mode_user_guide_0", Integer.valueOf(R.layout.fragment_patrol_mode_user_guide));
+            map.put("layout/fragment_photos_0", Integer.valueOf(R.layout.fragment_photos));
+            map.put("layout/fragment_play_back_control_0", Integer.valueOf(R.layout.fragment_play_back_control));
+            map.put("layout/fragment_play_back_video_0", Integer.valueOf(R.layout.fragment_play_back_video));
+            map.put("layout/fragment_power_data_0", Integer.valueOf(R.layout.fragment_power_data));
+            map.put("layout/fragment_power_data_kasa_style_0", Integer.valueOf(R.layout.fragment_power_data_kasa_style));
+            map.put("layout/fragment_power_data_land_0", Integer.valueOf(R.layout.fragment_power_data_land));
+            map.put("layout/fragment_power_monitoring_0", Integer.valueOf(R.layout.fragment_power_monitoring));
+            map.put("layout/fragment_power_monitoring_kasa_style_0", Integer.valueOf(R.layout.fragment_power_monitoring_kasa_style));
+            map.put("layout/fragment_power_protection_help_0", Integer.valueOf(R.layout.fragment_power_protection_help));
+            map.put("layout/fragment_power_protection_help_kasa_style_0", Integer.valueOf(R.layout.fragment_power_protection_help_kasa_style));
+            map.put("layout/fragment_power_strip_child_bulb_0", Integer.valueOf(R.layout.fragment_power_strip_child_bulb));
+            map.put("layout/fragment_power_strip_child_plug_0", Integer.valueOf(R.layout.fragment_power_strip_child_plug));
+            map.put("layout/fragment_power_strip_child_plug_kasaui_0", Integer.valueOf(R.layout.fragment_power_strip_child_plug_kasaui));
+            map.put("layout/fragment_power_strip_customize_0", Integer.valueOf(R.layout.fragment_power_strip_customize));
+            map.put("layout/fragment_quick_response_0", Integer.valueOf(R.layout.fragment_quick_response));
+            map.put("layout/fragment_record_type_dialog_0", Integer.valueOf(R.layout.fragment_record_type_dialog));
+            map.put("layout/fragment_robot_0", Integer.valueOf(R.layout.fragment_robot));
+            map.put("layout/fragment_robot_about_map_0", Integer.valueOf(R.layout.fragment_robot_about_map));
+            map.put("layout/fragment_robot_about_map_detail_0", Integer.valueOf(R.layout.fragment_robot_about_map_detail));
+            map.put("layout/fragment_robot_about_map_management_0", Integer.valueOf(R.layout.fragment_robot_about_map_management));
+            map.put("layout/fragment_robot_add_custom_clean_0", Integer.valueOf(R.layout.fragment_robot_add_custom_clean));
+            map.put("layout/fragment_robot_add_wifi_network_0", Integer.valueOf(R.layout.fragment_robot_add_wifi_network));
+            map.put("layout/fragment_robot_advanced_clean_guidance_0", Integer.valueOf(R.layout.fragment_robot_advanced_clean_guidance));
+            map.put("layout/fragment_robot_auto_update_0", Integer.valueOf(R.layout.fragment_robot_auto_update));
+            map.put("layout/fragment_robot_before_you_start_0", Integer.valueOf(R.layout.fragment_robot_before_you_start));
+            map.put("layout/fragment_robot_cannot_find_wifi_detail_0", Integer.valueOf(R.layout.fragment_robot_cannot_find_wifi_detail));
+            map.put("layout/fragment_robot_check_status_0", Integer.valueOf(R.layout.fragment_robot_check_status));
+            map.put("layout/fragment_robot_choose_wifi_0", Integer.valueOf(R.layout.fragment_robot_choose_wifi));
+            map.put("layout/fragment_robot_clean_order_0", Integer.valueOf(R.layout.fragment_robot_clean_order));
+            map.put("layout/fragment_robot_clean_setting_0", Integer.valueOf(R.layout.fragment_robot_clean_setting));
+            map.put("layout/fragment_robot_complete_0", Integer.valueOf(R.layout.fragment_robot_complete));
+            map.put("layout/fragment_robot_connect_ap_0", Integer.valueOf(R.layout.fragment_robot_connect_ap));
+            map.put("layout/fragment_robot_connect_ap_ble_fail_0", Integer.valueOf(R.layout.fragment_robot_connect_ap_ble_fail));
+            map.put("layout/fragment_robot_connect_device_0", Integer.valueOf(R.layout.fragment_robot_connect_device));
+            map.put("layout/fragment_robot_connect_wifi_pair_0", Integer.valueOf(R.layout.fragment_robot_connect_wifi_pair));
+            map.put("layout/fragment_robot_control_0", Integer.valueOf(R.layout.fragment_robot_control));
+            map.put("layout/fragment_robot_detail_0", Integer.valueOf(R.layout.fragment_robot_detail));
+            map.put("layout/fragment_robot_edit_room_info_0", Integer.valueOf(R.layout.fragment_robot_edit_room_info));
+            map.put("layout/fragment_robot_error_status_0", Integer.valueOf(R.layout.fragment_robot_error_status));
+            map.put("layout/fragment_robot_faq_0", Integer.valueOf(R.layout.fragment_robot_faq));
+            map.put("layout/fragment_robot_firmware_update_0", Integer.valueOf(R.layout.fragment_robot_firmware_update));
+            map.put("layout/fragment_robot_first_clean_guidance_0", Integer.valueOf(R.layout.fragment_robot_first_clean_guidance));
+            map.put("layout/fragment_robot_guide_install_0", Integer.valueOf(R.layout.fragment_robot_guide_install));
+            map.put("layout/fragment_robot_guide_remove_strips_0", Integer.valueOf(R.layout.fragment_robot_guide_remove_strips));
+            map.put("layout/fragment_robot_guide_reset_0", Integer.valueOf(R.layout.fragment_robot_guide_reset));
+            map.put("layout/fragment_robot_inherit_after_set_qs_info_0", Integer.valueOf(R.layout.fragment_robot_inherit_after_set_qs_info));
+            map.put("layout/fragment_robot_join_network_0", Integer.valueOf(R.layout.fragment_robot_join_network));
+            map.put("layout/fragment_robot_map_exception_0", Integer.valueOf(R.layout.fragment_robot_map_exception));
+            map.put("layout/fragment_robot_map_hint_0", Integer.valueOf(R.layout.fragment_robot_map_hint));
+            map.put("layout/fragment_robot_map_introduce_0", Integer.valueOf(R.layout.fragment_robot_map_introduce));
+            map.put("layout/fragment_robot_map_selector_0", Integer.valueOf(R.layout.fragment_robot_map_selector));
+            map.put("layout/fragment_robot_mapping_guidance_0", Integer.valueOf(R.layout.fragment_robot_mapping_guidance));
+            map.put("layout/fragment_robot_mop_level_guidance_0", Integer.valueOf(R.layout.fragment_robot_mop_level_guidance));
+            map.put("layout/fragment_robot_not_found_0", Integer.valueOf(R.layout.fragment_robot_not_found));
+            map.put("layout/fragment_robot_pairing_failed_0", Integer.valueOf(R.layout.fragment_robot_pairing_failed));
+            map.put("layout/fragment_robot_prepare_0", Integer.valueOf(R.layout.fragment_robot_prepare));
+            map.put("layout/fragment_robot_remote_control_clean_settings_0", Integer.valueOf(R.layout.fragment_robot_remote_control_clean_settings));
+            map.put("layout/fragment_robot_room_custom_0", Integer.valueOf(R.layout.fragment_robot_room_custom));
+            map.put("layout/fragment_robot_room_select_0", Integer.valueOf(R.layout.fragment_robot_room_select));
+            map.put("layout/fragment_robot_schedule_question_0", Integer.valueOf(R.layout.fragment_robot_schedule_question));
+            map.put("layout/fragment_robot_search_after_setup_0", Integer.valueOf(R.layout.fragment_robot_search_after_setup));
+            map.put("layout/fragment_robot_set_avatar_0", Integer.valueOf(R.layout.fragment_robot_set_avatar));
+            map.put("layout/fragment_robot_set_name_0", Integer.valueOf(R.layout.fragment_robot_set_name));
+            map.put("layout/fragment_robot_trigger_0", Integer.valueOf(R.layout.fragment_robot_trigger));
+            map.put("layout/fragment_robot_update_fw_fail_0", Integer.valueOf(R.layout.fragment_robot_update_fw_fail));
+            map.put("layout/fragment_robot_update_fw_success_0", Integer.valueOf(R.layout.fragment_robot_update_fw_success));
+            map.put("layout/fragment_robot_wifi_cannot_find_0", Integer.valueOf(R.layout.fragment_robot_wifi_cannot_find));
+            map.put("layout/fragment_robot_wifi_input_pwd_0", Integer.valueOf(R.layout.fragment_robot_wifi_input_pwd));
+            map.put("layout/fragment_robot_wifi_list_0", Integer.valueOf(R.layout.fragment_robot_wifi_list));
+            map.put("layout/fragment_robot_wifi_manual_input_pwd_0", Integer.valueOf(R.layout.fragment_robot_wifi_manual_input_pwd));
+            map.put("layout/fragment_robot_wifi_rescan_0", Integer.valueOf(R.layout.fragment_robot_wifi_rescan));
+            map.put("layout/fragment_schedule_rule_clock_0", Integer.valueOf(R.layout.fragment_schedule_rule_clock));
+            map.put("layout/fragment_sec_bottom_scroll_picker_0", Integer.valueOf(R.layout.fragment_sec_bottom_scroll_picker));
+            map.put("layout/fragment_select_custom_time_0", Integer.valueOf(R.layout.fragment_select_custom_time));
+            map.put("layout/fragment_select_trv_to_bind_0", Integer.valueOf(R.layout.fragment_select_trv_to_bind));
+            map.put("layout/fragment_sensor_install_guide_common_0", Integer.valueOf(R.layout.fragment_sensor_install_guide_common));
+            map.put("layout/fragment_sensor_install_guide_select_item_layout_0", Integer.valueOf(R.layout.fragment_sensor_install_guide_select_item_layout));
+            map.put("layout/fragment_smart_action_detail_0", Integer.valueOf(R.layout.fragment_smart_action_detail));
+            map.put("layout/fragment_smart_action_detail_card_ui_0", Integer.valueOf(R.layout.fragment_smart_action_detail_card_ui));
+            map.put("layout/fragment_smart_action_detail_info_0", Integer.valueOf(R.layout.fragment_smart_action_detail_info));
+            map.put("layout/fragment_smart_action_detail_info_card_ui_0", Integer.valueOf(R.layout.fragment_smart_action_detail_info_card_ui));
+            map.put("layout/fragment_smart_automation_list_0", Integer.valueOf(R.layout.fragment_smart_automation_list));
+            map.put("layout/fragment_smart_control_guide_0", Integer.valueOf(R.layout.fragment_smart_control_guide));
+            map.put("layout/fragment_smart_shortcut_list_0", Integer.valueOf(R.layout.fragment_smart_shortcut_list));
+            map.put("layout/fragment_smart_switch_kasaui_0", Integer.valueOf(R.layout.fragment_smart_switch_kasaui));
+            map.put("layout/fragment_sub_camera_charge_battery_0", Integer.valueOf(R.layout.fragment_sub_camera_charge_battery));
+            map.put("layout/fragment_sub_camera_check_led_status_0", Integer.valueOf(R.layout.fragment_sub_camera_check_led_status));
+            map.put("layout/fragment_sub_camera_complete_0", Integer.valueOf(R.layout.fragment_sub_camera_complete));
+            map.put("layout/fragment_sub_camera_enable_pairing_mode_0", Integer.valueOf(R.layout.fragment_sub_camera_enable_pairing_mode));
+            map.put("layout/fragment_sub_camera_final_complete_0", Integer.valueOf(R.layout.fragment_sub_camera_final_complete));
+            map.put("layout/fragment_sub_camera_install_charge_battery_0", Integer.valueOf(R.layout.fragment_sub_camera_install_charge_battery));
+            map.put("layout/fragment_sub_camera_install_installation_option_0", Integer.valueOf(R.layout.fragment_sub_camera_install_installation_option));
+            map.put("layout/fragment_sub_camera_install_mount_on_wall_0", Integer.valueOf(R.layout.fragment_sub_camera_install_mount_on_wall));
+            map.put("layout/fragment_sub_camera_install_place_guide_0", Integer.valueOf(R.layout.fragment_sub_camera_install_place_guide));
+            map.put("layout/fragment_sub_camera_install_prepare_tools_0", Integer.valueOf(R.layout.fragment_sub_camera_install_prepare_tools));
+            map.put("layout/fragment_sub_camera_install_preview_0", Integer.valueOf(R.layout.fragment_sub_camera_install_preview));
+            map.put("layout/fragment_sub_camera_install_preview_and_test_signal_0", Integer.valueOf(R.layout.fragment_sub_camera_install_preview_and_test_signal));
+            map.put("layout/fragment_sub_camera_install_test_signal_0", Integer.valueOf(R.layout.fragment_sub_camera_install_test_signal));
+            map.put("layout/fragment_sub_camera_led_still_off_0", Integer.valueOf(R.layout.fragment_sub_camera_led_still_off));
+            map.put("layout/fragment_sub_camera_pairing_device_list_0", Integer.valueOf(R.layout.fragment_sub_camera_pairing_device_list));
+            map.put("layout/fragment_sub_camera_power_up_0", Integer.valueOf(R.layout.fragment_sub_camera_power_up));
+            map.put("layout/fragment_sub_camera_reset_device_0", Integer.valueOf(R.layout.fragment_sub_camera_reset_device));
+            map.put("layout/fragment_sub_camera_wps_quick_pair_guide_0", Integer.valueOf(R.layout.fragment_sub_camera_wps_quick_pair_guide));
+            map.put("layout/fragment_sub_g_check_led_status_0", Integer.valueOf(R.layout.fragment_sub_g_check_led_status));
+            map.put("layout/fragment_sub_g_complete_0", Integer.valueOf(R.layout.fragment_sub_g_complete));
+            map.put("layout/fragment_sub_g_hub_empty_0", Integer.valueOf(R.layout.fragment_sub_g_hub_empty));
+            map.put("layout/fragment_sub_g_hub_firmware_update_0", Integer.valueOf(R.layout.fragment_sub_g_hub_firmware_update));
+            map.put("layout/fragment_sub_g_hub_list_0", Integer.valueOf(R.layout.fragment_sub_g_hub_list));
+            map.put("layout/fragment_sub_g_more_help_0", Integer.valueOf(R.layout.fragment_sub_g_more_help));
+            map.put("layout/fragment_sub_g_no_found_0", Integer.valueOf(R.layout.fragment_sub_g_no_found));
+            map.put("layout/fragment_sub_g_pairing_mode_guide_0", Integer.valueOf(R.layout.fragment_sub_g_pairing_mode_guide));
+            map.put("layout/fragment_sub_g_play_video_0", Integer.valueOf(R.layout.fragment_sub_g_play_video));
+            map.put("layout/fragment_sub_g_save_setting_0", Integer.valueOf(R.layout.fragment_sub_g_save_setting));
+            map.put("layout/fragment_sub_g_searching_device_0", Integer.valueOf(R.layout.fragment_sub_g_searching_device));
+            map.put("layout/fragment_sub_g_setup_avatar_0", Integer.valueOf(R.layout.fragment_sub_g_setup_avatar));
+            map.put("layout/fragment_sub_g_setup_location_custom_0", Integer.valueOf(R.layout.fragment_sub_g_setup_location_custom));
+            map.put("layout/fragment_sub_g_setup_location_select_0", Integer.valueOf(R.layout.fragment_sub_g_setup_location_select));
+            map.put("layout/fragment_sub_g_setup_name_0", Integer.valueOf(R.layout.fragment_sub_g_setup_name));
+            map.put("layout/fragment_sub_g_t100_check_led_0", Integer.valueOf(R.layout.fragment_sub_g_t100_check_led));
+            map.put("layout/fragment_subg_camera_v2_introduce_tapo_care_0", Integer.valueOf(R.layout.fragment_subg_camera_v2_introduce_tapo_care));
+            map.put("layout/fragment_subg_enable_pairing_mode_0", Integer.valueOf(R.layout.fragment_subg_enable_pairing_mode));
+            map.put("layout/fragment_subg_led_not_blinking_help_0", Integer.valueOf(R.layout.fragment_subg_led_not_blinking_help));
+            map.put("layout/fragment_subg_led_not_blinking_help_v2_0", Integer.valueOf(R.layout.fragment_subg_led_not_blinking_help_v2));
+            map.put("layout/fragment_subg_power_up_device_0", Integer.valueOf(R.layout.fragment_subg_power_up_device));
+            map.put("layout/fragment_subg_qs_firmware_0", Integer.valueOf(R.layout.fragment_subg_qs_firmware));
+            map.put("layout/fragment_subg_qs_firmware_done_0", Integer.valueOf(R.layout.fragment_subg_qs_firmware_done));
+            map.put("layout/fragment_subg_qs_firmware_restart_guide_0", Integer.valueOf(R.layout.fragment_subg_qs_firmware_restart_guide));
+            map.put("layout/fragment_subg_qs_firmware_transfer_fail_0", Integer.valueOf(R.layout.fragment_subg_qs_firmware_transfer_fail));
+            map.put("layout/fragment_subg_remove_battery_insulation_tab_0", Integer.valueOf(R.layout.fragment_subg_remove_battery_insulation_tab));
+            map.put("layout/fragment_subg_remove_cover_0", Integer.valueOf(R.layout.fragment_subg_remove_cover));
+            map.put("layout/fragment_subg_switch_how_to_install_0", Integer.valueOf(R.layout.fragment_subg_switch_how_to_install));
+            map.put("layout/fragment_summary_guidance_bottom_0", Integer.valueOf(R.layout.fragment_summary_guidance_bottom));
+            map.put("layout/fragment_summary_settings_bottom_0", Integer.valueOf(R.layout.fragment_summary_settings_bottom));
+            map.put("layout/fragment_sunset_sunrise_offset_picker_0", Integer.valueOf(R.layout.fragment_sunset_sunrise_offset_picker));
+            map.put("layout/fragment_switch_custom_action_setting_0", Integer.valueOf(R.layout.fragment_switch_custom_action_setting));
+            map.put("layout/fragment_switch_gentle_on_off_setting_0", Integer.valueOf(R.layout.fragment_switch_gentle_on_off_setting));
+            map.put("layout/fragment_switch_install_guide_0", Integer.valueOf(R.layout.fragment_switch_install_guide));
+            map.put("layout/fragment_switch_quicksetup_guide_0", Integer.valueOf(R.layout.fragment_switch_quicksetup_guide));
+            map.put("layout/fragment_switch_replace_battery_0", Integer.valueOf(R.layout.fragment_switch_replace_battery));
+            map.put("layout/fragment_switch_reset_device_0", Integer.valueOf(R.layout.fragment_switch_reset_device));
+            map.put("layout/fragment_switch_restart_guide_0", Integer.valueOf(R.layout.fragment_switch_restart_guide));
+            map.put("layout/fragment_talk_0", Integer.valueOf(R.layout.fragment_talk));
+            map.put("layout/fragment_tapo_camera_preview_0", Integer.valueOf(R.layout.fragment_tapo_camera_preview));
+            map.put("layout/fragment_tapo_device_remove_kasa_prompt_0", Integer.valueOf(R.layout.fragment_tapo_device_remove_kasa_prompt));
+            map.put("layout/fragment_task_camera_hub_control_0", Integer.valueOf(R.layout.fragment_task_camera_hub_control));
+            map.put("layout/fragment_task_device_control_container_0", Integer.valueOf(R.layout.fragment_task_device_control_container));
+            map.put("layout/fragment_task_device_control_container_card_ui_0", Integer.valueOf(R.layout.fragment_task_device_control_container_card_ui));
+            map.put("layout/fragment_task_hub_control_0", Integer.valueOf(R.layout.fragment_task_hub_control));
+            map.put("layout/fragment_temp_coorection_tips_0", Integer.valueOf(R.layout.fragment_temp_coorection_tips));
+            map.put("layout/fragment_temp_hmdt_sensor_replace_battery_0", Integer.valueOf(R.layout.fragment_temp_hmdt_sensor_replace_battery));
+            map.put("layout/fragment_temp_hmdt_sensor_reset_guide_0", Integer.valueOf(R.layout.fragment_temp_hmdt_sensor_reset_guide));
+            map.put("layout/fragment_temp_hmdt_sensor_restart_guide_0", Integer.valueOf(R.layout.fragment_temp_hmdt_sensor_restart_guide));
+            map.put("layout/fragment_terminal_trigger_container_0", Integer.valueOf(R.layout.fragment_terminal_trigger_container));
+            map.put("layout/fragment_thermostat_control_0", Integer.valueOf(R.layout.fragment_thermostat_control));
+            map.put("layout/fragment_thermostat_trigger_0", Integer.valueOf(R.layout.fragment_thermostat_trigger));
+            map.put("layout/fragment_ths_comfort_config_0", Integer.valueOf(R.layout.fragment_ths_comfort_config));
+            map.put("layout/fragment_ths_comfort_config_kasa_style_0", Integer.valueOf(R.layout.fragment_ths_comfort_config_kasa_style));
+            map.put("layout/fragment_ths_download_data_0", Integer.valueOf(R.layout.fragment_ths_download_data));
+            map.put("layout/fragment_ths_history_data_0", Integer.valueOf(R.layout.fragment_ths_history_data));
+            map.put("layout/fragment_ths_trigger_0", Integer.valueOf(R.layout.fragment_ths_trigger));
+            map.put("layout/fragment_time_am_pm_picker_0", Integer.valueOf(R.layout.fragment_time_am_pm_picker));
+            map.put("layout/fragment_trigger_effective_remind_dialog_0", Integer.valueOf(R.layout.fragment_trigger_effective_remind_dialog));
+            map.put("layout/fragment_trv_error_trouble_shooting_0", Integer.valueOf(R.layout.fragment_trv_error_trouble_shooting));
+            map.put("layout/fragment_trv_replace_battery_0", Integer.valueOf(R.layout.fragment_trv_replace_battery));
+            map.put("layout/fragment_tss_choose_network_0", Integer.valueOf(R.layout.fragment_tss_choose_network));
+            map.put("layout/fragment_tss_provisionee_device_card_0", Integer.valueOf(R.layout.fragment_tss_provisionee_device_card));
+            map.put("layout/fragment_tss_provisionee_devices_0", Integer.valueOf(R.layout.fragment_tss_provisionee_devices));
+            map.put("layout/fragment_turn_on_custom_duration_0", Integer.valueOf(R.layout.fragment_turn_on_custom_duration));
+            map.put("layout/fragment_turn_on_custom_lighting_0", Integer.valueOf(R.layout.fragment_turn_on_custom_lighting));
+            map.put("layout/fragment_voice_call_0", Integer.valueOf(R.layout.fragment_voice_call));
+            map.put("layout/fragment_water_leak_sensor_replace_battery_0", Integer.valueOf(R.layout.fragment_water_leak_sensor_replace_battery));
+            map.put("layout/fragment_water_leak_sensor_reset_guide_0", Integer.valueOf(R.layout.fragment_water_leak_sensor_reset_guide));
+            map.put("layout/fragment_water_leak_sensor_restart_guide_0", Integer.valueOf(R.layout.fragment_water_leak_sensor_restart_guide));
+            map.put("layout/fragment_wifi_switch_dimmer_configuration_0", Integer.valueOf(R.layout.fragment_wifi_switch_dimmer_configuration));
+            map.put("layout/fragment_wifi_switch_dimming_judge_0", Integer.valueOf(R.layout.fragment_wifi_switch_dimming_judge));
+            map.put("layout/fragment_wifi_switch_dimming_second_test_0", Integer.valueOf(R.layout.fragment_wifi_switch_dimming_second_test));
+            map.put("layout/fragment_wifi_switch_install_guide_common_0", Integer.valueOf(R.layout.fragment_wifi_switch_install_guide_common));
+            map.put("layout/fragment_wifi_switch_install_guide_common_kasa_style_0", Integer.valueOf(R.layout.fragment_wifi_switch_install_guide_common_kasa_style));
+            map.put("layout/fragment_wifi_switch_install_guide_common_stub_page_0", Integer.valueOf(R.layout.fragment_wifi_switch_install_guide_common_stub_page));
+            map.put("layout/fragment_wifi_switch_what_is_this_0", Integer.valueOf(R.layout.fragment_wifi_switch_what_is_this));
+            map.put("layout/fragment_window_open_tips_0", Integer.valueOf(R.layout.fragment_window_open_tips));
+            map.put("layout/item_acl_auth_device_0", Integer.valueOf(R.layout.item_acl_auth_device));
+            map.put("layout/item_add_patrol_mark_point_0", Integer.valueOf(R.layout.item_add_patrol_mark_point));
+            map.put("layout/item_ai_detection_list_0", Integer.valueOf(R.layout.item_ai_detection_list));
+            map.put("layout/item_ai_detection_list_title_0", Integer.valueOf(R.layout.item_ai_detection_list_title));
+            map.put("layout/item_alarm_type_0", Integer.valueOf(R.layout.item_alarm_type));
+            map.put("layout/item_camera_cloud_terrace_position_info_0", Integer.valueOf(R.layout.item_camera_cloud_terrace_position_info));
+            map.put("layout/item_camera_playback_list_0", Integer.valueOf(R.layout.item_camera_playback_list));
+            map.put("layout/item_camera_preview_0", Integer.valueOf(R.layout.item_camera_preview));
+            map.put("layout/item_camera_preview_ratio_4_3_0", Integer.valueOf(R.layout.item_camera_preview_ratio_4_3));
+            map.put("layout/item_camera_preview_sort_0", Integer.valueOf(R.layout.item_camera_preview_sort));
+            map.put("layout/item_camera_select_device_0", Integer.valueOf(R.layout.item_camera_select_device));
+            map.put("layout/item_camera_select_device_full_screen_0", Integer.valueOf(R.layout.item_camera_select_device_full_screen));
+            map.put("layout/item_camera_ssid_layout_0", Integer.valueOf(R.layout.item_camera_ssid_layout));
+            map.put("layout/item_camera_store_list_0", Integer.valueOf(R.layout.item_camera_store_list));
+            map.put("layout/item_cloud_terrace_mark_position_0", Integer.valueOf(R.layout.item_cloud_terrace_mark_position));
+            map.put("layout/item_cloud_video_type_filter_0", Integer.valueOf(R.layout.item_cloud_video_type_filter));
+            map.put("layout/item_configured_smart_action_0", Integer.valueOf(R.layout.item_configured_smart_action));
+            map.put("layout/item_debug_info_card_0", Integer.valueOf(R.layout.item_debug_info_card));
+            map.put("layout/item_debug_log_file_0", Integer.valueOf(R.layout.item_debug_log_file));
+            map.put("layout/item_debug_setting_card_0", Integer.valueOf(R.layout.item_debug_setting_card));
+            map.put("layout/item_feature_grid_0", Integer.valueOf(R.layout.item_feature_grid));
+            map.put("layout/item_featured_action_choose_0", Integer.valueOf(R.layout.item_featured_action_choose));
+            map.put("layout/item_geofencing_enabled_smart_action_0", Integer.valueOf(R.layout.item_geofencing_enabled_smart_action));
+            map.put("layout/item_geofencing_smart_action_0", Integer.valueOf(R.layout.item_geofencing_smart_action));
+            map.put("layout/item_geofencing_terminal_trigger_0", Integer.valueOf(R.layout.item_geofencing_terminal_trigger));
+            map.put("layout/item_group_func_failed_device_0", Integer.valueOf(R.layout.item_group_func_failed_device));
+            map.put("layout/item_group_report_trv_0", Integer.valueOf(R.layout.item_group_report_trv));
+            map.put("layout/item_group_sync_smart_control_0", Integer.valueOf(R.layout.item_group_sync_smart_control));
+            map.put("layout/item_home_away_mode_fail_0", Integer.valueOf(R.layout.item_home_away_mode_fail));
+            map.put("layout/item_kasa_camera_preview_0", Integer.valueOf(R.layout.item_kasa_camera_preview));
+            map.put("layout/item_mode_add_camera_0", Integer.valueOf(R.layout.item_mode_add_camera));
+            map.put("layout/item_mode_setting_0", Integer.valueOf(R.layout.item_mode_setting));
+            map.put("layout/item_multi_live_0", Integer.valueOf(R.layout.item_multi_live));
+            map.put("layout/item_network_0", Integer.valueOf(R.layout.item_network));
+            map.put("layout/item_notification_type_0", Integer.valueOf(R.layout.item_notification_type));
+            map.put("layout/item_patrol_mark_point_0", Integer.valueOf(R.layout.item_patrol_mark_point));
+            map.put("layout/item_radio_list_0", Integer.valueOf(R.layout.item_radio_list));
+            map.put("layout/item_radio_list_with_explain_0", Integer.valueOf(R.layout.item_radio_list_with_explain));
+            map.put("layout/item_region_list_content_0", Integer.valueOf(R.layout.item_region_list_content));
+            map.put("layout/item_region_list_title_0", Integer.valueOf(R.layout.item_region_list_title));
+            map.put("layout/item_robot_about_map_0", Integer.valueOf(R.layout.item_robot_about_map));
+            map.put("layout/item_robot_clean_order_0", Integer.valueOf(R.layout.item_robot_clean_order));
+            map.put("layout/item_robot_clean_setting_card_0", Integer.valueOf(R.layout.item_robot_clean_setting_card));
+            map.put("layout/item_robot_custom_clean_panel_0", Integer.valueOf(R.layout.item_robot_custom_clean_panel));
+            map.put("layout/item_robot_custom_clean_shortcut_0", Integer.valueOf(R.layout.item_robot_custom_clean_shortcut));
+            map.put("layout/item_robot_custom_clean_sortable_0", Integer.valueOf(R.layout.item_robot_custom_clean_sortable));
+            map.put("layout/item_robot_error_status_0", Integer.valueOf(R.layout.item_robot_error_status));
+            map.put("layout/item_robot_language_0", Integer.valueOf(R.layout.item_robot_language));
+            map.put("layout/item_robot_maintenance_0", Integer.valueOf(R.layout.item_robot_maintenance));
+            map.put("layout/item_robot_map_in_manage_0", Integer.valueOf(R.layout.item_robot_map_in_manage));
+            map.put("layout/item_robot_map_shortcut_0", Integer.valueOf(R.layout.item_robot_map_shortcut));
+            map.put("layout/item_robot_network_0", Integer.valueOf(R.layout.item_robot_network));
+            map.put("layout/item_robot_partition_icon_0", Integer.valueOf(R.layout.item_robot_partition_icon));
+            map.put("layout/item_robot_report_0", Integer.valueOf(R.layout.item_robot_report));
+            map.put("layout/item_robot_report_period_0", Integer.valueOf(R.layout.item_robot_report_period));
+            map.put("layout/item_robot_room_clean_order_0", Integer.valueOf(R.layout.item_robot_room_clean_order));
+            map.put("layout/item_robot_schedule_0", Integer.valueOf(R.layout.item_robot_schedule));
+            map.put("layout/item_robot_schedule_alarm_0", Integer.valueOf(R.layout.item_robot_schedule_alarm));
+            map.put("layout/item_simple_device_info_0", Integer.valueOf(R.layout.item_simple_device_info));
+            map.put("layout/item_siren_type_0", Integer.valueOf(R.layout.item_siren_type));
+            map.put("layout/item_smart_automation_0", Integer.valueOf(R.layout.item_smart_automation));
+            map.put("layout/item_smart_shortcut_0", Integer.valueOf(R.layout.item_smart_shortcut));
+            map.put("layout/item_smart_shortcut_resort_0", Integer.valueOf(R.layout.item_smart_shortcut_resort));
+            map.put("layout/item_summary_clip_title_0", Integer.valueOf(R.layout.item_summary_clip_title));
+            map.put("layout/item_summary_clip_video_0", Integer.valueOf(R.layout.item_summary_clip_video));
+            map.put("layout/item_summary_history_0", Integer.valueOf(R.layout.item_summary_history));
+            map.put("layout/item_summary_home_0", Integer.valueOf(R.layout.item_summary_home));
+            map.put("layout/item_trigger_multi_choice_0", Integer.valueOf(R.layout.item_trigger_multi_choice));
+            map.put("layout/item_trusted_devices_item_0", Integer.valueOf(R.layout.item_trusted_devices_item));
+            map.put("layout/item_tss_provisionee_device_0", Integer.valueOf(R.layout.item_tss_provisionee_device));
+            map.put("layout/item_tss_provisioner_network_0", Integer.valueOf(R.layout.item_tss_provisioner_network));
+            map.put("layout/layout_auto_update_item_0", Integer.valueOf(R.layout.layout_auto_update_item));
+            map.put("layout/layout_banner_0", Integer.valueOf(R.layout.layout_banner));
+            map.put("layout/layout_banner_recycler_0", Integer.valueOf(R.layout.layout_banner_recycler));
+            map.put("layout/layout_bottom_action_sheet_0", Integer.valueOf(R.layout.layout_bottom_action_sheet));
+            map.put("layout/layout_brightness_controller_0", Integer.valueOf(R.layout.layout_brightness_controller));
+            map.put("layout/layout_bubble_tip_0", Integer.valueOf(R.layout.layout_bubble_tip));
+            map.put("layout/layout_camera_hub_detail_bottom_0", Integer.valueOf(R.layout.layout_camera_hub_detail_bottom));
+            map.put("layout/layout_camera_hub_detail_content_0", Integer.valueOf(R.layout.layout_camera_hub_detail_content));
+            map.put("layout/layout_camera_menu_button_0", Integer.valueOf(R.layout.layout_camera_menu_button));
+            map.put("layout/layout_camera_menu_button_day_night_mode_0", Integer.valueOf(R.layout.layout_camera_menu_button_day_night_mode));
+            map.put("layout/layout_camera_menu_button_lamp_0", Integer.valueOf(R.layout.layout_camera_menu_button_lamp));
+            map.put("layout/layout_camera_menu_button_white_lamp_0", Integer.valueOf(R.layout.layout_camera_menu_button_white_lamp));
+            map.put("layout/layout_camera_menu_definition_0", Integer.valueOf(R.layout.layout_camera_menu_definition));
+            map.put("layout/layout_camera_menu_infrared_0", Integer.valueOf(R.layout.layout_camera_menu_infrared));
+            map.put("layout/layout_camera_menu_refactor_0", Integer.valueOf(R.layout.layout_camera_menu_refactor));
+            map.put("layout/layout_camera_menu_settings_0", Integer.valueOf(R.layout.layout_camera_menu_settings));
+            map.put("layout/layout_camera_sd_card_hint_0", Integer.valueOf(R.layout.layout_camera_sd_card_hint));
+            map.put("layout/layout_category_msg_center_head_0", Integer.valueOf(R.layout.layout_category_msg_center_head));
+            map.put("layout/layout_common_toolbar_0", Integer.valueOf(R.layout.layout_common_toolbar));
+            map.put("layout/layout_day_night_mode_0", Integer.valueOf(R.layout.layout_day_night_mode));
+            map.put("layout/layout_debug_floating_window_0", Integer.valueOf(R.layout.layout_debug_floating_window));
+            map.put("layout/layout_default_states_setting_0", Integer.valueOf(R.layout.layout_default_states_setting));
+            map.put("layout/layout_default_states_setting_kasa_style_0", Integer.valueOf(R.layout.layout_default_states_setting_kasa_style));
+            map.put("layout/layout_device_overheat_tips_0", Integer.valueOf(R.layout.layout_device_overheat_tips));
+            map.put("layout/layout_device_overheat_tips_kasa_style_0", Integer.valueOf(R.layout.layout_device_overheat_tips_kasa_style));
+            map.put("layout/layout_dimmer_plug_detail_bottom_ext_0", Integer.valueOf(R.layout.layout_dimmer_plug_detail_bottom_ext));
+            map.put("layout/layout_dimmer_plug_detail_content_ext_0", Integer.valueOf(R.layout.layout_dimmer_plug_detail_content_ext));
+            map.put("layout/layout_dimmer_plug_settings_feature_ext_0", Integer.valueOf(R.layout.layout_dimmer_plug_settings_feature_ext));
+            map.put("layout/layout_empty_0", Integer.valueOf(R.layout.layout_empty));
+            map.put("layout/layout_failed_to_load_data_0", Integer.valueOf(R.layout.layout_failed_to_load_data));
+            map.put("layout/layout_full_screen_bottom_bar_0", Integer.valueOf(R.layout.layout_full_screen_bottom_bar));
+            map.put("layout/layout_full_screen_control_0", Integer.valueOf(R.layout.layout_full_screen_control));
+            map.put("layout/layout_full_screen_quality_0", Integer.valueOf(R.layout.layout_full_screen_quality));
+            map.put("layout/layout_geofencing_introduce_page_0", Integer.valueOf(R.layout.layout_geofencing_introduce_page));
+            map.put("layout/layout_geofencing_learn_more_dialog_0", Integer.valueOf(R.layout.layout_geofencing_learn_more_dialog));
+            map.put("layout/layout_hour_minute_time_picker_view_0", Integer.valueOf(R.layout.layout_hour_minute_time_picker_view));
+            map.put("layout/layout_hub_connected_devices_bubble_0", Integer.valueOf(R.layout.layout_hub_connected_devices_bubble));
+            map.put("layout/layout_hub_detail_bottom_ext_0", Integer.valueOf(R.layout.layout_hub_detail_bottom_ext));
+            map.put("layout/layout_hub_detail_content_ext_0", Integer.valueOf(R.layout.layout_hub_detail_content_ext));
+            map.put("layout/layout_hub_settings_feature_ext_0", Integer.valueOf(R.layout.layout_hub_settings_feature_ext));
+            map.put("layout/layout_hub_settings_other_ext_0", Integer.valueOf(R.layout.layout_hub_settings_other_ext));
+            map.put("layout/layout_hub_version_lower_tip_card_0", Integer.valueOf(R.layout.layout_hub_version_lower_tip_card));
+            map.put("layout/layout_hub_version_lower_tip_detail_card_0", Integer.valueOf(R.layout.layout_hub_version_lower_tip_detail_card));
+            map.put("layout/layout_ifttt_hint_0", Integer.valueOf(R.layout.layout_ifttt_hint));
+            map.put("layout/layout_ifttt_link_0", Integer.valueOf(R.layout.layout_ifttt_link));
+            map.put("layout/layout_item_kasa_trv_replace_batteries_0", Integer.valueOf(R.layout.layout_item_kasa_trv_replace_batteries));
+            map.put("layout/layout_item_kasa_trv_trouble_shooting_0", Integer.valueOf(R.layout.layout_item_kasa_trv_trouble_shooting));
+            map.put("layout/layout_item_trv_left_text_right_checkmark_0", Integer.valueOf(R.layout.layout_item_trv_left_text_right_checkmark));
+            map.put("layout/layout_item_trv_left_text_right_text_arrow_0", Integer.valueOf(R.layout.layout_item_trv_left_text_right_text_arrow));
+            map.put("layout/layout_kasa_common_page_with_animation_template_0", Integer.valueOf(R.layout.layout_kasa_common_page_with_animation_template));
+            map.put("layout/layout_kasa_common_page_with_animation_template_progress_button_0", Integer.valueOf(R.layout.layout_kasa_common_page_with_animation_template_progress_button));
+            map.put("layout/layout_kasa_hub_connected_devices_bubble_0", Integer.valueOf(R.layout.layout_kasa_hub_connected_devices_bubble));
+            map.put("layout/layout_kasa_onboarding_qs_avatar_0", Integer.valueOf(R.layout.layout_kasa_onboarding_qs_avatar));
+            map.put("layout/layout_kasa_onboarding_qs_location_custom_0", Integer.valueOf(R.layout.layout_kasa_onboarding_qs_location_custom));
+            map.put("layout/layout_kasa_onboarding_qs_location_select_0", Integer.valueOf(R.layout.layout_kasa_onboarding_qs_location_select));
+            map.put("layout/layout_kasa_onboarding_qs_nickname_0", Integer.valueOf(R.layout.layout_kasa_onboarding_qs_nickname));
+            map.put("layout/layout_kasa_onboarding_select_inherit_info_0", Integer.valueOf(R.layout.layout_kasa_onboarding_select_inherit_info));
+            map.put("layout/layout_kasa_trv_one_select_settings_0", Integer.valueOf(R.layout.layout_kasa_trv_one_select_settings));
+            map.put("layout/layout_label_seekbar_0", Integer.valueOf(R.layout.layout_label_seekbar));
+            map.put("layout/layout_light_strip_detail_bottom_ext_0", Integer.valueOf(R.layout.layout_light_strip_detail_bottom_ext));
+            map.put("layout/layout_light_strip_detail_content_ext_0", Integer.valueOf(R.layout.layout_light_strip_detail_content_ext));
+            map.put("layout/layout_light_strip_guide_page_0", Integer.valueOf(R.layout.layout_light_strip_guide_page));
+            map.put("layout/layout_light_strip_settings_feature_ext_0", Integer.valueOf(R.layout.layout_light_strip_settings_feature_ext));
+            map.put("layout/layout_light_strip_settings_other_ext_0", Integer.valueOf(R.layout.layout_light_strip_settings_other_ext));
+            map.put("layout/layout_lighting_effect_preset_0", Integer.valueOf(R.layout.layout_lighting_effect_preset));
+            map.put("layout/layout_list_add_new_item_0", Integer.valueOf(R.layout.layout_list_add_new_item));
+            map.put("layout/layout_list_item_pick_device_0", Integer.valueOf(R.layout.layout_list_item_pick_device));
+            map.put("layout/layout_list_item_pick_device_for_window_0", Integer.valueOf(R.layout.layout_list_item_pick_device_for_window));
+            map.put("layout/layout_list_item_pick_trv_0", Integer.valueOf(R.layout.layout_list_item_pick_trv));
+            map.put("layout/layout_login_security_0", Integer.valueOf(R.layout.layout_login_security));
+            map.put("layout/layout_lower_battery_view_kasaui_0", Integer.valueOf(R.layout.layout_lower_battery_view_kasaui));
+            map.put("layout/layout_matter_setup_info_card_0", Integer.valueOf(R.layout.layout_matter_setup_info_card));
+            map.put("layout/layout_me_notification_switch_close_tips_0", Integer.valueOf(R.layout.layout_me_notification_switch_close_tips));
+            map.put("layout/layout_multi_live_toolbar_bottom_0", Integer.valueOf(R.layout.layout_multi_live_toolbar_bottom));
+            map.put("layout/layout_option_number_0", Integer.valueOf(R.layout.layout_option_number));
+            map.put("layout/layout_palyback_full_bottom_0", Integer.valueOf(R.layout.layout_palyback_full_bottom));
+            map.put("layout/layout_play_back_fullscreen_calendar_0", Integer.valueOf(R.layout.layout_play_back_fullscreen_calendar));
+            map.put("layout/layout_playback_toolbar_bottom_0", Integer.valueOf(R.layout.layout_playback_toolbar_bottom));
+            map.put("layout/layout_playback_toolbar_popup_0", Integer.valueOf(R.layout.layout_playback_toolbar_popup));
+            map.put("layout/layout_power_strip_default_states_item_0", Integer.valueOf(R.layout.layout_power_strip_default_states_item));
+            map.put("layout/layout_power_strip_detail_bottom_ext_0", Integer.valueOf(R.layout.layout_power_strip_detail_bottom_ext));
+            map.put("layout/layout_power_strip_detail_content_ext_0", Integer.valueOf(R.layout.layout_power_strip_detail_content_ext));
+            map.put("layout/layout_power_strip_finish_setup_0", Integer.valueOf(R.layout.layout_power_strip_finish_setup));
+            map.put("layout/layout_power_strip_group_setting_item_0", Integer.valueOf(R.layout.layout_power_strip_group_setting_item));
+            map.put("layout/layout_power_strip_qs_item_0", Integer.valueOf(R.layout.layout_power_strip_qs_item));
+            map.put("layout/layout_power_strip_settings_feature_ext_0", Integer.valueOf(R.layout.layout_power_strip_settings_feature_ext));
+            map.put("layout/layout_power_strip_settings_feature_ext_kasa_style_0", Integer.valueOf(R.layout.layout_power_strip_settings_feature_ext_kasa_style));
+            map.put("layout/layout_power_strip_settings_item_0", Integer.valueOf(R.layout.layout_power_strip_settings_item));
+            map.put("layout/layout_power_strip_settings_item_kasa_style_0", Integer.valueOf(R.layout.layout_power_strip_settings_item_kasa_style));
+            map.put("layout/layout_re_power_setting_0", Integer.valueOf(R.layout.layout_re_power_setting));
+            map.put("layout/layout_re_power_setting_kasa_style_0", Integer.valueOf(R.layout.layout_re_power_setting_kasa_style));
+            map.put("layout/layout_rect_loading_0", Integer.valueOf(R.layout.layout_rect_loading));
+            map.put("layout/layout_request_two_much_code_0", Integer.valueOf(R.layout.layout_request_two_much_code));
+            map.put("layout/layout_robot_battery_view_0", Integer.valueOf(R.layout.layout_robot_battery_view));
+            map.put("layout/layout_robot_clean_setting_0", Integer.valueOf(R.layout.layout_robot_clean_setting));
+            map.put("layout/layout_robot_custom_task_0", Integer.valueOf(R.layout.layout_robot_custom_task));
+            map.put("layout/layout_robot_detail_extended_panel_0", Integer.valueOf(R.layout.layout_robot_detail_extended_panel));
+            map.put("layout/layout_robot_edit_0", Integer.valueOf(R.layout.layout_robot_edit));
+            map.put("layout/layout_robot_map_manager_panel_0", Integer.valueOf(R.layout.layout_robot_map_manager_panel));
+            map.put("layout/layout_robot_schedule_clean_config_0", Integer.valueOf(R.layout.layout_robot_schedule_clean_config));
+            map.put("layout/layout_robot_schedule_clean_settings_0", Integer.valueOf(R.layout.layout_robot_schedule_clean_settings));
+            map.put("layout/layout_robot_schedule_cleaning_setting_0", Integer.valueOf(R.layout.layout_robot_schedule_cleaning_setting));
+            map.put("layout/layout_robot_schedule_custom_empty_0", Integer.valueOf(R.layout.layout_robot_schedule_custom_empty));
+            map.put("layout/layout_robot_schedule_map_config_0", Integer.valueOf(R.layout.layout_robot_schedule_map_config));
+            map.put("layout/layout_robot_tab_offline_0", Integer.valueOf(R.layout.layout_robot_tab_offline));
+            map.put("layout/layout_robot_type_0", Integer.valueOf(R.layout.layout_robot_type));
+            map.put("layout/layout_robot_whole_home_clean_0", Integer.valueOf(R.layout.layout_robot_whole_home_clean));
+            map.put("layout/layout_schedule_view_0", Integer.valueOf(R.layout.layout_schedule_view));
+            map.put("layout/layout_secure_account_with_mfa_0", Integer.valueOf(R.layout.layout_secure_account_with_mfa));
+            map.put("layout/layout_select_report_interval_0", Integer.valueOf(R.layout.layout_select_report_interval));
+            map.put("layout/layout_sensor_detail_bottom_ext_0", Integer.valueOf(R.layout.layout_sensor_detail_bottom_ext));
+            map.put("layout/layout_sensor_detail_content_ext_0", Integer.valueOf(R.layout.layout_sensor_detail_content_ext));
+            map.put("layout/layout_sensor_settings_feature_ext_0", Integer.valueOf(R.layout.layout_sensor_settings_feature_ext));
+            map.put("layout/layout_sensor_settings_feature_ext_kasa_style_0", Integer.valueOf(R.layout.layout_sensor_settings_feature_ext_kasa_style));
+        }
+
+        private static void c() {
+            HashMap<String, Integer> map = f23038a;
+            map.put("layout/layout_sign_out_bottom_sheet_0", Integer.valueOf(R.layout.layout_sign_out_bottom_sheet));
+            map.put("layout/layout_simple_scanning_0", Integer.valueOf(R.layout.layout_simple_scanning));
+            map.put("layout/layout_step_text_title_0", Integer.valueOf(R.layout.layout_step_text_title));
+            map.put("layout/layout_summary_time_axis_0", Integer.valueOf(R.layout.layout_summary_time_axis));
+            map.put("layout/layout_switch_detail_bottom_ext_0", Integer.valueOf(R.layout.layout_switch_detail_bottom_ext));
+            map.put("layout/layout_switch_detail_content_ext_0", Integer.valueOf(R.layout.layout_switch_detail_content_ext));
+            map.put("layout/layout_switch_settings_feature_ext_0", Integer.valueOf(R.layout.layout_switch_settings_feature_ext));
+            map.put("layout/layout_switch_strip_settings_feature_ext_kasa_style_0", Integer.valueOf(R.layout.layout_switch_strip_settings_feature_ext_kasa_style));
+            map.put("layout/layout_temp_report_mark_view_0", Integer.valueOf(R.layout.layout_temp_report_mark_view));
+            map.put("layout/layout_temperature_seekbar_0", Integer.valueOf(R.layout.layout_temperature_seekbar));
+            map.put("layout/layout_ths_detail_bottom_ext_0", Integer.valueOf(R.layout.layout_ths_detail_bottom_ext));
+            map.put("layout/layout_ths_detail_content_ext_0", Integer.valueOf(R.layout.layout_ths_detail_content_ext));
+            map.put("layout/layout_ths_settings_feature_ext_0", Integer.valueOf(R.layout.layout_ths_settings_feature_ext));
+            map.put("layout/layout_ths_settings_feature_ext_kasa_style_0", Integer.valueOf(R.layout.layout_ths_settings_feature_ext_kasa_style));
+            map.put("layout/layout_time_hms_picker_0", Integer.valueOf(R.layout.layout_time_hms_picker));
+            map.put("layout/layout_time_hms_picker_rtl_0", Integer.valueOf(R.layout.layout_time_hms_picker_rtl));
+            map.put("layout/layout_title_list_item_device_0", Integer.valueOf(R.layout.layout_title_list_item_device));
+            map.put("layout/layout_toolbar_message_edit_0", Integer.valueOf(R.layout.layout_toolbar_message_edit));
+            map.put("layout/layout_toolbar_trv_left_arrow_center_title_right_iv_0", Integer.valueOf(R.layout.layout_toolbar_trv_left_arrow_center_title_right_iv));
+            map.put("layout/layout_toolbar_trv_left_arrow_center_title_right_save_0", Integer.valueOf(R.layout.layout_toolbar_trv_left_arrow_center_title_right_save));
+            map.put("layout/layout_trusted_activity_0", Integer.valueOf(R.layout.layout_trusted_activity));
+            map.put("layout/layout_trv_detail_bottom_ext_0", Integer.valueOf(R.layout.layout_trv_detail_bottom_ext));
+            map.put("layout/layout_trv_detail_content_ext_0", Integer.valueOf(R.layout.layout_trv_detail_content_ext));
+            map.put("layout/layout_trv_kasa_settings_feature_ext_0", Integer.valueOf(R.layout.layout_trv_kasa_settings_feature_ext));
+            map.put("layout/layout_trv_one_select_settings_0", Integer.valueOf(R.layout.layout_trv_one_select_settings));
+            map.put("layout/layout_trv_setting_title_item_0", Integer.valueOf(R.layout.layout_trv_setting_title_item));
+            map.put("layout/layout_trv_settings_feature_ext_0", Integer.valueOf(R.layout.layout_trv_settings_feature_ext));
+            map.put("layout/layout_trv_sunrise_offset_pick_0", Integer.valueOf(R.layout.layout_trv_sunrise_offset_pick));
+            map.put("layout/layout_trv_sunset_offset_pick_0", Integer.valueOf(R.layout.layout_trv_sunset_offset_pick));
+            map.put("layout/layout_trv_time_combine_pick_0", Integer.valueOf(R.layout.layout_trv_time_combine_pick));
+            map.put("layout/layout_tss_scanning_0", Integer.valueOf(R.layout.layout_tss_scanning));
+            map.put("layout/layout_turn_on_off_mfa_guide_0", Integer.valueOf(R.layout.layout_turn_on_off_mfa_guide));
+            map.put("layout/layout_uncomfortable_tips_kasa_0", Integer.valueOf(R.layout.layout_uncomfortable_tips_kasa));
+            map.put("layout/layout_various_image_view_0", Integer.valueOf(R.layout.layout_various_image_view));
+            map.put("layout/layout_voice_talk_panel_0", Integer.valueOf(R.layout.layout_voice_talk_panel));
+            map.put("layout/layout_wifi_switch_detail_bottom_ext_0", Integer.valueOf(R.layout.layout_wifi_switch_detail_bottom_ext));
+            map.put("layout/layout_wifi_switch_detail_content_ext_0", Integer.valueOf(R.layout.layout_wifi_switch_detail_content_ext));
+            map.put("layout/layout_wifi_switch_settings_ext_kasa_style_0", Integer.valueOf(R.layout.layout_wifi_switch_settings_ext_kasa_style));
+            map.put("layout/layout_wifi_switch_settings_feature_ext_0", Integer.valueOf(R.layout.layout_wifi_switch_settings_feature_ext));
+            map.put("layout/login_record_item_0", Integer.valueOf(R.layout.login_record_item));
+            map.put("layout/menu_save_0", Integer.valueOf(R.layout.menu_save));
+            map.put("layout/menu_save_kasa_0", Integer.valueOf(R.layout.menu_save_kasa));
+            map.put("layout/mode_setting_footer_view_0", Integer.valueOf(R.layout.mode_setting_footer_view));
+            map.put("layout/number_with_unit_picker_0", Integer.valueOf(R.layout.number_with_unit_picker));
+            map.put("layout/play_back_date_selector_0", Integer.valueOf(R.layout.play_back_date_selector));
+            map.put("layout/play_back_ruler_layout_0", Integer.valueOf(R.layout.play_back_ruler_layout));
+            map.put("layout/play_back_time_ruler_0", Integer.valueOf(R.layout.play_back_time_ruler));
+            map.put("layout/play_back_top_bar_0", Integer.valueOf(R.layout.play_back_top_bar));
+            map.put("layout/view_cloud_terrace_control_sensitivity_panel_0", Integer.valueOf(R.layout.view_cloud_terrace_control_sensitivity_panel));
+            map.put("layout/view_energy_calendar_0", Integer.valueOf(R.layout.view_energy_calendar));
+            map.put("layout/view_energy_calendar_kasa_style_0", Integer.valueOf(R.layout.view_energy_calendar_kasa_style));
+            map.put("layout/view_energy_monitoring_v2_0", Integer.valueOf(R.layout.view_energy_monitoring_v2));
+            map.put("layout/view_energy_monitoring_v2_kasa_style_0", Integer.valueOf(R.layout.view_energy_monitoring_v2_kasa_style));
+            map.put("layout/view_firmware_error_status_0", Integer.valueOf(R.layout.view_firmware_error_status));
+            map.put("layout/view_firmware_error_status_kasaui_0", Integer.valueOf(R.layout.view_firmware_error_status_kasaui));
+            map.put("layout/view_founded_device_item_0", Integer.valueOf(R.layout.view_founded_device_item));
+            map.put("layout/view_home_battery_0", Integer.valueOf(R.layout.view_home_battery));
+            map.put("layout/view_item_setting_title_layout_new_0", Integer.valueOf(R.layout.view_item_setting_title_layout_new));
+            map.put("layout/view_kasa_trv_current_select_rule_card_0", Integer.valueOf(R.layout.view_kasa_trv_current_select_rule_card));
+            map.put("layout/view_multi_features_grid_0", Integer.valueOf(R.layout.view_multi_features_grid));
+            map.put("layout/view_preview_display_0", Integer.valueOf(R.layout.view_preview_display));
+            map.put("layout/view_preview_kasa_display_0", Integer.valueOf(R.layout.view_preview_kasa_display));
+            map.put("layout/view_time_hour_min_sec_picker_0", Integer.valueOf(R.layout.view_time_hour_min_sec_picker));
+            map.put("layout/view_video_surface_layout_0", Integer.valueOf(R.layout.view_video_surface_layout));
+            map.put("layout/widget_tips_bar_0", Integer.valueOf(R.layout.widget_tips_bar));
+        }
+    }
+
+    static {
+        w();
+        x();
+        y();
+    }
+
+    private final ViewDataBinding a(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 1:
+                if ("layout/activity_advanced_setting_new_ipc_0".equals(obj)) {
+                    return new ActivityAdvancedSettingNewIpcBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_advanced_setting_new_ipc is invalid. Received: " + obj);
+            case 2:
+                if ("layout/activity_ai_detection_0".equals(obj)) {
+                    return new ActivityAiDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ai_detection is invalid. Received: " + obj);
+            case 3:
+                if ("layout/activity_alarm_detection_0".equals(obj)) {
+                    return new ActivityAlarmDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_alarm_detection is invalid. Received: " + obj);
+            case 4:
+                if ("layout/activity_alarm_event_setting_0".equals(obj)) {
+                    return new ActivityAlarmEventSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_alarm_event_setting is invalid. Received: " + obj);
+            case 5:
+                if ("layout/activity_alarm_setting_0".equals(obj)) {
+                    return new ActivityAlarmSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_alarm_setting is invalid. Received: " + obj);
+            case 6:
+                if ("layout/activity_alarm_sound_0".equals(obj)) {
+                    return new ActivityAlarmSoundBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_alarm_sound is invalid. Received: " + obj);
+            case 7:
+                if ("layout/activity_alarm_sound_v2_0".equals(obj)) {
+                    return new ActivityAlarmSoundV2BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_alarm_sound_v2 is invalid. Received: " + obj);
+            case 8:
+                if ("layout/activity_alarm_type_0".equals(obj)) {
+                    return new ActivityAlarmTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_alarm_type is invalid. Received: " + obj);
+            case 9:
+                if ("layout/activity_alarm_volume_settings_0".equals(obj)) {
+                    return new ActivityAlarmVolumeSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_alarm_volume_settings is invalid. Received: " + obj);
+            case 10:
+                if ("layout/activity_alexa_bind_0".equals(obj)) {
+                    return new ActivityAlexaBindBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_alexa_bind is invalid. Received: " + obj);
+            case 11:
+                if ("layout/activity_anti_theft_function_0".equals(obj)) {
+                    return new ActivityAntiTheftFunctionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_anti_theft_function is invalid. Received: " + obj);
+            case 12:
+                if ("layout-land/activity_area_intrusion_region_setting_0".equals(obj)) {
+                    return new ActivityAreaIntrusionRegionSettingBindingLandImpl(dataBindingComponent, view);
+                }
+                if ("layout/activity_area_intrusion_region_setting_0".equals(obj)) {
+                    return new ActivityAreaIntrusionRegionSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_area_intrusion_region_setting is invalid. Received: " + obj);
+            case 13:
+                if ("layout/activity_auto_light_control_0".equals(obj)) {
+                    return new ActivityAutoLightControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_auto_light_control is invalid. Received: " + obj);
+            case 14:
+                if ("layout/activity_auto_light_control_custom_brightness_0".equals(obj)) {
+                    return new ActivityAutoLightControlCustomBrightnessBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_auto_light_control_custom_brightness is invalid. Received: " + obj);
+            case 15:
+                if ("layout/activity_auto_off_0".equals(obj)) {
+                    return new ActivityAutoOffBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_auto_off is invalid. Received: " + obj);
+            case 16:
+                if ("layout/activity_auto_off_kasa_ui_0".equals(obj)) {
+                    return new ActivityAutoOffKasaUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_auto_off_kasa_ui is invalid. Received: " + obj);
+            case 17:
+                if ("layout/activity_auto_reboot_0".equals(obj)) {
+                    return new ActivityAutoRebootBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_auto_reboot is invalid. Received: " + obj);
+            case 18:
+                if ("layout/activity_auto_update_hint_0".equals(obj)) {
+                    return new ActivityAutoUpdateHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_auto_update_hint is invalid. Received: " + obj);
+            case 19:
+                if ("layout/activity_away_mode_kasa_style_0".equals(obj)) {
+                    return new ActivityAwayModeKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_away_mode_kasa_style is invalid. Received: " + obj);
+            case 20:
+                if ("layout/activity_baby_cry_detection_setting_0".equals(obj)) {
+                    return new ActivityBabyCryDetectionSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_baby_cry_detection_setting is invalid. Received: " + obj);
+            case 21:
+                if ("layout/activity_bark_detection_0".equals(obj)) {
+                    return new ActivityBarkDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_bark_detection is invalid. Received: " + obj);
+            case 22:
+                if ("layout/activity_base_iot_device_detail_0".equals(obj)) {
+                    return new ActivityBaseIotDeviceDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_base_iot_device_detail is invalid. Received: " + obj);
+            case 23:
+                if ("layout/activity_base_iot_device_detail_bottom_0".equals(obj)) {
+                    return new ActivityBaseIotDeviceDetailBottomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_base_iot_device_detail_bottom is invalid. Received: " + obj);
+            case 24:
+                if ("layout/activity_base_iot_device_info_0".equals(obj)) {
+                    return new ActivityBaseIotDeviceInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_base_iot_device_info is invalid. Received: " + obj);
+            case 25:
+                if ("layout/activity_base_iot_device_settings_0".equals(obj)) {
+                    return new ActivityBaseIotDeviceSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_base_iot_device_settings is invalid. Received: " + obj);
+            case 26:
+                if ("layout/activity_base_iot_device_settings_kasa_style_0".equals(obj)) {
+                    return new ActivityBaseIotDeviceSettingsKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_base_iot_device_settings_kasa_style is invalid. Received: " + obj);
+            case 27:
+                if ("layout/activity_base_kasa_device_settings_0".equals(obj)) {
+                    return new ActivityBaseKasaDeviceSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_base_kasa_device_settings is invalid. Received: " + obj);
+            case 28:
+                if ("layout/activity_base_onboarding_flow_0".equals(obj)) {
+                    return new ActivityBaseOnboardingFlowBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_base_onboarding_flow is invalid. Received: " + obj);
+            case 29:
+                if ("layout/activity_battery_cam_alarm_duration_setting_0".equals(obj)) {
+                    return new ActivityBatteryCamAlarmDurationSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_battery_cam_alarm_duration_setting is invalid. Received: " + obj);
+            case 30:
+                if ("layout/activity_battery_cam_alarm_setting_0".equals(obj)) {
+                    return new ActivityBatteryCamAlarmSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_battery_cam_alarm_setting is invalid. Received: " + obj);
+            case 31:
+                if ("layout/activity_battery_cam_alarm_siren_setting_0".equals(obj)) {
+                    return new ActivityBatteryCamAlarmSirenSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_battery_cam_alarm_siren_setting is invalid. Received: " + obj);
+            case 32:
+                if ("layout/activity_battery_cam_alarm_type_setting_0".equals(obj)) {
+                    return new ActivityBatteryCamAlarmTypeSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_battery_cam_alarm_type_setting is invalid. Received: " + obj);
+            case 33:
+                if ("layout/activity_battery_clips_setting_0".equals(obj)) {
+                    return new ActivityBatteryClipsSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_battery_clips_setting is invalid. Received: " + obj);
+            case 34:
+                if ("layout/activity_battery_power_save_setting_0".equals(obj)) {
+                    return new ActivityBatteryPowerSaveSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_battery_power_save_setting is invalid. Received: " + obj);
+            case 35:
+                if ("layout/activity_battery_setting_0".equals(obj)) {
+                    return new ActivityBatterySettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_battery_setting is invalid. Received: " + obj);
+            case 36:
+                if ("layout/activity_ble_reset_hint_0".equals(obj)) {
+                    return new ActivityBleResetHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ble_reset_hint is invalid. Received: " + obj);
+            case 37:
+                if ("layout/activity_ble_reset_hint_kasa_style_0".equals(obj)) {
+                    return new ActivityBleResetHintKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ble_reset_hint_kasa_style is invalid. Received: " + obj);
+            case 38:
+                if ("layout/activity_camera_alarm_duration_0".equals(obj)) {
+                    return new ActivityCameraAlarmDurationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_alarm_duration is invalid. Received: " + obj);
+            case 39:
+                if ("layout/activity_camera_cloud_connect_0".equals(obj)) {
+                    return new ActivityCameraCloudConnectBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_cloud_connect is invalid. Received: " + obj);
+            case 40:
+                if ("layout/activity_camera_device_debug_0".equals(obj)) {
+                    return new ActivityCameraDeviceDebugBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_device_debug is invalid. Received: " + obj);
+            case 41:
+                if ("layout/activity_camera_hub_detail_0".equals(obj)) {
+                    return new ActivityCameraHubDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_hub_detail is invalid. Received: " + obj);
+            case 42:
+                if ("layout/activity_camera_hub_settings_0".equals(obj)) {
+                    return new ActivityCameraHubSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_hub_settings is invalid. Received: " + obj);
+            case 43:
+                if ("layout/activity_camera_hub_siren_setting_0".equals(obj)) {
+                    return new ActivityCameraHubSirenSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_hub_siren_setting is invalid. Received: " + obj);
+            case 44:
+                if ("layout/activity_camera_hub_sub_device_manage_0".equals(obj)) {
+                    return new ActivityCameraHubSubDeviceManageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_hub_sub_device_manage is invalid. Received: " + obj);
+            case 45:
+                if ("layout/activity_camera_preview_0".equals(obj)) {
+                    return new ActivityCameraPreviewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_preview is invalid. Received: " + obj);
+            case 46:
+                if ("layout/activity_camera_preview_cloud_video_server_0".equals(obj)) {
+                    return new ActivityCameraPreviewCloudVideoServerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_preview_cloud_video_server is invalid. Received: " + obj);
+            case 47:
+                if ("layout/activity_camera_preview_empty_0".equals(obj)) {
+                    return new ActivityCameraPreviewEmptyBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_preview_empty is invalid. Received: " + obj);
+            case 48:
+                if ("layout/activity_camera_preview_mode_part_0".equals(obj)) {
+                    return new ActivityCameraPreviewModePartBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_preview_mode_part is invalid. Received: " + obj);
+            case 49:
+                if ("layout/activity_camera_rssi_bitrate_low_0".equals(obj)) {
+                    return new ActivityCameraRssiBitrateLowBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_rssi_bitrate_low is invalid. Received: " + obj);
+            case 50:
+                if ("layout/activity_camera_v2_onboarding_0".equals(obj)) {
+                    return new ActivityCameraV2OnboardingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_camera_v2_onboarding is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding b(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 51:
+                if ("layout/activity_charging_privacy_mode_0".equals(obj)) {
+                    return new ActivityChargingPrivacyModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_charging_privacy_mode is invalid. Received: " + obj);
+            case 52:
+                if ("layout/activity_child_cam_and_hub_store_manage_0".equals(obj)) {
+                    return new ActivityChildCamAndHubStoreManageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_child_cam_and_hub_store_manage is invalid. Received: " + obj);
+            case 53:
+                if ("layout/activity_child_cam_record_manage_0".equals(obj)) {
+                    return new ActivityChildCamRecordManageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_child_cam_record_manage is invalid. Received: " + obj);
+            case 54:
+                if ("layout/activity_color_painting_make_0".equals(obj)) {
+                    return new ActivityColorPaintingMakeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_color_painting_make is invalid. Received: " + obj);
+            case 55:
+                if ("layout/activity_connect_hub_info_0".equals(obj)) {
+                    return new ActivityConnectHubInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_connect_hub_info is invalid. Received: " + obj);
+            case 56:
+                if ("layout/activity_custom_alert_0".equals(obj)) {
+                    return new ActivityCustomAlertBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_custom_alert is invalid. Received: " + obj);
+            case 57:
+                if ("layout/activity_customized_effects_make_0".equals(obj)) {
+                    return new ActivityCustomizedEffectsMakeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_customized_effects_make is invalid. Received: " + obj);
+            case 58:
+                if ("layout/activity_daily_summary_0".equals(obj)) {
+                    return new ActivityDailySummaryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_daily_summary is invalid. Received: " + obj);
+            case 59:
+                if ("layout/activity_debug_devie_local_request_0".equals(obj)) {
+                    return new ActivityDebugDevieLocalRequestBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_debug_devie_local_request is invalid. Received: " + obj);
+            case 60:
+                if ("layout/activity_detect_setting_0".equals(obj)) {
+                    return new ActivityDetectSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_detect_setting is invalid. Received: " + obj);
+            case 61:
+                if ("layout/activity_detection_rect_0".equals(obj)) {
+                    return new ActivityDetectionRectBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_detection_rect is invalid. Received: " + obj);
+            case 62:
+                if ("layout/activity_device_debug_0".equals(obj)) {
+                    return new ActivityDeviceDebugBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_device_debug is invalid. Received: " + obj);
+            case 63:
+                if ("layout/activity_device_detail_info_new_ipc_0".equals(obj)) {
+                    return new ActivityDeviceDetailInfoNewIpcBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_device_detail_info_new_ipc is invalid. Received: " + obj);
+            case 64:
+                if ("layout/activity_device_name_editor_0".equals(obj)) {
+                    return new ActivityDeviceNameEditorBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_device_name_editor is invalid. Received: " + obj);
+            case 65:
+                if ("layout/activity_device_setting_new_ipc_0".equals(obj)) {
+                    return new ActivityDeviceSettingNewIpcBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_device_setting_new_ipc is invalid. Received: " + obj);
+            case 66:
+                if ("layout/activity_diagnose_status_0".equals(obj)) {
+                    return new ActivityDiagnoseStatusBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_diagnose_status is invalid. Received: " + obj);
+            case 67:
+                if ("layout/activity_dimmer_plug_connect_lamps_0".equals(obj)) {
+                    return new ActivityDimmerPlugConnectLampsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_dimmer_plug_connect_lamps is invalid. Received: " + obj);
+            case 68:
+                if ("layout/activity_discovered_devices_0".equals(obj)) {
+                    return new ActivityDiscoveredDevicesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_discovered_devices is invalid. Received: " + obj);
+            case 69:
+                if ("layout/activity_discovery_device_pairing_failed_0".equals(obj)) {
+                    return new ActivityDiscoveryDevicePairingFailedBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_discovery_device_pairing_failed is invalid. Received: " + obj);
+            case 70:
+                if ("layout/activity_door_bell_ring_0".equals(obj)) {
+                    return new ActivityDoorBellRingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_door_bell_ring is invalid. Received: " + obj);
+            case 71:
+                if ("layout/activity_doorbell_call_0".equals(obj)) {
+                    return new ActivityDoorbellCallBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_doorbell_call is invalid. Received: " + obj);
+            case 72:
+                if ("layout/activity_doorbell_float_0".equals(obj)) {
+                    return new ActivityDoorbellFloatBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_doorbell_float is invalid. Received: " + obj);
+            case 73:
+                if ("layout/activity_doorbell_hub_ring_0".equals(obj)) {
+                    return new ActivityDoorbellHubRingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_doorbell_hub_ring is invalid. Received: " + obj);
+            case 74:
+                if ("layout/activity_doorbell_hub_ring_setting_0".equals(obj)) {
+                    return new ActivityDoorbellHubRingSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_doorbell_hub_ring_setting is invalid. Received: " + obj);
+            case 75:
+                if ("layout/activity_doorbell_ring_setting_0".equals(obj)) {
+                    return new ActivityDoorbellRingSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_doorbell_ring_setting is invalid. Received: " + obj);
+            case 76:
+                if ("layout/activity_double_click_0".equals(obj)) {
+                    return new ActivityDoubleClickBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_double_click is invalid. Received: " + obj);
+            case 77:
+                if ("layout/activity_edit_effects_name_0".equals(obj)) {
+                    return new ActivityEditEffectsNameBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_edit_effects_name is invalid. Received: " + obj);
+            case 78:
+                if ("layout/activity_effective_time_0".equals(obj)) {
+                    return new ActivityEffectiveTimeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_effective_time is invalid. Received: " + obj);
+            case 79:
+                if ("layout/activity_energy_data_land_0".equals(obj)) {
+                    return new ActivityEnergyDataLandBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_energy_data_land is invalid. Received: " + obj);
+            case 80:
+                if ("layout/activity_energy_data_land_kasa_style_0".equals(obj)) {
+                    return new ActivityEnergyDataLandKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_energy_data_land_kasa_style is invalid. Received: " + obj);
+            case 81:
+                if ("layout/activity_energy_power_monitoring_0".equals(obj)) {
+                    return new ActivityEnergyPowerMonitoringBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_energy_power_monitoring is invalid. Received: " + obj);
+            case 82:
+                if ("layout/activity_energy_power_monitoring_kasa_style_0".equals(obj)) {
+                    return new ActivityEnergyPowerMonitoringKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_energy_power_monitoring_kasa_style is invalid. Received: " + obj);
+            case 83:
+                if ("layout/activity_energy_usage_calendar_0".equals(obj)) {
+                    return new ActivityEnergyUsageCalendarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_energy_usage_calendar is invalid. Received: " + obj);
+            case 84:
+                if ("layout/activity_energy_usage_calendar_kasa_style_0".equals(obj)) {
+                    return new ActivityEnergyUsageCalendarKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_energy_usage_calendar_kasa_style is invalid. Received: " + obj);
+            case 85:
+                if ("layout/activity_enhanced_location_0".equals(obj)) {
+                    return new ActivityEnhancedLocationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_enhanced_location is invalid. Received: " + obj);
+            case 86:
+                if ("layout/activity_enter_new_mfa_email_0".equals(obj)) {
+                    return new ActivityEnterNewMfaEmailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_enter_new_mfa_email is invalid. Received: " + obj);
+            case 87:
+                if ("layout/activity_expression_detection_0".equals(obj)) {
+                    return new ActivityExpressionDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_expression_detection is invalid. Received: " + obj);
+            case 88:
+                if ("layout/activity_featured_action_host_0".equals(obj)) {
+                    return new ActivityFeaturedActionHostBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_featured_action_host is invalid. Received: " + obj);
+            case 89:
+                if ("layout/activity_fl_auto_trigger_setting_0".equals(obj)) {
+                    return new ActivityFlAutoTriggerSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_fl_auto_trigger_setting is invalid. Received: " + obj);
+            case 90:
+                if ("layout/activity_flood_light_auto_duration_0".equals(obj)) {
+                    return new ActivityFloodLightAutoDurationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_flood_light_auto_duration is invalid. Received: " + obj);
+            case 91:
+                if ("layout/activity_floodlight_auto_off_0".equals(obj)) {
+                    return new ActivityFloodlightAutoOffBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_floodlight_auto_off is invalid. Received: " + obj);
+            case 92:
+                if ("layout/activity_floodlight_auto_on_help_0".equals(obj)) {
+                    return new ActivityFloodlightAutoOnHelpBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_floodlight_auto_on_help is invalid. Received: " + obj);
+            case 93:
+                if ("layout/activity_floodlight_brightness_config_0".equals(obj)) {
+                    return new ActivityFloodlightBrightnessConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_floodlight_brightness_config is invalid. Received: " + obj);
+            case 94:
+                if ("layout/activity_floodlight_schedule_0".equals(obj)) {
+                    return new ActivityFloodlightScheduleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_floodlight_schedule is invalid. Received: " + obj);
+            case 95:
+                if ("layout/activity_floodlight_setting_0".equals(obj)) {
+                    return new ActivityFloodlightSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_floodlight_setting is invalid. Received: " + obj);
+            case 96:
+                if ("layout/activity_fragment_container_0".equals(obj)) {
+                    return new ActivityFragmentContainerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_fragment_container is invalid. Received: " + obj);
+            case 97:
+                if ("layout/activity_fragment_container_host_0".equals(obj)) {
+                    return new ActivityFragmentContainerHostBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_fragment_container_host is invalid. Received: " + obj);
+            case 98:
+                if ("layout/activity_fragment_container_no_toolbar_0".equals(obj)) {
+                    return new ActivityFragmentContainerNoToolbarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_fragment_container_no_toolbar is invalid. Received: " + obj);
+            case 99:
+                if ("layout/activity_frame_rate_setting_0".equals(obj)) {
+                    return new ActivityFrameRateSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_frame_rate_setting is invalid. Received: " + obj);
+            case 100:
+                if ("layout/activity_further_select_device_model_0".equals(obj)) {
+                    return new ActivityFurtherSelectDeviceModelBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_further_select_device_model is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding c(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 501:
+                if ("layout/fragment_camera_v2_location_set_0".equals(obj)) {
+                    return new FragmentCameraV2LocationSetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_location_set is invalid. Received: " + obj);
+            case 502:
+                if ("layout/fragment_camera_v2_manual_input_pwd_0".equals(obj)) {
+                    return new FragmentCameraV2ManualInputPwdBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_manual_input_pwd is invalid. Received: " + obj);
+            case 503:
+                if ("layout/fragment_camera_v2_name_0".equals(obj)) {
+                    return new FragmentCameraV2NameBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_name is invalid. Received: " + obj);
+            case 504:
+                if ("layout/fragment_camera_v2_not_found_0".equals(obj)) {
+                    return new FragmentCameraV2NotFoundBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_not_found is invalid. Received: " + obj);
+            case 505:
+                if ("layout/fragment_camera_v2_pairing_failed_0".equals(obj)) {
+                    return new FragmentCameraV2PairingFailedBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_pairing_failed is invalid. Received: " + obj);
+            case 506:
+                if ("layout/fragment_camera_v2_rescan_wifi_0".equals(obj)) {
+                    return new FragmentCameraV2RescanWifiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_rescan_wifi is invalid. Received: " + obj);
+            case 507:
+                if ("layout/fragment_camera_v2_reset_0".equals(obj)) {
+                    return new FragmentCameraV2ResetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_reset is invalid. Received: " + obj);
+            case 508:
+                if ("layout/fragment_camera_v2_room_custom_0".equals(obj)) {
+                    return new FragmentCameraV2RoomCustomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_room_custom is invalid. Received: " + obj);
+            case 509:
+                if ("layout/fragment_camera_v2_room_select_0".equals(obj)) {
+                    return new FragmentCameraV2RoomSelectBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_room_select is invalid. Received: " + obj);
+            case 510:
+                if ("layout/fragment_camera_v2_save_setting_0".equals(obj)) {
+                    return new FragmentCameraV2SaveSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_save_setting is invalid. Received: " + obj);
+            case FrameMetricsAggregator.EVERY_DURATION /* 511 */:
+                if ("layout/fragment_camera_v2_sd_hint_0".equals(obj)) {
+                    return new FragmentCameraV2SdHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_sd_hint is invalid. Received: " + obj);
+            case 512:
+                if ("layout/fragment_camera_v2_search_after_setup_0".equals(obj)) {
+                    return new FragmentCameraV2SearchAfterSetupBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_search_after_setup is invalid. Received: " + obj);
+            case InputDeviceCompat.SOURCE_DPAD /* 513 */:
+                if ("layout/fragment_camera_v2_ssid_list_0".equals(obj)) {
+                    return new FragmentCameraV2SsidListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_ssid_list is invalid. Received: " + obj);
+            case 514:
+                if ("layout/fragment_camera_v2_tapo_care_introduce_item_0".equals(obj)) {
+                    return new FragmentCameraV2TapoCareIntroduceItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_tapo_care_introduce_item is invalid. Received: " + obj);
+            case 515:
+                if ("layout/fragment_camera_v2_tapo_care_onboarding_introduce_item_0".equals(obj)) {
+                    return new FragmentCameraV2TapoCareOnboardingIntroduceItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_tapo_care_onboarding_introduce_item is invalid. Received: " + obj);
+            case 516:
+                if ("layout/fragment_camera_v2_trouble_shooting_0".equals(obj)) {
+                    return new FragmentCameraV2TroubleShootingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_trouble_shooting is invalid. Received: " + obj);
+            case 517:
+                if ("layout/fragment_camera_v2_wifi_list_0".equals(obj)) {
+                    return new FragmentCameraV2WifiListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_wifi_list is invalid. Received: " + obj);
+            case 518:
+                if ("layout/fragment_camera_wired_complete_0".equals(obj)) {
+                    return new FragmentCameraWiredCompleteBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_wired_complete is invalid. Received: " + obj);
+            case 519:
+                if ("layout/fragment_camera_wired_connect_ap_0".equals(obj)) {
+                    return new FragmentCameraWiredConnectApBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_wired_connect_ap is invalid. Received: " + obj);
+            case 520:
+                if ("layout/fragment_camera_wired_connecting_0".equals(obj)) {
+                    return new FragmentCameraWiredConnectingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_wired_connecting is invalid. Received: " + obj);
+            case 521:
+                if ("layout/fragment_camera_wired_set_wireless_failed_0".equals(obj)) {
+                    return new FragmentCameraWiredSetWirelessFailedBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_wired_set_wireless_failed is invalid. Received: " + obj);
+            case 522:
+                if ("layout/fragment_cloud_password_check_0".equals(obj)) {
+                    return new FragmentCloudPasswordCheckBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_cloud_password_check is invalid. Received: " + obj);
+            case 523:
+                if ("layout/fragment_cloud_terrace_control_0".equals(obj)) {
+                    return new FragmentCloudTerraceControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_cloud_terrace_control is invalid. Received: " + obj);
+            case 524:
+                if ("layout/fragment_cloud_terrace_preset_0".equals(obj)) {
+                    return new FragmentCloudTerracePresetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_cloud_terrace_preset is invalid. Received: " + obj);
+            case 525:
+                if ("layout/fragment_color_picker_dialog_0".equals(obj)) {
+                    return new FragmentColorPickerDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_color_picker_dialog is invalid. Received: " + obj);
+            case 526:
+                if ("layout/fragment_common_rename_bottom_0".equals(obj)) {
+                    return new FragmentCommonRenameBottomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_common_rename_bottom is invalid. Received: " + obj);
+            case 527:
+                if ("layout/fragment_contact_sensor_install_guide_0".equals(obj)) {
+                    return new FragmentContactSensorInstallGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_contact_sensor_install_guide is invalid. Received: " + obj);
+            case 528:
+                if ("layout/fragment_contact_sensor_replace_battery_0".equals(obj)) {
+                    return new FragmentContactSensorReplaceBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_contact_sensor_replace_battery is invalid. Received: " + obj);
+            case 529:
+                if ("layout/fragment_contact_sensor_reset_device_guide_0".equals(obj)) {
+                    return new FragmentContactSensorResetDeviceGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_contact_sensor_reset_device_guide is invalid. Received: " + obj);
+            case 530:
+                if ("layout/fragment_contact_sensor_restart_guide_0".equals(obj)) {
+                    return new FragmentContactSensorRestartGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_contact_sensor_restart_guide is invalid. Received: " + obj);
+            case 531:
+                if ("layout/fragment_custom_sound_edit_0".equals(obj)) {
+                    return new FragmentCustomSoundEditBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_custom_sound_edit is invalid. Received: " + obj);
+            case 532:
+                if ("layout/fragment_custom_sound_list_0".equals(obj)) {
+                    return new FragmentCustomSoundListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_custom_sound_list is invalid. Received: " + obj);
+            case 533:
+                if ("layout/fragment_debug_text_content_0".equals(obj)) {
+                    return new FragmentDebugTextContentBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_debug_text_content is invalid. Received: " + obj);
+            case 534:
+                if ("layout/fragment_delete_viewpoint_0".equals(obj)) {
+                    return new FragmentDeleteViewpointBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_delete_viewpoint is invalid. Received: " + obj);
+            case 535:
+                if ("layout/fragment_device_password_check_0".equals(obj)) {
+                    return new FragmentDevicePasswordCheckBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_device_password_check is invalid. Received: " + obj);
+            case 536:
+                if ("layout/fragment_device_password_setting_0".equals(obj)) {
+                    return new FragmentDevicePasswordSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_device_password_setting is invalid. Received: " + obj);
+            case 537:
+                if ("layout/fragment_device_remove_0".equals(obj)) {
+                    return new FragmentDeviceRemoveBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_device_remove is invalid. Received: " + obj);
+            case 538:
+                if ("layout/fragment_device_remove_kasa_ui_0".equals(obj)) {
+                    return new FragmentDeviceRemoveKasaUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_device_remove_kasa_ui is invalid. Received: " + obj);
+            case 539:
+                if ("layout/fragment_device_select_inherit_info_0".equals(obj)) {
+                    return new FragmentDeviceSelectInheritInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_device_select_inherit_info is invalid. Received: " + obj);
+            case 540:
+                if ("layout/fragment_device_trigger_container_0".equals(obj)) {
+                    return new FragmentDeviceTriggerContainerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_device_trigger_container is invalid. Received: " + obj);
+            case 541:
+                if ("layout/fragment_device_trigger_container_card_ui_0".equals(obj)) {
+                    return new FragmentDeviceTriggerContainerCardUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_device_trigger_container_card_ui is invalid. Received: " + obj);
+            case 542:
+                if ("layout/fragment_device_trigger_single_choice_0".equals(obj)) {
+                    return new FragmentDeviceTriggerSingleChoiceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_device_trigger_single_choice is invalid. Received: " + obj);
+            case 543:
+                if ("layout/fragment_dialog_get_lost_0".equals(obj)) {
+                    return new FragmentDialogGetLostBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_dialog_get_lost is invalid. Received: " + obj);
+            case 544:
+                if ("layout/fragment_dimmer_default_states_0".equals(obj)) {
+                    return new FragmentDimmerDefaultStatesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_dimmer_default_states is invalid. Received: " + obj);
+            case 545:
+                if ("layout/fragment_dimmer_switch_kasaui_0".equals(obj)) {
+                    return new FragmentDimmerSwitchKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_dimmer_switch_kasaui is invalid. Received: " + obj);
+            case 546:
+                if ("layout/fragment_doorbell_live_0".equals(obj)) {
+                    return new FragmentDoorbellLiveBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_doorbell_live is invalid. Received: " + obj);
+            case 547:
+                if ("layout/fragment_doorbell_talk_0".equals(obj)) {
+                    return new FragmentDoorbellTalkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_doorbell_talk is invalid. Received: " + obj);
+            case 548:
+                if ("layout/fragment_edit_max_power_0".equals(obj)) {
+                    return new FragmentEditMaxPowerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_edit_max_power is invalid. Received: " + obj);
+            case 549:
+                if ("layout/fragment_edit_viewpoint_0".equals(obj)) {
+                    return new FragmentEditViewpointBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_edit_viewpoint is invalid. Received: " + obj);
+            case 550:
+                if ("layout/fragment_energy_data_0".equals(obj)) {
+                    return new FragmentEnergyDataBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_energy_data is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding d(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 551:
+                if ("layout/fragment_energy_data_kasa_style_0".equals(obj)) {
+                    return new FragmentEnergyDataKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_energy_data_kasa_style is invalid. Received: " + obj);
+            case 552:
+                if ("layout/fragment_energy_data_land_0".equals(obj)) {
+                    return new FragmentEnergyDataLandBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_energy_data_land is invalid. Received: " + obj);
+            case 553:
+                if ("layout/fragment_energy_data_single_chart_0".equals(obj)) {
+                    return new FragmentEnergyDataSingleChartBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_energy_data_single_chart is invalid. Received: " + obj);
+            case 554:
+                if ("layout/fragment_energy_data_single_chart_land_0".equals(obj)) {
+                    return new FragmentEnergyDataSingleChartLandBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_energy_data_single_chart_land is invalid. Received: " + obj);
+            case 555:
+                if ("layout/fragment_energy_export_all_data_0".equals(obj)) {
+                    return new FragmentEnergyExportAllDataBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_energy_export_all_data is invalid. Received: " + obj);
+            case 556:
+                if ("layout/fragment_energy_export_all_data_kasa_style_0".equals(obj)) {
+                    return new FragmentEnergyExportAllDataKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_energy_export_all_data_kasa_style is invalid. Received: " + obj);
+            case 557:
+                if ("layout/fragment_energy_monitoring_0".equals(obj)) {
+                    return new FragmentEnergyMonitoringBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_energy_monitoring is invalid. Received: " + obj);
+            case 558:
+                if ("layout/fragment_energy_monitoring_kasa_style_0".equals(obj)) {
+                    return new FragmentEnergyMonitoringKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_energy_monitoring_kasa_style is invalid. Received: " + obj);
+            case 559:
+                if ("layout/fragment_fan_default_states_0".equals(obj)) {
+                    return new FragmentFanDefaultStatesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_fan_default_states is invalid. Received: " + obj);
+            case 560:
+                if ("layout/fragment_firmware_check_0".equals(obj)) {
+                    return new FragmentFirmwareCheckBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_firmware_check is invalid. Received: " + obj);
+            case 561:
+                if ("layout/fragment_firmware_update_new_ipc_0".equals(obj)) {
+                    return new FragmentFirmwareUpdateNewIpcBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_firmware_update_new_ipc is invalid. Received: " + obj);
+            case 562:
+                if ("layout/fragment_geofencing_func_description_0".equals(obj)) {
+                    return new FragmentGeofencingFuncDescriptionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_geofencing_func_description is invalid. Received: " + obj);
+            case 563:
+                if ("layout/fragment_group_control_0".equals(obj)) {
+                    return new FragmentGroupControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_group_control is invalid. Received: " + obj);
+            case 564:
+                if ("layout/fragment_guard_mode_set_alarm_time_0".equals(obj)) {
+                    return new FragmentGuardModeSetAlarmTimeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_guard_mode_set_alarm_time is invalid. Received: " + obj);
+            case 565:
+                if ("layout/fragment_heating_time_report_help_dialog_0".equals(obj)) {
+                    return new FragmentHeatingTimeReportHelpDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_heating_time_report_help_dialog is invalid. Received: " + obj);
+            case 566:
+                if ("layout/fragment_hold_on_duration_dialog_0".equals(obj)) {
+                    return new FragmentHoldOnDurationDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_hold_on_duration_dialog is invalid. Received: " + obj);
+            case 567:
+                if ("layout/fragment_home_offline_device_action_0".equals(obj)) {
+                    return new FragmentHomeOfflineDeviceActionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_home_offline_device_action is invalid. Received: " + obj);
+            case 568:
+                if ("layout/fragment_iot_hub_trigger_0".equals(obj)) {
+                    return new FragmentIotHubTriggerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_iot_hub_trigger is invalid. Received: " + obj);
+            case 569:
+                if ("layout/fragment_kasa_alarm_duration_0".equals(obj)) {
+                    return new FragmentKasaAlarmDurationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_alarm_duration is invalid. Received: " + obj);
+            case 570:
+                if ("layout/fragment_kasa_device_remove_0".equals(obj)) {
+                    return new FragmentKasaDeviceRemoveBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_device_remove is invalid. Received: " + obj);
+            case 571:
+                if ("layout/fragment_kasa_hub_alarm_sound_settings_0".equals(obj)) {
+                    return new FragmentKasaHubAlarmSoundSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_hub_alarm_sound_settings is invalid. Received: " + obj);
+            case 572:
+                if ("layout/fragment_kasa_hub_load_max_0".equals(obj)) {
+                    return new FragmentKasaHubLoadMaxBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_hub_load_max is invalid. Received: " + obj);
+            case 573:
+                if ("layout/fragment_kasa_ke110_bind_trv_0".equals(obj)) {
+                    return new FragmentKasaKe110BindTrvBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_ke110_bind_trv is invalid. Received: " + obj);
+            case 574:
+                if ("layout/fragment_kasa_ke110_install_base_layout_0".equals(obj)) {
+                    return new FragmentKasaKe110InstallBaseLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_ke110_install_base_layout is invalid. Received: " + obj);
+            case 575:
+                if ("layout/fragment_kasa_ke110_install_not_blinking_help_0".equals(obj)) {
+                    return new FragmentKasaKe110InstallNotBlinkingHelpBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_ke110_install_not_blinking_help is invalid. Received: " + obj);
+            case 576:
+                if ("layout/fragment_kasa_ke110_install_place_device_0".equals(obj)) {
+                    return new FragmentKasaKe110InstallPlaceDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_ke110_install_place_device is invalid. Received: " + obj);
+            case 577:
+                if ("layout/fragment_kasa_ke110_setup_done_0".equals(obj)) {
+                    return new FragmentKasaKe110SetupDoneBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_ke110_setup_done is invalid. Received: " + obj);
+            case 578:
+                if ("layout/fragment_kasa_sensor_detail_0".equals(obj)) {
+                    return new FragmentKasaSensorDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_sensor_detail is invalid. Received: " + obj);
+            case 579:
+                if ("layout/fragment_kasa_sensor_detail_new_0".equals(obj)) {
+                    return new FragmentKasaSensorDetailNewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_sensor_detail_new is invalid. Received: " + obj);
+            case 580:
+                if ("layout/fragment_kasa_subg_complete_0".equals(obj)) {
+                    return new FragmentKasaSubgCompleteBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_complete is invalid. Received: " + obj);
+            case 581:
+                if ("layout/fragment_kasa_subg_display_setting_0".equals(obj)) {
+                    return new FragmentKasaSubgDisplaySettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_display_setting is invalid. Received: " + obj);
+            case 582:
+                if ("layout/fragment_kasa_subg_hub_empty_0".equals(obj)) {
+                    return new FragmentKasaSubgHubEmptyBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_hub_empty is invalid. Received: " + obj);
+            case 583:
+                if ("layout/fragment_kasa_subg_hub_list_0".equals(obj)) {
+                    return new FragmentKasaSubgHubListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_hub_list is invalid. Received: " + obj);
+            case 584:
+                if ("layout/fragment_kasa_subg_no_found_0".equals(obj)) {
+                    return new FragmentKasaSubgNoFoundBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_no_found is invalid. Received: " + obj);
+            case 585:
+                if ("layout/fragment_kasa_subg_qs_firmware_0".equals(obj)) {
+                    return new FragmentKasaSubgQsFirmwareBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_qs_firmware is invalid. Received: " + obj);
+            case 586:
+                if ("layout/fragment_kasa_subg_qs_firmware_done_0".equals(obj)) {
+                    return new FragmentKasaSubgQsFirmwareDoneBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_qs_firmware_done is invalid. Received: " + obj);
+            case 587:
+                if ("layout/fragment_kasa_subg_qs_firmware_restart_guide_0".equals(obj)) {
+                    return new FragmentKasaSubgQsFirmwareRestartGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_qs_firmware_restart_guide is invalid. Received: " + obj);
+            case 588:
+                if ("layout/fragment_kasa_subg_qs_firmware_transfer_fail_0".equals(obj)) {
+                    return new FragmentKasaSubgQsFirmwareTransferFailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_qs_firmware_transfer_fail is invalid. Received: " + obj);
+            case 589:
+                if ("layout/fragment_kasa_subg_searching_device_0".equals(obj)) {
+                    return new FragmentKasaSubgSearchingDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_subg_searching_device is invalid. Received: " + obj);
+            case 590:
+                if ("layout/fragment_kasa_switch_trigger_0".equals(obj)) {
+                    return new FragmentKasaSwitchTriggerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_switch_trigger is invalid. Received: " + obj);
+            case 591:
+                if ("layout/fragment_kasa_ths_detail_0".equals(obj)) {
+                    return new FragmentKasaThsDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_ths_detail is invalid. Received: " + obj);
+            case 592:
+                if ("layout/fragment_kasa_trv_bind_ke110_0".equals(obj)) {
+                    return new FragmentKasaTrvBindKe110BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_bind_ke110 is invalid. Received: " + obj);
+            case 593:
+                if ("layout/fragment_kasa_trv_bind_ke110_guide_0".equals(obj)) {
+                    return new FragmentKasaTrvBindKe110GuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_bind_ke110_guide is invalid. Received: " + obj);
+            case 594:
+                if ("layout/fragment_kasa_trv_bind_single_ke110_0".equals(obj)) {
+                    return new FragmentKasaTrvBindSingleKe110BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_bind_single_ke110 is invalid. Received: " + obj);
+            case 595:
+                if ("layout/fragment_kasa_trv_install_activate_new_valve_0".equals(obj)) {
+                    return new FragmentKasaTrvInstallActivateNewValveBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_install_activate_new_valve is invalid. Received: " + obj);
+            case 596:
+                if ("layout/fragment_kasa_trv_install_before_you_start_0".equals(obj)) {
+                    return new FragmentKasaTrvInstallBeforeYouStartBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_install_before_you_start is invalid. Received: " + obj);
+            case 597:
+                if ("layout/fragment_kasa_trv_install_choose_proper_adapter_0".equals(obj)) {
+                    return new FragmentKasaTrvInstallChooseProperAdapterBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_install_choose_proper_adapter is invalid. Received: " + obj);
+            case 598:
+                if ("layout/fragment_kasa_trv_install_new_valve_0".equals(obj)) {
+                    return new FragmentKasaTrvInstallNewValveBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_install_new_valve is invalid. Received: " + obj);
+            case 599:
+                if ("layout/fragment_kasa_trv_install_power_on_valve_0".equals(obj)) {
+                    return new FragmentKasaTrvInstallPowerOnValveBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_install_power_on_valve is invalid. Received: " + obj);
+            case 600:
+                if ("layout/fragment_kasa_trv_install_wireless_led_not_blinking_0".equals(obj)) {
+                    return new FragmentKasaTrvInstallWirelessLedNotBlinkingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_install_wireless_led_not_blinking is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding e(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 601:
+                if ("layout/fragment_kasa_trv_replace_battery_0".equals(obj)) {
+                    return new FragmentKasaTrvReplaceBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_replace_battery is invalid. Received: " + obj);
+            case 602:
+                if ("layout/fragment_kasa_trv_restart_guide_0".equals(obj)) {
+                    return new FragmentKasaTrvRestartGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_restart_guide is invalid. Received: " + obj);
+            case 603:
+                if ("layout/fragment_kasa_trv_setup_done_0".equals(obj)) {
+                    return new FragmentKasaTrvSetupDoneBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_setup_done is invalid. Received: " + obj);
+            case 604:
+                if ("layout/fragment_kasa_trv_smart_control_preview_dialog_0".equals(obj)) {
+                    return new FragmentKasaTrvSmartControlPreviewDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_smart_control_preview_dialog is invalid. Received: " + obj);
+            case 605:
+                if ("layout/fragment_kasa_trv_start_boost_guide_0".equals(obj)) {
+                    return new FragmentKasaTrvStartBoostGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_kasa_trv_start_boost_guide is invalid. Received: " + obj);
+            case 606:
+                if ("layout/fragment_ke110_history_data_day_0".equals(obj)) {
+                    return new FragmentKe110HistoryDataDayBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_ke110_history_data_day is invalid. Received: " + obj);
+            case 607:
+                if ("layout/fragment_ke110_history_data_month_and_year_0".equals(obj)) {
+                    return new FragmentKe110HistoryDataMonthAndYearBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_ke110_history_data_month_and_year is invalid. Received: " + obj);
+            case 608:
+                if ("layout/fragment_light_strip_light_effects_0".equals(obj)) {
+                    return new FragmentLightStripLightEffectsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_light_strip_light_effects is invalid. Received: " + obj);
+            case 609:
+                if ("layout/fragment_light_strip_light_settings_dialog_0".equals(obj)) {
+                    return new FragmentLightStripLightSettingsDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_light_strip_light_settings_dialog is invalid. Received: " + obj);
+            case 610:
+                if ("layout/fragment_mark_position_add_0".equals(obj)) {
+                    return new FragmentMarkPositionAddBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_mark_position_add is invalid. Received: " + obj);
+            case 611:
+                if ("layout/fragment_matter_bind_to_matter_0".equals(obj)) {
+                    return new FragmentMatterBindToMatterBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_matter_bind_to_matter is invalid. Received: " + obj);
+            case 612:
+                if ("layout/fragment_matter_setup_code_0".equals(obj)) {
+                    return new FragmentMatterSetupCodeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_matter_setup_code is invalid. Received: " + obj);
+            case 613:
+                if ("layout/fragment_motion_sensor_install_guide_0".equals(obj)) {
+                    return new FragmentMotionSensorInstallGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_motion_sensor_install_guide is invalid. Received: " + obj);
+            case 614:
+                if ("layout/fragment_motion_sensor_replace_battery_0".equals(obj)) {
+                    return new FragmentMotionSensorReplaceBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_motion_sensor_replace_battery is invalid. Received: " + obj);
+            case 615:
+                if ("layout/fragment_motion_sensor_reset_device_guide_0".equals(obj)) {
+                    return new FragmentMotionSensorResetDeviceGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_motion_sensor_reset_device_guide is invalid. Received: " + obj);
+            case 616:
+                if ("layout/fragment_motion_sensor_restart_guide_0".equals(obj)) {
+                    return new FragmentMotionSensorRestartGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_motion_sensor_restart_guide is invalid. Received: " + obj);
+            case 617:
+                if ("layout/fragment_multi_live_video_0".equals(obj)) {
+                    return new FragmentMultiLiveVideoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_multi_live_video is invalid. Received: " + obj);
+            case 618:
+                if ("layout/fragment_new_firmware_found_0".equals(obj)) {
+                    return new FragmentNewFirmwareFoundBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_new_firmware_found is invalid. Received: " + obj);
+            case 619:
+                if ("layout/fragment_new_function_guidance_0".equals(obj)) {
+                    return new FragmentNewFunctionGuidanceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_new_function_guidance is invalid. Received: " + obj);
+            case 620:
+                if ("layout/fragment_new_function_guidance_dialog_0".equals(obj)) {
+                    return new FragmentNewFunctionGuidanceDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_new_function_guidance_dialog is invalid. Received: " + obj);
+            case 621:
+                if ("layout/fragment_new_function_more_updates_0".equals(obj)) {
+                    return new FragmentNewFunctionMoreUpdatesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_new_function_more_updates is invalid. Received: " + obj);
+            case 622:
+                if ("layout/fragment_no_existing_trv_0".equals(obj)) {
+                    return new FragmentNoExistingTrvBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_no_existing_trv is invalid. Received: " + obj);
+            case 623:
+                if ("layout/fragment_operation_shell_0".equals(obj)) {
+                    return new FragmentOperationShellBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_operation_shell is invalid. Received: " + obj);
+            case 624:
+                if ("layout/fragment_overheat_protection_help_0".equals(obj)) {
+                    return new FragmentOverheatProtectionHelpBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_overheat_protection_help is invalid. Received: " + obj);
+            case 625:
+                if ("layout/fragment_overheat_protection_help_kasa_ui_0".equals(obj)) {
+                    return new FragmentOverheatProtectionHelpKasaUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_overheat_protection_help_kasa_ui is invalid. Received: " + obj);
+            case 626:
+                if ("layout/fragment_panorama_control_0".equals(obj)) {
+                    return new FragmentPanoramaControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_panorama_control is invalid. Received: " + obj);
+            case 627:
+                if ("layout/fragment_past30_calendar_dialog_0".equals(obj)) {
+                    return new FragmentPast30CalendarDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_past30_calendar_dialog is invalid. Received: " + obj);
+            case 628:
+                if ("layout/fragment_patrol_mode_user_guide_0".equals(obj)) {
+                    return new FragmentPatrolModeUserGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_patrol_mode_user_guide is invalid. Received: " + obj);
+            case 629:
+                if ("layout/fragment_photos_0".equals(obj)) {
+                    return new FragmentPhotosBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_photos is invalid. Received: " + obj);
+            case 630:
+                if ("layout/fragment_play_back_control_0".equals(obj)) {
+                    return new FragmentPlayBackControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_play_back_control is invalid. Received: " + obj);
+            case 631:
+                if ("layout/fragment_play_back_video_0".equals(obj)) {
+                    return new FragmentPlayBackVideoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_play_back_video is invalid. Received: " + obj);
+            case 632:
+                if ("layout/fragment_power_data_0".equals(obj)) {
+                    return new FragmentPowerDataBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_data is invalid. Received: " + obj);
+            case 633:
+                if ("layout/fragment_power_data_kasa_style_0".equals(obj)) {
+                    return new FragmentPowerDataKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_data_kasa_style is invalid. Received: " + obj);
+            case 634:
+                if ("layout/fragment_power_data_land_0".equals(obj)) {
+                    return new FragmentPowerDataLandBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_data_land is invalid. Received: " + obj);
+            case 635:
+                if ("layout/fragment_power_monitoring_0".equals(obj)) {
+                    return new FragmentPowerMonitoringBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_monitoring is invalid. Received: " + obj);
+            case 636:
+                if ("layout/fragment_power_monitoring_kasa_style_0".equals(obj)) {
+                    return new FragmentPowerMonitoringKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_monitoring_kasa_style is invalid. Received: " + obj);
+            case 637:
+                if ("layout/fragment_power_protection_help_0".equals(obj)) {
+                    return new FragmentPowerProtectionHelpBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_protection_help is invalid. Received: " + obj);
+            case 638:
+                if ("layout/fragment_power_protection_help_kasa_style_0".equals(obj)) {
+                    return new FragmentPowerProtectionHelpKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_protection_help_kasa_style is invalid. Received: " + obj);
+            case 639:
+                if ("layout/fragment_power_strip_child_bulb_0".equals(obj)) {
+                    return new FragmentPowerStripChildBulbBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_strip_child_bulb is invalid. Received: " + obj);
+            case 640:
+                if ("layout/fragment_power_strip_child_plug_0".equals(obj)) {
+                    return new FragmentPowerStripChildPlugBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_strip_child_plug is invalid. Received: " + obj);
+            case 641:
+                if ("layout/fragment_power_strip_child_plug_kasaui_0".equals(obj)) {
+                    return new FragmentPowerStripChildPlugKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_strip_child_plug_kasaui is invalid. Received: " + obj);
+            case 642:
+                if ("layout/fragment_power_strip_customize_0".equals(obj)) {
+                    return new FragmentPowerStripCustomizeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_power_strip_customize is invalid. Received: " + obj);
+            case 643:
+                if ("layout/fragment_quick_response_0".equals(obj)) {
+                    return new FragmentQuickResponseBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_quick_response is invalid. Received: " + obj);
+            case 644:
+                if ("layout/fragment_record_type_dialog_0".equals(obj)) {
+                    return new FragmentRecordTypeDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_record_type_dialog is invalid. Received: " + obj);
+            case 645:
+                if ("layout/fragment_robot_0".equals(obj)) {
+                    return new FragmentRobotBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot is invalid. Received: " + obj);
+            case 646:
+                if ("layout/fragment_robot_about_map_0".equals(obj)) {
+                    return new FragmentRobotAboutMapBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_about_map is invalid. Received: " + obj);
+            case 647:
+                if ("layout/fragment_robot_about_map_detail_0".equals(obj)) {
+                    return new FragmentRobotAboutMapDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_about_map_detail is invalid. Received: " + obj);
+            case 648:
+                if ("layout/fragment_robot_about_map_management_0".equals(obj)) {
+                    return new FragmentRobotAboutMapManagementBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_about_map_management is invalid. Received: " + obj);
+            case 649:
+                if ("layout/fragment_robot_add_custom_clean_0".equals(obj)) {
+                    return new FragmentRobotAddCustomCleanBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_add_custom_clean is invalid. Received: " + obj);
+            case 650:
+                if ("layout/fragment_robot_add_wifi_network_0".equals(obj)) {
+                    return new FragmentRobotAddWifiNetworkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_add_wifi_network is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding f(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 651:
+                if ("layout/fragment_robot_advanced_clean_guidance_0".equals(obj)) {
+                    return new FragmentRobotAdvancedCleanGuidanceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_advanced_clean_guidance is invalid. Received: " + obj);
+            case 652:
+                if ("layout/fragment_robot_auto_update_0".equals(obj)) {
+                    return new FragmentRobotAutoUpdateBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_auto_update is invalid. Received: " + obj);
+            case 653:
+                if ("layout/fragment_robot_before_you_start_0".equals(obj)) {
+                    return new FragmentRobotBeforeYouStartBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_before_you_start is invalid. Received: " + obj);
+            case 654:
+                if ("layout/fragment_robot_cannot_find_wifi_detail_0".equals(obj)) {
+                    return new FragmentRobotCannotFindWifiDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_cannot_find_wifi_detail is invalid. Received: " + obj);
+            case 655:
+                if ("layout/fragment_robot_check_status_0".equals(obj)) {
+                    return new FragmentRobotCheckStatusBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_check_status is invalid. Received: " + obj);
+            case 656:
+                if ("layout/fragment_robot_choose_wifi_0".equals(obj)) {
+                    return new FragmentRobotChooseWifiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_choose_wifi is invalid. Received: " + obj);
+            case 657:
+                if ("layout/fragment_robot_clean_order_0".equals(obj)) {
+                    return new FragmentRobotCleanOrderBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_clean_order is invalid. Received: " + obj);
+            case 658:
+                if ("layout/fragment_robot_clean_setting_0".equals(obj)) {
+                    return new FragmentRobotCleanSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_clean_setting is invalid. Received: " + obj);
+            case 659:
+                if ("layout/fragment_robot_complete_0".equals(obj)) {
+                    return new FragmentRobotCompleteBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_complete is invalid. Received: " + obj);
+            case 660:
+                if ("layout/fragment_robot_connect_ap_0".equals(obj)) {
+                    return new FragmentRobotConnectApBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_connect_ap is invalid. Received: " + obj);
+            case 661:
+                if ("layout/fragment_robot_connect_ap_ble_fail_0".equals(obj)) {
+                    return new FragmentRobotConnectApBleFailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_connect_ap_ble_fail is invalid. Received: " + obj);
+            case 662:
+                if ("layout/fragment_robot_connect_device_0".equals(obj)) {
+                    return new FragmentRobotConnectDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_connect_device is invalid. Received: " + obj);
+            case 663:
+                if ("layout/fragment_robot_connect_wifi_pair_0".equals(obj)) {
+                    return new FragmentRobotConnectWifiPairBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_connect_wifi_pair is invalid. Received: " + obj);
+            case 664:
+                if ("layout/fragment_robot_control_0".equals(obj)) {
+                    return new FragmentRobotControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_control is invalid. Received: " + obj);
+            case 665:
+                if ("layout/fragment_robot_detail_0".equals(obj)) {
+                    return new FragmentRobotDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_detail is invalid. Received: " + obj);
+            case 666:
+                if ("layout/fragment_robot_edit_room_info_0".equals(obj)) {
+                    return new FragmentRobotEditRoomInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_edit_room_info is invalid. Received: " + obj);
+            case 667:
+                if ("layout/fragment_robot_error_status_0".equals(obj)) {
+                    return new FragmentRobotErrorStatusBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_error_status is invalid. Received: " + obj);
+            case 668:
+                if ("layout/fragment_robot_faq_0".equals(obj)) {
+                    return new FragmentRobotFaqBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_faq is invalid. Received: " + obj);
+            case 669:
+                if ("layout/fragment_robot_firmware_update_0".equals(obj)) {
+                    return new FragmentRobotFirmwareUpdateBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_firmware_update is invalid. Received: " + obj);
+            case 670:
+                if ("layout/fragment_robot_first_clean_guidance_0".equals(obj)) {
+                    return new FragmentRobotFirstCleanGuidanceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_first_clean_guidance is invalid. Received: " + obj);
+            case 671:
+                if ("layout/fragment_robot_guide_install_0".equals(obj)) {
+                    return new FragmentRobotGuideInstallBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_guide_install is invalid. Received: " + obj);
+            case 672:
+                if ("layout/fragment_robot_guide_remove_strips_0".equals(obj)) {
+                    return new FragmentRobotGuideRemoveStripsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_guide_remove_strips is invalid. Received: " + obj);
+            case 673:
+                if ("layout/fragment_robot_guide_reset_0".equals(obj)) {
+                    return new FragmentRobotGuideResetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_guide_reset is invalid. Received: " + obj);
+            case 674:
+                if ("layout/fragment_robot_inherit_after_set_qs_info_0".equals(obj)) {
+                    return new FragmentRobotInheritAfterSetQsInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_inherit_after_set_qs_info is invalid. Received: " + obj);
+            case 675:
+                if ("layout/fragment_robot_join_network_0".equals(obj)) {
+                    return new FragmentRobotJoinNetworkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_join_network is invalid. Received: " + obj);
+            case 676:
+                if ("layout/fragment_robot_map_exception_0".equals(obj)) {
+                    return new FragmentRobotMapExceptionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_map_exception is invalid. Received: " + obj);
+            case 677:
+                if ("layout/fragment_robot_map_hint_0".equals(obj)) {
+                    return new FragmentRobotMapHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_map_hint is invalid. Received: " + obj);
+            case 678:
+                if ("layout/fragment_robot_map_introduce_0".equals(obj)) {
+                    return new FragmentRobotMapIntroduceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_map_introduce is invalid. Received: " + obj);
+            case 679:
+                if ("layout/fragment_robot_map_selector_0".equals(obj)) {
+                    return new FragmentRobotMapSelectorBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_map_selector is invalid. Received: " + obj);
+            case 680:
+                if ("layout/fragment_robot_mapping_guidance_0".equals(obj)) {
+                    return new FragmentRobotMappingGuidanceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_mapping_guidance is invalid. Received: " + obj);
+            case 681:
+                if ("layout/fragment_robot_mop_level_guidance_0".equals(obj)) {
+                    return new FragmentRobotMopLevelGuidanceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_mop_level_guidance is invalid. Received: " + obj);
+            case 682:
+                if ("layout/fragment_robot_not_found_0".equals(obj)) {
+                    return new FragmentRobotNotFoundBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_not_found is invalid. Received: " + obj);
+            case 683:
+                if ("layout/fragment_robot_pairing_failed_0".equals(obj)) {
+                    return new FragmentRobotPairingFailedBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_pairing_failed is invalid. Received: " + obj);
+            case 684:
+                if ("layout/fragment_robot_prepare_0".equals(obj)) {
+                    return new FragmentRobotPrepareBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_prepare is invalid. Received: " + obj);
+            case 685:
+                if ("layout/fragment_robot_remote_control_clean_settings_0".equals(obj)) {
+                    return new FragmentRobotRemoteControlCleanSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_remote_control_clean_settings is invalid. Received: " + obj);
+            case 686:
+                if ("layout/fragment_robot_room_custom_0".equals(obj)) {
+                    return new FragmentRobotRoomCustomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_room_custom is invalid. Received: " + obj);
+            case 687:
+                if ("layout/fragment_robot_room_select_0".equals(obj)) {
+                    return new FragmentRobotRoomSelectBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_room_select is invalid. Received: " + obj);
+            case 688:
+                if ("layout/fragment_robot_schedule_question_0".equals(obj)) {
+                    return new FragmentRobotScheduleQuestionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_schedule_question is invalid. Received: " + obj);
+            case 689:
+                if ("layout/fragment_robot_search_after_setup_0".equals(obj)) {
+                    return new FragmentRobotSearchAfterSetupBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_search_after_setup is invalid. Received: " + obj);
+            case 690:
+                if ("layout/fragment_robot_set_avatar_0".equals(obj)) {
+                    return new FragmentRobotSetAvatarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_set_avatar is invalid. Received: " + obj);
+            case 691:
+                if ("layout/fragment_robot_set_name_0".equals(obj)) {
+                    return new FragmentRobotSetNameBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_set_name is invalid. Received: " + obj);
+            case 692:
+                if ("layout/fragment_robot_trigger_0".equals(obj)) {
+                    return new FragmentRobotTriggerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_trigger is invalid. Received: " + obj);
+            case 693:
+                if ("layout/fragment_robot_update_fw_fail_0".equals(obj)) {
+                    return new FragmentRobotUpdateFwFailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_update_fw_fail is invalid. Received: " + obj);
+            case 694:
+                if ("layout/fragment_robot_update_fw_success_0".equals(obj)) {
+                    return new FragmentRobotUpdateFwSuccessBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_update_fw_success is invalid. Received: " + obj);
+            case 695:
+                if ("layout/fragment_robot_wifi_cannot_find_0".equals(obj)) {
+                    return new FragmentRobotWifiCannotFindBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_wifi_cannot_find is invalid. Received: " + obj);
+            case 696:
+                if ("layout/fragment_robot_wifi_input_pwd_0".equals(obj)) {
+                    return new FragmentRobotWifiInputPwdBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_wifi_input_pwd is invalid. Received: " + obj);
+            case 697:
+                if ("layout/fragment_robot_wifi_list_0".equals(obj)) {
+                    return new FragmentRobotWifiListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_wifi_list is invalid. Received: " + obj);
+            case 698:
+                if ("layout/fragment_robot_wifi_manual_input_pwd_0".equals(obj)) {
+                    return new FragmentRobotWifiManualInputPwdBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_wifi_manual_input_pwd is invalid. Received: " + obj);
+            case 699:
+                if ("layout/fragment_robot_wifi_rescan_0".equals(obj)) {
+                    return new FragmentRobotWifiRescanBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_robot_wifi_rescan is invalid. Received: " + obj);
+            case 700:
+                if ("layout/fragment_schedule_rule_clock_0".equals(obj)) {
+                    return new FragmentScheduleRuleClockBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_schedule_rule_clock is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding g(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 701:
+                if ("layout/fragment_sec_bottom_scroll_picker_0".equals(obj)) {
+                    return new FragmentSecBottomScrollPickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sec_bottom_scroll_picker is invalid. Received: " + obj);
+            case 702:
+                if ("layout/fragment_select_custom_time_0".equals(obj)) {
+                    return new FragmentSelectCustomTimeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_select_custom_time is invalid. Received: " + obj);
+            case 703:
+                if ("layout/fragment_select_trv_to_bind_0".equals(obj)) {
+                    return new FragmentSelectTrvToBindBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_select_trv_to_bind is invalid. Received: " + obj);
+            case 704:
+                if ("layout/fragment_sensor_install_guide_common_0".equals(obj)) {
+                    return new FragmentSensorInstallGuideCommonBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sensor_install_guide_common is invalid. Received: " + obj);
+            case 705:
+                if ("layout/fragment_sensor_install_guide_select_item_layout_0".equals(obj)) {
+                    return new FragmentSensorInstallGuideSelectItemLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sensor_install_guide_select_item_layout is invalid. Received: " + obj);
+            case 706:
+                if ("layout/fragment_smart_action_detail_0".equals(obj)) {
+                    return new FragmentSmartActionDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_smart_action_detail is invalid. Received: " + obj);
+            case 707:
+                if ("layout/fragment_smart_action_detail_card_ui_0".equals(obj)) {
+                    return new FragmentSmartActionDetailCardUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_smart_action_detail_card_ui is invalid. Received: " + obj);
+            case 708:
+                if ("layout/fragment_smart_action_detail_info_0".equals(obj)) {
+                    return new FragmentSmartActionDetailInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_smart_action_detail_info is invalid. Received: " + obj);
+            case 709:
+                if ("layout/fragment_smart_action_detail_info_card_ui_0".equals(obj)) {
+                    return new FragmentSmartActionDetailInfoCardUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_smart_action_detail_info_card_ui is invalid. Received: " + obj);
+            case 710:
+                if ("layout/fragment_smart_automation_list_0".equals(obj)) {
+                    return new FragmentSmartAutomationListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_smart_automation_list is invalid. Received: " + obj);
+            case 711:
+                if ("layout/fragment_smart_control_guide_0".equals(obj)) {
+                    return new FragmentSmartControlGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_smart_control_guide is invalid. Received: " + obj);
+            case 712:
+                if ("layout/fragment_smart_shortcut_list_0".equals(obj)) {
+                    return new FragmentSmartShortcutListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_smart_shortcut_list is invalid. Received: " + obj);
+            case 713:
+                if ("layout/fragment_smart_switch_kasaui_0".equals(obj)) {
+                    return new FragmentSmartSwitchKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_smart_switch_kasaui is invalid. Received: " + obj);
+            case 714:
+                if ("layout/fragment_sub_camera_charge_battery_0".equals(obj)) {
+                    return new FragmentSubCameraChargeBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_charge_battery is invalid. Received: " + obj);
+            case 715:
+                if ("layout/fragment_sub_camera_check_led_status_0".equals(obj)) {
+                    return new FragmentSubCameraCheckLedStatusBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_check_led_status is invalid. Received: " + obj);
+            case 716:
+                if ("layout/fragment_sub_camera_complete_0".equals(obj)) {
+                    return new FragmentSubCameraCompleteBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_complete is invalid. Received: " + obj);
+            case 717:
+                if ("layout/fragment_sub_camera_enable_pairing_mode_0".equals(obj)) {
+                    return new FragmentSubCameraEnablePairingModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_enable_pairing_mode is invalid. Received: " + obj);
+            case 718:
+                if ("layout/fragment_sub_camera_final_complete_0".equals(obj)) {
+                    return new FragmentSubCameraFinalCompleteBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_final_complete is invalid. Received: " + obj);
+            case 719:
+                if ("layout/fragment_sub_camera_install_charge_battery_0".equals(obj)) {
+                    return new FragmentSubCameraInstallChargeBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_install_charge_battery is invalid. Received: " + obj);
+            case 720:
+                if ("layout/fragment_sub_camera_install_installation_option_0".equals(obj)) {
+                    return new FragmentSubCameraInstallInstallationOptionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_install_installation_option is invalid. Received: " + obj);
+            case 721:
+                if ("layout/fragment_sub_camera_install_mount_on_wall_0".equals(obj)) {
+                    return new FragmentSubCameraInstallMountOnWallBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_install_mount_on_wall is invalid. Received: " + obj);
+            case 722:
+                if ("layout/fragment_sub_camera_install_place_guide_0".equals(obj)) {
+                    return new FragmentSubCameraInstallPlaceGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_install_place_guide is invalid. Received: " + obj);
+            case 723:
+                if ("layout/fragment_sub_camera_install_prepare_tools_0".equals(obj)) {
+                    return new FragmentSubCameraInstallPrepareToolsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_install_prepare_tools is invalid. Received: " + obj);
+            case 724:
+                if ("layout/fragment_sub_camera_install_preview_0".equals(obj)) {
+                    return new FragmentSubCameraInstallPreviewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_install_preview is invalid. Received: " + obj);
+            case 725:
+                if ("layout/fragment_sub_camera_install_preview_and_test_signal_0".equals(obj)) {
+                    return new FragmentSubCameraInstallPreviewAndTestSignalBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_install_preview_and_test_signal is invalid. Received: " + obj);
+            case 726:
+                if ("layout/fragment_sub_camera_install_test_signal_0".equals(obj)) {
+                    return new FragmentSubCameraInstallTestSignalBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_install_test_signal is invalid. Received: " + obj);
+            case 727:
+                if ("layout/fragment_sub_camera_led_still_off_0".equals(obj)) {
+                    return new FragmentSubCameraLedStillOffBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_led_still_off is invalid. Received: " + obj);
+            case 728:
+                if ("layout/fragment_sub_camera_pairing_device_list_0".equals(obj)) {
+                    return new FragmentSubCameraPairingDeviceListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_pairing_device_list is invalid. Received: " + obj);
+            case 729:
+                if ("layout/fragment_sub_camera_power_up_0".equals(obj)) {
+                    return new FragmentSubCameraPowerUpBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_power_up is invalid. Received: " + obj);
+            case 730:
+                if ("layout/fragment_sub_camera_reset_device_0".equals(obj)) {
+                    return new FragmentSubCameraResetDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_reset_device is invalid. Received: " + obj);
+            case 731:
+                if ("layout/fragment_sub_camera_wps_quick_pair_guide_0".equals(obj)) {
+                    return new FragmentSubCameraWpsQuickPairGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_camera_wps_quick_pair_guide is invalid. Received: " + obj);
+            case 732:
+                if ("layout/fragment_sub_g_check_led_status_0".equals(obj)) {
+                    return new FragmentSubGCheckLedStatusBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_check_led_status is invalid. Received: " + obj);
+            case 733:
+                if ("layout/fragment_sub_g_complete_0".equals(obj)) {
+                    return new FragmentSubGCompleteBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_complete is invalid. Received: " + obj);
+            case 734:
+                if ("layout/fragment_sub_g_hub_empty_0".equals(obj)) {
+                    return new FragmentSubGHubEmptyBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_hub_empty is invalid. Received: " + obj);
+            case 735:
+                if ("layout/fragment_sub_g_hub_firmware_update_0".equals(obj)) {
+                    return new FragmentSubGHubFirmwareUpdateBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_hub_firmware_update is invalid. Received: " + obj);
+            case 736:
+                if ("layout/fragment_sub_g_hub_list_0".equals(obj)) {
+                    return new FragmentSubGHubListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_hub_list is invalid. Received: " + obj);
+            case 737:
+                if ("layout/fragment_sub_g_more_help_0".equals(obj)) {
+                    return new FragmentSubGMoreHelpBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_more_help is invalid. Received: " + obj);
+            case 738:
+                if ("layout/fragment_sub_g_no_found_0".equals(obj)) {
+                    return new FragmentSubGNoFoundBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_no_found is invalid. Received: " + obj);
+            case 739:
+                if ("layout/fragment_sub_g_pairing_mode_guide_0".equals(obj)) {
+                    return new FragmentSubGPairingModeGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_pairing_mode_guide is invalid. Received: " + obj);
+            case 740:
+                if ("layout/fragment_sub_g_play_video_0".equals(obj)) {
+                    return new FragmentSubGPlayVideoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_play_video is invalid. Received: " + obj);
+            case 741:
+                if ("layout/fragment_sub_g_save_setting_0".equals(obj)) {
+                    return new FragmentSubGSaveSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_save_setting is invalid. Received: " + obj);
+            case 742:
+                if ("layout/fragment_sub_g_searching_device_0".equals(obj)) {
+                    return new FragmentSubGSearchingDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_searching_device is invalid. Received: " + obj);
+            case 743:
+                if ("layout/fragment_sub_g_setup_avatar_0".equals(obj)) {
+                    return new FragmentSubGSetupAvatarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_setup_avatar is invalid. Received: " + obj);
+            case 744:
+                if ("layout/fragment_sub_g_setup_location_custom_0".equals(obj)) {
+                    return new FragmentSubGSetupLocationCustomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_setup_location_custom is invalid. Received: " + obj);
+            case 745:
+                if ("layout/fragment_sub_g_setup_location_select_0".equals(obj)) {
+                    return new FragmentSubGSetupLocationSelectBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_setup_location_select is invalid. Received: " + obj);
+            case 746:
+                if ("layout/fragment_sub_g_setup_name_0".equals(obj)) {
+                    return new FragmentSubGSetupNameBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_setup_name is invalid. Received: " + obj);
+            case 747:
+                if ("layout/fragment_sub_g_t100_check_led_0".equals(obj)) {
+                    return new FragmentSubGT100CheckLedBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sub_g_t100_check_led is invalid. Received: " + obj);
+            case 748:
+                if ("layout/fragment_subg_camera_v2_introduce_tapo_care_0".equals(obj)) {
+                    return new FragmentSubgCameraV2IntroduceTapoCareBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_camera_v2_introduce_tapo_care is invalid. Received: " + obj);
+            case 749:
+                if ("layout/fragment_subg_enable_pairing_mode_0".equals(obj)) {
+                    return new FragmentSubgEnablePairingModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_enable_pairing_mode is invalid. Received: " + obj);
+            case 750:
+                if ("layout/fragment_subg_led_not_blinking_help_0".equals(obj)) {
+                    return new FragmentSubgLedNotBlinkingHelpBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_led_not_blinking_help is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding h(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 751:
+                if ("layout/fragment_subg_led_not_blinking_help_v2_0".equals(obj)) {
+                    return new FragmentSubgLedNotBlinkingHelpV2BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_led_not_blinking_help_v2 is invalid. Received: " + obj);
+            case 752:
+                if ("layout/fragment_subg_power_up_device_0".equals(obj)) {
+                    return new FragmentSubgPowerUpDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_power_up_device is invalid. Received: " + obj);
+            case 753:
+                if ("layout/fragment_subg_qs_firmware_0".equals(obj)) {
+                    return new FragmentSubgQsFirmwareBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_qs_firmware is invalid. Received: " + obj);
+            case 754:
+                if ("layout/fragment_subg_qs_firmware_done_0".equals(obj)) {
+                    return new FragmentSubgQsFirmwareDoneBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_qs_firmware_done is invalid. Received: " + obj);
+            case 755:
+                if ("layout/fragment_subg_qs_firmware_restart_guide_0".equals(obj)) {
+                    return new FragmentSubgQsFirmwareRestartGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_qs_firmware_restart_guide is invalid. Received: " + obj);
+            case 756:
+                if ("layout/fragment_subg_qs_firmware_transfer_fail_0".equals(obj)) {
+                    return new FragmentSubgQsFirmwareTransferFailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_qs_firmware_transfer_fail is invalid. Received: " + obj);
+            case 757:
+                if ("layout/fragment_subg_remove_battery_insulation_tab_0".equals(obj)) {
+                    return new FragmentSubgRemoveBatteryInsulationTabBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_remove_battery_insulation_tab is invalid. Received: " + obj);
+            case 758:
+                if ("layout/fragment_subg_remove_cover_0".equals(obj)) {
+                    return new FragmentSubgRemoveCoverBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_remove_cover is invalid. Received: " + obj);
+            case 759:
+                if ("layout/fragment_subg_switch_how_to_install_0".equals(obj)) {
+                    return new FragmentSubgSwitchHowToInstallBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_subg_switch_how_to_install is invalid. Received: " + obj);
+            case 760:
+                if ("layout/fragment_summary_guidance_bottom_0".equals(obj)) {
+                    return new FragmentSummaryGuidanceBottomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_summary_guidance_bottom is invalid. Received: " + obj);
+            case 761:
+                if ("layout/fragment_summary_settings_bottom_0".equals(obj)) {
+                    return new FragmentSummarySettingsBottomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_summary_settings_bottom is invalid. Received: " + obj);
+            case 762:
+                if ("layout/fragment_sunset_sunrise_offset_picker_0".equals(obj)) {
+                    return new FragmentSunsetSunriseOffsetPickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_sunset_sunrise_offset_picker is invalid. Received: " + obj);
+            case 763:
+                if ("layout/fragment_switch_custom_action_setting_0".equals(obj)) {
+                    return new FragmentSwitchCustomActionSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_switch_custom_action_setting is invalid. Received: " + obj);
+            case 764:
+                if ("layout/fragment_switch_gentle_on_off_setting_0".equals(obj)) {
+                    return new FragmentSwitchGentleOnOffSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_switch_gentle_on_off_setting is invalid. Received: " + obj);
+            case 765:
+                if ("layout/fragment_switch_install_guide_0".equals(obj)) {
+                    return new FragmentSwitchInstallGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_switch_install_guide is invalid. Received: " + obj);
+            case 766:
+                if ("layout/fragment_switch_quicksetup_guide_0".equals(obj)) {
+                    return new FragmentSwitchQuicksetupGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_switch_quicksetup_guide is invalid. Received: " + obj);
+            case 767:
+                if ("layout/fragment_switch_replace_battery_0".equals(obj)) {
+                    return new FragmentSwitchReplaceBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_switch_replace_battery is invalid. Received: " + obj);
+            case 768:
+                if ("layout/fragment_switch_reset_device_0".equals(obj)) {
+                    return new FragmentSwitchResetDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_switch_reset_device is invalid. Received: " + obj);
+            case 769:
+                if ("layout/fragment_switch_restart_guide_0".equals(obj)) {
+                    return new FragmentSwitchRestartGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_switch_restart_guide is invalid. Received: " + obj);
+            case 770:
+                if ("layout/fragment_talk_0".equals(obj)) {
+                    return new FragmentTalkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_talk is invalid. Received: " + obj);
+            case 771:
+                if ("layout/fragment_tapo_camera_preview_0".equals(obj)) {
+                    return new FragmentTapoCameraPreviewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_tapo_camera_preview is invalid. Received: " + obj);
+            case 772:
+                if ("layout/fragment_tapo_device_remove_kasa_prompt_0".equals(obj)) {
+                    return new FragmentTapoDeviceRemoveKasaPromptBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_tapo_device_remove_kasa_prompt is invalid. Received: " + obj);
+            case 773:
+                if ("layout/fragment_task_camera_hub_control_0".equals(obj)) {
+                    return new FragmentTaskCameraHubControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_task_camera_hub_control is invalid. Received: " + obj);
+            case 774:
+                if ("layout/fragment_task_device_control_container_0".equals(obj)) {
+                    return new FragmentTaskDeviceControlContainerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_task_device_control_container is invalid. Received: " + obj);
+            case 775:
+                if ("layout/fragment_task_device_control_container_card_ui_0".equals(obj)) {
+                    return new FragmentTaskDeviceControlContainerCardUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_task_device_control_container_card_ui is invalid. Received: " + obj);
+            case 776:
+                if ("layout/fragment_task_hub_control_0".equals(obj)) {
+                    return new FragmentTaskHubControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_task_hub_control is invalid. Received: " + obj);
+            case 777:
+                if ("layout/fragment_temp_coorection_tips_0".equals(obj)) {
+                    return new FragmentTempCoorectionTipsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_temp_coorection_tips is invalid. Received: " + obj);
+            case 778:
+                if ("layout/fragment_temp_hmdt_sensor_replace_battery_0".equals(obj)) {
+                    return new FragmentTempHmdtSensorReplaceBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_temp_hmdt_sensor_replace_battery is invalid. Received: " + obj);
+            case 779:
+                if ("layout/fragment_temp_hmdt_sensor_reset_guide_0".equals(obj)) {
+                    return new FragmentTempHmdtSensorResetGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_temp_hmdt_sensor_reset_guide is invalid. Received: " + obj);
+            case 780:
+                if ("layout/fragment_temp_hmdt_sensor_restart_guide_0".equals(obj)) {
+                    return new FragmentTempHmdtSensorRestartGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_temp_hmdt_sensor_restart_guide is invalid. Received: " + obj);
+            case 781:
+                if ("layout/fragment_terminal_trigger_container_0".equals(obj)) {
+                    return new FragmentTerminalTriggerContainerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_terminal_trigger_container is invalid. Received: " + obj);
+            case 782:
+                if ("layout/fragment_thermostat_control_0".equals(obj)) {
+                    return new FragmentThermostatControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_thermostat_control is invalid. Received: " + obj);
+            case 783:
+                if ("layout/fragment_thermostat_trigger_0".equals(obj)) {
+                    return new FragmentThermostatTriggerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_thermostat_trigger is invalid. Received: " + obj);
+            case 784:
+                if ("layout/fragment_ths_comfort_config_0".equals(obj)) {
+                    return new FragmentThsComfortConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_ths_comfort_config is invalid. Received: " + obj);
+            case 785:
+                if ("layout/fragment_ths_comfort_config_kasa_style_0".equals(obj)) {
+                    return new FragmentThsComfortConfigKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_ths_comfort_config_kasa_style is invalid. Received: " + obj);
+            case 786:
+                if ("layout/fragment_ths_download_data_0".equals(obj)) {
+                    return new FragmentThsDownloadDataBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_ths_download_data is invalid. Received: " + obj);
+            case 787:
+                if ("layout/fragment_ths_history_data_0".equals(obj)) {
+                    return new FragmentThsHistoryDataBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_ths_history_data is invalid. Received: " + obj);
+            case 788:
+                if ("layout/fragment_ths_trigger_0".equals(obj)) {
+                    return new FragmentThsTriggerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_ths_trigger is invalid. Received: " + obj);
+            case 789:
+                if ("layout/fragment_time_am_pm_picker_0".equals(obj)) {
+                    return new FragmentTimeAmPmPickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_time_am_pm_picker is invalid. Received: " + obj);
+            case 790:
+                if ("layout/fragment_trigger_effective_remind_dialog_0".equals(obj)) {
+                    return new FragmentTriggerEffectiveRemindDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_trigger_effective_remind_dialog is invalid. Received: " + obj);
+            case 791:
+                if ("layout/fragment_trv_error_trouble_shooting_0".equals(obj)) {
+                    return new FragmentTrvErrorTroubleShootingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_trv_error_trouble_shooting is invalid. Received: " + obj);
+            case 792:
+                if ("layout/fragment_trv_replace_battery_0".equals(obj)) {
+                    return new FragmentTrvReplaceBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_trv_replace_battery is invalid. Received: " + obj);
+            case 793:
+                if ("layout/fragment_tss_choose_network_0".equals(obj)) {
+                    return new FragmentTssChooseNetworkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_tss_choose_network is invalid. Received: " + obj);
+            case 794:
+                if ("layout/fragment_tss_provisionee_device_card_0".equals(obj)) {
+                    return new FragmentTssProvisioneeDeviceCardBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_tss_provisionee_device_card is invalid. Received: " + obj);
+            case 795:
+                if ("layout/fragment_tss_provisionee_devices_0".equals(obj)) {
+                    return new FragmentTssProvisioneeDevicesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_tss_provisionee_devices is invalid. Received: " + obj);
+            case 796:
+                if ("layout/fragment_turn_on_custom_duration_0".equals(obj)) {
+                    return new FragmentTurnOnCustomDurationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_turn_on_custom_duration is invalid. Received: " + obj);
+            case 797:
+                if ("layout/fragment_turn_on_custom_lighting_0".equals(obj)) {
+                    return new FragmentTurnOnCustomLightingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_turn_on_custom_lighting is invalid. Received: " + obj);
+            case 798:
+                if ("layout/fragment_voice_call_0".equals(obj)) {
+                    return new FragmentVoiceCallBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_voice_call is invalid. Received: " + obj);
+            case 799:
+                if ("layout/fragment_water_leak_sensor_replace_battery_0".equals(obj)) {
+                    return new FragmentWaterLeakSensorReplaceBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_water_leak_sensor_replace_battery is invalid. Received: " + obj);
+            case 800:
+                if ("layout/fragment_water_leak_sensor_reset_guide_0".equals(obj)) {
+                    return new FragmentWaterLeakSensorResetGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_water_leak_sensor_reset_guide is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding i(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 801:
+                if ("layout/fragment_water_leak_sensor_restart_guide_0".equals(obj)) {
+                    return new FragmentWaterLeakSensorRestartGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_water_leak_sensor_restart_guide is invalid. Received: " + obj);
+            case 802:
+                if ("layout/fragment_wifi_switch_dimmer_configuration_0".equals(obj)) {
+                    return new FragmentWifiSwitchDimmerConfigurationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_wifi_switch_dimmer_configuration is invalid. Received: " + obj);
+            case 803:
+                if ("layout/fragment_wifi_switch_dimming_judge_0".equals(obj)) {
+                    return new FragmentWifiSwitchDimmingJudgeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_wifi_switch_dimming_judge is invalid. Received: " + obj);
+            case 804:
+                if ("layout/fragment_wifi_switch_dimming_second_test_0".equals(obj)) {
+                    return new FragmentWifiSwitchDimmingSecondTestBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_wifi_switch_dimming_second_test is invalid. Received: " + obj);
+            case 805:
+                if ("layout/fragment_wifi_switch_install_guide_common_0".equals(obj)) {
+                    return new FragmentWifiSwitchInstallGuideCommonBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_wifi_switch_install_guide_common is invalid. Received: " + obj);
+            case 806:
+                if ("layout/fragment_wifi_switch_install_guide_common_kasa_style_0".equals(obj)) {
+                    return new FragmentWifiSwitchInstallGuideCommonKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_wifi_switch_install_guide_common_kasa_style is invalid. Received: " + obj);
+            case 807:
+                if ("layout/fragment_wifi_switch_install_guide_common_stub_page_0".equals(obj)) {
+                    return new FragmentWifiSwitchInstallGuideCommonStubPageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_wifi_switch_install_guide_common_stub_page is invalid. Received: " + obj);
+            case 808:
+                if ("layout/fragment_wifi_switch_what_is_this_0".equals(obj)) {
+                    return new FragmentWifiSwitchWhatIsThisBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_wifi_switch_what_is_this is invalid. Received: " + obj);
+            case 809:
+                if ("layout/fragment_window_open_tips_0".equals(obj)) {
+                    return new FragmentWindowOpenTipsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_window_open_tips is invalid. Received: " + obj);
+            case 810:
+                if ("layout/item_acl_auth_device_0".equals(obj)) {
+                    return new ItemAclAuthDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_acl_auth_device is invalid. Received: " + obj);
+            case 811:
+                if ("layout/item_add_patrol_mark_point_0".equals(obj)) {
+                    return new ItemAddPatrolMarkPointBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_add_patrol_mark_point is invalid. Received: " + obj);
+            case 812:
+                if ("layout/item_ai_detection_list_0".equals(obj)) {
+                    return new ItemAiDetectionListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_ai_detection_list is invalid. Received: " + obj);
+            case 813:
+                if ("layout/item_ai_detection_list_title_0".equals(obj)) {
+                    return new ItemAiDetectionListTitleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_ai_detection_list_title is invalid. Received: " + obj);
+            case 814:
+                if ("layout/item_alarm_type_0".equals(obj)) {
+                    return new ItemAlarmTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_alarm_type is invalid. Received: " + obj);
+            case 815:
+                if ("layout/item_camera_cloud_terrace_position_info_0".equals(obj)) {
+                    return new ItemCameraCloudTerracePositionInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_camera_cloud_terrace_position_info is invalid. Received: " + obj);
+            case 816:
+                if ("layout/item_camera_playback_list_0".equals(obj)) {
+                    return new ItemCameraPlaybackListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_camera_playback_list is invalid. Received: " + obj);
+            case 817:
+                if ("layout/item_camera_preview_0".equals(obj)) {
+                    return new ItemCameraPreviewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_camera_preview is invalid. Received: " + obj);
+            case 818:
+                if ("layout/item_camera_preview_ratio_4_3_0".equals(obj)) {
+                    return new ItemCameraPreviewRatio43BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_camera_preview_ratio_4_3 is invalid. Received: " + obj);
+            case 819:
+                if ("layout/item_camera_preview_sort_0".equals(obj)) {
+                    return new ItemCameraPreviewSortBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_camera_preview_sort is invalid. Received: " + obj);
+            case 820:
+                if ("layout/item_camera_select_device_0".equals(obj)) {
+                    return new ItemCameraSelectDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_camera_select_device is invalid. Received: " + obj);
+            case 821:
+                if ("layout/item_camera_select_device_full_screen_0".equals(obj)) {
+                    return new ItemCameraSelectDeviceFullScreenBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_camera_select_device_full_screen is invalid. Received: " + obj);
+            case 822:
+                if ("layout/item_camera_ssid_layout_0".equals(obj)) {
+                    return new ItemCameraSsidLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_camera_ssid_layout is invalid. Received: " + obj);
+            case 823:
+                if ("layout/item_camera_store_list_0".equals(obj)) {
+                    return new ItemCameraStoreListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_camera_store_list is invalid. Received: " + obj);
+            case 824:
+                if ("layout/item_cloud_terrace_mark_position_0".equals(obj)) {
+                    return new ItemCloudTerraceMarkPositionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_cloud_terrace_mark_position is invalid. Received: " + obj);
+            case 825:
+                if ("layout/item_cloud_video_type_filter_0".equals(obj)) {
+                    return new ItemCloudVideoTypeFilterBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_cloud_video_type_filter is invalid. Received: " + obj);
+            case 826:
+                if ("layout/item_configured_smart_action_0".equals(obj)) {
+                    return new ItemConfiguredSmartActionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_configured_smart_action is invalid. Received: " + obj);
+            case 827:
+                if ("layout/item_debug_info_card_0".equals(obj)) {
+                    return new ItemDebugInfoCardBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_debug_info_card is invalid. Received: " + obj);
+            case 828:
+                if ("layout/item_debug_log_file_0".equals(obj)) {
+                    return new ItemDebugLogFileBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_debug_log_file is invalid. Received: " + obj);
+            case 829:
+                if ("layout/item_debug_setting_card_0".equals(obj)) {
+                    return new ItemDebugSettingCardBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_debug_setting_card is invalid. Received: " + obj);
+            case 830:
+                if ("layout/item_feature_grid_0".equals(obj)) {
+                    return new ItemFeatureGridBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_feature_grid is invalid. Received: " + obj);
+            case 831:
+                if ("layout/item_featured_action_choose_0".equals(obj)) {
+                    return new ItemFeaturedActionChooseBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_featured_action_choose is invalid. Received: " + obj);
+            case 832:
+                if ("layout/item_geofencing_enabled_smart_action_0".equals(obj)) {
+                    return new ItemGeofencingEnabledSmartActionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_geofencing_enabled_smart_action is invalid. Received: " + obj);
+            case 833:
+                if ("layout/item_geofencing_smart_action_0".equals(obj)) {
+                    return new ItemGeofencingSmartActionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_geofencing_smart_action is invalid. Received: " + obj);
+            case 834:
+                if ("layout/item_geofencing_terminal_trigger_0".equals(obj)) {
+                    return new ItemGeofencingTerminalTriggerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_geofencing_terminal_trigger is invalid. Received: " + obj);
+            case 835:
+                if ("layout/item_group_func_failed_device_0".equals(obj)) {
+                    return new ItemGroupFuncFailedDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_group_func_failed_device is invalid. Received: " + obj);
+            case 836:
+                if ("layout/item_group_report_trv_0".equals(obj)) {
+                    return new ItemGroupReportTrvBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_group_report_trv is invalid. Received: " + obj);
+            case 837:
+                if ("layout/item_group_sync_smart_control_0".equals(obj)) {
+                    return new ItemGroupSyncSmartControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_group_sync_smart_control is invalid. Received: " + obj);
+            case 838:
+                if ("layout/item_home_away_mode_fail_0".equals(obj)) {
+                    return new ItemHomeAwayModeFailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_home_away_mode_fail is invalid. Received: " + obj);
+            case 839:
+                if ("layout/item_kasa_camera_preview_0".equals(obj)) {
+                    return new ItemKasaCameraPreviewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_kasa_camera_preview is invalid. Received: " + obj);
+            case 840:
+                if ("layout/item_mode_add_camera_0".equals(obj)) {
+                    return new ItemModeAddCameraBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_mode_add_camera is invalid. Received: " + obj);
+            case 841:
+                if ("layout/item_mode_setting_0".equals(obj)) {
+                    return new ItemModeSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_mode_setting is invalid. Received: " + obj);
+            case 842:
+                if ("layout/item_multi_live_0".equals(obj)) {
+                    return new ItemMultiLiveBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_multi_live is invalid. Received: " + obj);
+            case 843:
+                if ("layout/item_network_0".equals(obj)) {
+                    return new ItemNetworkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_network is invalid. Received: " + obj);
+            case 844:
+                if ("layout/item_notification_type_0".equals(obj)) {
+                    return new ItemNotificationTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_notification_type is invalid. Received: " + obj);
+            case 845:
+                if ("layout/item_patrol_mark_point_0".equals(obj)) {
+                    return new ItemPatrolMarkPointBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_patrol_mark_point is invalid. Received: " + obj);
+            case 846:
+                if ("layout/item_radio_list_0".equals(obj)) {
+                    return new ItemRadioListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_radio_list is invalid. Received: " + obj);
+            case 847:
+                if ("layout/item_radio_list_with_explain_0".equals(obj)) {
+                    return new ItemRadioListWithExplainBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_radio_list_with_explain is invalid. Received: " + obj);
+            case 848:
+                if ("layout/item_region_list_content_0".equals(obj)) {
+                    return new ItemRegionListContentBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_region_list_content is invalid. Received: " + obj);
+            case 849:
+                if ("layout/item_region_list_title_0".equals(obj)) {
+                    return new ItemRegionListTitleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_region_list_title is invalid. Received: " + obj);
+            case 850:
+                if ("layout/item_robot_about_map_0".equals(obj)) {
+                    return new ItemRobotAboutMapBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_about_map is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding j(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 851:
+                if ("layout/item_robot_clean_order_0".equals(obj)) {
+                    return new ItemRobotCleanOrderBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_clean_order is invalid. Received: " + obj);
+            case 852:
+                if ("layout/item_robot_clean_setting_card_0".equals(obj)) {
+                    return new ItemRobotCleanSettingCardBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_clean_setting_card is invalid. Received: " + obj);
+            case 853:
+                if ("layout/item_robot_custom_clean_panel_0".equals(obj)) {
+                    return new ItemRobotCustomCleanPanelBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_custom_clean_panel is invalid. Received: " + obj);
+            case 854:
+                if ("layout/item_robot_custom_clean_shortcut_0".equals(obj)) {
+                    return new ItemRobotCustomCleanShortcutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_custom_clean_shortcut is invalid. Received: " + obj);
+            case 855:
+                if ("layout/item_robot_custom_clean_sortable_0".equals(obj)) {
+                    return new ItemRobotCustomCleanSortableBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_custom_clean_sortable is invalid. Received: " + obj);
+            case 856:
+                if ("layout/item_robot_error_status_0".equals(obj)) {
+                    return new ItemRobotErrorStatusBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_error_status is invalid. Received: " + obj);
+            case 857:
+                if ("layout/item_robot_language_0".equals(obj)) {
+                    return new ItemRobotLanguageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_language is invalid. Received: " + obj);
+            case 858:
+                if ("layout/item_robot_maintenance_0".equals(obj)) {
+                    return new ItemRobotMaintenanceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_maintenance is invalid. Received: " + obj);
+            case 859:
+                if ("layout/item_robot_map_in_manage_0".equals(obj)) {
+                    return new ItemRobotMapInManageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_map_in_manage is invalid. Received: " + obj);
+            case 860:
+                if ("layout/item_robot_map_shortcut_0".equals(obj)) {
+                    return new ItemRobotMapShortcutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_map_shortcut is invalid. Received: " + obj);
+            case 861:
+                if ("layout/item_robot_network_0".equals(obj)) {
+                    return new ItemRobotNetworkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_network is invalid. Received: " + obj);
+            case 862:
+                if ("layout/item_robot_partition_icon_0".equals(obj)) {
+                    return new ItemRobotPartitionIconBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_partition_icon is invalid. Received: " + obj);
+            case 863:
+                if ("layout/item_robot_report_0".equals(obj)) {
+                    return new ItemRobotReportBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_report is invalid. Received: " + obj);
+            case 864:
+                if ("layout/item_robot_report_period_0".equals(obj)) {
+                    return new ItemRobotReportPeriodBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_report_period is invalid. Received: " + obj);
+            case 865:
+                if ("layout/item_robot_room_clean_order_0".equals(obj)) {
+                    return new ItemRobotRoomCleanOrderBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_room_clean_order is invalid. Received: " + obj);
+            case 866:
+                if ("layout/item_robot_schedule_0".equals(obj)) {
+                    return new ItemRobotScheduleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_schedule is invalid. Received: " + obj);
+            case 867:
+                if ("layout/item_robot_schedule_alarm_0".equals(obj)) {
+                    return new ItemRobotScheduleAlarmBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_robot_schedule_alarm is invalid. Received: " + obj);
+            case 868:
+                if ("layout/item_simple_device_info_0".equals(obj)) {
+                    return new ItemSimpleDeviceInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_simple_device_info is invalid. Received: " + obj);
+            case 869:
+                if ("layout/item_siren_type_0".equals(obj)) {
+                    return new ItemSirenTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_siren_type is invalid. Received: " + obj);
+            case 870:
+                if ("layout/item_smart_automation_0".equals(obj)) {
+                    return new ItemSmartAutomationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_smart_automation is invalid. Received: " + obj);
+            case 871:
+                if ("layout/item_smart_shortcut_0".equals(obj)) {
+                    return new ItemSmartShortcutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_smart_shortcut is invalid. Received: " + obj);
+            case 872:
+                if ("layout/item_smart_shortcut_resort_0".equals(obj)) {
+                    return new ItemSmartShortcutResortBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_smart_shortcut_resort is invalid. Received: " + obj);
+            case 873:
+                if ("layout/item_summary_clip_title_0".equals(obj)) {
+                    return new ItemSummaryClipTitleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_summary_clip_title is invalid. Received: " + obj);
+            case 874:
+                if ("layout/item_summary_clip_video_0".equals(obj)) {
+                    return new ItemSummaryClipVideoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_summary_clip_video is invalid. Received: " + obj);
+            case 875:
+                if ("layout/item_summary_history_0".equals(obj)) {
+                    return new ItemSummaryHistoryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_summary_history is invalid. Received: " + obj);
+            case 876:
+                if ("layout/item_summary_home_0".equals(obj)) {
+                    return new ItemSummaryHomeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_summary_home is invalid. Received: " + obj);
+            case 877:
+                if ("layout/item_trigger_multi_choice_0".equals(obj)) {
+                    return new ItemTriggerMultiChoiceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_trigger_multi_choice is invalid. Received: " + obj);
+            case 878:
+                if ("layout/item_trusted_devices_item_0".equals(obj)) {
+                    return new ItemTrustedDevicesItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_trusted_devices_item is invalid. Received: " + obj);
+            case 879:
+                if ("layout/item_tss_provisionee_device_0".equals(obj)) {
+                    return new ItemTssProvisioneeDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_tss_provisionee_device is invalid. Received: " + obj);
+            case 880:
+                if ("layout/item_tss_provisioner_network_0".equals(obj)) {
+                    return new ItemTssProvisionerNetworkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for item_tss_provisioner_network is invalid. Received: " + obj);
+            case 881:
+                if ("layout/layout_auto_update_item_0".equals(obj)) {
+                    return new LayoutAutoUpdateItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_auto_update_item is invalid. Received: " + obj);
+            case 882:
+                if ("layout/layout_banner_0".equals(obj)) {
+                    return new LayoutBannerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_banner is invalid. Received: " + obj);
+            case 883:
+                if ("layout/layout_banner_recycler_0".equals(obj)) {
+                    return new LayoutBannerRecyclerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_banner_recycler is invalid. Received: " + obj);
+            case 884:
+                if ("layout/layout_bottom_action_sheet_0".equals(obj)) {
+                    return new LayoutBottomActionSheetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_bottom_action_sheet is invalid. Received: " + obj);
+            case 885:
+                if ("layout/layout_brightness_controller_0".equals(obj)) {
+                    return new LayoutBrightnessControllerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_brightness_controller is invalid. Received: " + obj);
+            case 886:
+                if ("layout/layout_bubble_tip_0".equals(obj)) {
+                    return new LayoutBubbleTipBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_bubble_tip is invalid. Received: " + obj);
+            case 887:
+                if ("layout/layout_camera_hub_detail_bottom_0".equals(obj)) {
+                    return new LayoutCameraHubDetailBottomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_hub_detail_bottom is invalid. Received: " + obj);
+            case 888:
+                if ("layout/layout_camera_hub_detail_content_0".equals(obj)) {
+                    return new LayoutCameraHubDetailContentBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_hub_detail_content is invalid. Received: " + obj);
+            case 889:
+                if ("layout/layout_camera_menu_button_0".equals(obj)) {
+                    return new LayoutCameraMenuButtonBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_menu_button is invalid. Received: " + obj);
+            case 890:
+                if ("layout/layout_camera_menu_button_day_night_mode_0".equals(obj)) {
+                    return new LayoutCameraMenuButtonDayNightModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_menu_button_day_night_mode is invalid. Received: " + obj);
+            case 891:
+                if ("layout/layout_camera_menu_button_lamp_0".equals(obj)) {
+                    return new LayoutCameraMenuButtonLampBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_menu_button_lamp is invalid. Received: " + obj);
+            case 892:
+                if ("layout/layout_camera_menu_button_white_lamp_0".equals(obj)) {
+                    return new LayoutCameraMenuButtonWhiteLampBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_menu_button_white_lamp is invalid. Received: " + obj);
+            case 893:
+                if ("layout/layout_camera_menu_definition_0".equals(obj)) {
+                    return new LayoutCameraMenuDefinitionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_menu_definition is invalid. Received: " + obj);
+            case 894:
+                if ("layout/layout_camera_menu_infrared_0".equals(obj)) {
+                    return new LayoutCameraMenuInfraredBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_menu_infrared is invalid. Received: " + obj);
+            case 895:
+                if ("layout/layout_camera_menu_refactor_0".equals(obj)) {
+                    return new LayoutCameraMenuRefactorBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_menu_refactor is invalid. Received: " + obj);
+            case 896:
+                if ("layout/layout_camera_menu_settings_0".equals(obj)) {
+                    return new LayoutCameraMenuSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_menu_settings is invalid. Received: " + obj);
+            case 897:
+                if ("layout/layout_camera_sd_card_hint_0".equals(obj)) {
+                    return new LayoutCameraSdCardHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_camera_sd_card_hint is invalid. Received: " + obj);
+            case 898:
+                if ("layout/layout_category_msg_center_head_0".equals(obj)) {
+                    return new LayoutCategoryMsgCenterHeadBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_category_msg_center_head is invalid. Received: " + obj);
+            case 899:
+                if ("layout/layout_common_toolbar_0".equals(obj)) {
+                    return new LayoutCommonToolbarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_common_toolbar is invalid. Received: " + obj);
+            case TDPDefine.TDP_BROADCAST_DEFAULT_END_WAIT_TIMEOUT_MILLIS /* 900 */:
+                if ("layout/layout_day_night_mode_0".equals(obj)) {
+                    return new LayoutDayNightModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_day_night_mode is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding k(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 901:
+                if ("layout/layout_debug_floating_window_0".equals(obj)) {
+                    return new LayoutDebugFloatingWindowBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_debug_floating_window is invalid. Received: " + obj);
+            case 902:
+                if ("layout/layout_default_states_setting_0".equals(obj)) {
+                    return new LayoutDefaultStatesSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_default_states_setting is invalid. Received: " + obj);
+            case 903:
+                if ("layout/layout_default_states_setting_kasa_style_0".equals(obj)) {
+                    return new LayoutDefaultStatesSettingKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_default_states_setting_kasa_style is invalid. Received: " + obj);
+            case 904:
+                if ("layout/layout_device_overheat_tips_0".equals(obj)) {
+                    return new LayoutDeviceOverheatTipsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_device_overheat_tips is invalid. Received: " + obj);
+            case 905:
+                if ("layout/layout_device_overheat_tips_kasa_style_0".equals(obj)) {
+                    return new LayoutDeviceOverheatTipsKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_device_overheat_tips_kasa_style is invalid. Received: " + obj);
+            case 906:
+                if ("layout/layout_dimmer_plug_detail_bottom_ext_0".equals(obj)) {
+                    return new LayoutDimmerPlugDetailBottomExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_dimmer_plug_detail_bottom_ext is invalid. Received: " + obj);
+            case 907:
+                if ("layout/layout_dimmer_plug_detail_content_ext_0".equals(obj)) {
+                    return new LayoutDimmerPlugDetailContentExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_dimmer_plug_detail_content_ext is invalid. Received: " + obj);
+            case 908:
+                if ("layout/layout_dimmer_plug_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutDimmerPlugSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_dimmer_plug_settings_feature_ext is invalid. Received: " + obj);
+            case 909:
+                if ("layout/layout_empty_0".equals(obj)) {
+                    return new LayoutEmptyBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_empty is invalid. Received: " + obj);
+            case 910:
+                if ("layout/layout_failed_to_load_data_0".equals(obj)) {
+                    return new LayoutFailedToLoadDataBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_failed_to_load_data is invalid. Received: " + obj);
+            case 911:
+                if ("layout/layout_full_screen_bottom_bar_0".equals(obj)) {
+                    return new LayoutFullScreenBottomBarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_full_screen_bottom_bar is invalid. Received: " + obj);
+            case 912:
+                if ("layout/layout_full_screen_control_0".equals(obj)) {
+                    return new LayoutFullScreenControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_full_screen_control is invalid. Received: " + obj);
+            case 913:
+                if ("layout/layout_full_screen_quality_0".equals(obj)) {
+                    return new LayoutFullScreenQualityBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_full_screen_quality is invalid. Received: " + obj);
+            case 914:
+                if ("layout/layout_geofencing_introduce_page_0".equals(obj)) {
+                    return new LayoutGeofencingIntroducePageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_geofencing_introduce_page is invalid. Received: " + obj);
+            case 915:
+                if ("layout/layout_geofencing_learn_more_dialog_0".equals(obj)) {
+                    return new LayoutGeofencingLearnMoreDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_geofencing_learn_more_dialog is invalid. Received: " + obj);
+            case 916:
+                if ("layout/layout_hour_minute_time_picker_view_0".equals(obj)) {
+                    return new LayoutHourMinuteTimePickerViewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_hour_minute_time_picker_view is invalid. Received: " + obj);
+            case 917:
+                if ("layout/layout_hub_connected_devices_bubble_0".equals(obj)) {
+                    return new LayoutHubConnectedDevicesBubbleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_hub_connected_devices_bubble is invalid. Received: " + obj);
+            case 918:
+                if ("layout/layout_hub_detail_bottom_ext_0".equals(obj)) {
+                    return new LayoutHubDetailBottomExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_hub_detail_bottom_ext is invalid. Received: " + obj);
+            case 919:
+                if ("layout/layout_hub_detail_content_ext_0".equals(obj)) {
+                    return new LayoutHubDetailContentExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_hub_detail_content_ext is invalid. Received: " + obj);
+            case 920:
+                if ("layout/layout_hub_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutHubSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_hub_settings_feature_ext is invalid. Received: " + obj);
+            case 921:
+                if ("layout/layout_hub_settings_other_ext_0".equals(obj)) {
+                    return new LayoutHubSettingsOtherExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_hub_settings_other_ext is invalid. Received: " + obj);
+            case 922:
+                if ("layout/layout_hub_version_lower_tip_card_0".equals(obj)) {
+                    return new LayoutHubVersionLowerTipCardBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_hub_version_lower_tip_card is invalid. Received: " + obj);
+            case 923:
+                if ("layout/layout_hub_version_lower_tip_detail_card_0".equals(obj)) {
+                    return new LayoutHubVersionLowerTipDetailCardBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_hub_version_lower_tip_detail_card is invalid. Received: " + obj);
+            case 924:
+                if ("layout/layout_ifttt_hint_0".equals(obj)) {
+                    return new LayoutIftttHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_ifttt_hint is invalid. Received: " + obj);
+            case 925:
+                if ("layout/layout_ifttt_link_0".equals(obj)) {
+                    return new LayoutIftttLinkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_ifttt_link is invalid. Received: " + obj);
+            case 926:
+                if ("layout/layout_item_kasa_trv_replace_batteries_0".equals(obj)) {
+                    return new LayoutItemKasaTrvReplaceBatteriesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_item_kasa_trv_replace_batteries is invalid. Received: " + obj);
+            case 927:
+                if ("layout/layout_item_kasa_trv_trouble_shooting_0".equals(obj)) {
+                    return new LayoutItemKasaTrvTroubleShootingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_item_kasa_trv_trouble_shooting is invalid. Received: " + obj);
+            case 928:
+                if ("layout/layout_item_trv_left_text_right_checkmark_0".equals(obj)) {
+                    return new LayoutItemTrvLeftTextRightCheckmarkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_item_trv_left_text_right_checkmark is invalid. Received: " + obj);
+            case 929:
+                if ("layout/layout_item_trv_left_text_right_text_arrow_0".equals(obj)) {
+                    return new LayoutItemTrvLeftTextRightTextArrowBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_item_trv_left_text_right_text_arrow is invalid. Received: " + obj);
+            case 930:
+                if ("layout/layout_kasa_common_page_with_animation_template_0".equals(obj)) {
+                    return new LayoutKasaCommonPageWithAnimationTemplateBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_kasa_common_page_with_animation_template is invalid. Received: " + obj);
+            case 931:
+                if ("layout/layout_kasa_common_page_with_animation_template_progress_button_0".equals(obj)) {
+                    return new LayoutKasaCommonPageWithAnimationTemplateProgressButtonBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_kasa_common_page_with_animation_template_progress_button is invalid. Received: " + obj);
+            case 932:
+                if ("layout/layout_kasa_hub_connected_devices_bubble_0".equals(obj)) {
+                    return new LayoutKasaHubConnectedDevicesBubbleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_kasa_hub_connected_devices_bubble is invalid. Received: " + obj);
+            case 933:
+                if ("layout/layout_kasa_onboarding_qs_avatar_0".equals(obj)) {
+                    return new LayoutKasaOnboardingQsAvatarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_kasa_onboarding_qs_avatar is invalid. Received: " + obj);
+            case 934:
+                if ("layout/layout_kasa_onboarding_qs_location_custom_0".equals(obj)) {
+                    return new LayoutKasaOnboardingQsLocationCustomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_kasa_onboarding_qs_location_custom is invalid. Received: " + obj);
+            case 935:
+                if ("layout/layout_kasa_onboarding_qs_location_select_0".equals(obj)) {
+                    return new LayoutKasaOnboardingQsLocationSelectBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_kasa_onboarding_qs_location_select is invalid. Received: " + obj);
+            case 936:
+                if ("layout/layout_kasa_onboarding_qs_nickname_0".equals(obj)) {
+                    return new LayoutKasaOnboardingQsNicknameBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_kasa_onboarding_qs_nickname is invalid. Received: " + obj);
+            case 937:
+                if ("layout/layout_kasa_onboarding_select_inherit_info_0".equals(obj)) {
+                    return new LayoutKasaOnboardingSelectInheritInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_kasa_onboarding_select_inherit_info is invalid. Received: " + obj);
+            case 938:
+                if ("layout/layout_kasa_trv_one_select_settings_0".equals(obj)) {
+                    return new LayoutKasaTrvOneSelectSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_kasa_trv_one_select_settings is invalid. Received: " + obj);
+            case 939:
+                if ("layout/layout_label_seekbar_0".equals(obj)) {
+                    return new LayoutLabelSeekbarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_label_seekbar is invalid. Received: " + obj);
+            case 940:
+                if ("layout/layout_light_strip_detail_bottom_ext_0".equals(obj)) {
+                    return new LayoutLightStripDetailBottomExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_light_strip_detail_bottom_ext is invalid. Received: " + obj);
+            case 941:
+                if ("layout/layout_light_strip_detail_content_ext_0".equals(obj)) {
+                    return new LayoutLightStripDetailContentExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_light_strip_detail_content_ext is invalid. Received: " + obj);
+            case 942:
+                if ("layout/layout_light_strip_guide_page_0".equals(obj)) {
+                    return new LayoutLightStripGuidePageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_light_strip_guide_page is invalid. Received: " + obj);
+            case 943:
+                if ("layout/layout_light_strip_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutLightStripSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_light_strip_settings_feature_ext is invalid. Received: " + obj);
+            case 944:
+                if ("layout/layout_light_strip_settings_other_ext_0".equals(obj)) {
+                    return new LayoutLightStripSettingsOtherExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_light_strip_settings_other_ext is invalid. Received: " + obj);
+            case 945:
+                if ("layout/layout_lighting_effect_preset_0".equals(obj)) {
+                    return new LayoutLightingEffectPresetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_lighting_effect_preset is invalid. Received: " + obj);
+            case 946:
+                if ("layout/layout_list_add_new_item_0".equals(obj)) {
+                    return new LayoutListAddNewItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_list_add_new_item is invalid. Received: " + obj);
+            case 947:
+                if ("layout/layout_list_item_pick_device_0".equals(obj)) {
+                    return new LayoutListItemPickDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_list_item_pick_device is invalid. Received: " + obj);
+            case 948:
+                if ("layout/layout_list_item_pick_device_for_window_0".equals(obj)) {
+                    return new LayoutListItemPickDeviceForWindowBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_list_item_pick_device_for_window is invalid. Received: " + obj);
+            case 949:
+                if ("layout/layout_list_item_pick_trv_0".equals(obj)) {
+                    return new LayoutListItemPickTrvBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_list_item_pick_trv is invalid. Received: " + obj);
+            case 950:
+                if ("layout/layout_login_security_0".equals(obj)) {
+                    return new LayoutLoginSecurityBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_login_security is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding l(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 951:
+                if ("layout/layout_lower_battery_view_kasaui_0".equals(obj)) {
+                    return new LayoutLowerBatteryViewKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_lower_battery_view_kasaui is invalid. Received: " + obj);
+            case 952:
+                if ("layout/layout_matter_setup_info_card_0".equals(obj)) {
+                    return new LayoutMatterSetupInfoCardBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_matter_setup_info_card is invalid. Received: " + obj);
+            case 953:
+                if ("layout/layout_me_notification_switch_close_tips_0".equals(obj)) {
+                    return new LayoutMeNotificationSwitchCloseTipsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_me_notification_switch_close_tips is invalid. Received: " + obj);
+            case 954:
+                if ("layout/layout_multi_live_toolbar_bottom_0".equals(obj)) {
+                    return new LayoutMultiLiveToolbarBottomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_multi_live_toolbar_bottom is invalid. Received: " + obj);
+            case 955:
+                if ("layout/layout_option_number_0".equals(obj)) {
+                    return new LayoutOptionNumberBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_option_number is invalid. Received: " + obj);
+            case 956:
+                if ("layout/layout_palyback_full_bottom_0".equals(obj)) {
+                    return new LayoutPalybackFullBottomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_palyback_full_bottom is invalid. Received: " + obj);
+            case 957:
+                if ("layout/layout_play_back_fullscreen_calendar_0".equals(obj)) {
+                    return new LayoutPlayBackFullscreenCalendarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_play_back_fullscreen_calendar is invalid. Received: " + obj);
+            case 958:
+                if ("layout/layout_playback_toolbar_bottom_0".equals(obj)) {
+                    return new LayoutPlaybackToolbarBottomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_playback_toolbar_bottom is invalid. Received: " + obj);
+            case 959:
+                if ("layout/layout_playback_toolbar_popup_0".equals(obj)) {
+                    return new LayoutPlaybackToolbarPopupBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_playback_toolbar_popup is invalid. Received: " + obj);
+            case 960:
+                if ("layout/layout_power_strip_default_states_item_0".equals(obj)) {
+                    return new LayoutPowerStripDefaultStatesItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_default_states_item is invalid. Received: " + obj);
+            case 961:
+                if ("layout/layout_power_strip_detail_bottom_ext_0".equals(obj)) {
+                    return new LayoutPowerStripDetailBottomExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_detail_bottom_ext is invalid. Received: " + obj);
+            case 962:
+                if ("layout/layout_power_strip_detail_content_ext_0".equals(obj)) {
+                    return new LayoutPowerStripDetailContentExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_detail_content_ext is invalid. Received: " + obj);
+            case 963:
+                if ("layout/layout_power_strip_finish_setup_0".equals(obj)) {
+                    return new LayoutPowerStripFinishSetupBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_finish_setup is invalid. Received: " + obj);
+            case 964:
+                if ("layout/layout_power_strip_group_setting_item_0".equals(obj)) {
+                    return new LayoutPowerStripGroupSettingItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_group_setting_item is invalid. Received: " + obj);
+            case 965:
+                if ("layout/layout_power_strip_qs_item_0".equals(obj)) {
+                    return new LayoutPowerStripQsItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_qs_item is invalid. Received: " + obj);
+            case 966:
+                if ("layout/layout_power_strip_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutPowerStripSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_settings_feature_ext is invalid. Received: " + obj);
+            case 967:
+                if ("layout/layout_power_strip_settings_feature_ext_kasa_style_0".equals(obj)) {
+                    return new LayoutPowerStripSettingsFeatureExtKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_settings_feature_ext_kasa_style is invalid. Received: " + obj);
+            case 968:
+                if ("layout/layout_power_strip_settings_item_0".equals(obj)) {
+                    return new LayoutPowerStripSettingsItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_settings_item is invalid. Received: " + obj);
+            case 969:
+                if ("layout/layout_power_strip_settings_item_kasa_style_0".equals(obj)) {
+                    return new LayoutPowerStripSettingsItemKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_power_strip_settings_item_kasa_style is invalid. Received: " + obj);
+            case 970:
+                if ("layout/layout_re_power_setting_0".equals(obj)) {
+                    return new LayoutRePowerSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_re_power_setting is invalid. Received: " + obj);
+            case 971:
+                if ("layout/layout_re_power_setting_kasa_style_0".equals(obj)) {
+                    return new LayoutRePowerSettingKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_re_power_setting_kasa_style is invalid. Received: " + obj);
+            case 972:
+                if ("layout/layout_rect_loading_0".equals(obj)) {
+                    return new LayoutRectLoadingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_rect_loading is invalid. Received: " + obj);
+            case 973:
+                if ("layout/layout_request_two_much_code_0".equals(obj)) {
+                    return new LayoutRequestTwoMuchCodeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_request_two_much_code is invalid. Received: " + obj);
+            case 974:
+                if ("layout/layout_robot_battery_view_0".equals(obj)) {
+                    return new LayoutRobotBatteryViewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_battery_view is invalid. Received: " + obj);
+            case 975:
+                if ("layout/layout_robot_clean_setting_0".equals(obj)) {
+                    return new LayoutRobotCleanSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_clean_setting is invalid. Received: " + obj);
+            case 976:
+                if ("layout/layout_robot_custom_task_0".equals(obj)) {
+                    return new LayoutRobotCustomTaskBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_custom_task is invalid. Received: " + obj);
+            case 977:
+                if ("layout/layout_robot_detail_extended_panel_0".equals(obj)) {
+                    return new LayoutRobotDetailExtendedPanelBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_detail_extended_panel is invalid. Received: " + obj);
+            case 978:
+                if ("layout/layout_robot_edit_0".equals(obj)) {
+                    return new LayoutRobotEditBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_edit is invalid. Received: " + obj);
+            case 979:
+                if ("layout/layout_robot_map_manager_panel_0".equals(obj)) {
+                    return new LayoutRobotMapManagerPanelBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_map_manager_panel is invalid. Received: " + obj);
+            case 980:
+                if ("layout/layout_robot_schedule_clean_config_0".equals(obj)) {
+                    return new LayoutRobotScheduleCleanConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_schedule_clean_config is invalid. Received: " + obj);
+            case 981:
+                if ("layout/layout_robot_schedule_clean_settings_0".equals(obj)) {
+                    return new LayoutRobotScheduleCleanSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_schedule_clean_settings is invalid. Received: " + obj);
+            case 982:
+                if ("layout/layout_robot_schedule_cleaning_setting_0".equals(obj)) {
+                    return new LayoutRobotScheduleCleaningSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_schedule_cleaning_setting is invalid. Received: " + obj);
+            case 983:
+                if ("layout/layout_robot_schedule_custom_empty_0".equals(obj)) {
+                    return new LayoutRobotScheduleCustomEmptyBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_schedule_custom_empty is invalid. Received: " + obj);
+            case 984:
+                if ("layout/layout_robot_schedule_map_config_0".equals(obj)) {
+                    return new LayoutRobotScheduleMapConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_schedule_map_config is invalid. Received: " + obj);
+            case 985:
+                if ("layout/layout_robot_tab_offline_0".equals(obj)) {
+                    return new LayoutRobotTabOfflineBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_tab_offline is invalid. Received: " + obj);
+            case 986:
+                if ("layout/layout_robot_type_0".equals(obj)) {
+                    return new LayoutRobotTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_type is invalid. Received: " + obj);
+            case 987:
+                if ("layout/layout_robot_whole_home_clean_0".equals(obj)) {
+                    return new LayoutRobotWholeHomeCleanBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_robot_whole_home_clean is invalid. Received: " + obj);
+            case 988:
+                if ("layout/layout_schedule_view_0".equals(obj)) {
+                    return new LayoutScheduleViewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_schedule_view is invalid. Received: " + obj);
+            case 989:
+                if ("layout/layout_secure_account_with_mfa_0".equals(obj)) {
+                    return new LayoutSecureAccountWithMfaBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_secure_account_with_mfa is invalid. Received: " + obj);
+            case 990:
+                if ("layout/layout_select_report_interval_0".equals(obj)) {
+                    return new LayoutSelectReportIntervalBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_select_report_interval is invalid. Received: " + obj);
+            case 991:
+                if ("layout/layout_sensor_detail_bottom_ext_0".equals(obj)) {
+                    return new LayoutSensorDetailBottomExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_sensor_detail_bottom_ext is invalid. Received: " + obj);
+            case 992:
+                if ("layout/layout_sensor_detail_content_ext_0".equals(obj)) {
+                    return new LayoutSensorDetailContentExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_sensor_detail_content_ext is invalid. Received: " + obj);
+            case 993:
+                if ("layout/layout_sensor_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutSensorSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_sensor_settings_feature_ext is invalid. Received: " + obj);
+            case 994:
+                if ("layout/layout_sensor_settings_feature_ext_kasa_style_0".equals(obj)) {
+                    return new LayoutSensorSettingsFeatureExtKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_sensor_settings_feature_ext_kasa_style is invalid. Received: " + obj);
+            case 995:
+                if ("layout/layout_sign_out_bottom_sheet_0".equals(obj)) {
+                    return new LayoutSignOutBottomSheetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_sign_out_bottom_sheet is invalid. Received: " + obj);
+            case 996:
+                if ("layout/layout_simple_scanning_0".equals(obj)) {
+                    return new LayoutSimpleScanningBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_simple_scanning is invalid. Received: " + obj);
+            case 997:
+                if ("layout/layout_step_text_title_0".equals(obj)) {
+                    return new LayoutStepTextTitleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_step_text_title is invalid. Received: " + obj);
+            case 998:
+                if ("layout/layout_summary_time_axis_0".equals(obj)) {
+                    return new LayoutSummaryTimeAxisBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_summary_time_axis is invalid. Received: " + obj);
+            case 999:
+                if ("layout/layout_switch_detail_bottom_ext_0".equals(obj)) {
+                    return new LayoutSwitchDetailBottomExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_switch_detail_bottom_ext is invalid. Received: " + obj);
+            case 1000:
+                if ("layout/layout_switch_detail_content_ext_0".equals(obj)) {
+                    return new LayoutSwitchDetailContentExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_switch_detail_content_ext is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding m(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 101:
+                if ("layout/activity_geofecing_allow_location_0".equals(obj)) {
+                    return new ActivityGeofecingAllowLocationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_geofecing_allow_location is invalid. Received: " + obj);
+            case 102:
+                if ("layout/activity_geofencing_disable_smart_list_0".equals(obj)) {
+                    return new ActivityGeofencingDisableSmartListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_geofencing_disable_smart_list is invalid. Received: " + obj);
+            case 103:
+                if ("layout/activity_geofencing_enable_smart_list_0".equals(obj)) {
+                    return new ActivityGeofencingEnableSmartListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_geofencing_enable_smart_list is invalid. Received: " + obj);
+            case 104:
+                if ("layout/activity_geofencing_func_introduce_0".equals(obj)) {
+                    return new ActivityGeofencingFuncIntroduceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_geofencing_func_introduce is invalid. Received: " + obj);
+            case 105:
+                if ("layout/activity_geofencing_setting_0".equals(obj)) {
+                    return new ActivityGeofencingSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_geofencing_setting is invalid. Received: " + obj);
+            case 106:
+                if ("layout/activity_geofencing_smart_action_list_0".equals(obj)) {
+                    return new ActivityGeofencingSmartActionListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_geofencing_smart_action_list is invalid. Received: " + obj);
+            case 107:
+                if ("layout/activity_glass_detection_0".equals(obj)) {
+                    return new ActivityGlassDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_glass_detection is invalid. Received: " + obj);
+            case 108:
+                if ("layout/activity_group_kasa_trv_night_mode_0".equals(obj)) {
+                    return new ActivityGroupKasaTrvNightModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_group_kasa_trv_night_mode is invalid. Received: " + obj);
+            case 109:
+                if ("layout/activity_group_kasa_trv_set_anti_block_0".equals(obj)) {
+                    return new ActivityGroupKasaTrvSetAntiBlockBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_group_kasa_trv_set_anti_block is invalid. Received: " + obj);
+            case 110:
+                if ("layout/activity_group_kasa_trv_set_child_protection_0".equals(obj)) {
+                    return new ActivityGroupKasaTrvSetChildProtectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_group_kasa_trv_set_child_protection is invalid. Received: " + obj);
+            case 111:
+                if ("layout/activity_group_kasa_trv_set_shut_down_mode_0".equals(obj)) {
+                    return new ActivityGroupKasaTrvSetShutDownModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_group_kasa_trv_set_shut_down_mode is invalid. Received: " + obj);
+            case 112:
+                if ("layout/activity_group_lighting_effects_0".equals(obj)) {
+                    return new ActivityGroupLightingEffectsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_group_lighting_effects is invalid. Received: " + obj);
+            case 113:
+                if ("layout/activity_group_report_choose_trv_list_0".equals(obj)) {
+                    return new ActivityGroupReportChooseTrvListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_group_report_choose_trv_list is invalid. Received: " + obj);
+            case 114:
+                if ("layout/activity_group_smart_control_sync_0".equals(obj)) {
+                    return new ActivityGroupSmartControlSyncBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_group_smart_control_sync is invalid. Received: " + obj);
+            case 115:
+                if ("layout/activity_group_smart_control_sync_record_0".equals(obj)) {
+                    return new ActivityGroupSmartControlSyncRecordBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_group_smart_control_sync_record is invalid. Received: " + obj);
+            case 116:
+                if ("layout/activity_hpr_detection_0".equals(obj)) {
+                    return new ActivityHprDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_hpr_detection is invalid. Received: " + obj);
+            case 117:
+                if ("layout/activity_hub_alarm_log_0".equals(obj)) {
+                    return new ActivityHubAlarmLogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_hub_alarm_log is invalid. Received: " + obj);
+            case 118:
+                if ("layout/activity_hub_alarm_setting_0".equals(obj)) {
+                    return new ActivityHubAlarmSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_hub_alarm_setting is invalid. Received: " + obj);
+            case 119:
+                if ("layout/activity_hub_alarm_sound_0".equals(obj)) {
+                    return new ActivityHubAlarmSoundBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_hub_alarm_sound is invalid. Received: " + obj);
+            case 120:
+                if ("layout/activity_hub_alarm_sound_settings_0".equals(obj)) {
+                    return new ActivityHubAlarmSoundSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_hub_alarm_sound_settings is invalid. Received: " + obj);
+            case 121:
+                if ("layout/activity_human_detection_setting_0".equals(obj)) {
+                    return new ActivityHumanDetectionSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_human_detection_setting is invalid. Received: " + obj);
+            case 122:
+                if ("layout/activity_intrusion_schedule_setting_0".equals(obj)) {
+                    return new ActivityIntrusionScheduleSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_intrusion_schedule_setting is invalid. Received: " + obj);
+            case 123:
+                if ("layout/activity_iot_default_states_0".equals(obj)) {
+                    return new ActivityIotDefaultStatesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_iot_default_states is invalid. Received: " + obj);
+            case 124:
+                if ("layout/activity_iot_default_states_kasa_style_0".equals(obj)) {
+                    return new ActivityIotDefaultStatesKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_iot_default_states_kasa_style is invalid. Received: " + obj);
+            case BR.listener /* 125 */:
+                if ("layout/activity_iot_device_info_0".equals(obj)) {
+                    return new ActivityIotDeviceInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_iot_device_info is invalid. Received: " + obj);
+            case BR.liveTagLiveData /* 126 */:
+                if ("layout/activity_iot_device_setup_code_0".equals(obj)) {
+                    return new ActivityIotDeviceSetupCodeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_iot_device_setup_code is invalid. Received: " + obj);
+            case BR.liveTagVisible /* 127 */:
+                if ("layout/activity_iot_firmware_download_and_install__multi_status_0".equals(obj)) {
+                    return new ActivityIotFirmwareDownloadAndInstallMultiStatusBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_iot_firmware_download_and_install__multi_status is invalid. Received: " + obj);
+            case 128:
+                if ("layout/activity_iot_firmware_loading_0".equals(obj)) {
+                    return new ActivityIotFirmwareLoadingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_iot_firmware_loading is invalid. Received: " + obj);
+            case BR.location /* 129 */:
+                if ("layout/activity_kasa_auto_update_hint_0".equals(obj)) {
+                    return new ActivityKasaAutoUpdateHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_auto_update_hint is invalid. Received: " + obj);
+            case BR.longClickListener /* 130 */:
+                if ("layout/activity_kasa_base_iot_device_info_0".equals(obj)) {
+                    return new ActivityKasaBaseIotDeviceInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_base_iot_device_info is invalid. Received: " + obj);
+            case BR.macAddress /* 131 */:
+                if ("layout/activity_kasa_forgot_password_0".equals(obj)) {
+                    return new ActivityKasaForgotPasswordBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_forgot_password is invalid. Received: " + obj);
+            case BR.mainViewModel /* 132 */:
+                if ("layout/activity_kasa_hub_alarm_sound_settings_0".equals(obj)) {
+                    return new ActivityKasaHubAlarmSoundSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_hub_alarm_sound_settings is invalid. Received: " + obj);
+            case BR.maintenance /* 133 */:
+                if ("layout/activity_kasa_hub_detail_0".equals(obj)) {
+                    return new ActivityKasaHubDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_hub_detail is invalid. Received: " + obj);
+            case BR.maintenanceImgId /* 134 */:
+                if ("layout/activity_kasa_hub_settings_0".equals(obj)) {
+                    return new ActivityKasaHubSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_hub_settings is invalid. Received: " + obj);
+            case BR.mapName /* 135 */:
+                if ("layout/activity_kasa_ke110_bind_device_list_0".equals(obj)) {
+                    return new ActivityKasaKe110BindDeviceListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_ke110_bind_device_list is invalid. Received: " + obj);
+            case BR.mapNameVisible /* 136 */:
+                if ("layout/activity_kasa_ke110_bind_trv_base_0".equals(obj)) {
+                    return new ActivityKasaKe110BindTrvBaseBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_ke110_bind_trv_base is invalid. Received: " + obj);
+            case BR.mapNumber /* 137 */:
+                if ("layout/activity_kasa_ke110_copy_schedule_0".equals(obj)) {
+                    return new ActivityKasaKe110CopyScheduleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_ke110_copy_schedule is invalid. Received: " + obj);
+            case BR.mapValid /* 138 */:
+                if ("layout/activity_kasa_ke110_detail_0".equals(obj)) {
+                    return new ActivityKasaKe110DetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_ke110_detail is invalid. Received: " + obj);
+            case BR.markPointName /* 139 */:
+                if ("layout/activity_kasa_ke110_screen_setting_0".equals(obj)) {
+                    return new ActivityKasaKe110ScreenSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_ke110_screen_setting is invalid. Received: " + obj);
+            case BR.maybeLater /* 140 */:
+                if ("layout/activity_kasa_login_0".equals(obj)) {
+                    return new ActivityKasaLoginBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_login is invalid. Received: " + obj);
+            case BR.memoriesFilterViewModel /* 141 */:
+                if ("layout/activity_kasa_mode_ai_detection_0".equals(obj)) {
+                    return new ActivityKasaModeAiDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_mode_ai_detection is invalid. Received: " + obj);
+            case BR.memoriesViewModel /* 142 */:
+                if ("layout/activity_kasa_mode_detect_setting_0".equals(obj)) {
+                    return new ActivityKasaModeDetectSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_mode_detect_setting is invalid. Received: " + obj);
+            case BR.monthDateClickListener /* 143 */:
+                if ("layout/activity_kasa_mode_human_detection_0".equals(obj)) {
+                    return new ActivityKasaModeHumanDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_mode_human_detection is invalid. Received: " + obj);
+            case BR.monthSelectedListener /* 144 */:
+                if ("layout/activity_kasa_mode_motion_detection_0".equals(obj)) {
+                    return new ActivityKasaModeMotionDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_mode_motion_detection is invalid. Received: " + obj);
+            case BR.moveListener /* 145 */:
+                if ("layout/activity_kasa_mode_notification_0".equals(obj)) {
+                    return new ActivityKasaModeNotificationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_mode_notification is invalid. Received: " + obj);
+            case BR.multiVM /* 146 */:
+                if ("layout/activity_kasa_mode_sound_detection_0".equals(obj)) {
+                    return new ActivityKasaModeSoundDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_mode_sound_detection is invalid. Received: " + obj);
+            case BR.name /* 147 */:
+                if ("layout/activity_kasa_mode_target_track_0".equals(obj)) {
+                    return new ActivityKasaModeTargetTrackBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_mode_target_track is invalid. Received: " + obj);
+            case BR.needCleaning /* 148 */:
+                if ("layout/activity_kasa_onboarding_qs_firmware_0".equals(obj)) {
+                    return new ActivityKasaOnboardingQsFirmwareBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_onboarding_qs_firmware is invalid. Received: " + obj);
+            case BR.nightModeSetting /* 149 */:
+                if ("layout/activity_kasa_onboarding_qs_firmware_fail_0".equals(obj)) {
+                    return new ActivityKasaOnboardingQsFirmwareFailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_onboarding_qs_firmware_fail is invalid. Received: " + obj);
+            case BR.onBoardingViewModel /* 150 */:
+                if ("layout/activity_kasa_onboarding_qs_firmware_success_0".equals(obj)) {
+                    return new ActivityKasaOnboardingQsFirmwareSuccessBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_onboarding_qs_firmware_success is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding n(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 1001:
+                if ("layout/layout_switch_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutSwitchSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_switch_settings_feature_ext is invalid. Received: " + obj);
+            case 1002:
+                if ("layout/layout_switch_strip_settings_feature_ext_kasa_style_0".equals(obj)) {
+                    return new LayoutSwitchStripSettingsFeatureExtKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_switch_strip_settings_feature_ext_kasa_style is invalid. Received: " + obj);
+            case 1003:
+                if ("layout/layout_temp_report_mark_view_0".equals(obj)) {
+                    return new LayoutTempReportMarkViewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_temp_report_mark_view is invalid. Received: " + obj);
+            case 1004:
+                if ("layout/layout_temperature_seekbar_0".equals(obj)) {
+                    return new LayoutTemperatureSeekbarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_temperature_seekbar is invalid. Received: " + obj);
+            case GeofenceStatusCodes.GEOFENCE_REQUEST_TOO_FREQUENT /* 1005 */:
+                if ("layout/layout_ths_detail_bottom_ext_0".equals(obj)) {
+                    return new LayoutThsDetailBottomExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_ths_detail_bottom_ext is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_CELL /* 1006 */:
+                if ("layout/layout_ths_detail_content_ext_0".equals(obj)) {
+                    return new LayoutThsDetailContentExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_ths_detail_content_ext is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_CROSSHAIR /* 1007 */:
+                if ("layout/layout_ths_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutThsSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_ths_settings_feature_ext is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_TEXT /* 1008 */:
+                if ("layout/layout_ths_settings_feature_ext_kasa_style_0".equals(obj)) {
+                    return new LayoutThsSettingsFeatureExtKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_ths_settings_feature_ext_kasa_style is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_VERTICAL_TEXT /* 1009 */:
+                if ("layout/layout_time_hms_picker_0".equals(obj)) {
+                    return new LayoutTimeHmsPickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_time_hms_picker is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_ALIAS /* 1010 */:
+                if ("layout/layout_time_hms_picker_rtl_0".equals(obj)) {
+                    return new LayoutTimeHmsPickerRtlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_time_hms_picker_rtl is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_COPY /* 1011 */:
+                if ("layout/layout_title_list_item_device_0".equals(obj)) {
+                    return new LayoutTitleListItemDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_title_list_item_device is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_NO_DROP /* 1012 */:
+                if ("layout/layout_toolbar_message_edit_0".equals(obj)) {
+                    return new LayoutToolbarMessageEditBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_toolbar_message_edit is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_ALL_SCROLL /* 1013 */:
+                if ("layout/layout_toolbar_trv_left_arrow_center_title_right_iv_0".equals(obj)) {
+                    return new LayoutToolbarTrvLeftArrowCenterTitleRightIvBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_toolbar_trv_left_arrow_center_title_right_iv is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_HORIZONTAL_DOUBLE_ARROW /* 1014 */:
+                if ("layout/layout_toolbar_trv_left_arrow_center_title_right_save_0".equals(obj)) {
+                    return new LayoutToolbarTrvLeftArrowCenterTitleRightSaveBindingImpl(dataBindingComponent, new View[]{view});
+                }
+                throw new IllegalArgumentException("The tag for layout_toolbar_trv_left_arrow_center_title_right_save is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_VERTICAL_DOUBLE_ARROW /* 1015 */:
+                if ("layout/layout_trusted_activity_0".equals(obj)) {
+                    return new LayoutTrustedActivityBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trusted_activity is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_TOP_RIGHT_DIAGONAL_DOUBLE_ARROW /* 1016 */:
+                if ("layout/layout_trv_detail_bottom_ext_0".equals(obj)) {
+                    return new LayoutTrvDetailBottomExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trv_detail_bottom_ext is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_TOP_LEFT_DIAGONAL_DOUBLE_ARROW /* 1017 */:
+                if ("layout/layout_trv_detail_content_ext_0".equals(obj)) {
+                    return new LayoutTrvDetailContentExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trv_detail_content_ext is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_ZOOM_IN /* 1018 */:
+                if ("layout/layout_trv_kasa_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutTrvKasaSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trv_kasa_settings_feature_ext is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_ZOOM_OUT /* 1019 */:
+                if ("layout/layout_trv_one_select_settings_0".equals(obj)) {
+                    return new LayoutTrvOneSelectSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trv_one_select_settings is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_GRAB /* 1020 */:
+                if ("layout/layout_trv_setting_title_item_0".equals(obj)) {
+                    return new LayoutTrvSettingTitleItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trv_setting_title_item is invalid. Received: " + obj);
+            case PointerIconCompat.TYPE_GRABBING /* 1021 */:
+                if ("layout/layout_trv_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutTrvSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trv_settings_feature_ext is invalid. Received: " + obj);
+            case 1022:
+                if ("layout/layout_trv_sunrise_offset_pick_0".equals(obj)) {
+                    return new LayoutTrvSunriseOffsetPickBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trv_sunrise_offset_pick is invalid. Received: " + obj);
+            case 1023:
+                if ("layout/layout_trv_sunset_offset_pick_0".equals(obj)) {
+                    return new LayoutTrvSunsetOffsetPickBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trv_sunset_offset_pick is invalid. Received: " + obj);
+            case 1024:
+                if ("layout/layout_trv_time_combine_pick_0".equals(obj)) {
+                    return new LayoutTrvTimeCombinePickBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_trv_time_combine_pick is invalid. Received: " + obj);
+            case InputDeviceCompat.SOURCE_GAMEPAD /* 1025 */:
+                if ("layout/layout_tss_scanning_0".equals(obj)) {
+                    return new LayoutTssScanningBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_tss_scanning is invalid. Received: " + obj);
+            case 1026:
+                if ("layout/layout_turn_on_off_mfa_guide_0".equals(obj)) {
+                    return new LayoutTurnOnOffMfaGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_turn_on_off_mfa_guide is invalid. Received: " + obj);
+            case 1027:
+                if ("layout/layout_uncomfortable_tips_kasa_0".equals(obj)) {
+                    return new LayoutUncomfortableTipsKasaBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_uncomfortable_tips_kasa is invalid. Received: " + obj);
+            case 1028:
+                if ("layout/layout_various_image_view_0".equals(obj)) {
+                    return new LayoutVariousImageViewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_various_image_view is invalid. Received: " + obj);
+            case 1029:
+                if ("layout/layout_voice_talk_panel_0".equals(obj)) {
+                    return new LayoutVoiceTalkPanelBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_voice_talk_panel is invalid. Received: " + obj);
+            case 1030:
+                if ("layout/layout_wifi_switch_detail_bottom_ext_0".equals(obj)) {
+                    return new LayoutWifiSwitchDetailBottomExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_wifi_switch_detail_bottom_ext is invalid. Received: " + obj);
+            case 1031:
+                if ("layout/layout_wifi_switch_detail_content_ext_0".equals(obj)) {
+                    return new LayoutWifiSwitchDetailContentExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_wifi_switch_detail_content_ext is invalid. Received: " + obj);
+            case 1032:
+                if ("layout/layout_wifi_switch_settings_ext_kasa_style_0".equals(obj)) {
+                    return new LayoutWifiSwitchSettingsExtKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_wifi_switch_settings_ext_kasa_style is invalid. Received: " + obj);
+            case 1033:
+                if ("layout/layout_wifi_switch_settings_feature_ext_0".equals(obj)) {
+                    return new LayoutWifiSwitchSettingsFeatureExtBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for layout_wifi_switch_settings_feature_ext is invalid. Received: " + obj);
+            case 1034:
+                if ("layout/login_record_item_0".equals(obj)) {
+                    return new LoginRecordItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for login_record_item is invalid. Received: " + obj);
+            case 1035:
+                if ("layout/menu_save_0".equals(obj)) {
+                    return new MenuSaveBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for menu_save is invalid. Received: " + obj);
+            case 1036:
+                if ("layout/menu_save_kasa_0".equals(obj)) {
+                    return new MenuSaveKasaBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for menu_save_kasa is invalid. Received: " + obj);
+            case 1037:
+                if ("layout/mode_setting_footer_view_0".equals(obj)) {
+                    return new ModeSettingFooterViewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for mode_setting_footer_view is invalid. Received: " + obj);
+            case 1038:
+                if ("layout/number_with_unit_picker_0".equals(obj)) {
+                    return new NumberWithUnitPickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for number_with_unit_picker is invalid. Received: " + obj);
+            case 1039:
+                if ("layout/play_back_date_selector_0".equals(obj)) {
+                    return new PlayBackDateSelectorBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for play_back_date_selector is invalid. Received: " + obj);
+            case 1040:
+                if ("layout/play_back_ruler_layout_0".equals(obj)) {
+                    return new PlayBackRulerLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for play_back_ruler_layout is invalid. Received: " + obj);
+            case 1041:
+                if ("layout/play_back_time_ruler_0".equals(obj)) {
+                    return new PlayBackTimeRulerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for play_back_time_ruler is invalid. Received: " + obj);
+            case 1042:
+                if ("layout/play_back_top_bar_0".equals(obj)) {
+                    return new PlayBackTopBarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for play_back_top_bar is invalid. Received: " + obj);
+            case 1043:
+                if ("layout/view_cloud_terrace_control_sensitivity_panel_0".equals(obj)) {
+                    return new ViewCloudTerraceControlSensitivityPanelBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_cloud_terrace_control_sensitivity_panel is invalid. Received: " + obj);
+            case 1044:
+                if ("layout/view_energy_calendar_0".equals(obj)) {
+                    return new ViewEnergyCalendarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_energy_calendar is invalid. Received: " + obj);
+            case 1045:
+                if ("layout/view_energy_calendar_kasa_style_0".equals(obj)) {
+                    return new ViewEnergyCalendarKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_energy_calendar_kasa_style is invalid. Received: " + obj);
+            case 1046:
+                if ("layout/view_energy_monitoring_v2_0".equals(obj)) {
+                    return new ViewEnergyMonitoringV2BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_energy_monitoring_v2 is invalid. Received: " + obj);
+            case 1047:
+                if ("layout/view_energy_monitoring_v2_kasa_style_0".equals(obj)) {
+                    return new ViewEnergyMonitoringV2KasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_energy_monitoring_v2_kasa_style is invalid. Received: " + obj);
+            case 1048:
+                if ("layout/view_firmware_error_status_0".equals(obj)) {
+                    return new ViewFirmwareErrorStatusBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_firmware_error_status is invalid. Received: " + obj);
+            case 1049:
+                if ("layout/view_firmware_error_status_kasaui_0".equals(obj)) {
+                    return new ViewFirmwareErrorStatusKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_firmware_error_status_kasaui is invalid. Received: " + obj);
+            case 1050:
+                if ("layout/view_founded_device_item_0".equals(obj)) {
+                    return new ViewFoundedDeviceItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_founded_device_item is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding o(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 1051:
+                if ("layout/view_home_battery_0".equals(obj)) {
+                    return new ViewHomeBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_home_battery is invalid. Received: " + obj);
+            case 1052:
+                if ("layout/view_item_setting_title_layout_new_0".equals(obj)) {
+                    return new ViewItemSettingTitleLayoutNewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_item_setting_title_layout_new is invalid. Received: " + obj);
+            case 1053:
+                if ("layout/view_kasa_trv_current_select_rule_card_0".equals(obj)) {
+                    return new ViewKasaTrvCurrentSelectRuleCardBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_kasa_trv_current_select_rule_card is invalid. Received: " + obj);
+            case 1054:
+                if ("layout/view_multi_features_grid_0".equals(obj)) {
+                    return new ViewMultiFeaturesGridBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_multi_features_grid is invalid. Received: " + obj);
+            case 1055:
+                if ("layout/view_preview_display_0".equals(obj)) {
+                    return new ViewPreviewDisplayBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_preview_display is invalid. Received: " + obj);
+            case 1056:
+                if ("layout/view_preview_kasa_display_0".equals(obj)) {
+                    return new ViewPreviewKasaDisplayBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_preview_kasa_display is invalid. Received: " + obj);
+            case 1057:
+                if ("layout/view_time_hour_min_sec_picker_0".equals(obj)) {
+                    return new ViewTimeHourMinSecPickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_time_hour_min_sec_picker is invalid. Received: " + obj);
+            case 1058:
+                if ("layout/view_video_surface_layout_0".equals(obj)) {
+                    return new ViewVideoSurfaceLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for view_video_surface_layout is invalid. Received: " + obj);
+            case 1059:
+                if ("layout/widget_tips_bar_0".equals(obj)) {
+                    return new WidgetTipsBarBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for widget_tips_bar is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding p(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case BR.onClickListener /* 151 */:
+                if ("layout/activity_kasa_onboarding_qs_success_0".equals(obj)) {
+                    return new ActivityKasaOnboardingQsSuccessBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_onboarding_qs_success is invalid. Received: " + obj);
+            case BR.onItemClickListener /* 152 */:
+                if ("layout/activity_kasa_sign_up_0".equals(obj)) {
+                    return new ActivityKasaSignUpBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_sign_up is invalid. Received: " + obj);
+            case BR.onLongClickListener /* 153 */:
+                if ("layout/activity_kasa_softap_connecting_progress_0".equals(obj)) {
+                    return new ActivityKasaSoftapConnectingProgressBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_softap_connecting_progress is invalid. Received: " + obj);
+            case BR.onTimeChangedListener /* 154 */:
+                if ("layout/activity_kasa_softap_device_ssid_empty_0".equals(obj)) {
+                    return new ActivityKasaSoftapDeviceSsidEmptyBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_softap_device_ssid_empty is invalid. Received: " + obj);
+            case BR.openQuestion1 /* 155 */:
+                if ("layout/activity_kasa_softap_device_ssid_list_0".equals(obj)) {
+                    return new ActivityKasaSoftapDeviceSsidListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_softap_device_ssid_list is invalid. Received: " + obj);
+            case BR.openQuestion2 /* 156 */:
+                if ("layout/activity_kasa_softap_wifi_list_0".equals(obj)) {
+                    return new ActivityKasaSoftapWifiListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_softap_wifi_list is invalid. Received: " + obj);
+            case BR.openQuestion3 /* 157 */:
+                if ("layout/activity_kasa_trv_detail_new_0".equals(obj)) {
+                    return new ActivityKasaTrvDetailNewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_detail_new is invalid. Received: " + obj);
+            case BR.playProperly /* 158 */:
+                if ("layout/activity_kasa_trv_early_start_0".equals(obj)) {
+                    return new ActivityKasaTrvEarlyStartBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_early_start is invalid. Received: " + obj);
+            case BR.playVM /* 159 */:
+                if ("layout/activity_kasa_trv_edit_rules_0".equals(obj)) {
+                    return new ActivityKasaTrvEditRulesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_edit_rules is invalid. Received: " + obj);
+            case BR.playbackViewModel /* 160 */:
+                if ("layout/activity_kasa_trv_night_mode_0".equals(obj)) {
+                    return new ActivityKasaTrvNightModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_night_mode is invalid. Received: " + obj);
+            case BR.position /* 161 */:
+                if ("layout/activity_kasa_trv_night_mode_effective_time_0".equals(obj)) {
+                    return new ActivityKasaTrvNightModeEffectiveTimeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_night_mode_effective_time is invalid. Received: " + obj);
+            case BR.positionName /* 162 */:
+                if ("layout/activity_kasa_trv_night_mode_offset_setting_0".equals(obj)) {
+                    return new ActivityKasaTrvNightModeOffsetSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_night_mode_offset_setting is invalid. Received: " + obj);
+            case BR.presenter /* 163 */:
+                if ("layout/activity_kasa_trv_open_window_detection_0".equals(obj)) {
+                    return new ActivityKasaTrvOpenWindowDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_open_window_detection is invalid. Received: " + obj);
+            case BR.previewCoverEvent /* 164 */:
+                if ("layout/activity_kasa_trv_screen_setting_0".equals(obj)) {
+                    return new ActivityKasaTrvScreenSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_screen_setting is invalid. Received: " + obj);
+            case BR.previewCoverVisibility /* 165 */:
+                if ("layout/activity_kasa_trv_select_anti_blocking_schedule_0".equals(obj)) {
+                    return new ActivityKasaTrvSelectAntiBlockingScheduleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_select_anti_blocking_schedule is invalid. Received: " + obj);
+            case BR.privacyOnHintText /* 166 */:
+                if ("layout/activity_kasa_trv_set_boost_temperature_0".equals(obj)) {
+                    return new ActivityKasaTrvSetBoostTemperatureBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_set_boost_temperature is invalid. Received: " + obj);
+            case BR.privacyPolicyChecked /* 167 */:
+                if ("layout/activity_kasa_trv_set_child_protection_0".equals(obj)) {
+                    return new ActivityKasaTrvSetChildProtectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_set_child_protection is invalid. Received: " + obj);
+            case BR.rearranging /* 168 */:
+                if ("layout/activity_kasa_trv_set_frost_protection_0".equals(obj)) {
+                    return new ActivityKasaTrvSetFrostProtectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_set_frost_protection is invalid. Received: " + obj);
+            case BR.recommendVisible /* 169 */:
+                if ("layout/activity_kasa_trv_set_hold_temperature_0".equals(obj)) {
+                    return new ActivityKasaTrvSetHoldTemperatureBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_set_hold_temperature is invalid. Received: " + obj);
+            case BR.recordDuration /* 170 */:
+                if ("layout/activity_kasa_trv_set_power_save_0".equals(obj)) {
+                    return new ActivityKasaTrvSetPowerSaveBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_set_power_save is invalid. Received: " + obj);
+            case BR.relayEventSubject /* 171 */:
+                if ("layout/activity_kasa_trv_set_progress_calibration_0".equals(obj)) {
+                    return new ActivityKasaTrvSetProgressCalibrationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_set_progress_calibration is invalid. Received: " + obj);
+            case BR.resolutionEventSubject /* 172 */:
+                if ("layout/activity_kasa_trv_set_shutdown_mode_0".equals(obj)) {
+                    return new ActivityKasaTrvSetShutdownModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_set_shutdown_mode is invalid. Received: " + obj);
+            case BR.resolutionVisible /* 173 */:
+                if ("layout/activity_kasa_trv_smart_control_schedule_0".equals(obj)) {
+                    return new ActivityKasaTrvSmartControlScheduleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_smart_control_schedule is invalid. Received: " + obj);
+            case BR.richNotificationStatus /* 174 */:
+                if ("layout/activity_kasa_trv_smart_control_select_schedule_mode_0".equals(obj)) {
+                    return new ActivityKasaTrvSmartControlSelectScheduleModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_smart_control_select_schedule_mode is invalid. Received: " + obj);
+            case BR.rightBtnVisible /* 175 */:
+                if ("layout/activity_kasa_trv_sync_rule_0".equals(obj)) {
+                    return new ActivityKasaTrvSyncRuleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_sync_rule is invalid. Received: " + obj);
+            case BR.robotSetupViewModel /* 176 */:
+                if ("layout/activity_kasa_trv_temp_detail_reports_0".equals(obj)) {
+                    return new ActivityKasaTrvTempDetailReportsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_temp_detail_reports is invalid. Received: " + obj);
+            case BR.scheduleDays /* 177 */:
+                if ("layout/activity_kasa_trv_temp_overall_reports_0".equals(obj)) {
+                    return new ActivityKasaTrvTempOverallReportsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_temp_overall_reports is invalid. Received: " + obj);
+            case BR.screenSetting /* 178 */:
+                if ("layout/activity_kasa_trv_temperature_correction_0".equals(obj)) {
+                    return new ActivityKasaTrvTemperatureCorrectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_temperature_correction is invalid. Received: " + obj);
+            case BR.sendClickListener /* 179 */:
+                if ("layout/activity_kasa_trv_trouble_shooting_0".equals(obj)) {
+                    return new ActivityKasaTrvTroubleShootingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_kasa_trv_trouble_shooting is invalid. Received: " + obj);
+            case 180:
+                if ("layout/activity_ke110_history_data_0".equals(obj)) {
+                    return new ActivityKe110HistoryDataBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ke110_history_data is invalid. Received: " + obj);
+            case BR.setting /* 181 */:
+                if ("layout/activity_lab_func_0".equals(obj)) {
+                    return new ActivityLabFuncBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_lab_func is invalid. Received: " + obj);
+            case BR.settingEnabled /* 182 */:
+                if ("layout/activity_ldc_setting_0".equals(obj)) {
+                    return new ActivityLdcSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ldc_setting is invalid. Received: " + obj);
+            case BR.settingVM /* 183 */:
+                if ("layout/activity_led_brightness_type_0".equals(obj)) {
+                    return new ActivityLedBrightnessTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_led_brightness_type is invalid. Received: " + obj);
+            case BR.showDivider /* 184 */:
+                if ("layout/activity_led_offset_time_kasa_ui_0".equals(obj)) {
+                    return new ActivityLedOffsetTimeKasaUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_led_offset_time_kasa_ui is invalid. Received: " + obj);
+            case BR.showNextDay /* 185 */:
+                if ("layout/activity_led_schedule_kasa_ui_0".equals(obj)) {
+                    return new ActivityLedScheduleKasaUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_led_schedule_kasa_ui is invalid. Received: " + obj);
+            case BR.sirenDuration /* 186 */:
+                if ("layout/activity_light_adjust_0".equals(obj)) {
+                    return new ActivityLightAdjustBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_light_adjust is invalid. Received: " + obj);
+            case BR.smartInfo /* 187 */:
+                if ("layout/activity_light_strip_connect_parts_guide_0".equals(obj)) {
+                    return new ActivityLightStripConnectPartsGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_light_strip_connect_parts_guide is invalid. Received: " + obj);
+            case BR.sortMode /* 188 */:
+                if ("layout/activity_light_strip_effects_0".equals(obj)) {
+                    return new ActivityLightStripEffectsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_light_strip_effects is invalid. Received: " + obj);
+            case BR.sortable /* 189 */:
+                if ("layout/activity_light_strip_placement_guide_0".equals(obj)) {
+                    return new ActivityLightStripPlacementGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_light_strip_placement_guide is invalid. Received: " + obj);
+            case BR.specialFunctionVisiable /* 190 */:
+                if ("layout/activity_light_strip_set_default_state_0".equals(obj)) {
+                    return new ActivityLightStripSetDefaultStateBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_light_strip_set_default_state is invalid. Received: " + obj);
+            case BR.speedTagLiveData /* 191 */:
+                if ("layout/activity_light_strip_set_length_0".equals(obj)) {
+                    return new ActivityLightStripSetLengthBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_light_strip_set_length is invalid. Received: " + obj);
+            case BR.speedTagValue /* 192 */:
+                if ("layout/activity_light_strip_soft_ap_reset_hint_0".equals(obj)) {
+                    return new ActivityLightStripSoftApResetHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_light_strip_soft_ap_reset_hint is invalid. Received: " + obj);
+            case BR.speedTagVisible /* 193 */:
+                if ("layout/activity_light_strip_user_guide_0".equals(obj)) {
+                    return new ActivityLightStripUserGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_light_strip_user_guide is invalid. Received: " + obj);
+            case BR.ssid /* 194 */:
+                if ("layout/activity_lighting_effect_debug_0".equals(obj)) {
+                    return new ActivityLightingEffectDebugBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_lighting_effect_debug is invalid. Received: " + obj);
+            case BR.step /* 195 */:
+                if ("layout/activity_line_crossing_region_setting_0".equals(obj)) {
+                    return new ActivityLineCrossingRegionSettingBindingImpl(dataBindingComponent, view);
+                }
+                if ("layout-land/activity_line_crossing_region_setting_0".equals(obj)) {
+                    return new ActivityLineCrossingRegionSettingBindingLandImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_line_crossing_region_setting is invalid. Received: " + obj);
+            case BR.stopTrackingListener /* 196 */:
+                if ("layout/activity_line_crossing_schedule_setting_0".equals(obj)) {
+                    return new ActivityLineCrossingScheduleSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_line_crossing_schedule_setting is invalid. Received: " + obj);
+            case BR.streamBitrateEventSubject /* 197 */:
+                if ("layout/activity_login_record_0".equals(obj)) {
+                    return new ActivityLoginRecordBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_login_record is invalid. Received: " + obj);
+            case BR.subGViewModel /* 198 */:
+                if ("layout/activity_manage_trusted_devices_0".equals(obj)) {
+                    return new ActivityManageTrustedDevicesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_manage_trusted_devices is invalid. Received: " + obj);
+            case BR.summary /* 199 */:
+                if ("layout/activity_matter_pairing_failed_0".equals(obj)) {
+                    return new ActivityMatterPairingFailedBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_matter_pairing_failed is invalid. Received: " + obj);
+            case 200:
+                if ("layout/activity_memories_display_0".equals(obj)) {
+                    return new ActivityMemoriesDisplayBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_memories_display is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding q(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case BR.supportLanguage /* 201 */:
+                if ("layout/activity_memories_filter_0".equals(obj)) {
+                    return new ActivityMemoriesFilterBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_memories_filter is invalid. Received: " + obj);
+            case BR.supportMap /* 202 */:
+                if ("layout/activity_memories_image_0".equals(obj)) {
+                    return new ActivityMemoriesImageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_memories_image is invalid. Received: " + obj);
+            case BR.tabIndex /* 203 */:
+                if ("layout/activity_memories_video_0".equals(obj)) {
+                    return new ActivityMemoriesVideoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_memories_video is invalid. Received: " + obj);
+            case BR.talkVM /* 204 */:
+                if ("layout/activity_memory_download_0".equals(obj)) {
+                    return new ActivityMemoryDownloadBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_memory_download is invalid. Received: " + obj);
+            case BR.talkViewModel /* 205 */:
+                if ("layout/activity_meow_detection_0".equals(obj)) {
+                    return new ActivityMeowDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_meow_detection is invalid. Received: " + obj);
+            case BR.text /* 206 */:
+                if ("layout/activity_mode_detect_setting_0".equals(obj)) {
+                    return new ActivityModeDetectSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_mode_detect_setting is invalid. Received: " + obj);
+            case BR.textWatcher /* 207 */:
+                if ("layout/activity_motion_detection_0".equals(obj)) {
+                    return new ActivityMotionDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_motion_detection is invalid. Received: " + obj);
+            case BR.timeChangedListener /* 208 */:
+                if ("layout-land/activity_motion_region_setting_0".equals(obj)) {
+                    return new ActivityMotionRegionSettingBindingLandImpl(dataBindingComponent, view);
+                }
+                if ("layout/activity_motion_region_setting_0".equals(obj)) {
+                    return new ActivityMotionRegionSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_motion_region_setting is invalid. Received: " + obj);
+            case BR.tip /* 209 */:
+                if ("layout/activity_msg_push_0".equals(obj)) {
+                    return new ActivityMsgPushBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_msg_push is invalid. Received: " + obj);
+            case BR.turnOnMFAClickListener /* 210 */:
+                if ("layout/activity_msg_push_event_setting_0".equals(obj)) {
+                    return new ActivityMsgPushEventSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_msg_push_event_setting is invalid. Received: " + obj);
+            case BR.tvEndTime /* 211 */:
+                if ("layout/activity_night_vision_mode_0".equals(obj)) {
+                    return new ActivityNightVisionModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_night_vision_mode is invalid. Received: " + obj);
+            case BR.tvStartTime /* 212 */:
+                if ("layout/activity_not_disturb_add_device_0".equals(obj)) {
+                    return new ActivityNotDisturbAddDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_not_disturb_add_device is invalid. Received: " + obj);
+            case BR.type /* 213 */:
+                if ("layout/activity_not_disturb_exclude_device_list_0".equals(obj)) {
+                    return new ActivityNotDisturbExcludeDeviceListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_not_disturb_exclude_device_list is invalid. Received: " + obj);
+            case BR.untrustDeviceClickListener /* 214 */:
+                if ("layout/activity_not_disturb_setting_0".equals(obj)) {
+                    return new ActivityNotDisturbSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_not_disturb_setting is invalid. Received: " + obj);
+            case BR.verifyClickListener /* 215 */:
+                if ("layout/activity_notification_about_0".equals(obj)) {
+                    return new ActivityNotificationAboutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_notification_about is invalid. Received: " + obj);
+            case BR.videoPlayViewModel /* 216 */:
+                if ("layout/activity_notification_center_0".equals(obj)) {
+                    return new ActivityNotificationCenterBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_notification_center is invalid. Received: " + obj);
+            case BR.videoResolution /* 217 */:
+                if ("layout/activity_notification_center_v2_0".equals(obj)) {
+                    return new ActivityNotificationCenterV2BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_notification_center_v2 is invalid. Received: " + obj);
+            case BR.viewChangeEventSubject /* 218 */:
+                if ("layout/activity_notification_device_advanced_settings_0".equals(obj)) {
+                    return new ActivityNotificationDeviceAdvancedSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_notification_device_advanced_settings is invalid. Received: " + obj);
+            case BR.viewHolder /* 219 */:
+                if ("layout/activity_notification_device_management_0".equals(obj)) {
+                    return new ActivityNotificationDeviceManagementBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_notification_device_management is invalid. Received: " + obj);
+            case BR.viewListener /* 220 */:
+                if ("layout/activity_notification_setting_0".equals(obj)) {
+                    return new ActivityNotificationSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_notification_setting is invalid. Received: " + obj);
+            case BR.viewModel /* 221 */:
+                if ("layout/activity_notification_system_0".equals(obj)) {
+                    return new ActivityNotificationSystemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_notification_system is invalid. Received: " + obj);
+            case BR.viewState /* 222 */:
+                if ("layout/activity_notification_type_0".equals(obj)) {
+                    return new ActivityNotificationTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_notification_type is invalid. Received: " + obj);
+            case BR.viewmodel /* 223 */:
+                if ("layout/activity_osd_new_ipc_0".equals(obj)) {
+                    return new ActivityOsdNewIpcBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_osd_new_ipc is invalid. Received: " + obj);
+            case BR.visible /* 224 */:
+                if ("layout/activity_package_detection_0".equals(obj)) {
+                    return new ActivityPackageDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_package_detection is invalid. Received: " + obj);
+            case BR.visibleOfFloodLight /* 225 */:
+                if ("layout/activity_patrol_mode_0".equals(obj)) {
+                    return new ActivityPatrolModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_patrol_mode is invalid. Received: " + obj);
+            case BR.visibleSmartHqLq /* 226 */:
+                if ("layout/activity_patrol_mode_schedule_0".equals(obj)) {
+                    return new ActivityPatrolModeScheduleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_patrol_mode_schedule is invalid. Received: " + obj);
+            case BR.f785vm /* 227 */:
+                if ("layout/activity_pet_detection_0".equals(obj)) {
+                    return new ActivityPetDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_pet_detection is invalid. Received: " + obj);
+            case BR.vodViewModel /* 228 */:
+                if ("layout/activity_pir_setting_0".equals(obj)) {
+                    return new ActivityPirSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_pir_setting is invalid. Received: " + obj);
+            case BR.volumeHintProgress /* 229 */:
+                if ("layout/activity_playback_clip_not_local_0".equals(obj)) {
+                    return new ActivityPlaybackClipNotLocalBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_playback_clip_not_local is invalid. Received: " + obj);
+            case BR.weeklyReportStatus /* 230 */:
+                if ("layout/activity_playback_new_ipc_0".equals(obj)) {
+                    return new ActivityPlaybackNewIpcBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_playback_new_ipc is invalid. Received: " + obj);
+            case BR.wirelessInfo /* 231 */:
+                if ("layout/activity_plug_electricity_statistic_0".equals(obj)) {
+                    return new ActivityPlugElectricityStatisticBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_plug_electricity_statistic is invalid. Received: " + obj);
+            case 232:
+                if ("layout/activity_plug_power_statistic_0".equals(obj)) {
+                    return new ActivityPlugPowerStatisticBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_plug_power_statistic is invalid. Received: " + obj);
+            case 233:
+                if ("layout/activity_power_data_land_0".equals(obj)) {
+                    return new ActivityPowerDataLandBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_power_data_land is invalid. Received: " + obj);
+            case 234:
+                if ("layout/activity_power_data_land_kasa_style_0".equals(obj)) {
+                    return new ActivityPowerDataLandKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_power_data_land_kasa_style is invalid. Received: " + obj);
+            case 235:
+                if ("layout/activity_power_protection_0".equals(obj)) {
+                    return new ActivityPowerProtectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_power_protection is invalid. Received: " + obj);
+            case 236:
+                if ("layout/activity_power_protection_kasa_style_0".equals(obj)) {
+                    return new ActivityPowerProtectionKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_power_protection_kasa_style is invalid. Received: " + obj);
+            case 237:
+                if ("layout/activity_power_strip_default_states_0".equals(obj)) {
+                    return new ActivityPowerStripDefaultStatesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_power_strip_default_states is invalid. Received: " + obj);
+            case 238:
+                if ("layout/activity_power_strip_default_states_kasa_style_0".equals(obj)) {
+                    return new ActivityPowerStripDefaultStatesKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_power_strip_default_states_kasa_style is invalid. Received: " + obj);
+            case 239:
+                if ("layout/activity_power_strip_detail_kasaui_0".equals(obj)) {
+                    return new ActivityPowerStripDetailKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_power_strip_detail_kasaui is invalid. Received: " + obj);
+            case 240:
+                if ("layout/activity_power_strip_group_setting_kasaui_0".equals(obj)) {
+                    return new ActivityPowerStripGroupSettingKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_power_strip_group_setting_kasaui is invalid. Received: " + obj);
+            case 241:
+                if ("layout/activity_power_strip_name_icon_0".equals(obj)) {
+                    return new ActivityPowerStripNameIconBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_power_strip_name_icon is invalid. Received: " + obj);
+            case 242:
+                if ("layout/activity_privacy_mask_0".equals(obj)) {
+                    return new ActivityPrivacyMaskBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_privacy_mask is invalid. Received: " + obj);
+            case 243:
+                if ("layout/activity_privacy_mask_zones_0".equals(obj)) {
+                    return new ActivityPrivacyMaskZonesBindingImpl(dataBindingComponent, view);
+                }
+                if ("layout-land/activity_privacy_mask_zones_0".equals(obj)) {
+                    return new ActivityPrivacyMaskZonesBindingLandImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_privacy_mask_zones is invalid. Received: " + obj);
+            case 244:
+                if ("layout/activity_privacy_mode_0".equals(obj)) {
+                    return new ActivityPrivacyModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_privacy_mode is invalid. Received: " + obj);
+            case 245:
+                if ("layout/activity_privacy_policy_0".equals(obj)) {
+                    return new ActivityPrivacyPolicyBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_privacy_policy is invalid. Received: " + obj);
+            case 246:
+                if ("layout/activity_qs_bulb_location_custom_0".equals(obj)) {
+                    return new ActivityQsBulbLocationCustomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_qs_bulb_location_custom is invalid. Received: " + obj);
+            case 247:
+                if ("layout/activity_qs_bulb_name_input_0".equals(obj)) {
+                    return new ActivityQsBulbNameInputBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_qs_bulb_name_input is invalid. Received: " + obj);
+            case 248:
+                if ("layout/activity_qs_plug_icon_select_icon_0".equals(obj)) {
+                    return new ActivityQsPlugIconSelectIconBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_qs_plug_icon_select_icon is invalid. Received: " + obj);
+            case 249:
+                if ("layout/activity_qs_plug_location_select_0".equals(obj)) {
+                    return new ActivityQsPlugLocationSelectBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_qs_plug_location_select is invalid. Received: " + obj);
+            case ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION /* 250 */:
+                if ("layout/activity_record_audio_setting_0".equals(obj)) {
+                    return new ActivityRecordAudioSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_record_audio_setting is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding r(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 251:
+                if ("layout/activity_robot_add_device_0".equals(obj)) {
+                    return new ActivityRobotAddDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_add_device is invalid. Received: " + obj);
+            case 252:
+                if ("layout/activity_robot_add_wifi_network_0".equals(obj)) {
+                    return new ActivityRobotAddWifiNetworkBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_add_wifi_network is invalid. Received: " + obj);
+            case 253:
+                if ("layout/activity_robot_advanced_clean_config_0".equals(obj)) {
+                    return new ActivityRobotAdvancedCleanConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_advanced_clean_config is invalid. Received: " + obj);
+            case DnsRecord.CLASS_NONE /* 254 */:
+                if ("layout/activity_robot_area_unit_0".equals(obj)) {
+                    return new ActivityRobotAreaUnitBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_area_unit is invalid. Received: " + obj);
+            case 255:
+                if ("layout/activity_robot_auto_update_0".equals(obj)) {
+                    return new ActivityRobotAutoUpdateBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_auto_update is invalid. Received: " + obj);
+            case 256:
+                if ("layout/activity_robot_carpet_cleaning_0".equals(obj)) {
+                    return new ActivityRobotCarpetCleaningBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_carpet_cleaning is invalid. Received: " + obj);
+            case InputDeviceCompat.SOURCE_KEYBOARD /* 257 */:
+                if ("layout/activity_robot_child_lock_0".equals(obj)) {
+                    return new ActivityRobotChildLockBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_child_lock is invalid. Received: " + obj);
+            case 258:
+                if ("layout/activity_robot_cloud_connect_success_0".equals(obj)) {
+                    return new ActivityRobotCloudConnectSuccessBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_cloud_connect_success is invalid. Received: " + obj);
+            case 259:
+                if ("layout/activity_robot_custom_clean_detail_0".equals(obj)) {
+                    return new ActivityRobotCustomCleanDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_custom_clean_detail is invalid. Received: " + obj);
+            case 260:
+                if ("layout/activity_robot_custom_clean_list_0".equals(obj)) {
+                    return new ActivityRobotCustomCleanListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_custom_clean_list is invalid. Received: " + obj);
+            case 261:
+                if ("layout/activity_robot_detail_0".equals(obj)) {
+                    return new ActivityRobotDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_detail is invalid. Received: " + obj);
+            case 262:
+                if ("layout/activity_robot_do_not_disturb_mode_0".equals(obj)) {
+                    return new ActivityRobotDoNotDisturbModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_do_not_disturb_mode is invalid. Received: " + obj);
+            case Optimizer.OPTIMIZATION_STANDARD /* 263 */:
+                if ("layout/activity_robot_emptying_settings_0".equals(obj)) {
+                    return new ActivityRobotEmptyingSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_emptying_settings is invalid. Received: " + obj);
+            case 264:
+                if ("layout/activity_robot_enable_remote_control_0".equals(obj)) {
+                    return new ActivityRobotEnableRemoteControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_enable_remote_control is invalid. Received: " + obj);
+            case 265:
+                if ("layout/activity_robot_firmware_update_0".equals(obj)) {
+                    return new ActivityRobotFirmwareUpdateBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_firmware_update is invalid. Received: " + obj);
+            case 266:
+                if ("layout/activity_robot_general_settings_0".equals(obj)) {
+                    return new ActivityRobotGeneralSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_general_settings is invalid. Received: " + obj);
+            case 267:
+                if ("layout/activity_robot_info_0".equals(obj)) {
+                    return new ActivityRobotInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_info is invalid. Received: " + obj);
+            case 268:
+                if ("layout/activity_robot_language_0".equals(obj)) {
+                    return new ActivityRobotLanguageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_language is invalid. Received: " + obj);
+            case 269:
+                if ("layout/activity_robot_led_controls_0".equals(obj)) {
+                    return new ActivityRobotLedControlsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_led_controls is invalid. Received: " + obj);
+            case SubsamplingScaleImageView.ORIENTATION_270 /* 270 */:
+                if ("layout/activity_robot_location_0".equals(obj)) {
+                    return new ActivityRobotLocationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_location is invalid. Received: " + obj);
+            case 271:
+                if ("layout/activity_robot_maintenance_0".equals(obj)) {
+                    return new ActivityRobotMaintenanceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_maintenance is invalid. Received: " + obj);
+            case 272:
+                if ("layout/activity_robot_maintenance_detail_0".equals(obj)) {
+                    return new ActivityRobotMaintenanceDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_maintenance_detail is invalid. Received: " + obj);
+            case 273:
+                if ("layout/activity_robot_map_manage_0".equals(obj)) {
+                    return new ActivityRobotMapManageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_map_manage is invalid. Received: " + obj);
+            case 274:
+                if ("layout/activity_robot_name_0".equals(obj)) {
+                    return new ActivityRobotNameBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_name is invalid. Received: " + obj);
+            case 275:
+                if ("layout/activity_robot_network_management_0".equals(obj)) {
+                    return new ActivityRobotNetworkManagementBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_network_management is invalid. Received: " + obj);
+            case 276:
+                if ("layout/activity_robot_remote_control_0".equals(obj)) {
+                    return new ActivityRobotRemoteControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_remote_control is invalid. Received: " + obj);
+            case 277:
+                if ("layout/activity_robot_report_detail_0".equals(obj)) {
+                    return new ActivityRobotReportDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_report_detail is invalid. Received: " + obj);
+            case 278:
+                if ("layout/activity_robot_report_list_0".equals(obj)) {
+                    return new ActivityRobotReportListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_report_list is invalid. Received: " + obj);
+            case 279:
+                if ("layout/activity_robot_schedule_0".equals(obj)) {
+                    return new ActivityRobotScheduleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_schedule is invalid. Received: " + obj);
+            case 280:
+                if ("layout/activity_robot_schedule_alarm_0".equals(obj)) {
+                    return new ActivityRobotScheduleAlarmBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_schedule_alarm is invalid. Received: " + obj);
+            case 281:
+                if ("layout/activity_robot_schedule_cleaning_preferences_0".equals(obj)) {
+                    return new ActivityRobotScheduleCleaningPreferencesBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_schedule_cleaning_preferences is invalid. Received: " + obj);
+            case 282:
+                if ("layout/activity_robot_schedule_custom_0".equals(obj)) {
+                    return new ActivityRobotScheduleCustomBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_schedule_custom is invalid. Received: " + obj);
+            case 283:
+                if ("layout/activity_robot_schedule_detail_0".equals(obj)) {
+                    return new ActivityRobotScheduleDetailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_schedule_detail is invalid. Received: " + obj);
+            case 284:
+                if ("layout/activity_robot_schedule_repeat_mode_0".equals(obj)) {
+                    return new ActivityRobotScheduleRepeatModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_schedule_repeat_mode is invalid. Received: " + obj);
+            case 285:
+                if ("layout/activity_robot_setting_0".equals(obj)) {
+                    return new ActivityRobotSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_setting is invalid. Received: " + obj);
+            case 286:
+                if ("layout/activity_robot_setup_0".equals(obj)) {
+                    return new ActivityRobotSetupBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_setup is invalid. Received: " + obj);
+            case 287:
+                if ("layout/activity_robot_spot_cleaning_0".equals(obj)) {
+                    return new ActivityRobotSpotCleaningBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_spot_cleaning is invalid. Received: " + obj);
+            case 288:
+                if ("layout/activity_robot_volume_0".equals(obj)) {
+                    return new ActivityRobotVolumeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_robot_volume is invalid. Received: " + obj);
+            case 289:
+                if ("layout/activity_runtime_kasa_style_0".equals(obj)) {
+                    return new ActivityRuntimeKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_runtime_kasa_style is invalid. Received: " + obj);
+            case 290:
+                if ("layout/activity_schedule_add_or_edit_kasa_style_0".equals(obj)) {
+                    return new ActivityScheduleAddOrEditKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_schedule_add_or_edit_kasa_style is invalid. Received: " + obj);
+            case 291:
+                if ("layout/activity_schedule_add_or_edit_old_kasa_style_0".equals(obj)) {
+                    return new ActivityScheduleAddOrEditOldKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_schedule_add_or_edit_old_kasa_style is invalid. Received: " + obj);
+            case 292:
+                if ("layout/activity_schedule_edit_0".equals(obj)) {
+                    return new ActivityScheduleEditBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_schedule_edit is invalid. Received: " + obj);
+            case 293:
+                if ("layout/activity_schedule_list_kasa_style_0".equals(obj)) {
+                    return new ActivityScheduleListKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_schedule_list_kasa_style is invalid. Received: " + obj);
+            case 294:
+                if ("layout/activity_schedule_list_old_kasa_style_0".equals(obj)) {
+                    return new ActivityScheduleListOldKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_schedule_list_old_kasa_style is invalid. Received: " + obj);
+            case 295:
+                if ("layout/activity_schedule_setting_0".equals(obj)) {
+                    return new ActivityScheduleSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_schedule_setting is invalid. Received: " + obj);
+            case 296:
+                if ("layout/activity_select_alter_th_sensor_0".equals(obj)) {
+                    return new ActivitySelectAlterThSensorBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_select_alter_th_sensor is invalid. Received: " + obj);
+            case 297:
+                if ("layout/activity_select_away_mode_kasa_style_0".equals(obj)) {
+                    return new ActivitySelectAwayModeKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_select_away_mode_kasa_style is invalid. Received: " + obj);
+            case 298:
+                if ("layout/activity_select_category_v2_0".equals(obj)) {
+                    return new ActivitySelectCategoryV2BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_select_category_v2 is invalid. Received: " + obj);
+            case 299:
+                if ("layout/activity_select_concat_sensor_0".equals(obj)) {
+                    return new ActivitySelectConcatSensorBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_select_concat_sensor is invalid. Received: " + obj);
+            case 300:
+                if ("layout/activity_select_device_0".equals(obj)) {
+                    return new ActivitySelectDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_select_device is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding s(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 301:
+                if ("layout/activity_select_device_model_0".equals(obj)) {
+                    return new ActivitySelectDeviceModelBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_select_device_model is invalid. Received: " + obj);
+            case 302:
+                if ("layout/activity_select_trv_to_bind_0".equals(obj)) {
+                    return new ActivitySelectTrvToBindBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_select_trv_to_bind is invalid. Received: " + obj);
+            case 303:
+                if ("layout/activity_sensor_alarm_volume_0".equals(obj)) {
+                    return new ActivitySensorAlarmVolumeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sensor_alarm_volume is invalid. Received: " + obj);
+            case 304:
+                if ("layout/activity_sensor_comfort_config_kasa_style_0".equals(obj)) {
+                    return new ActivitySensorComfortConfigKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sensor_comfort_config_kasa_style is invalid. Received: " + obj);
+            case 305:
+                if ("layout/activity_sensor_effective_range_0".equals(obj)) {
+                    return new ActivitySensorEffectiveRangeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sensor_effective_range is invalid. Received: " + obj);
+            case 306:
+                if ("layout/activity_sensor_events_log_0".equals(obj)) {
+                    return new ActivitySensorEventsLogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sensor_events_log is invalid. Received: " + obj);
+            case StatusLine.HTTP_TEMP_REDIRECT /* 307 */:
+                if ("layout/activity_sensor_notifications_0".equals(obj)) {
+                    return new ActivitySensorNotificationsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sensor_notifications is invalid. Received: " + obj);
+            case StatusLine.HTTP_PERM_REDIRECT /* 308 */:
+                if ("layout/activity_sensor_notifications_kasa_style_0".equals(obj)) {
+                    return new ActivitySensorNotificationsKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sensor_notifications_kasa_style is invalid. Received: " + obj);
+            case 309:
+                if ("layout/activity_sensor_set_report_interval_0".equals(obj)) {
+                    return new ActivitySensorSetReportIntervalBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sensor_set_report_interval is invalid. Received: " + obj);
+            case 310:
+                if ("layout/activity_sensor_set_sensitivity_0".equals(obj)) {
+                    return new ActivitySensorSetSensitivityBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sensor_set_sensitivity is invalid. Received: " + obj);
+            case 311:
+                if ("layout/activity_set_location_0".equals(obj)) {
+                    return new ActivitySetLocationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_set_location is invalid. Received: " + obj);
+            case 312:
+                if ("layout/activity_sleep_mode_0".equals(obj)) {
+                    return new ActivitySleepModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sleep_mode is invalid. Received: " + obj);
+            case 313:
+                if ("layout/activity_smart_hlvideo_quality_0".equals(obj)) {
+                    return new ActivitySmartHlvideoQualityBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_smart_hlvideo_quality is invalid. Received: " + obj);
+            case 314:
+                if ("layout/activity_smart_light_option_0".equals(obj)) {
+                    return new ActivitySmartLightOptionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_smart_light_option is invalid. Received: " + obj);
+            case 315:
+                if ("layout/activity_smart_switch_0".equals(obj)) {
+                    return new ActivitySmartSwitchBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_smart_switch is invalid. Received: " + obj);
+            case 316:
+                if ("layout/activity_soft_ap_common_guide_0".equals(obj)) {
+                    return new ActivitySoftApCommonGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_soft_ap_common_guide is invalid. Received: " + obj);
+            case 317:
+                if ("layout/activity_soft_ap_common_guide_kasa_style_0".equals(obj)) {
+                    return new ActivitySoftApCommonGuideKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_soft_ap_common_guide_kasa_style is invalid. Received: " + obj);
+            case 318:
+                if ("layout/activity_soft_ap_reset_hint_0".equals(obj)) {
+                    return new ActivitySoftApResetHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_soft_ap_reset_hint is invalid. Received: " + obj);
+            case 319:
+                if ("layout/activity_store_manage_0".equals(obj)) {
+                    return new ActivityStoreManageBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_store_manage is invalid. Received: " + obj);
+            case 320:
+                if ("layout/activity_strip_detail_kasaui_0".equals(obj)) {
+                    return new ActivityStripDetailKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_strip_detail_kasaui is invalid. Received: " + obj);
+            case 321:
+                if ("layout/activity_sub_g_on_boarding_0".equals(obj)) {
+                    return new ActivitySubGOnBoardingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_sub_g_on_boarding is invalid. Received: " + obj);
+            case 322:
+                if ("layout-land/activity_summary_clip_list_0".equals(obj)) {
+                    return new ActivitySummaryClipListBindingLandImpl(dataBindingComponent, view);
+                }
+                if ("layout/activity_summary_clip_list_0".equals(obj)) {
+                    return new ActivitySummaryClipListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_summary_clip_list is invalid. Received: " + obj);
+            case 323:
+                if ("layout/activity_summary_history_0".equals(obj)) {
+                    return new ActivitySummaryHistoryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_summary_history is invalid. Received: " + obj);
+            case 324:
+                if ("layout/activity_summary_play_0".equals(obj)) {
+                    return new ActivitySummaryPlayBindingImpl(dataBindingComponent, view);
+                }
+                if ("layout-land/activity_summary_play_0".equals(obj)) {
+                    return new ActivitySummaryPlayBindingLandImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_summary_play is invalid. Received: " + obj);
+            case 325:
+                if ("layout/activity_switch_set_delay_off_0".equals(obj)) {
+                    return new ActivitySwitchSetDelayOffBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_switch_set_delay_off is invalid. Received: " + obj);
+            case 326:
+                if ("layout/activity_switch_set_delay_off_kasa_style_0".equals(obj)) {
+                    return new ActivitySwitchSetDelayOffKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_switch_set_delay_off_kasa_style is invalid. Received: " + obj);
+            case 327:
+                if ("layout/activity_switch_strip_default_states_kasa_style_0".equals(obj)) {
+                    return new ActivitySwitchStripDefaultStatesKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_switch_strip_default_states_kasa_style is invalid. Received: " + obj);
+            case 328:
+                if ("layout/activity_switch_strip_group_setting_kasaui_0".equals(obj)) {
+                    return new ActivitySwitchStripGroupSettingKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_switch_strip_group_setting_kasaui is invalid. Received: " + obj);
+            case 329:
+                if ("layout/activity_tapo_base_iot_device_info_0".equals(obj)) {
+                    return new ActivityTapoBaseIotDeviceInfoBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_tapo_base_iot_device_info is invalid. Received: " + obj);
+            case 330:
+                if ("layout/activity_tapo_base_iot_device_info_kasa_style_0".equals(obj)) {
+                    return new ActivityTapoBaseIotDeviceInfoKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_tapo_base_iot_device_info_kasa_style is invalid. Received: " + obj);
+            case 331:
+                if ("layout/activity_tapo_care_function_0".equals(obj)) {
+                    return new ActivityTapoCareFunctionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_tapo_care_function is invalid. Received: " + obj);
+            case 332:
+                if ("layout/activity_tapo_debug_0".equals(obj)) {
+                    return new ActivityTapoDebugBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_tapo_debug is invalid. Received: " + obj);
+            case 333:
+                if ("layout/activity_tapo_lab_0".equals(obj)) {
+                    return new ActivityTapoLabBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_tapo_lab is invalid. Received: " + obj);
+            case 334:
+                if ("layout/activity_tapo_remodel_kasa_sensor_0".equals(obj)) {
+                    return new ActivityTapoRemodelKasaSensorBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_tapo_remodel_kasa_sensor is invalid. Received: " + obj);
+            case 335:
+                if ("layout/activity_target_track_0".equals(obj)) {
+                    return new ActivityTargetTrackBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_target_track is invalid. Received: " + obj);
+            case 336:
+                if ("layout/activity_temperature_units_0".equals(obj)) {
+                    return new ActivityTemperatureUnitsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_temperature_units is invalid. Received: " + obj);
+            case 337:
+                if ("layout/activity_temperature_units_kasa_style_0".equals(obj)) {
+                    return new ActivityTemperatureUnitsKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_temperature_units_kasa_style is invalid. Received: " + obj);
+            case 338:
+                if ("layout/activity_third_part_link_app_select_0".equals(obj)) {
+                    return new ActivityThirdPartLinkAppSelectBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_third_part_link_app_select is invalid. Received: " + obj);
+            case 339:
+                if ("layout/activity_ths_comfort_config_0".equals(obj)) {
+                    return new ActivityThsComfortConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ths_comfort_config is invalid. Received: " + obj);
+            case 340:
+                if ("layout/activity_ths_effective_range_test_0".equals(obj)) {
+                    return new ActivityThsEffectiveRangeTestBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ths_effective_range_test is invalid. Received: " + obj);
+            case 341:
+                if ("layout/activity_ths_history_data_0".equals(obj)) {
+                    return new ActivityThsHistoryDataBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ths_history_data is invalid. Received: " + obj);
+            case 342:
+                if ("layout/activity_ths_placement_guide_0".equals(obj)) {
+                    return new ActivityThsPlacementGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ths_placement_guide is invalid. Received: " + obj);
+            case 343:
+                if ("layout/activity_ths_report_mode_0".equals(obj)) {
+                    return new ActivityThsReportModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ths_report_mode is invalid. Received: " + obj);
+            case 344:
+                if ("layout/activity_ths_report_mode_kasa_style_0".equals(obj)) {
+                    return new ActivityThsReportModeKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ths_report_mode_kasa_style is invalid. Received: " + obj);
+            case 345:
+                if ("layout/activity_ths_tips_for_use_0".equals(obj)) {
+                    return new ActivityThsTipsForUseBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ths_tips_for_use is invalid. Received: " + obj);
+            case 346:
+                if ("layout/activity_time_zone_new_ipc_0".equals(obj)) {
+                    return new ActivityTimeZoneNewIpcBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_time_zone_new_ipc is invalid. Received: " + obj);
+            case 347:
+                if ("layout/activity_timer_kasa_style_0".equals(obj)) {
+                    return new ActivityTimerKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_timer_kasa_style is invalid. Received: " + obj);
+            case 348:
+                if ("layout/activity_trigger_smart_action_list_0".equals(obj)) {
+                    return new ActivityTriggerSmartActionListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trigger_smart_action_list is invalid. Received: " + obj);
+            case 349:
+                if ("layout/activity_trv_early_start_0".equals(obj)) {
+                    return new ActivityTrvEarlyStartBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_early_start is invalid. Received: " + obj);
+            case 350:
+                if ("layout/activity_trv_set_child_protection_0".equals(obj)) {
+                    return new ActivityTrvSetChildProtectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_set_child_protection is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding t(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 351:
+                if ("layout/activity_trv_set_frost_protection_0".equals(obj)) {
+                    return new ActivityTrvSetFrostProtectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_set_frost_protection is invalid. Received: " + obj);
+            case 352:
+                if ("layout/activity_trv_set_progress_calibration_0".equals(obj)) {
+                    return new ActivityTrvSetProgressCalibrationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_set_progress_calibration is invalid. Received: " + obj);
+            case 353:
+                if ("layout/activity_trv_set_remove_scale_0".equals(obj)) {
+                    return new ActivityTrvSetRemoveScaleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_set_remove_scale is invalid. Received: " + obj);
+            case 354:
+                if ("layout/activity_trv_set_shutdown_mode_0".equals(obj)) {
+                    return new ActivityTrvSetShutdownModeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_set_shutdown_mode is invalid. Received: " + obj);
+            case 355:
+                if ("layout/activity_trv_set_temperature_range_0".equals(obj)) {
+                    return new ActivityTrvSetTemperatureRangeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_set_temperature_range is invalid. Received: " + obj);
+            case 356:
+                if ("layout/activity_trv_set_temperature_unit_0".equals(obj)) {
+                    return new ActivityTrvSetTemperatureUnitBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_set_temperature_unit is invalid. Received: " + obj);
+            case 357:
+                if ("layout/activity_trv_set_window_open_0".equals(obj)) {
+                    return new ActivityTrvSetWindowOpenBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_set_window_open is invalid. Received: " + obj);
+            case 358:
+                if ("layout/activity_trv_temperature_record_0".equals(obj)) {
+                    return new ActivityTrvTemperatureRecordBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_trv_temperature_record is invalid. Received: " + obj);
+            case 359:
+                if ("layout/activity_turn_on_mfa_verification_code_0".equals(obj)) {
+                    return new ActivityTurnOnMfaVerificationCodeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_turn_on_mfa_verification_code is invalid. Received: " + obj);
+            case 360:
+                if ("layout/activity_ui_buttons_preview_0".equals(obj)) {
+                    return new ActivityUiButtonsPreviewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_ui_buttons_preview is invalid. Received: " + obj);
+            case 361:
+                if ("layout/activity_upnp_setting_0".equals(obj)) {
+                    return new ActivityUpnpSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_upnp_setting is invalid. Received: " + obj);
+            case 362:
+                if ("layout/activity_usage_kasa_style_0".equals(obj)) {
+                    return new ActivityUsageKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_usage_kasa_style is invalid. Received: " + obj);
+            case 363:
+                if ("layout/activity_vehicle_detection_0".equals(obj)) {
+                    return new ActivityVehicleDetectionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_vehicle_detection is invalid. Received: " + obj);
+            case 364:
+                if ("layout/activity_verification_code_bottom_sheet_0".equals(obj)) {
+                    return new ActivityVerificationCodeBottomSheetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_verification_code_bottom_sheet is invalid. Received: " + obj);
+            case 365:
+                if ("layout/activity_verify_current_mfa_email_0".equals(obj)) {
+                    return new ActivityVerifyCurrentMfaEmailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_verify_current_mfa_email is invalid. Received: " + obj);
+            case 366:
+                if ("layout/activity_verify_login_code_0".equals(obj)) {
+                    return new ActivityVerifyLoginCodeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_verify_login_code is invalid. Received: " + obj);
+            case 367:
+                if ("layout/activity_verify_new_email_vc_0".equals(obj)) {
+                    return new ActivityVerifyNewEmailVcBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_verify_new_email_vc is invalid. Received: " + obj);
+            case 368:
+                if ("layout/activity_verify_password_0".equals(obj)) {
+                    return new ActivityVerifyPasswordBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_verify_password is invalid. Received: " + obj);
+            case 369:
+                if ("layout/activity_video_play_new_ipc_0".equals(obj)) {
+                    return new ActivityVideoPlayNewIpcBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_video_play_new_ipc is invalid. Received: " + obj);
+            case 370:
+                if ("layout/activity_video_quality_0".equals(obj)) {
+                    return new ActivityVideoQualityBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_video_quality is invalid. Received: " + obj);
+            case 371:
+                if ("layout/activity_weekly_report_history_0".equals(obj)) {
+                    return new ActivityWeeklyReportHistoryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_weekly_report_history is invalid. Received: " + obj);
+            case 372:
+                if ("layout/activity_weekly_report_web_0".equals(obj)) {
+                    return new ActivityWeeklyReportWebBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_weekly_report_web is invalid. Received: " + obj);
+            case 373:
+                if ("layout/activity_white_lamp_config_0".equals(obj)) {
+                    return new ActivityWhiteLampConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_white_lamp_config is invalid. Received: " + obj);
+            case 374:
+                if ("layout/activity_whitelamp_brightness_config_0".equals(obj)) {
+                    return new ActivityWhitelampBrightnessConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_whitelamp_brightness_config is invalid. Received: " + obj);
+            case 375:
+                if ("layout/activity_whitelamp_config_v3_0".equals(obj)) {
+                    return new ActivityWhitelampConfigV3BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_whitelamp_config_v3 is invalid. Received: " + obj);
+            case 376:
+                if ("layout/activity_whitelamp_duration_config_0".equals(obj)) {
+                    return new ActivityWhitelampDurationConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_whitelamp_duration_config is invalid. Received: " + obj);
+            case 377:
+                if ("layout/activity_wifi_switch_calibration_complete_0".equals(obj)) {
+                    return new ActivityWifiSwitchCalibrationCompleteBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_wifi_switch_calibration_complete is invalid. Received: " + obj);
+            case 378:
+                if ("layout/activity_wifi_switch_detail_kasaui_0".equals(obj)) {
+                    return new ActivityWifiSwitchDetailKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_wifi_switch_detail_kasaui is invalid. Received: " + obj);
+            case 379:
+                if ("layout/activity_wifi_switch_dimming_test_0".equals(obj)) {
+                    return new ActivityWifiSwitchDimmingTestBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_wifi_switch_dimming_test is invalid. Received: " + obj);
+            case 380:
+                if ("layout/activity_wifi_switch_dimming_test_result_0".equals(obj)) {
+                    return new ActivityWifiSwitchDimmingTestResultBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_wifi_switch_dimming_test_result is invalid. Received: " + obj);
+            case 381:
+                if ("layout/activity_wifi_switch_find_min_light_level_0".equals(obj)) {
+                    return new ActivityWifiSwitchFindMinLightLevelBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_wifi_switch_find_min_light_level is invalid. Received: " + obj);
+            case 382:
+                if ("layout/activity_wifi_switch_light_on_off_gradually_0".equals(obj)) {
+                    return new ActivityWifiSwitchLightOnOffGraduallyBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_wifi_switch_light_on_off_gradually is invalid. Received: " + obj);
+            case 383:
+                if ("layout/activity_wifi_switch_light_on_off_gradually_kasa_style_0".equals(obj)) {
+                    return new ActivityWifiSwitchLightOnOffGraduallyKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_wifi_switch_light_on_off_gradually_kasa_style is invalid. Received: " + obj);
+            case 384:
+                if ("layout/activity_wifi_switch_light_set_duration_0".equals(obj)) {
+                    return new ActivityWifiSwitchLightSetDurationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for activity_wifi_switch_light_set_duration is invalid. Received: " + obj);
+            case 385:
+                if ("layout/bottom_dialog_change_code_method_0".equals(obj)) {
+                    return new BottomDialogChangeCodeMethodBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for bottom_dialog_change_code_method is invalid. Received: " + obj);
+            case 386:
+                if ("layout/bottom_dialog_login_record_0".equals(obj)) {
+                    return new BottomDialogLoginRecordBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for bottom_dialog_login_record is invalid. Received: " + obj);
+            case 387:
+                if ("layout/bottom_dialog_receive_code_method_0".equals(obj)) {
+                    return new BottomDialogReceiveCodeMethodBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for bottom_dialog_receive_code_method is invalid. Received: " + obj);
+            case 388:
+                if ("layout/dialog_camera_playback_filter_0".equals(obj)) {
+                    return new DialogCameraPlaybackFilterBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_camera_playback_filter is invalid. Received: " + obj);
+            case 389:
+                if ("layout/dialog_format_process_0".equals(obj)) {
+                    return new DialogFormatProcessBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_format_process is invalid. Received: " + obj);
+            case 390:
+                if ("layout/dialog_fragment_clip_playback_0".equals(obj)) {
+                    return new DialogFragmentClipPlaybackBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_fragment_clip_playback is invalid. Received: " + obj);
+            case 391:
+                if ("layout/dialog_fragment_panorama_0".equals(obj)) {
+                    return new DialogFragmentPanoramaBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_fragment_panorama is invalid. Received: " + obj);
+            case 392:
+                if ("layout/dialog_fragment_quick_resp_0".equals(obj)) {
+                    return new DialogFragmentQuickRespBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_fragment_quick_resp is invalid. Received: " + obj);
+            case 393:
+                if ("layout/dialog_home_away_mode_loading_0".equals(obj)) {
+                    return new DialogHomeAwayModeLoadingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_home_away_mode_loading is invalid. Received: " + obj);
+            case 394:
+                if ("layout/dialog_hour_minute_time_picker_0".equals(obj)) {
+                    return new DialogHourMinuteTimePickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_hour_minute_time_picker is invalid. Received: " + obj);
+            case 395:
+                if ("layout/dialog_int_range_picker_0".equals(obj)) {
+                    return new DialogIntRangePickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_int_range_picker is invalid. Received: " + obj);
+            case 396:
+                if ("layout/dialog_location_accuracy_picker_0".equals(obj)) {
+                    return new DialogLocationAccuracyPickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_location_accuracy_picker is invalid. Received: " + obj);
+            case 397:
+                if ("layout/dialog_mark_position_confirm_0".equals(obj)) {
+                    return new DialogMarkPositionConfirmBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_mark_position_confirm is invalid. Received: " + obj);
+            case 398:
+                if ("layout/dialog_memory_bottom_download_operation_0".equals(obj)) {
+                    return new DialogMemoryBottomDownloadOperationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_memory_bottom_download_operation is invalid. Received: " + obj);
+            case 399:
+                if ("layout/dialog_memory_bottom_operation_0".equals(obj)) {
+                    return new DialogMemoryBottomOperationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_memory_bottom_operation is invalid. Received: " + obj);
+            case 400:
+                if ("layout/dialog_memory_slide_operation_0".equals(obj)) {
+                    return new DialogMemorySlideOperationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_memory_slide_operation is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding u(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 401:
+                if ("layout/dialog_microphone_control_0".equals(obj)) {
+                    return new DialogMicrophoneControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_microphone_control is invalid. Received: " + obj);
+            case 402:
+                if ("layout/dialog_multi_live_drag_0".equals(obj)) {
+                    return new DialogMultiLiveDragBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_multi_live_drag is invalid. Received: " + obj);
+            case 403:
+                if ("layout/dialog_music_rhythm_color_picker_sheet_0".equals(obj)) {
+                    return new DialogMusicRhythmColorPickerSheetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_music_rhythm_color_picker_sheet is invalid. Received: " + obj);
+            case 404:
+                if ("layout/dialog_music_rhythm_flowing_beam_mode_setting_sheet_0".equals(obj)) {
+                    return new DialogMusicRhythmFlowingBeamModeSettingSheetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_music_rhythm_flowing_beam_mode_setting_sheet is invalid. Received: " + obj);
+            case 405:
+                if ("layout/dialog_music_rhythm_freq_sensitivity_sheet_0".equals(obj)) {
+                    return new DialogMusicRhythmFreqSensitivitySheetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_music_rhythm_freq_sensitivity_sheet is invalid. Received: " + obj);
+            case 406:
+                if ("layout/dialog_music_rhythm_light_strength_sheet_0".equals(obj)) {
+                    return new DialogMusicRhythmLightStrengthSheetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_music_rhythm_light_strength_sheet is invalid. Received: " + obj);
+            case 407:
+                if ("layout/dialog_music_rhythm_power_mode_setting_sheet_0".equals(obj)) {
+                    return new DialogMusicRhythmPowerModeSettingSheetBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_music_rhythm_power_mode_setting_sheet is invalid. Received: " + obj);
+            case 408:
+                if ("layout/dialog_select_device_0".equals(obj)) {
+                    return new DialogSelectDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_select_device is invalid. Received: " + obj);
+            case 409:
+                if ("layout/dialog_volume_control_0".equals(obj)) {
+                    return new DialogVolumeControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_volume_control is invalid. Received: " + obj);
+            case 410:
+                if ("layout/dialog_volume_control_full_screen_0".equals(obj)) {
+                    return new DialogVolumeControlFullScreenBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for dialog_volume_control_full_screen is invalid. Received: " + obj);
+            case 411:
+                if ("layout/exo_playback_control_view_0".equals(obj)) {
+                    return new ExoPlaybackControlViewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for exo_playback_control_view is invalid. Received: " + obj);
+            case 412:
+                if ("layout/fragment_abstract_featured_action_0".equals(obj)) {
+                    return new FragmentAbstractFeaturedActionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_abstract_featured_action is invalid. Received: " + obj);
+            case 413:
+                if ("layout/fragment_abstract_featured_action_choose_0".equals(obj)) {
+                    return new FragmentAbstractFeaturedActionChooseBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_abstract_featured_action_choose is invalid. Received: " + obj);
+            case 414:
+                if ("layout/fragment_acl_auth_cancel_fail_0".equals(obj)) {
+                    return new FragmentAclAuthCancelFailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_acl_auth_cancel_fail is invalid. Received: " + obj);
+            case 415:
+                if ("layout/fragment_acl_auth_cancel_success_0".equals(obj)) {
+                    return new FragmentAclAuthCancelSuccessBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_acl_auth_cancel_success is invalid. Received: " + obj);
+            case 416:
+                if ("layout/fragment_acl_auth_confirm_0".equals(obj)) {
+                    return new FragmentAclAuthConfirmBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_acl_auth_confirm is invalid. Received: " + obj);
+            case 417:
+                if ("layout/fragment_acl_auth_confirm_cancel_0".equals(obj)) {
+                    return new FragmentAclAuthConfirmCancelBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_acl_auth_confirm_cancel is invalid. Received: " + obj);
+            case 418:
+                if ("layout/fragment_acl_auth_fail_0".equals(obj)) {
+                    return new FragmentAclAuthFailBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_acl_auth_fail is invalid. Received: " + obj);
+            case 419:
+                if ("layout/fragment_acl_auth_granted_0".equals(obj)) {
+                    return new FragmentAclAuthGrantedBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_acl_auth_granted is invalid. Received: " + obj);
+            case 420:
+                if ("layout/fragment_acl_auth_success_0".equals(obj)) {
+                    return new FragmentAclAuthSuccessBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_acl_auth_success is invalid. Received: " + obj);
+            case 421:
+                if ("layout/fragment_action_name_and_icon_0".equals(obj)) {
+                    return new FragmentActionNameAndIconBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_action_name_and_icon is invalid. Received: " + obj);
+            case NbuCloudException.NBU_CLOUD_DATA_PARTITION_ISOLATION_URL_CROSS_REGION /* 422 */:
+                if ("layout/fragment_action_name_and_icon_card_ui_0".equals(obj)) {
+                    return new FragmentActionNameAndIconCardUiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_action_name_and_icon_card_ui is invalid. Received: " + obj);
+            case 423:
+                if ("layout/fragment_alarm_duration_0".equals(obj)) {
+                    return new FragmentAlarmDurationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_alarm_duration is invalid. Received: " + obj);
+            case 424:
+                if ("layout/fragment_alarm_sound_settings_0".equals(obj)) {
+                    return new FragmentAlarmSoundSettingsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_alarm_sound_settings is invalid. Received: " + obj);
+            case 425:
+                if ("layout/fragment_auto_light_control_help_0".equals(obj)) {
+                    return new FragmentAutoLightControlHelpBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_auto_light_control_help is invalid. Received: " + obj);
+            case 426:
+                if ("layout/fragment_auto_off_timer_setting_0".equals(obj)) {
+                    return new FragmentAutoOffTimerSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_auto_off_timer_setting is invalid. Received: " + obj);
+            case 427:
+                if ("layout/fragment_base_iot_child_device_detail_kasaui_0".equals(obj)) {
+                    return new FragmentBaseIotChildDeviceDetailKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_base_iot_child_device_detail_kasaui is invalid. Received: " + obj);
+            case 428:
+                if ("layout/fragment_base_iot_device_detail_kasaui_0".equals(obj)) {
+                    return new FragmentBaseIotDeviceDetailKasauiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_base_iot_device_detail_kasaui is invalid. Received: " + obj);
+            case 429:
+                if ("layout/fragment_base_tapo_remodel_device_0".equals(obj)) {
+                    return new FragmentBaseTapoRemodelDeviceBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_base_tapo_remodel_device is invalid. Received: " + obj);
+            case 430:
+                if ("layout/fragment_bill_all_set_done_kasa_style_0".equals(obj)) {
+                    return new FragmentBillAllSetDoneKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_all_set_done_kasa_style is invalid. Received: " + obj);
+            case 431:
+                if ("layout/fragment_bill_customize_period_0".equals(obj)) {
+                    return new FragmentBillCustomizePeriodBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_customize_period is invalid. Received: " + obj);
+            case 432:
+                if ("layout/fragment_bill_customize_period_kasa_style_0".equals(obj)) {
+                    return new FragmentBillCustomizePeriodKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_customize_period_kasa_style is invalid. Received: " + obj);
+            case 433:
+                if ("layout/fragment_bill_season_config_0".equals(obj)) {
+                    return new FragmentBillSeasonConfigBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_season_config is invalid. Received: " + obj);
+            case 434:
+                if ("layout/fragment_bill_season_config_kasa_style_0".equals(obj)) {
+                    return new FragmentBillSeasonConfigKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_season_config_kasa_style is invalid. Received: " + obj);
+            case 435:
+                if ("layout/fragment_bill_setting_0".equals(obj)) {
+                    return new FragmentBillSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_setting is invalid. Received: " + obj);
+            case 436:
+                if ("layout/fragment_bill_setting_kasa_style_0".equals(obj)) {
+                    return new FragmentBillSettingKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_setting_kasa_style is invalid. Received: " + obj);
+            case 437:
+                if ("layout/fragment_bill_sync_to_plugs_0".equals(obj)) {
+                    return new FragmentBillSyncToPlugsBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_sync_to_plugs is invalid. Received: " + obj);
+            case 438:
+                if ("layout/fragment_bill_sync_to_plugs_kasa_style_0".equals(obj)) {
+                    return new FragmentBillSyncToPlugsKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_sync_to_plugs_kasa_style is invalid. Received: " + obj);
+            case 439:
+                if ("layout/fragment_bill_type_0".equals(obj)) {
+                    return new FragmentBillTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_type is invalid. Received: " + obj);
+            case 440:
+                if ("layout/fragment_bill_type_kasa_style_0".equals(obj)) {
+                    return new FragmentBillTypeKasaStyleBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bill_type_kasa_style is invalid. Received: " + obj);
+            case 441:
+                if ("layout/fragment_bind_trv_list_0".equals(obj)) {
+                    return new FragmentBindTrvListBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bind_trv_list is invalid. Received: " + obj);
+            case 442:
+                if ("layout/fragment_bind_trv_process_0".equals(obj)) {
+                    return new FragmentBindTrvProcessBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bind_trv_process is invalid. Received: " + obj);
+            case 443:
+                if ("layout/fragment_boost_duration_dialog_0".equals(obj)) {
+                    return new FragmentBoostDurationDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_boost_duration_dialog is invalid. Received: " + obj);
+            case 444:
+                if ("layout/fragment_boost_heating_guide_dialog_0".equals(obj)) {
+                    return new FragmentBoostHeatingGuideDialogBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_boost_heating_guide_dialog is invalid. Received: " + obj);
+            case 445:
+                if ("layout/fragment_bottom_scroll_picker_0".equals(obj)) {
+                    return new FragmentBottomScrollPickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bottom_scroll_picker is invalid. Received: " + obj);
+            case 446:
+                if ("layout/fragment_bottom_scroll_picker2_0".equals(obj)) {
+                    return new FragmentBottomScrollPicker2BindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bottom_scroll_picker2 is invalid. Received: " + obj);
+            case 447:
+                if ("layout/fragment_bottom_time_picker_0".equals(obj)) {
+                    return new FragmentBottomTimePickerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_bottom_time_picker is invalid. Received: " + obj);
+            case 448:
+                if ("layout/fragment_brightness_picker_view_0".equals(obj)) {
+                    return new FragmentBrightnessPickerViewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_brightness_picker_view is invalid. Received: " + obj);
+            case 449:
+                if ("layout/fragment_button_install_guide_0".equals(obj)) {
+                    return new FragmentButtonInstallGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_button_install_guide is invalid. Received: " + obj);
+            case 450:
+                if ("layout/fragment_button_replace_battery_0".equals(obj)) {
+                    return new FragmentButtonReplaceBatteryBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_button_replace_battery is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private final ViewDataBinding v(DataBindingComponent dataBindingComponent, View view, int i11, Object obj) {
+        switch (i11) {
+            case 451:
+                if ("layout/fragment_button_reset_device_guide_0".equals(obj)) {
+                    return new FragmentButtonResetDeviceGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_button_reset_device_guide is invalid. Received: " + obj);
+            case 452:
+                if ("layout/fragment_button_restart_guide_0".equals(obj)) {
+                    return new FragmentButtonRestartGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_button_restart_guide is invalid. Received: " + obj);
+            case 453:
+                if ("layout/fragment_button_s200d_install_guide_0".equals(obj)) {
+                    return new FragmentButtonS200dInstallGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_button_s200d_install_guide is invalid. Received: " + obj);
+            case 454:
+                if ("layout/fragment_camera_auto_update_hint_0".equals(obj)) {
+                    return new FragmentCameraAutoUpdateHintBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_auto_update_hint is invalid. Received: " + obj);
+            case 455:
+                if ("layout/fragment_camera_c420_mount_to_wall_guide_0".equals(obj)) {
+                    return new FragmentCameraC420MountToWallGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_c420_mount_to_wall_guide is invalid. Received: " + obj);
+            case 456:
+                if ("layout/fragment_camera_c720_install_guide_sdcard_layout_0".equals(obj)) {
+                    return new FragmentCameraC720InstallGuideSdcardLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_c720_install_guide_sdcard_layout is invalid. Received: " + obj);
+            case 457:
+                if ("layout/fragment_camera_connect_router_0".equals(obj)) {
+                    return new FragmentCameraConnectRouterBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_connect_router is invalid. Received: " + obj);
+            case 458:
+                if ("layout/fragment_camera_connect_type_0".equals(obj)) {
+                    return new FragmentCameraConnectTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_connect_type is invalid. Received: " + obj);
+            case 459:
+                if ("layout/fragment_camera_control_0".equals(obj)) {
+                    return new FragmentCameraControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_control is invalid. Received: " + obj);
+            case 460:
+                if ("layout/fragment_camera_control_type_0".equals(obj)) {
+                    return new FragmentCameraControlTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_control_type is invalid. Received: " + obj);
+            case 461:
+                if ("layout/fragment_camera_d230_mount_with_adhesive_guide_0".equals(obj)) {
+                    return new FragmentCameraD230MountWithAdhesiveGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_d230_mount_with_adhesive_guide is invalid. Received: " + obj);
+            case 462:
+                if ("layout/fragment_camera_d230_mount_with_screws_guide_0".equals(obj)) {
+                    return new FragmentCameraD230MountWithScrewsGuideBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_d230_mount_with_screws_guide is invalid. Received: " + obj);
+            case 463:
+                if ("layout/fragment_camera_event_trigger_0".equals(obj)) {
+                    return new FragmentCameraEventTriggerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_event_trigger is invalid. Received: " + obj);
+            case 464:
+                if ("layout/fragment_camera_hub_siren_duration_0".equals(obj)) {
+                    return new FragmentCameraHubSirenDurationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_hub_siren_duration is invalid. Received: " + obj);
+            case 465:
+                if ("layout/fragment_camera_hub_siren_setting_0".equals(obj)) {
+                    return new FragmentCameraHubSirenSettingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_hub_siren_setting is invalid. Received: " + obj);
+            case 466:
+                if ("layout/fragment_camera_hub_siren_sound_0".equals(obj)) {
+                    return new FragmentCameraHubSirenSoundBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_hub_siren_sound is invalid. Received: " + obj);
+            case 467:
+                if ("layout/fragment_camera_hub_trigger_0".equals(obj)) {
+                    return new FragmentCameraHubTriggerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_hub_trigger is invalid. Received: " + obj);
+            case 468:
+                if ("layout/fragment_camera_install_guide_common_0".equals(obj)) {
+                    return new FragmentCameraInstallGuideCommonBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_install_guide_common is invalid. Received: " + obj);
+            case 469:
+                if ("layout/fragment_camera_install_guide_equipment_item_layout_0".equals(obj)) {
+                    return new FragmentCameraInstallGuideEquipmentItemLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_install_guide_equipment_item_layout is invalid. Received: " + obj);
+            case 470:
+                if ("layout/fragment_camera_install_guide_item_layout_0".equals(obj)) {
+                    return new FragmentCameraInstallGuideItemLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_install_guide_item_layout is invalid. Received: " + obj);
+            case 471:
+                if ("layout/fragment_camera_install_guide_select_item_layout_0".equals(obj)) {
+                    return new FragmentCameraInstallGuideSelectItemLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_install_guide_select_item_layout is invalid. Received: " + obj);
+            case 472:
+                if ("layout/fragment_camera_lighting_control_0".equals(obj)) {
+                    return new FragmentCameraLightingControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_lighting_control is invalid. Received: " + obj);
+            case 473:
+                if ("layout/fragment_camera_onboarding_fw_update_0".equals(obj)) {
+                    return new FragmentCameraOnboardingFwUpdateBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_onboarding_fw_update is invalid. Received: " + obj);
+            case 474:
+                if ("layout/fragment_camera_pan_tilt_control_0".equals(obj)) {
+                    return new FragmentCameraPanTiltControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_pan_tilt_control is invalid. Received: " + obj);
+            case 475:
+                if ("layout/fragment_camera_patrol_mode_control_0".equals(obj)) {
+                    return new FragmentCameraPatrolModeControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_patrol_mode_control is invalid. Received: " + obj);
+            case 476:
+                if ("layout/fragment_camera_preview_0".equals(obj)) {
+                    return new FragmentCameraPreviewBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_preview is invalid. Received: " + obj);
+            case 477:
+                if ("layout/fragment_camera_privacy_mode_control_0".equals(obj)) {
+                    return new FragmentCameraPrivacyModeControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_privacy_mode_control is invalid. Received: " + obj);
+            case 478:
+                if ("layout/fragment_camera_sound_alarm_control_0".equals(obj)) {
+                    return new FragmentCameraSoundAlarmControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_sound_alarm_control is invalid. Received: " + obj);
+            case 479:
+                if ("layout/fragment_camera_sound_alarm_duration_0".equals(obj)) {
+                    return new FragmentCameraSoundAlarmDurationBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_sound_alarm_duration is invalid. Received: " + obj);
+            case 480:
+                if ("layout/fragment_camera_target_track_control_0".equals(obj)) {
+                    return new FragmentCameraTargetTrackControlBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_target_track_control is invalid. Received: " + obj);
+            case 481:
+                if ("layout/fragment_camera_trigger_0".equals(obj)) {
+                    return new FragmentCameraTriggerBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_trigger is invalid. Received: " + obj);
+            case 482:
+                if ("layout/fragment_camera_trigger_type_0".equals(obj)) {
+                    return new FragmentCameraTriggerTypeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_trigger_type is invalid. Received: " + obj);
+            case 483:
+                if ("layout/fragment_camera_v2_c500_install_guide_connect_power_layout_0".equals(obj)) {
+                    return new FragmentCameraV2C500InstallGuideConnectPowerLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_c500_install_guide_connect_power_layout is invalid. Received: " + obj);
+            case 484:
+                if ("layout/fragment_camera_v2_cannot_find_wifi_0".equals(obj)) {
+                    return new FragmentCameraV2CannotFindWifiBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_cannot_find_wifi is invalid. Received: " + obj);
+            case 485:
+                if ("layout/fragment_camera_v2_check_status_0".equals(obj)) {
+                    return new FragmentCameraV2CheckStatusBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_check_status is invalid. Received: " + obj);
+            case 486:
+                if ("layout/fragment_camera_v2_complete_0".equals(obj)) {
+                    return new FragmentCameraV2CompleteBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_complete is invalid. Received: " + obj);
+            case 487:
+                if ("layout/fragment_camera_v2_configured_before_0".equals(obj)) {
+                    return new FragmentCameraV2ConfiguredBeforeBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_configured_before is invalid. Received: " + obj);
+            case 488:
+                if ("layout/fragment_camera_v2_connect_ap_0".equals(obj)) {
+                    return new FragmentCameraV2ConnectApBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_connect_ap is invalid. Received: " + obj);
+            case 489:
+                if ("layout/fragment_camera_v2_connect_to_pair_0".equals(obj)) {
+                    return new FragmentCameraV2ConnectToPairBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_connect_to_pair is invalid. Received: " + obj);
+            case 490:
+                if ("layout/fragment_camera_v2_connecting_0".equals(obj)) {
+                    return new FragmentCameraV2ConnectingBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_connecting is invalid. Received: " + obj);
+            case 491:
+                if ("layout/fragment_camera_v2_identify_0".equals(obj)) {
+                    return new FragmentCameraV2IdentifyBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_identify is invalid. Received: " + obj);
+            case 492:
+                if ("layout/fragment_camera_v2_ifttt_guide_item_layout_0".equals(obj)) {
+                    return new FragmentCameraV2IftttGuideItemLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_ifttt_guide_item_layout is invalid. Received: " + obj);
+            case 493:
+                if ("layout/fragment_camera_v2_input_pwd_0".equals(obj)) {
+                    return new FragmentCameraV2InputPwdBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_input_pwd is invalid. Received: " + obj);
+            case 494:
+                if ("layout/fragment_camera_v2_install_guide_item_layout_0".equals(obj)) {
+                    return new FragmentCameraV2InstallGuideItemLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_install_guide_item_layout is invalid. Received: " + obj);
+            case 495:
+                if ("layout/fragment_camera_v2_install_guide_waterproof_layout_0".equals(obj)) {
+                    return new FragmentCameraV2InstallGuideWaterproofLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_install_guide_waterproof_layout is invalid. Received: " + obj);
+            case 496:
+                if ("layout/fragment_camera_v2_install_guide_wires_item_layout_0".equals(obj)) {
+                    return new FragmentCameraV2InstallGuideWiresItemLayoutBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_install_guide_wires_item_layout is invalid. Received: " + obj);
+            case 497:
+                if ("layout/fragment_camera_v2_instruction_0".equals(obj)) {
+                    return new FragmentCameraV2InstructionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_instruction is invalid. Received: " + obj);
+            case 498:
+                if ("layout/fragment_camera_v2_introduce_tapo_care_0".equals(obj)) {
+                    return new FragmentCameraV2IntroduceTapoCareBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_introduce_tapo_care is invalid. Received: " + obj);
+            case 499:
+                if ("layout/fragment_camera_v2_introduce_videoplay_item_0".equals(obj)) {
+                    return new FragmentCameraV2IntroduceVideoplayItemBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_introduce_videoplay_item is invalid. Received: " + obj);
+            case 500:
+                if ("layout/fragment_camera_v2_location_permission_0".equals(obj)) {
+                    return new FragmentCameraV2LocationPermissionBindingImpl(dataBindingComponent, view);
+                }
+                throw new IllegalArgumentException("The tag for fragment_camera_v2_location_permission is invalid. Received: " + obj);
+            default:
+                return null;
+        }
+    }
+
+    private static void w() {
+        SparseIntArray sparseIntArray = f23036a;
+        sparseIntArray.put(R.layout.activity_advanced_setting_new_ipc, 1);
+        sparseIntArray.put(R.layout.activity_ai_detection, 2);
+        sparseIntArray.put(R.layout.activity_alarm_detection, 3);
+        sparseIntArray.put(R.layout.activity_alarm_event_setting, 4);
+        sparseIntArray.put(R.layout.activity_alarm_setting, 5);
+        sparseIntArray.put(R.layout.activity_alarm_sound, 6);
+        sparseIntArray.put(R.layout.activity_alarm_sound_v2, 7);
+        sparseIntArray.put(R.layout.activity_alarm_type, 8);
+        sparseIntArray.put(R.layout.activity_alarm_volume_settings, 9);
+        sparseIntArray.put(R.layout.activity_alexa_bind, 10);
+        sparseIntArray.put(R.layout.activity_anti_theft_function, 11);
+        sparseIntArray.put(R.layout.activity_area_intrusion_region_setting, 12);
+        sparseIntArray.put(R.layout.activity_auto_light_control, 13);
+        sparseIntArray.put(R.layout.activity_auto_light_control_custom_brightness, 14);
+        sparseIntArray.put(R.layout.activity_auto_off, 15);
+        sparseIntArray.put(R.layout.activity_auto_off_kasa_ui, 16);
+        sparseIntArray.put(R.layout.activity_auto_reboot, 17);
+        sparseIntArray.put(R.layout.activity_auto_update_hint, 18);
+        sparseIntArray.put(R.layout.activity_away_mode_kasa_style, 19);
+        sparseIntArray.put(R.layout.activity_baby_cry_detection_setting, 20);
+        sparseIntArray.put(R.layout.activity_bark_detection, 21);
+        sparseIntArray.put(R.layout.activity_base_iot_device_detail, 22);
+        sparseIntArray.put(R.layout.activity_base_iot_device_detail_bottom, 23);
+        sparseIntArray.put(R.layout.activity_base_iot_device_info, 24);
+        sparseIntArray.put(R.layout.activity_base_iot_device_settings, 25);
+        sparseIntArray.put(R.layout.activity_base_iot_device_settings_kasa_style, 26);
+        sparseIntArray.put(R.layout.activity_base_kasa_device_settings, 27);
+        sparseIntArray.put(R.layout.activity_base_onboarding_flow, 28);
+        sparseIntArray.put(R.layout.activity_battery_cam_alarm_duration_setting, 29);
+        sparseIntArray.put(R.layout.activity_battery_cam_alarm_setting, 30);
+        sparseIntArray.put(R.layout.activity_battery_cam_alarm_siren_setting, 31);
+        sparseIntArray.put(R.layout.activity_battery_cam_alarm_type_setting, 32);
+        sparseIntArray.put(R.layout.activity_battery_clips_setting, 33);
+        sparseIntArray.put(R.layout.activity_battery_power_save_setting, 34);
+        sparseIntArray.put(R.layout.activity_battery_setting, 35);
+        sparseIntArray.put(R.layout.activity_ble_reset_hint, 36);
+        sparseIntArray.put(R.layout.activity_ble_reset_hint_kasa_style, 37);
+        sparseIntArray.put(R.layout.activity_camera_alarm_duration, 38);
+        sparseIntArray.put(R.layout.activity_camera_cloud_connect, 39);
+        sparseIntArray.put(R.layout.activity_camera_device_debug, 40);
+        sparseIntArray.put(R.layout.activity_camera_hub_detail, 41);
+        sparseIntArray.put(R.layout.activity_camera_hub_settings, 42);
+        sparseIntArray.put(R.layout.activity_camera_hub_siren_setting, 43);
+        sparseIntArray.put(R.layout.activity_camera_hub_sub_device_manage, 44);
+        sparseIntArray.put(R.layout.activity_camera_preview, 45);
+        sparseIntArray.put(R.layout.activity_camera_preview_cloud_video_server, 46);
+        sparseIntArray.put(R.layout.activity_camera_preview_empty, 47);
+        sparseIntArray.put(R.layout.activity_camera_preview_mode_part, 48);
+        sparseIntArray.put(R.layout.activity_camera_rssi_bitrate_low, 49);
+        sparseIntArray.put(R.layout.activity_camera_v2_onboarding, 50);
+        sparseIntArray.put(R.layout.activity_charging_privacy_mode, 51);
+        sparseIntArray.put(R.layout.activity_child_cam_and_hub_store_manage, 52);
+        sparseIntArray.put(R.layout.activity_child_cam_record_manage, 53);
+        sparseIntArray.put(R.layout.activity_color_painting_make, 54);
+        sparseIntArray.put(R.layout.activity_connect_hub_info, 55);
+        sparseIntArray.put(R.layout.activity_custom_alert, 56);
+        sparseIntArray.put(R.layout.activity_customized_effects_make, 57);
+        sparseIntArray.put(R.layout.activity_daily_summary, 58);
+        sparseIntArray.put(R.layout.activity_debug_devie_local_request, 59);
+        sparseIntArray.put(R.layout.activity_detect_setting, 60);
+        sparseIntArray.put(R.layout.activity_detection_rect, 61);
+        sparseIntArray.put(R.layout.activity_device_debug, 62);
+        sparseIntArray.put(R.layout.activity_device_detail_info_new_ipc, 63);
+        sparseIntArray.put(R.layout.activity_device_name_editor, 64);
+        sparseIntArray.put(R.layout.activity_device_setting_new_ipc, 65);
+        sparseIntArray.put(R.layout.activity_diagnose_status, 66);
+        sparseIntArray.put(R.layout.activity_dimmer_plug_connect_lamps, 67);
+        sparseIntArray.put(R.layout.activity_discovered_devices, 68);
+        sparseIntArray.put(R.layout.activity_discovery_device_pairing_failed, 69);
+        sparseIntArray.put(R.layout.activity_door_bell_ring, 70);
+        sparseIntArray.put(R.layout.activity_doorbell_call, 71);
+        sparseIntArray.put(R.layout.activity_doorbell_float, 72);
+        sparseIntArray.put(R.layout.activity_doorbell_hub_ring, 73);
+        sparseIntArray.put(R.layout.activity_doorbell_hub_ring_setting, 74);
+        sparseIntArray.put(R.layout.activity_doorbell_ring_setting, 75);
+        sparseIntArray.put(R.layout.activity_double_click, 76);
+        sparseIntArray.put(R.layout.activity_edit_effects_name, 77);
+        sparseIntArray.put(R.layout.activity_effective_time, 78);
+        sparseIntArray.put(R.layout.activity_energy_data_land, 79);
+        sparseIntArray.put(R.layout.activity_energy_data_land_kasa_style, 80);
+        sparseIntArray.put(R.layout.activity_energy_power_monitoring, 81);
+        sparseIntArray.put(R.layout.activity_energy_power_monitoring_kasa_style, 82);
+        sparseIntArray.put(R.layout.activity_energy_usage_calendar, 83);
+        sparseIntArray.put(R.layout.activity_energy_usage_calendar_kasa_style, 84);
+        sparseIntArray.put(R.layout.activity_enhanced_location, 85);
+        sparseIntArray.put(R.layout.activity_enter_new_mfa_email, 86);
+        sparseIntArray.put(R.layout.activity_expression_detection, 87);
+        sparseIntArray.put(R.layout.activity_featured_action_host, 88);
+        sparseIntArray.put(R.layout.activity_fl_auto_trigger_setting, 89);
+        sparseIntArray.put(R.layout.activity_flood_light_auto_duration, 90);
+        sparseIntArray.put(R.layout.activity_floodlight_auto_off, 91);
+        sparseIntArray.put(R.layout.activity_floodlight_auto_on_help, 92);
+        sparseIntArray.put(R.layout.activity_floodlight_brightness_config, 93);
+        sparseIntArray.put(R.layout.activity_floodlight_schedule, 94);
+        sparseIntArray.put(R.layout.activity_floodlight_setting, 95);
+        sparseIntArray.put(R.layout.activity_fragment_container, 96);
+        sparseIntArray.put(R.layout.activity_fragment_container_host, 97);
+        sparseIntArray.put(R.layout.activity_fragment_container_no_toolbar, 98);
+        sparseIntArray.put(R.layout.activity_frame_rate_setting, 99);
+        sparseIntArray.put(R.layout.activity_further_select_device_model, 100);
+        sparseIntArray.put(R.layout.activity_geofecing_allow_location, 101);
+        sparseIntArray.put(R.layout.activity_geofencing_disable_smart_list, 102);
+        sparseIntArray.put(R.layout.activity_geofencing_enable_smart_list, 103);
+        sparseIntArray.put(R.layout.activity_geofencing_func_introduce, 104);
+        sparseIntArray.put(R.layout.activity_geofencing_setting, 105);
+        sparseIntArray.put(R.layout.activity_geofencing_smart_action_list, 106);
+        sparseIntArray.put(R.layout.activity_glass_detection, 107);
+        sparseIntArray.put(R.layout.activity_group_kasa_trv_night_mode, 108);
+        sparseIntArray.put(R.layout.activity_group_kasa_trv_set_anti_block, 109);
+        sparseIntArray.put(R.layout.activity_group_kasa_trv_set_child_protection, 110);
+        sparseIntArray.put(R.layout.activity_group_kasa_trv_set_shut_down_mode, 111);
+        sparseIntArray.put(R.layout.activity_group_lighting_effects, 112);
+        sparseIntArray.put(R.layout.activity_group_report_choose_trv_list, 113);
+        sparseIntArray.put(R.layout.activity_group_smart_control_sync, 114);
+        sparseIntArray.put(R.layout.activity_group_smart_control_sync_record, 115);
+        sparseIntArray.put(R.layout.activity_hpr_detection, 116);
+        sparseIntArray.put(R.layout.activity_hub_alarm_log, 117);
+        sparseIntArray.put(R.layout.activity_hub_alarm_setting, 118);
+        sparseIntArray.put(R.layout.activity_hub_alarm_sound, 119);
+        sparseIntArray.put(R.layout.activity_hub_alarm_sound_settings, 120);
+        sparseIntArray.put(R.layout.activity_human_detection_setting, 121);
+        sparseIntArray.put(R.layout.activity_intrusion_schedule_setting, 122);
+        sparseIntArray.put(R.layout.activity_iot_default_states, 123);
+        sparseIntArray.put(R.layout.activity_iot_default_states_kasa_style, 124);
+        sparseIntArray.put(R.layout.activity_iot_device_info, BR.listener);
+        sparseIntArray.put(R.layout.activity_iot_device_setup_code, BR.liveTagLiveData);
+        sparseIntArray.put(R.layout.activity_iot_firmware_download_and_install__multi_status, BR.liveTagVisible);
+        sparseIntArray.put(R.layout.activity_iot_firmware_loading, 128);
+        sparseIntArray.put(R.layout.activity_kasa_auto_update_hint, BR.location);
+        sparseIntArray.put(R.layout.activity_kasa_base_iot_device_info, BR.longClickListener);
+        sparseIntArray.put(R.layout.activity_kasa_forgot_password, BR.macAddress);
+        sparseIntArray.put(R.layout.activity_kasa_hub_alarm_sound_settings, BR.mainViewModel);
+        sparseIntArray.put(R.layout.activity_kasa_hub_detail, BR.maintenance);
+        sparseIntArray.put(R.layout.activity_kasa_hub_settings, BR.maintenanceImgId);
+        sparseIntArray.put(R.layout.activity_kasa_ke110_bind_device_list, BR.mapName);
+        sparseIntArray.put(R.layout.activity_kasa_ke110_bind_trv_base, BR.mapNameVisible);
+        sparseIntArray.put(R.layout.activity_kasa_ke110_copy_schedule, BR.mapNumber);
+        sparseIntArray.put(R.layout.activity_kasa_ke110_detail, BR.mapValid);
+        sparseIntArray.put(R.layout.activity_kasa_ke110_screen_setting, BR.markPointName);
+        sparseIntArray.put(R.layout.activity_kasa_login, BR.maybeLater);
+        sparseIntArray.put(R.layout.activity_kasa_mode_ai_detection, BR.memoriesFilterViewModel);
+        sparseIntArray.put(R.layout.activity_kasa_mode_detect_setting, BR.memoriesViewModel);
+        sparseIntArray.put(R.layout.activity_kasa_mode_human_detection, BR.monthDateClickListener);
+        sparseIntArray.put(R.layout.activity_kasa_mode_motion_detection, BR.monthSelectedListener);
+        sparseIntArray.put(R.layout.activity_kasa_mode_notification, BR.moveListener);
+        sparseIntArray.put(R.layout.activity_kasa_mode_sound_detection, BR.multiVM);
+        sparseIntArray.put(R.layout.activity_kasa_mode_target_track, BR.name);
+        sparseIntArray.put(R.layout.activity_kasa_onboarding_qs_firmware, BR.needCleaning);
+        sparseIntArray.put(R.layout.activity_kasa_onboarding_qs_firmware_fail, BR.nightModeSetting);
+        sparseIntArray.put(R.layout.activity_kasa_onboarding_qs_firmware_success, BR.onBoardingViewModel);
+        sparseIntArray.put(R.layout.activity_kasa_onboarding_qs_success, BR.onClickListener);
+        sparseIntArray.put(R.layout.activity_kasa_sign_up, BR.onItemClickListener);
+        sparseIntArray.put(R.layout.activity_kasa_softap_connecting_progress, BR.onLongClickListener);
+        sparseIntArray.put(R.layout.activity_kasa_softap_device_ssid_empty, BR.onTimeChangedListener);
+        sparseIntArray.put(R.layout.activity_kasa_softap_device_ssid_list, BR.openQuestion1);
+        sparseIntArray.put(R.layout.activity_kasa_softap_wifi_list, BR.openQuestion2);
+        sparseIntArray.put(R.layout.activity_kasa_trv_detail_new, BR.openQuestion3);
+        sparseIntArray.put(R.layout.activity_kasa_trv_early_start, BR.playProperly);
+        sparseIntArray.put(R.layout.activity_kasa_trv_edit_rules, BR.playVM);
+        sparseIntArray.put(R.layout.activity_kasa_trv_night_mode, BR.playbackViewModel);
+        sparseIntArray.put(R.layout.activity_kasa_trv_night_mode_effective_time, BR.position);
+        sparseIntArray.put(R.layout.activity_kasa_trv_night_mode_offset_setting, BR.positionName);
+        sparseIntArray.put(R.layout.activity_kasa_trv_open_window_detection, BR.presenter);
+        sparseIntArray.put(R.layout.activity_kasa_trv_screen_setting, BR.previewCoverEvent);
+        sparseIntArray.put(R.layout.activity_kasa_trv_select_anti_blocking_schedule, BR.previewCoverVisibility);
+        sparseIntArray.put(R.layout.activity_kasa_trv_set_boost_temperature, BR.privacyOnHintText);
+        sparseIntArray.put(R.layout.activity_kasa_trv_set_child_protection, BR.privacyPolicyChecked);
+        sparseIntArray.put(R.layout.activity_kasa_trv_set_frost_protection, BR.rearranging);
+        sparseIntArray.put(R.layout.activity_kasa_trv_set_hold_temperature, BR.recommendVisible);
+        sparseIntArray.put(R.layout.activity_kasa_trv_set_power_save, BR.recordDuration);
+        sparseIntArray.put(R.layout.activity_kasa_trv_set_progress_calibration, BR.relayEventSubject);
+        sparseIntArray.put(R.layout.activity_kasa_trv_set_shutdown_mode, BR.resolutionEventSubject);
+        sparseIntArray.put(R.layout.activity_kasa_trv_smart_control_schedule, BR.resolutionVisible);
+        sparseIntArray.put(R.layout.activity_kasa_trv_smart_control_select_schedule_mode, BR.richNotificationStatus);
+        sparseIntArray.put(R.layout.activity_kasa_trv_sync_rule, BR.rightBtnVisible);
+        sparseIntArray.put(R.layout.activity_kasa_trv_temp_detail_reports, BR.robotSetupViewModel);
+        sparseIntArray.put(R.layout.activity_kasa_trv_temp_overall_reports, BR.scheduleDays);
+        sparseIntArray.put(R.layout.activity_kasa_trv_temperature_correction, BR.screenSetting);
+        sparseIntArray.put(R.layout.activity_kasa_trv_trouble_shooting, BR.sendClickListener);
+        sparseIntArray.put(R.layout.activity_ke110_history_data, 180);
+        sparseIntArray.put(R.layout.activity_lab_func, BR.setting);
+        sparseIntArray.put(R.layout.activity_ldc_setting, BR.settingEnabled);
+        sparseIntArray.put(R.layout.activity_led_brightness_type, BR.settingVM);
+        sparseIntArray.put(R.layout.activity_led_offset_time_kasa_ui, BR.showDivider);
+        sparseIntArray.put(R.layout.activity_led_schedule_kasa_ui, BR.showNextDay);
+        sparseIntArray.put(R.layout.activity_light_adjust, BR.sirenDuration);
+        sparseIntArray.put(R.layout.activity_light_strip_connect_parts_guide, BR.smartInfo);
+        sparseIntArray.put(R.layout.activity_light_strip_effects, BR.sortMode);
+        sparseIntArray.put(R.layout.activity_light_strip_placement_guide, BR.sortable);
+        sparseIntArray.put(R.layout.activity_light_strip_set_default_state, BR.specialFunctionVisiable);
+        sparseIntArray.put(R.layout.activity_light_strip_set_length, BR.speedTagLiveData);
+        sparseIntArray.put(R.layout.activity_light_strip_soft_ap_reset_hint, BR.speedTagValue);
+        sparseIntArray.put(R.layout.activity_light_strip_user_guide, BR.speedTagVisible);
+        sparseIntArray.put(R.layout.activity_lighting_effect_debug, BR.ssid);
+        sparseIntArray.put(R.layout.activity_line_crossing_region_setting, BR.step);
+        sparseIntArray.put(R.layout.activity_line_crossing_schedule_setting, BR.stopTrackingListener);
+        sparseIntArray.put(R.layout.activity_login_record, BR.streamBitrateEventSubject);
+        sparseIntArray.put(R.layout.activity_manage_trusted_devices, BR.subGViewModel);
+        sparseIntArray.put(R.layout.activity_matter_pairing_failed, BR.summary);
+        sparseIntArray.put(R.layout.activity_memories_display, 200);
+        sparseIntArray.put(R.layout.activity_memories_filter, BR.supportLanguage);
+        sparseIntArray.put(R.layout.activity_memories_image, BR.supportMap);
+        sparseIntArray.put(R.layout.activity_memories_video, BR.tabIndex);
+        sparseIntArray.put(R.layout.activity_memory_download, BR.talkVM);
+        sparseIntArray.put(R.layout.activity_meow_detection, BR.talkViewModel);
+        sparseIntArray.put(R.layout.activity_mode_detect_setting, BR.text);
+        sparseIntArray.put(R.layout.activity_motion_detection, BR.textWatcher);
+        sparseIntArray.put(R.layout.activity_motion_region_setting, BR.timeChangedListener);
+        sparseIntArray.put(R.layout.activity_msg_push, BR.tip);
+        sparseIntArray.put(R.layout.activity_msg_push_event_setting, BR.turnOnMFAClickListener);
+        sparseIntArray.put(R.layout.activity_night_vision_mode, BR.tvEndTime);
+        sparseIntArray.put(R.layout.activity_not_disturb_add_device, BR.tvStartTime);
+        sparseIntArray.put(R.layout.activity_not_disturb_exclude_device_list, BR.type);
+        sparseIntArray.put(R.layout.activity_not_disturb_setting, BR.untrustDeviceClickListener);
+        sparseIntArray.put(R.layout.activity_notification_about, BR.verifyClickListener);
+        sparseIntArray.put(R.layout.activity_notification_center, BR.videoPlayViewModel);
+        sparseIntArray.put(R.layout.activity_notification_center_v2, BR.videoResolution);
+        sparseIntArray.put(R.layout.activity_notification_device_advanced_settings, BR.viewChangeEventSubject);
+        sparseIntArray.put(R.layout.activity_notification_device_management, BR.viewHolder);
+        sparseIntArray.put(R.layout.activity_notification_setting, BR.viewListener);
+        sparseIntArray.put(R.layout.activity_notification_system, BR.viewModel);
+        sparseIntArray.put(R.layout.activity_notification_type, BR.viewState);
+        sparseIntArray.put(R.layout.activity_osd_new_ipc, BR.viewmodel);
+        sparseIntArray.put(R.layout.activity_package_detection, BR.visible);
+        sparseIntArray.put(R.layout.activity_patrol_mode, BR.visibleOfFloodLight);
+        sparseIntArray.put(R.layout.activity_patrol_mode_schedule, BR.visibleSmartHqLq);
+        sparseIntArray.put(R.layout.activity_pet_detection, BR.f785vm);
+        sparseIntArray.put(R.layout.activity_pir_setting, BR.vodViewModel);
+        sparseIntArray.put(R.layout.activity_playback_clip_not_local, BR.volumeHintProgress);
+        sparseIntArray.put(R.layout.activity_playback_new_ipc, BR.weeklyReportStatus);
+        sparseIntArray.put(R.layout.activity_plug_electricity_statistic, BR.wirelessInfo);
+        sparseIntArray.put(R.layout.activity_plug_power_statistic, 232);
+        sparseIntArray.put(R.layout.activity_power_data_land, 233);
+        sparseIntArray.put(R.layout.activity_power_data_land_kasa_style, 234);
+        sparseIntArray.put(R.layout.activity_power_protection, 235);
+        sparseIntArray.put(R.layout.activity_power_protection_kasa_style, 236);
+        sparseIntArray.put(R.layout.activity_power_strip_default_states, 237);
+        sparseIntArray.put(R.layout.activity_power_strip_default_states_kasa_style, 238);
+        sparseIntArray.put(R.layout.activity_power_strip_detail_kasaui, 239);
+        sparseIntArray.put(R.layout.activity_power_strip_group_setting_kasaui, 240);
+        sparseIntArray.put(R.layout.activity_power_strip_name_icon, 241);
+        sparseIntArray.put(R.layout.activity_privacy_mask, 242);
+        sparseIntArray.put(R.layout.activity_privacy_mask_zones, 243);
+        sparseIntArray.put(R.layout.activity_privacy_mode, 244);
+        sparseIntArray.put(R.layout.activity_privacy_policy, 245);
+        sparseIntArray.put(R.layout.activity_qs_bulb_location_custom, 246);
+        sparseIntArray.put(R.layout.activity_qs_bulb_name_input, 247);
+        sparseIntArray.put(R.layout.activity_qs_plug_icon_select_icon, 248);
+        sparseIntArray.put(R.layout.activity_qs_plug_location_select, 249);
+        sparseIntArray.put(R.layout.activity_record_audio_setting, ItemTouchHelper.Callback.DEFAULT_SWIPE_ANIMATION_DURATION);
+        sparseIntArray.put(R.layout.activity_robot_add_device, 251);
+        sparseIntArray.put(R.layout.activity_robot_add_wifi_network, 252);
+        sparseIntArray.put(R.layout.activity_robot_advanced_clean_config, 253);
+        sparseIntArray.put(R.layout.activity_robot_area_unit, DnsRecord.CLASS_NONE);
+        sparseIntArray.put(R.layout.activity_robot_auto_update, 255);
+        sparseIntArray.put(R.layout.activity_robot_carpet_cleaning, 256);
+        sparseIntArray.put(R.layout.activity_robot_child_lock, InputDeviceCompat.SOURCE_KEYBOARD);
+        sparseIntArray.put(R.layout.activity_robot_cloud_connect_success, 258);
+        sparseIntArray.put(R.layout.activity_robot_custom_clean_detail, 259);
+        sparseIntArray.put(R.layout.activity_robot_custom_clean_list, 260);
+        sparseIntArray.put(R.layout.activity_robot_detail, 261);
+        sparseIntArray.put(R.layout.activity_robot_do_not_disturb_mode, 262);
+        sparseIntArray.put(R.layout.activity_robot_emptying_settings, Optimizer.OPTIMIZATION_STANDARD);
+        sparseIntArray.put(R.layout.activity_robot_enable_remote_control, 264);
+        sparseIntArray.put(R.layout.activity_robot_firmware_update, 265);
+        sparseIntArray.put(R.layout.activity_robot_general_settings, 266);
+        sparseIntArray.put(R.layout.activity_robot_info, 267);
+        sparseIntArray.put(R.layout.activity_robot_language, 268);
+        sparseIntArray.put(R.layout.activity_robot_led_controls, 269);
+        sparseIntArray.put(R.layout.activity_robot_location, SubsamplingScaleImageView.ORIENTATION_270);
+        sparseIntArray.put(R.layout.activity_robot_maintenance, 271);
+        sparseIntArray.put(R.layout.activity_robot_maintenance_detail, 272);
+        sparseIntArray.put(R.layout.activity_robot_map_manage, 273);
+        sparseIntArray.put(R.layout.activity_robot_name, 274);
+        sparseIntArray.put(R.layout.activity_robot_network_management, 275);
+        sparseIntArray.put(R.layout.activity_robot_remote_control, 276);
+        sparseIntArray.put(R.layout.activity_robot_report_detail, 277);
+        sparseIntArray.put(R.layout.activity_robot_report_list, 278);
+        sparseIntArray.put(R.layout.activity_robot_schedule, 279);
+        sparseIntArray.put(R.layout.activity_robot_schedule_alarm, 280);
+        sparseIntArray.put(R.layout.activity_robot_schedule_cleaning_preferences, 281);
+        sparseIntArray.put(R.layout.activity_robot_schedule_custom, 282);
+        sparseIntArray.put(R.layout.activity_robot_schedule_detail, 283);
+        sparseIntArray.put(R.layout.activity_robot_schedule_repeat_mode, 284);
+        sparseIntArray.put(R.layout.activity_robot_setting, 285);
+        sparseIntArray.put(R.layout.activity_robot_setup, 286);
+        sparseIntArray.put(R.layout.activity_robot_spot_cleaning, 287);
+        sparseIntArray.put(R.layout.activity_robot_volume, 288);
+        sparseIntArray.put(R.layout.activity_runtime_kasa_style, 289);
+        sparseIntArray.put(R.layout.activity_schedule_add_or_edit_kasa_style, 290);
+        sparseIntArray.put(R.layout.activity_schedule_add_or_edit_old_kasa_style, 291);
+        sparseIntArray.put(R.layout.activity_schedule_edit, 292);
+        sparseIntArray.put(R.layout.activity_schedule_list_kasa_style, 293);
+        sparseIntArray.put(R.layout.activity_schedule_list_old_kasa_style, 294);
+        sparseIntArray.put(R.layout.activity_schedule_setting, 295);
+        sparseIntArray.put(R.layout.activity_select_alter_th_sensor, 296);
+        sparseIntArray.put(R.layout.activity_select_away_mode_kasa_style, 297);
+        sparseIntArray.put(R.layout.activity_select_category_v2, 298);
+        sparseIntArray.put(R.layout.activity_select_concat_sensor, 299);
+        sparseIntArray.put(R.layout.activity_select_device, 300);
+        sparseIntArray.put(R.layout.activity_select_device_model, 301);
+        sparseIntArray.put(R.layout.activity_select_trv_to_bind, 302);
+        sparseIntArray.put(R.layout.activity_sensor_alarm_volume, 303);
+        sparseIntArray.put(R.layout.activity_sensor_comfort_config_kasa_style, 304);
+        sparseIntArray.put(R.layout.activity_sensor_effective_range, 305);
+        sparseIntArray.put(R.layout.activity_sensor_events_log, 306);
+        sparseIntArray.put(R.layout.activity_sensor_notifications, StatusLine.HTTP_TEMP_REDIRECT);
+        sparseIntArray.put(R.layout.activity_sensor_notifications_kasa_style, StatusLine.HTTP_PERM_REDIRECT);
+        sparseIntArray.put(R.layout.activity_sensor_set_report_interval, 309);
+        sparseIntArray.put(R.layout.activity_sensor_set_sensitivity, 310);
+        sparseIntArray.put(R.layout.activity_set_location, 311);
+        sparseIntArray.put(R.layout.activity_sleep_mode, 312);
+        sparseIntArray.put(R.layout.activity_smart_hlvideo_quality, 313);
+        sparseIntArray.put(R.layout.activity_smart_light_option, 314);
+        sparseIntArray.put(R.layout.activity_smart_switch, 315);
+        sparseIntArray.put(R.layout.activity_soft_ap_common_guide, 316);
+        sparseIntArray.put(R.layout.activity_soft_ap_common_guide_kasa_style, 317);
+        sparseIntArray.put(R.layout.activity_soft_ap_reset_hint, 318);
+        sparseIntArray.put(R.layout.activity_store_manage, 319);
+        sparseIntArray.put(R.layout.activity_strip_detail_kasaui, 320);
+        sparseIntArray.put(R.layout.activity_sub_g_on_boarding, 321);
+        sparseIntArray.put(R.layout.activity_summary_clip_list, 322);
+        sparseIntArray.put(R.layout.activity_summary_history, 323);
+        sparseIntArray.put(R.layout.activity_summary_play, 324);
+        sparseIntArray.put(R.layout.activity_switch_set_delay_off, 325);
+        sparseIntArray.put(R.layout.activity_switch_set_delay_off_kasa_style, 326);
+        sparseIntArray.put(R.layout.activity_switch_strip_default_states_kasa_style, 327);
+        sparseIntArray.put(R.layout.activity_switch_strip_group_setting_kasaui, 328);
+        sparseIntArray.put(R.layout.activity_tapo_base_iot_device_info, 329);
+        sparseIntArray.put(R.layout.activity_tapo_base_iot_device_info_kasa_style, 330);
+        sparseIntArray.put(R.layout.activity_tapo_care_function, 331);
+        sparseIntArray.put(R.layout.activity_tapo_debug, 332);
+        sparseIntArray.put(R.layout.activity_tapo_lab, 333);
+        sparseIntArray.put(R.layout.activity_tapo_remodel_kasa_sensor, 334);
+        sparseIntArray.put(R.layout.activity_target_track, 335);
+        sparseIntArray.put(R.layout.activity_temperature_units, 336);
+        sparseIntArray.put(R.layout.activity_temperature_units_kasa_style, 337);
+        sparseIntArray.put(R.layout.activity_third_part_link_app_select, 338);
+        sparseIntArray.put(R.layout.activity_ths_comfort_config, 339);
+        sparseIntArray.put(R.layout.activity_ths_effective_range_test, 340);
+        sparseIntArray.put(R.layout.activity_ths_history_data, 341);
+        sparseIntArray.put(R.layout.activity_ths_placement_guide, 342);
+        sparseIntArray.put(R.layout.activity_ths_report_mode, 343);
+        sparseIntArray.put(R.layout.activity_ths_report_mode_kasa_style, 344);
+        sparseIntArray.put(R.layout.activity_ths_tips_for_use, 345);
+        sparseIntArray.put(R.layout.activity_time_zone_new_ipc, 346);
+        sparseIntArray.put(R.layout.activity_timer_kasa_style, 347);
+        sparseIntArray.put(R.layout.activity_trigger_smart_action_list, 348);
+        sparseIntArray.put(R.layout.activity_trv_early_start, 349);
+        sparseIntArray.put(R.layout.activity_trv_set_child_protection, 350);
+        sparseIntArray.put(R.layout.activity_trv_set_frost_protection, 351);
+        sparseIntArray.put(R.layout.activity_trv_set_progress_calibration, 352);
+        sparseIntArray.put(R.layout.activity_trv_set_remove_scale, 353);
+        sparseIntArray.put(R.layout.activity_trv_set_shutdown_mode, 354);
+        sparseIntArray.put(R.layout.activity_trv_set_temperature_range, 355);
+        sparseIntArray.put(R.layout.activity_trv_set_temperature_unit, 356);
+        sparseIntArray.put(R.layout.activity_trv_set_window_open, 357);
+        sparseIntArray.put(R.layout.activity_trv_temperature_record, 358);
+        sparseIntArray.put(R.layout.activity_turn_on_mfa_verification_code, 359);
+        sparseIntArray.put(R.layout.activity_ui_buttons_preview, 360);
+        sparseIntArray.put(R.layout.activity_upnp_setting, 361);
+        sparseIntArray.put(R.layout.activity_usage_kasa_style, 362);
+        sparseIntArray.put(R.layout.activity_vehicle_detection, 363);
+        sparseIntArray.put(R.layout.activity_verification_code_bottom_sheet, 364);
+        sparseIntArray.put(R.layout.activity_verify_current_mfa_email, 365);
+        sparseIntArray.put(R.layout.activity_verify_login_code, 366);
+        sparseIntArray.put(R.layout.activity_verify_new_email_vc, 367);
+        sparseIntArray.put(R.layout.activity_verify_password, 368);
+        sparseIntArray.put(R.layout.activity_video_play_new_ipc, 369);
+        sparseIntArray.put(R.layout.activity_video_quality, 370);
+        sparseIntArray.put(R.layout.activity_weekly_report_history, 371);
+        sparseIntArray.put(R.layout.activity_weekly_report_web, 372);
+        sparseIntArray.put(R.layout.activity_white_lamp_config, 373);
+        sparseIntArray.put(R.layout.activity_whitelamp_brightness_config, 374);
+        sparseIntArray.put(R.layout.activity_whitelamp_config_v3, 375);
+        sparseIntArray.put(R.layout.activity_whitelamp_duration_config, 376);
+        sparseIntArray.put(R.layout.activity_wifi_switch_calibration_complete, 377);
+        sparseIntArray.put(R.layout.activity_wifi_switch_detail_kasaui, 378);
+        sparseIntArray.put(R.layout.activity_wifi_switch_dimming_test, 379);
+        sparseIntArray.put(R.layout.activity_wifi_switch_dimming_test_result, 380);
+        sparseIntArray.put(R.layout.activity_wifi_switch_find_min_light_level, 381);
+        sparseIntArray.put(R.layout.activity_wifi_switch_light_on_off_gradually, 382);
+        sparseIntArray.put(R.layout.activity_wifi_switch_light_on_off_gradually_kasa_style, 383);
+        sparseIntArray.put(R.layout.activity_wifi_switch_light_set_duration, 384);
+        sparseIntArray.put(R.layout.bottom_dialog_change_code_method, 385);
+        sparseIntArray.put(R.layout.bottom_dialog_login_record, 386);
+        sparseIntArray.put(R.layout.bottom_dialog_receive_code_method, 387);
+        sparseIntArray.put(R.layout.dialog_camera_playback_filter, 388);
+        sparseIntArray.put(R.layout.dialog_format_process, 389);
+        sparseIntArray.put(R.layout.dialog_fragment_clip_playback, 390);
+        sparseIntArray.put(R.layout.dialog_fragment_panorama, 391);
+        sparseIntArray.put(R.layout.dialog_fragment_quick_resp, 392);
+        sparseIntArray.put(R.layout.dialog_home_away_mode_loading, 393);
+        sparseIntArray.put(R.layout.dialog_hour_minute_time_picker, 394);
+        sparseIntArray.put(R.layout.dialog_int_range_picker, 395);
+        sparseIntArray.put(R.layout.dialog_location_accuracy_picker, 396);
+        sparseIntArray.put(R.layout.dialog_mark_position_confirm, 397);
+        sparseIntArray.put(R.layout.dialog_memory_bottom_download_operation, 398);
+        sparseIntArray.put(R.layout.dialog_memory_bottom_operation, 399);
+        sparseIntArray.put(R.layout.dialog_memory_slide_operation, 400);
+        sparseIntArray.put(R.layout.dialog_microphone_control, 401);
+        sparseIntArray.put(R.layout.dialog_multi_live_drag, 402);
+        sparseIntArray.put(R.layout.dialog_music_rhythm_color_picker_sheet, 403);
+        sparseIntArray.put(R.layout.dialog_music_rhythm_flowing_beam_mode_setting_sheet, 404);
+        sparseIntArray.put(R.layout.dialog_music_rhythm_freq_sensitivity_sheet, 405);
+        sparseIntArray.put(R.layout.dialog_music_rhythm_light_strength_sheet, 406);
+        sparseIntArray.put(R.layout.dialog_music_rhythm_power_mode_setting_sheet, 407);
+        sparseIntArray.put(R.layout.dialog_select_device, 408);
+        sparseIntArray.put(R.layout.dialog_volume_control, 409);
+        sparseIntArray.put(R.layout.dialog_volume_control_full_screen, 410);
+        sparseIntArray.put(R.layout.exo_playback_control_view, 411);
+        sparseIntArray.put(R.layout.fragment_abstract_featured_action, 412);
+        sparseIntArray.put(R.layout.fragment_abstract_featured_action_choose, 413);
+        sparseIntArray.put(R.layout.fragment_acl_auth_cancel_fail, 414);
+        sparseIntArray.put(R.layout.fragment_acl_auth_cancel_success, 415);
+        sparseIntArray.put(R.layout.fragment_acl_auth_confirm, 416);
+        sparseIntArray.put(R.layout.fragment_acl_auth_confirm_cancel, 417);
+        sparseIntArray.put(R.layout.fragment_acl_auth_fail, 418);
+        sparseIntArray.put(R.layout.fragment_acl_auth_granted, 419);
+        sparseIntArray.put(R.layout.fragment_acl_auth_success, 420);
+        sparseIntArray.put(R.layout.fragment_action_name_and_icon, 421);
+        sparseIntArray.put(R.layout.fragment_action_name_and_icon_card_ui, NbuCloudException.NBU_CLOUD_DATA_PARTITION_ISOLATION_URL_CROSS_REGION);
+        sparseIntArray.put(R.layout.fragment_alarm_duration, 423);
+        sparseIntArray.put(R.layout.fragment_alarm_sound_settings, 424);
+        sparseIntArray.put(R.layout.fragment_auto_light_control_help, 425);
+        sparseIntArray.put(R.layout.fragment_auto_off_timer_setting, 426);
+        sparseIntArray.put(R.layout.fragment_base_iot_child_device_detail_kasaui, 427);
+        sparseIntArray.put(R.layout.fragment_base_iot_device_detail_kasaui, 428);
+        sparseIntArray.put(R.layout.fragment_base_tapo_remodel_device, 429);
+        sparseIntArray.put(R.layout.fragment_bill_all_set_done_kasa_style, 430);
+        sparseIntArray.put(R.layout.fragment_bill_customize_period, 431);
+        sparseIntArray.put(R.layout.fragment_bill_customize_period_kasa_style, 432);
+        sparseIntArray.put(R.layout.fragment_bill_season_config, 433);
+        sparseIntArray.put(R.layout.fragment_bill_season_config_kasa_style, 434);
+        sparseIntArray.put(R.layout.fragment_bill_setting, 435);
+        sparseIntArray.put(R.layout.fragment_bill_setting_kasa_style, 436);
+        sparseIntArray.put(R.layout.fragment_bill_sync_to_plugs, 437);
+        sparseIntArray.put(R.layout.fragment_bill_sync_to_plugs_kasa_style, 438);
+        sparseIntArray.put(R.layout.fragment_bill_type, 439);
+        sparseIntArray.put(R.layout.fragment_bill_type_kasa_style, 440);
+        sparseIntArray.put(R.layout.fragment_bind_trv_list, 441);
+        sparseIntArray.put(R.layout.fragment_bind_trv_process, 442);
+        sparseIntArray.put(R.layout.fragment_boost_duration_dialog, 443);
+        sparseIntArray.put(R.layout.fragment_boost_heating_guide_dialog, 444);
+        sparseIntArray.put(R.layout.fragment_bottom_scroll_picker, 445);
+        sparseIntArray.put(R.layout.fragment_bottom_scroll_picker2, 446);
+        sparseIntArray.put(R.layout.fragment_bottom_time_picker, 447);
+        sparseIntArray.put(R.layout.fragment_brightness_picker_view, 448);
+        sparseIntArray.put(R.layout.fragment_button_install_guide, 449);
+        sparseIntArray.put(R.layout.fragment_button_replace_battery, 450);
+        sparseIntArray.put(R.layout.fragment_button_reset_device_guide, 451);
+        sparseIntArray.put(R.layout.fragment_button_restart_guide, 452);
+        sparseIntArray.put(R.layout.fragment_button_s200d_install_guide, 453);
+        sparseIntArray.put(R.layout.fragment_camera_auto_update_hint, 454);
+        sparseIntArray.put(R.layout.fragment_camera_c420_mount_to_wall_guide, 455);
+        sparseIntArray.put(R.layout.fragment_camera_c720_install_guide_sdcard_layout, 456);
+        sparseIntArray.put(R.layout.fragment_camera_connect_router, 457);
+        sparseIntArray.put(R.layout.fragment_camera_connect_type, 458);
+        sparseIntArray.put(R.layout.fragment_camera_control, 459);
+        sparseIntArray.put(R.layout.fragment_camera_control_type, 460);
+        sparseIntArray.put(R.layout.fragment_camera_d230_mount_with_adhesive_guide, 461);
+        sparseIntArray.put(R.layout.fragment_camera_d230_mount_with_screws_guide, 462);
+        sparseIntArray.put(R.layout.fragment_camera_event_trigger, 463);
+        sparseIntArray.put(R.layout.fragment_camera_hub_siren_duration, 464);
+        sparseIntArray.put(R.layout.fragment_camera_hub_siren_setting, 465);
+        sparseIntArray.put(R.layout.fragment_camera_hub_siren_sound, 466);
+        sparseIntArray.put(R.layout.fragment_camera_hub_trigger, 467);
+        sparseIntArray.put(R.layout.fragment_camera_install_guide_common, 468);
+        sparseIntArray.put(R.layout.fragment_camera_install_guide_equipment_item_layout, 469);
+        sparseIntArray.put(R.layout.fragment_camera_install_guide_item_layout, 470);
+        sparseIntArray.put(R.layout.fragment_camera_install_guide_select_item_layout, 471);
+        sparseIntArray.put(R.layout.fragment_camera_lighting_control, 472);
+        sparseIntArray.put(R.layout.fragment_camera_onboarding_fw_update, 473);
+        sparseIntArray.put(R.layout.fragment_camera_pan_tilt_control, 474);
+        sparseIntArray.put(R.layout.fragment_camera_patrol_mode_control, 475);
+        sparseIntArray.put(R.layout.fragment_camera_preview, 476);
+        sparseIntArray.put(R.layout.fragment_camera_privacy_mode_control, 477);
+        sparseIntArray.put(R.layout.fragment_camera_sound_alarm_control, 478);
+        sparseIntArray.put(R.layout.fragment_camera_sound_alarm_duration, 479);
+        sparseIntArray.put(R.layout.fragment_camera_target_track_control, 480);
+        sparseIntArray.put(R.layout.fragment_camera_trigger, 481);
+        sparseIntArray.put(R.layout.fragment_camera_trigger_type, 482);
+        sparseIntArray.put(R.layout.fragment_camera_v2_c500_install_guide_connect_power_layout, 483);
+        sparseIntArray.put(R.layout.fragment_camera_v2_cannot_find_wifi, 484);
+        sparseIntArray.put(R.layout.fragment_camera_v2_check_status, 485);
+        sparseIntArray.put(R.layout.fragment_camera_v2_complete, 486);
+        sparseIntArray.put(R.layout.fragment_camera_v2_configured_before, 487);
+        sparseIntArray.put(R.layout.fragment_camera_v2_connect_ap, 488);
+        sparseIntArray.put(R.layout.fragment_camera_v2_connect_to_pair, 489);
+        sparseIntArray.put(R.layout.fragment_camera_v2_connecting, 490);
+        sparseIntArray.put(R.layout.fragment_camera_v2_identify, 491);
+        sparseIntArray.put(R.layout.fragment_camera_v2_ifttt_guide_item_layout, 492);
+        sparseIntArray.put(R.layout.fragment_camera_v2_input_pwd, 493);
+        sparseIntArray.put(R.layout.fragment_camera_v2_install_guide_item_layout, 494);
+        sparseIntArray.put(R.layout.fragment_camera_v2_install_guide_waterproof_layout, 495);
+        sparseIntArray.put(R.layout.fragment_camera_v2_install_guide_wires_item_layout, 496);
+        sparseIntArray.put(R.layout.fragment_camera_v2_instruction, 497);
+        sparseIntArray.put(R.layout.fragment_camera_v2_introduce_tapo_care, 498);
+        sparseIntArray.put(R.layout.fragment_camera_v2_introduce_videoplay_item, 499);
+        sparseIntArray.put(R.layout.fragment_camera_v2_location_permission, 500);
+    }
+
+    private static void x() {
+        SparseIntArray sparseIntArray = f23036a;
+        sparseIntArray.put(R.layout.fragment_camera_v2_location_set, 501);
+        sparseIntArray.put(R.layout.fragment_camera_v2_manual_input_pwd, 502);
+        sparseIntArray.put(R.layout.fragment_camera_v2_name, 503);
+        sparseIntArray.put(R.layout.fragment_camera_v2_not_found, 504);
+        sparseIntArray.put(R.layout.fragment_camera_v2_pairing_failed, 505);
+        sparseIntArray.put(R.layout.fragment_camera_v2_rescan_wifi, 506);
+        sparseIntArray.put(R.layout.fragment_camera_v2_reset, 507);
+        sparseIntArray.put(R.layout.fragment_camera_v2_room_custom, 508);
+        sparseIntArray.put(R.layout.fragment_camera_v2_room_select, 509);
+        sparseIntArray.put(R.layout.fragment_camera_v2_save_setting, 510);
+        sparseIntArray.put(R.layout.fragment_camera_v2_sd_hint, FrameMetricsAggregator.EVERY_DURATION);
+        sparseIntArray.put(R.layout.fragment_camera_v2_search_after_setup, 512);
+        sparseIntArray.put(R.layout.fragment_camera_v2_ssid_list, InputDeviceCompat.SOURCE_DPAD);
+        sparseIntArray.put(R.layout.fragment_camera_v2_tapo_care_introduce_item, 514);
+        sparseIntArray.put(R.layout.fragment_camera_v2_tapo_care_onboarding_introduce_item, 515);
+        sparseIntArray.put(R.layout.fragment_camera_v2_trouble_shooting, 516);
+        sparseIntArray.put(R.layout.fragment_camera_v2_wifi_list, 517);
+        sparseIntArray.put(R.layout.fragment_camera_wired_complete, 518);
+        sparseIntArray.put(R.layout.fragment_camera_wired_connect_ap, 519);
+        sparseIntArray.put(R.layout.fragment_camera_wired_connecting, 520);
+        sparseIntArray.put(R.layout.fragment_camera_wired_set_wireless_failed, 521);
+        sparseIntArray.put(R.layout.fragment_cloud_password_check, 522);
+        sparseIntArray.put(R.layout.fragment_cloud_terrace_control, 523);
+        sparseIntArray.put(R.layout.fragment_cloud_terrace_preset, 524);
+        sparseIntArray.put(R.layout.fragment_color_picker_dialog, 525);
+        sparseIntArray.put(R.layout.fragment_common_rename_bottom, 526);
+        sparseIntArray.put(R.layout.fragment_contact_sensor_install_guide, 527);
+        sparseIntArray.put(R.layout.fragment_contact_sensor_replace_battery, 528);
+        sparseIntArray.put(R.layout.fragment_contact_sensor_reset_device_guide, 529);
+        sparseIntArray.put(R.layout.fragment_contact_sensor_restart_guide, 530);
+        sparseIntArray.put(R.layout.fragment_custom_sound_edit, 531);
+        sparseIntArray.put(R.layout.fragment_custom_sound_list, 532);
+        sparseIntArray.put(R.layout.fragment_debug_text_content, 533);
+        sparseIntArray.put(R.layout.fragment_delete_viewpoint, 534);
+        sparseIntArray.put(R.layout.fragment_device_password_check, 535);
+        sparseIntArray.put(R.layout.fragment_device_password_setting, 536);
+        sparseIntArray.put(R.layout.fragment_device_remove, 537);
+        sparseIntArray.put(R.layout.fragment_device_remove_kasa_ui, 538);
+        sparseIntArray.put(R.layout.fragment_device_select_inherit_info, 539);
+        sparseIntArray.put(R.layout.fragment_device_trigger_container, 540);
+        sparseIntArray.put(R.layout.fragment_device_trigger_container_card_ui, 541);
+        sparseIntArray.put(R.layout.fragment_device_trigger_single_choice, 542);
+        sparseIntArray.put(R.layout.fragment_dialog_get_lost, 543);
+        sparseIntArray.put(R.layout.fragment_dimmer_default_states, 544);
+        sparseIntArray.put(R.layout.fragment_dimmer_switch_kasaui, 545);
+        sparseIntArray.put(R.layout.fragment_doorbell_live, 546);
+        sparseIntArray.put(R.layout.fragment_doorbell_talk, 547);
+        sparseIntArray.put(R.layout.fragment_edit_max_power, 548);
+        sparseIntArray.put(R.layout.fragment_edit_viewpoint, 549);
+        sparseIntArray.put(R.layout.fragment_energy_data, 550);
+        sparseIntArray.put(R.layout.fragment_energy_data_kasa_style, 551);
+        sparseIntArray.put(R.layout.fragment_energy_data_land, 552);
+        sparseIntArray.put(R.layout.fragment_energy_data_single_chart, 553);
+        sparseIntArray.put(R.layout.fragment_energy_data_single_chart_land, 554);
+        sparseIntArray.put(R.layout.fragment_energy_export_all_data, 555);
+        sparseIntArray.put(R.layout.fragment_energy_export_all_data_kasa_style, 556);
+        sparseIntArray.put(R.layout.fragment_energy_monitoring, 557);
+        sparseIntArray.put(R.layout.fragment_energy_monitoring_kasa_style, 558);
+        sparseIntArray.put(R.layout.fragment_fan_default_states, 559);
+        sparseIntArray.put(R.layout.fragment_firmware_check, 560);
+        sparseIntArray.put(R.layout.fragment_firmware_update_new_ipc, 561);
+        sparseIntArray.put(R.layout.fragment_geofencing_func_description, 562);
+        sparseIntArray.put(R.layout.fragment_group_control, 563);
+        sparseIntArray.put(R.layout.fragment_guard_mode_set_alarm_time, 564);
+        sparseIntArray.put(R.layout.fragment_heating_time_report_help_dialog, 565);
+        sparseIntArray.put(R.layout.fragment_hold_on_duration_dialog, 566);
+        sparseIntArray.put(R.layout.fragment_home_offline_device_action, 567);
+        sparseIntArray.put(R.layout.fragment_iot_hub_trigger, 568);
+        sparseIntArray.put(R.layout.fragment_kasa_alarm_duration, 569);
+        sparseIntArray.put(R.layout.fragment_kasa_device_remove, 570);
+        sparseIntArray.put(R.layout.fragment_kasa_hub_alarm_sound_settings, 571);
+        sparseIntArray.put(R.layout.fragment_kasa_hub_load_max, 572);
+        sparseIntArray.put(R.layout.fragment_kasa_ke110_bind_trv, 573);
+        sparseIntArray.put(R.layout.fragment_kasa_ke110_install_base_layout, 574);
+        sparseIntArray.put(R.layout.fragment_kasa_ke110_install_not_blinking_help, 575);
+        sparseIntArray.put(R.layout.fragment_kasa_ke110_install_place_device, 576);
+        sparseIntArray.put(R.layout.fragment_kasa_ke110_setup_done, 577);
+        sparseIntArray.put(R.layout.fragment_kasa_sensor_detail, 578);
+        sparseIntArray.put(R.layout.fragment_kasa_sensor_detail_new, 579);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_complete, 580);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_display_setting, 581);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_hub_empty, 582);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_hub_list, 583);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_no_found, 584);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_qs_firmware, 585);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_qs_firmware_done, 586);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_qs_firmware_restart_guide, 587);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_qs_firmware_transfer_fail, 588);
+        sparseIntArray.put(R.layout.fragment_kasa_subg_searching_device, 589);
+        sparseIntArray.put(R.layout.fragment_kasa_switch_trigger, 590);
+        sparseIntArray.put(R.layout.fragment_kasa_ths_detail, 591);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_bind_ke110, 592);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_bind_ke110_guide, 593);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_bind_single_ke110, 594);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_install_activate_new_valve, 595);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_install_before_you_start, 596);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_install_choose_proper_adapter, 597);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_install_new_valve, 598);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_install_power_on_valve, 599);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_install_wireless_led_not_blinking, 600);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_replace_battery, 601);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_restart_guide, 602);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_setup_done, 603);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_smart_control_preview_dialog, 604);
+        sparseIntArray.put(R.layout.fragment_kasa_trv_start_boost_guide, 605);
+        sparseIntArray.put(R.layout.fragment_ke110_history_data_day, 606);
+        sparseIntArray.put(R.layout.fragment_ke110_history_data_month_and_year, 607);
+        sparseIntArray.put(R.layout.fragment_light_strip_light_effects, 608);
+        sparseIntArray.put(R.layout.fragment_light_strip_light_settings_dialog, 609);
+        sparseIntArray.put(R.layout.fragment_mark_position_add, 610);
+        sparseIntArray.put(R.layout.fragment_matter_bind_to_matter, 611);
+        sparseIntArray.put(R.layout.fragment_matter_setup_code, 612);
+        sparseIntArray.put(R.layout.fragment_motion_sensor_install_guide, 613);
+        sparseIntArray.put(R.layout.fragment_motion_sensor_replace_battery, 614);
+        sparseIntArray.put(R.layout.fragment_motion_sensor_reset_device_guide, 615);
+        sparseIntArray.put(R.layout.fragment_motion_sensor_restart_guide, 616);
+        sparseIntArray.put(R.layout.fragment_multi_live_video, 617);
+        sparseIntArray.put(R.layout.fragment_new_firmware_found, 618);
+        sparseIntArray.put(R.layout.fragment_new_function_guidance, 619);
+        sparseIntArray.put(R.layout.fragment_new_function_guidance_dialog, 620);
+        sparseIntArray.put(R.layout.fragment_new_function_more_updates, 621);
+        sparseIntArray.put(R.layout.fragment_no_existing_trv, 622);
+        sparseIntArray.put(R.layout.fragment_operation_shell, 623);
+        sparseIntArray.put(R.layout.fragment_overheat_protection_help, 624);
+        sparseIntArray.put(R.layout.fragment_overheat_protection_help_kasa_ui, 625);
+        sparseIntArray.put(R.layout.fragment_panorama_control, 626);
+        sparseIntArray.put(R.layout.fragment_past30_calendar_dialog, 627);
+        sparseIntArray.put(R.layout.fragment_patrol_mode_user_guide, 628);
+        sparseIntArray.put(R.layout.fragment_photos, 629);
+        sparseIntArray.put(R.layout.fragment_play_back_control, 630);
+        sparseIntArray.put(R.layout.fragment_play_back_video, 631);
+        sparseIntArray.put(R.layout.fragment_power_data, 632);
+        sparseIntArray.put(R.layout.fragment_power_data_kasa_style, 633);
+        sparseIntArray.put(R.layout.fragment_power_data_land, 634);
+        sparseIntArray.put(R.layout.fragment_power_monitoring, 635);
+        sparseIntArray.put(R.layout.fragment_power_monitoring_kasa_style, 636);
+        sparseIntArray.put(R.layout.fragment_power_protection_help, 637);
+        sparseIntArray.put(R.layout.fragment_power_protection_help_kasa_style, 638);
+        sparseIntArray.put(R.layout.fragment_power_strip_child_bulb, 639);
+        sparseIntArray.put(R.layout.fragment_power_strip_child_plug, 640);
+        sparseIntArray.put(R.layout.fragment_power_strip_child_plug_kasaui, 641);
+        sparseIntArray.put(R.layout.fragment_power_strip_customize, 642);
+        sparseIntArray.put(R.layout.fragment_quick_response, 643);
+        sparseIntArray.put(R.layout.fragment_record_type_dialog, 644);
+        sparseIntArray.put(R.layout.fragment_robot, 645);
+        sparseIntArray.put(R.layout.fragment_robot_about_map, 646);
+        sparseIntArray.put(R.layout.fragment_robot_about_map_detail, 647);
+        sparseIntArray.put(R.layout.fragment_robot_about_map_management, 648);
+        sparseIntArray.put(R.layout.fragment_robot_add_custom_clean, 649);
+        sparseIntArray.put(R.layout.fragment_robot_add_wifi_network, 650);
+        sparseIntArray.put(R.layout.fragment_robot_advanced_clean_guidance, 651);
+        sparseIntArray.put(R.layout.fragment_robot_auto_update, 652);
+        sparseIntArray.put(R.layout.fragment_robot_before_you_start, 653);
+        sparseIntArray.put(R.layout.fragment_robot_cannot_find_wifi_detail, 654);
+        sparseIntArray.put(R.layout.fragment_robot_check_status, 655);
+        sparseIntArray.put(R.layout.fragment_robot_choose_wifi, 656);
+        sparseIntArray.put(R.layout.fragment_robot_clean_order, 657);
+        sparseIntArray.put(R.layout.fragment_robot_clean_setting, 658);
+        sparseIntArray.put(R.layout.fragment_robot_complete, 659);
+        sparseIntArray.put(R.layout.fragment_robot_connect_ap, 660);
+        sparseIntArray.put(R.layout.fragment_robot_connect_ap_ble_fail, 661);
+        sparseIntArray.put(R.layout.fragment_robot_connect_device, 662);
+        sparseIntArray.put(R.layout.fragment_robot_connect_wifi_pair, 663);
+        sparseIntArray.put(R.layout.fragment_robot_control, 664);
+        sparseIntArray.put(R.layout.fragment_robot_detail, 665);
+        sparseIntArray.put(R.layout.fragment_robot_edit_room_info, 666);
+        sparseIntArray.put(R.layout.fragment_robot_error_status, 667);
+        sparseIntArray.put(R.layout.fragment_robot_faq, 668);
+        sparseIntArray.put(R.layout.fragment_robot_firmware_update, 669);
+        sparseIntArray.put(R.layout.fragment_robot_first_clean_guidance, 670);
+        sparseIntArray.put(R.layout.fragment_robot_guide_install, 671);
+        sparseIntArray.put(R.layout.fragment_robot_guide_remove_strips, 672);
+        sparseIntArray.put(R.layout.fragment_robot_guide_reset, 673);
+        sparseIntArray.put(R.layout.fragment_robot_inherit_after_set_qs_info, 674);
+        sparseIntArray.put(R.layout.fragment_robot_join_network, 675);
+        sparseIntArray.put(R.layout.fragment_robot_map_exception, 676);
+        sparseIntArray.put(R.layout.fragment_robot_map_hint, 677);
+        sparseIntArray.put(R.layout.fragment_robot_map_introduce, 678);
+        sparseIntArray.put(R.layout.fragment_robot_map_selector, 679);
+        sparseIntArray.put(R.layout.fragment_robot_mapping_guidance, 680);
+        sparseIntArray.put(R.layout.fragment_robot_mop_level_guidance, 681);
+        sparseIntArray.put(R.layout.fragment_robot_not_found, 682);
+        sparseIntArray.put(R.layout.fragment_robot_pairing_failed, 683);
+        sparseIntArray.put(R.layout.fragment_robot_prepare, 684);
+        sparseIntArray.put(R.layout.fragment_robot_remote_control_clean_settings, 685);
+        sparseIntArray.put(R.layout.fragment_robot_room_custom, 686);
+        sparseIntArray.put(R.layout.fragment_robot_room_select, 687);
+        sparseIntArray.put(R.layout.fragment_robot_schedule_question, 688);
+        sparseIntArray.put(R.layout.fragment_robot_search_after_setup, 689);
+        sparseIntArray.put(R.layout.fragment_robot_set_avatar, 690);
+        sparseIntArray.put(R.layout.fragment_robot_set_name, 691);
+        sparseIntArray.put(R.layout.fragment_robot_trigger, 692);
+        sparseIntArray.put(R.layout.fragment_robot_update_fw_fail, 693);
+        sparseIntArray.put(R.layout.fragment_robot_update_fw_success, 694);
+        sparseIntArray.put(R.layout.fragment_robot_wifi_cannot_find, 695);
+        sparseIntArray.put(R.layout.fragment_robot_wifi_input_pwd, 696);
+        sparseIntArray.put(R.layout.fragment_robot_wifi_list, 697);
+        sparseIntArray.put(R.layout.fragment_robot_wifi_manual_input_pwd, 698);
+        sparseIntArray.put(R.layout.fragment_robot_wifi_rescan, 699);
+        sparseIntArray.put(R.layout.fragment_schedule_rule_clock, 700);
+        sparseIntArray.put(R.layout.fragment_sec_bottom_scroll_picker, 701);
+        sparseIntArray.put(R.layout.fragment_select_custom_time, 702);
+        sparseIntArray.put(R.layout.fragment_select_trv_to_bind, 703);
+        sparseIntArray.put(R.layout.fragment_sensor_install_guide_common, 704);
+        sparseIntArray.put(R.layout.fragment_sensor_install_guide_select_item_layout, 705);
+        sparseIntArray.put(R.layout.fragment_smart_action_detail, 706);
+        sparseIntArray.put(R.layout.fragment_smart_action_detail_card_ui, 707);
+        sparseIntArray.put(R.layout.fragment_smart_action_detail_info, 708);
+        sparseIntArray.put(R.layout.fragment_smart_action_detail_info_card_ui, 709);
+        sparseIntArray.put(R.layout.fragment_smart_automation_list, 710);
+        sparseIntArray.put(R.layout.fragment_smart_control_guide, 711);
+        sparseIntArray.put(R.layout.fragment_smart_shortcut_list, 712);
+        sparseIntArray.put(R.layout.fragment_smart_switch_kasaui, 713);
+        sparseIntArray.put(R.layout.fragment_sub_camera_charge_battery, 714);
+        sparseIntArray.put(R.layout.fragment_sub_camera_check_led_status, 715);
+        sparseIntArray.put(R.layout.fragment_sub_camera_complete, 716);
+        sparseIntArray.put(R.layout.fragment_sub_camera_enable_pairing_mode, 717);
+        sparseIntArray.put(R.layout.fragment_sub_camera_final_complete, 718);
+        sparseIntArray.put(R.layout.fragment_sub_camera_install_charge_battery, 719);
+        sparseIntArray.put(R.layout.fragment_sub_camera_install_installation_option, 720);
+        sparseIntArray.put(R.layout.fragment_sub_camera_install_mount_on_wall, 721);
+        sparseIntArray.put(R.layout.fragment_sub_camera_install_place_guide, 722);
+        sparseIntArray.put(R.layout.fragment_sub_camera_install_prepare_tools, 723);
+        sparseIntArray.put(R.layout.fragment_sub_camera_install_preview, 724);
+        sparseIntArray.put(R.layout.fragment_sub_camera_install_preview_and_test_signal, 725);
+        sparseIntArray.put(R.layout.fragment_sub_camera_install_test_signal, 726);
+        sparseIntArray.put(R.layout.fragment_sub_camera_led_still_off, 727);
+        sparseIntArray.put(R.layout.fragment_sub_camera_pairing_device_list, 728);
+        sparseIntArray.put(R.layout.fragment_sub_camera_power_up, 729);
+        sparseIntArray.put(R.layout.fragment_sub_camera_reset_device, 730);
+        sparseIntArray.put(R.layout.fragment_sub_camera_wps_quick_pair_guide, 731);
+        sparseIntArray.put(R.layout.fragment_sub_g_check_led_status, 732);
+        sparseIntArray.put(R.layout.fragment_sub_g_complete, 733);
+        sparseIntArray.put(R.layout.fragment_sub_g_hub_empty, 734);
+        sparseIntArray.put(R.layout.fragment_sub_g_hub_firmware_update, 735);
+        sparseIntArray.put(R.layout.fragment_sub_g_hub_list, 736);
+        sparseIntArray.put(R.layout.fragment_sub_g_more_help, 737);
+        sparseIntArray.put(R.layout.fragment_sub_g_no_found, 738);
+        sparseIntArray.put(R.layout.fragment_sub_g_pairing_mode_guide, 739);
+        sparseIntArray.put(R.layout.fragment_sub_g_play_video, 740);
+        sparseIntArray.put(R.layout.fragment_sub_g_save_setting, 741);
+        sparseIntArray.put(R.layout.fragment_sub_g_searching_device, 742);
+        sparseIntArray.put(R.layout.fragment_sub_g_setup_avatar, 743);
+        sparseIntArray.put(R.layout.fragment_sub_g_setup_location_custom, 744);
+        sparseIntArray.put(R.layout.fragment_sub_g_setup_location_select, 745);
+        sparseIntArray.put(R.layout.fragment_sub_g_setup_name, 746);
+        sparseIntArray.put(R.layout.fragment_sub_g_t100_check_led, 747);
+        sparseIntArray.put(R.layout.fragment_subg_camera_v2_introduce_tapo_care, 748);
+        sparseIntArray.put(R.layout.fragment_subg_enable_pairing_mode, 749);
+        sparseIntArray.put(R.layout.fragment_subg_led_not_blinking_help, 750);
+        sparseIntArray.put(R.layout.fragment_subg_led_not_blinking_help_v2, 751);
+        sparseIntArray.put(R.layout.fragment_subg_power_up_device, 752);
+        sparseIntArray.put(R.layout.fragment_subg_qs_firmware, 753);
+        sparseIntArray.put(R.layout.fragment_subg_qs_firmware_done, 754);
+        sparseIntArray.put(R.layout.fragment_subg_qs_firmware_restart_guide, 755);
+        sparseIntArray.put(R.layout.fragment_subg_qs_firmware_transfer_fail, 756);
+        sparseIntArray.put(R.layout.fragment_subg_remove_battery_insulation_tab, 757);
+        sparseIntArray.put(R.layout.fragment_subg_remove_cover, 758);
+        sparseIntArray.put(R.layout.fragment_subg_switch_how_to_install, 759);
+        sparseIntArray.put(R.layout.fragment_summary_guidance_bottom, 760);
+        sparseIntArray.put(R.layout.fragment_summary_settings_bottom, 761);
+        sparseIntArray.put(R.layout.fragment_sunset_sunrise_offset_picker, 762);
+        sparseIntArray.put(R.layout.fragment_switch_custom_action_setting, 763);
+        sparseIntArray.put(R.layout.fragment_switch_gentle_on_off_setting, 764);
+        sparseIntArray.put(R.layout.fragment_switch_install_guide, 765);
+        sparseIntArray.put(R.layout.fragment_switch_quicksetup_guide, 766);
+        sparseIntArray.put(R.layout.fragment_switch_replace_battery, 767);
+        sparseIntArray.put(R.layout.fragment_switch_reset_device, 768);
+        sparseIntArray.put(R.layout.fragment_switch_restart_guide, 769);
+        sparseIntArray.put(R.layout.fragment_talk, 770);
+        sparseIntArray.put(R.layout.fragment_tapo_camera_preview, 771);
+        sparseIntArray.put(R.layout.fragment_tapo_device_remove_kasa_prompt, 772);
+        sparseIntArray.put(R.layout.fragment_task_camera_hub_control, 773);
+        sparseIntArray.put(R.layout.fragment_task_device_control_container, 774);
+        sparseIntArray.put(R.layout.fragment_task_device_control_container_card_ui, 775);
+        sparseIntArray.put(R.layout.fragment_task_hub_control, 776);
+        sparseIntArray.put(R.layout.fragment_temp_coorection_tips, 777);
+        sparseIntArray.put(R.layout.fragment_temp_hmdt_sensor_replace_battery, 778);
+        sparseIntArray.put(R.layout.fragment_temp_hmdt_sensor_reset_guide, 779);
+        sparseIntArray.put(R.layout.fragment_temp_hmdt_sensor_restart_guide, 780);
+        sparseIntArray.put(R.layout.fragment_terminal_trigger_container, 781);
+        sparseIntArray.put(R.layout.fragment_thermostat_control, 782);
+        sparseIntArray.put(R.layout.fragment_thermostat_trigger, 783);
+        sparseIntArray.put(R.layout.fragment_ths_comfort_config, 784);
+        sparseIntArray.put(R.layout.fragment_ths_comfort_config_kasa_style, 785);
+        sparseIntArray.put(R.layout.fragment_ths_download_data, 786);
+        sparseIntArray.put(R.layout.fragment_ths_history_data, 787);
+        sparseIntArray.put(R.layout.fragment_ths_trigger, 788);
+        sparseIntArray.put(R.layout.fragment_time_am_pm_picker, 789);
+        sparseIntArray.put(R.layout.fragment_trigger_effective_remind_dialog, 790);
+        sparseIntArray.put(R.layout.fragment_trv_error_trouble_shooting, 791);
+        sparseIntArray.put(R.layout.fragment_trv_replace_battery, 792);
+        sparseIntArray.put(R.layout.fragment_tss_choose_network, 793);
+        sparseIntArray.put(R.layout.fragment_tss_provisionee_device_card, 794);
+        sparseIntArray.put(R.layout.fragment_tss_provisionee_devices, 795);
+        sparseIntArray.put(R.layout.fragment_turn_on_custom_duration, 796);
+        sparseIntArray.put(R.layout.fragment_turn_on_custom_lighting, 797);
+        sparseIntArray.put(R.layout.fragment_voice_call, 798);
+        sparseIntArray.put(R.layout.fragment_water_leak_sensor_replace_battery, 799);
+        sparseIntArray.put(R.layout.fragment_water_leak_sensor_reset_guide, 800);
+        sparseIntArray.put(R.layout.fragment_water_leak_sensor_restart_guide, 801);
+        sparseIntArray.put(R.layout.fragment_wifi_switch_dimmer_configuration, 802);
+        sparseIntArray.put(R.layout.fragment_wifi_switch_dimming_judge, 803);
+        sparseIntArray.put(R.layout.fragment_wifi_switch_dimming_second_test, 804);
+        sparseIntArray.put(R.layout.fragment_wifi_switch_install_guide_common, 805);
+        sparseIntArray.put(R.layout.fragment_wifi_switch_install_guide_common_kasa_style, 806);
+        sparseIntArray.put(R.layout.fragment_wifi_switch_install_guide_common_stub_page, 807);
+        sparseIntArray.put(R.layout.fragment_wifi_switch_what_is_this, 808);
+        sparseIntArray.put(R.layout.fragment_window_open_tips, 809);
+        sparseIntArray.put(R.layout.item_acl_auth_device, 810);
+        sparseIntArray.put(R.layout.item_add_patrol_mark_point, 811);
+        sparseIntArray.put(R.layout.item_ai_detection_list, 812);
+        sparseIntArray.put(R.layout.item_ai_detection_list_title, 813);
+        sparseIntArray.put(R.layout.item_alarm_type, 814);
+        sparseIntArray.put(R.layout.item_camera_cloud_terrace_position_info, 815);
+        sparseIntArray.put(R.layout.item_camera_playback_list, 816);
+        sparseIntArray.put(R.layout.item_camera_preview, 817);
+        sparseIntArray.put(R.layout.item_camera_preview_ratio_4_3, 818);
+        sparseIntArray.put(R.layout.item_camera_preview_sort, 819);
+        sparseIntArray.put(R.layout.item_camera_select_device, 820);
+        sparseIntArray.put(R.layout.item_camera_select_device_full_screen, 821);
+        sparseIntArray.put(R.layout.item_camera_ssid_layout, 822);
+        sparseIntArray.put(R.layout.item_camera_store_list, 823);
+        sparseIntArray.put(R.layout.item_cloud_terrace_mark_position, 824);
+        sparseIntArray.put(R.layout.item_cloud_video_type_filter, 825);
+        sparseIntArray.put(R.layout.item_configured_smart_action, 826);
+        sparseIntArray.put(R.layout.item_debug_info_card, 827);
+        sparseIntArray.put(R.layout.item_debug_log_file, 828);
+        sparseIntArray.put(R.layout.item_debug_setting_card, 829);
+        sparseIntArray.put(R.layout.item_feature_grid, 830);
+        sparseIntArray.put(R.layout.item_featured_action_choose, 831);
+        sparseIntArray.put(R.layout.item_geofencing_enabled_smart_action, 832);
+        sparseIntArray.put(R.layout.item_geofencing_smart_action, 833);
+        sparseIntArray.put(R.layout.item_geofencing_terminal_trigger, 834);
+        sparseIntArray.put(R.layout.item_group_func_failed_device, 835);
+        sparseIntArray.put(R.layout.item_group_report_trv, 836);
+        sparseIntArray.put(R.layout.item_group_sync_smart_control, 837);
+        sparseIntArray.put(R.layout.item_home_away_mode_fail, 838);
+        sparseIntArray.put(R.layout.item_kasa_camera_preview, 839);
+        sparseIntArray.put(R.layout.item_mode_add_camera, 840);
+        sparseIntArray.put(R.layout.item_mode_setting, 841);
+        sparseIntArray.put(R.layout.item_multi_live, 842);
+        sparseIntArray.put(R.layout.item_network, 843);
+        sparseIntArray.put(R.layout.item_notification_type, 844);
+        sparseIntArray.put(R.layout.item_patrol_mark_point, 845);
+        sparseIntArray.put(R.layout.item_radio_list, 846);
+        sparseIntArray.put(R.layout.item_radio_list_with_explain, 847);
+        sparseIntArray.put(R.layout.item_region_list_content, 848);
+        sparseIntArray.put(R.layout.item_region_list_title, 849);
+        sparseIntArray.put(R.layout.item_robot_about_map, 850);
+        sparseIntArray.put(R.layout.item_robot_clean_order, 851);
+        sparseIntArray.put(R.layout.item_robot_clean_setting_card, 852);
+        sparseIntArray.put(R.layout.item_robot_custom_clean_panel, 853);
+        sparseIntArray.put(R.layout.item_robot_custom_clean_shortcut, 854);
+        sparseIntArray.put(R.layout.item_robot_custom_clean_sortable, 855);
+        sparseIntArray.put(R.layout.item_robot_error_status, 856);
+        sparseIntArray.put(R.layout.item_robot_language, 857);
+        sparseIntArray.put(R.layout.item_robot_maintenance, 858);
+        sparseIntArray.put(R.layout.item_robot_map_in_manage, 859);
+        sparseIntArray.put(R.layout.item_robot_map_shortcut, 860);
+        sparseIntArray.put(R.layout.item_robot_network, 861);
+        sparseIntArray.put(R.layout.item_robot_partition_icon, 862);
+        sparseIntArray.put(R.layout.item_robot_report, 863);
+        sparseIntArray.put(R.layout.item_robot_report_period, 864);
+        sparseIntArray.put(R.layout.item_robot_room_clean_order, 865);
+        sparseIntArray.put(R.layout.item_robot_schedule, 866);
+        sparseIntArray.put(R.layout.item_robot_schedule_alarm, 867);
+        sparseIntArray.put(R.layout.item_simple_device_info, 868);
+        sparseIntArray.put(R.layout.item_siren_type, 869);
+        sparseIntArray.put(R.layout.item_smart_automation, 870);
+        sparseIntArray.put(R.layout.item_smart_shortcut, 871);
+        sparseIntArray.put(R.layout.item_smart_shortcut_resort, 872);
+        sparseIntArray.put(R.layout.item_summary_clip_title, 873);
+        sparseIntArray.put(R.layout.item_summary_clip_video, 874);
+        sparseIntArray.put(R.layout.item_summary_history, 875);
+        sparseIntArray.put(R.layout.item_summary_home, 876);
+        sparseIntArray.put(R.layout.item_trigger_multi_choice, 877);
+        sparseIntArray.put(R.layout.item_trusted_devices_item, 878);
+        sparseIntArray.put(R.layout.item_tss_provisionee_device, 879);
+        sparseIntArray.put(R.layout.item_tss_provisioner_network, 880);
+        sparseIntArray.put(R.layout.layout_auto_update_item, 881);
+        sparseIntArray.put(R.layout.layout_banner, 882);
+        sparseIntArray.put(R.layout.layout_banner_recycler, 883);
+        sparseIntArray.put(R.layout.layout_bottom_action_sheet, 884);
+        sparseIntArray.put(R.layout.layout_brightness_controller, 885);
+        sparseIntArray.put(R.layout.layout_bubble_tip, 886);
+        sparseIntArray.put(R.layout.layout_camera_hub_detail_bottom, 887);
+        sparseIntArray.put(R.layout.layout_camera_hub_detail_content, 888);
+        sparseIntArray.put(R.layout.layout_camera_menu_button, 889);
+        sparseIntArray.put(R.layout.layout_camera_menu_button_day_night_mode, 890);
+        sparseIntArray.put(R.layout.layout_camera_menu_button_lamp, 891);
+        sparseIntArray.put(R.layout.layout_camera_menu_button_white_lamp, 892);
+        sparseIntArray.put(R.layout.layout_camera_menu_definition, 893);
+        sparseIntArray.put(R.layout.layout_camera_menu_infrared, 894);
+        sparseIntArray.put(R.layout.layout_camera_menu_refactor, 895);
+        sparseIntArray.put(R.layout.layout_camera_menu_settings, 896);
+        sparseIntArray.put(R.layout.layout_camera_sd_card_hint, 897);
+        sparseIntArray.put(R.layout.layout_category_msg_center_head, 898);
+        sparseIntArray.put(R.layout.layout_common_toolbar, 899);
+        sparseIntArray.put(R.layout.layout_day_night_mode, TDPDefine.TDP_BROADCAST_DEFAULT_END_WAIT_TIMEOUT_MILLIS);
+        sparseIntArray.put(R.layout.layout_debug_floating_window, 901);
+        sparseIntArray.put(R.layout.layout_default_states_setting, 902);
+        sparseIntArray.put(R.layout.layout_default_states_setting_kasa_style, 903);
+        sparseIntArray.put(R.layout.layout_device_overheat_tips, 904);
+        sparseIntArray.put(R.layout.layout_device_overheat_tips_kasa_style, 905);
+        sparseIntArray.put(R.layout.layout_dimmer_plug_detail_bottom_ext, 906);
+        sparseIntArray.put(R.layout.layout_dimmer_plug_detail_content_ext, 907);
+        sparseIntArray.put(R.layout.layout_dimmer_plug_settings_feature_ext, 908);
+        sparseIntArray.put(R.layout.layout_empty, 909);
+        sparseIntArray.put(R.layout.layout_failed_to_load_data, 910);
+        sparseIntArray.put(R.layout.layout_full_screen_bottom_bar, 911);
+        sparseIntArray.put(R.layout.layout_full_screen_control, 912);
+        sparseIntArray.put(R.layout.layout_full_screen_quality, 913);
+        sparseIntArray.put(R.layout.layout_geofencing_introduce_page, 914);
+        sparseIntArray.put(R.layout.layout_geofencing_learn_more_dialog, 915);
+        sparseIntArray.put(R.layout.layout_hour_minute_time_picker_view, 916);
+        sparseIntArray.put(R.layout.layout_hub_connected_devices_bubble, 917);
+        sparseIntArray.put(R.layout.layout_hub_detail_bottom_ext, 918);
+        sparseIntArray.put(R.layout.layout_hub_detail_content_ext, 919);
+        sparseIntArray.put(R.layout.layout_hub_settings_feature_ext, 920);
+        sparseIntArray.put(R.layout.layout_hub_settings_other_ext, 921);
+        sparseIntArray.put(R.layout.layout_hub_version_lower_tip_card, 922);
+        sparseIntArray.put(R.layout.layout_hub_version_lower_tip_detail_card, 923);
+        sparseIntArray.put(R.layout.layout_ifttt_hint, 924);
+        sparseIntArray.put(R.layout.layout_ifttt_link, 925);
+        sparseIntArray.put(R.layout.layout_item_kasa_trv_replace_batteries, 926);
+        sparseIntArray.put(R.layout.layout_item_kasa_trv_trouble_shooting, 927);
+        sparseIntArray.put(R.layout.layout_item_trv_left_text_right_checkmark, 928);
+        sparseIntArray.put(R.layout.layout_item_trv_left_text_right_text_arrow, 929);
+        sparseIntArray.put(R.layout.layout_kasa_common_page_with_animation_template, 930);
+        sparseIntArray.put(R.layout.layout_kasa_common_page_with_animation_template_progress_button, 931);
+        sparseIntArray.put(R.layout.layout_kasa_hub_connected_devices_bubble, 932);
+        sparseIntArray.put(R.layout.layout_kasa_onboarding_qs_avatar, 933);
+        sparseIntArray.put(R.layout.layout_kasa_onboarding_qs_location_custom, 934);
+        sparseIntArray.put(R.layout.layout_kasa_onboarding_qs_location_select, 935);
+        sparseIntArray.put(R.layout.layout_kasa_onboarding_qs_nickname, 936);
+        sparseIntArray.put(R.layout.layout_kasa_onboarding_select_inherit_info, 937);
+        sparseIntArray.put(R.layout.layout_kasa_trv_one_select_settings, 938);
+        sparseIntArray.put(R.layout.layout_label_seekbar, 939);
+        sparseIntArray.put(R.layout.layout_light_strip_detail_bottom_ext, 940);
+        sparseIntArray.put(R.layout.layout_light_strip_detail_content_ext, 941);
+        sparseIntArray.put(R.layout.layout_light_strip_guide_page, 942);
+        sparseIntArray.put(R.layout.layout_light_strip_settings_feature_ext, 943);
+        sparseIntArray.put(R.layout.layout_light_strip_settings_other_ext, 944);
+        sparseIntArray.put(R.layout.layout_lighting_effect_preset, 945);
+        sparseIntArray.put(R.layout.layout_list_add_new_item, 946);
+        sparseIntArray.put(R.layout.layout_list_item_pick_device, 947);
+        sparseIntArray.put(R.layout.layout_list_item_pick_device_for_window, 948);
+        sparseIntArray.put(R.layout.layout_list_item_pick_trv, 949);
+        sparseIntArray.put(R.layout.layout_login_security, 950);
+        sparseIntArray.put(R.layout.layout_lower_battery_view_kasaui, 951);
+        sparseIntArray.put(R.layout.layout_matter_setup_info_card, 952);
+        sparseIntArray.put(R.layout.layout_me_notification_switch_close_tips, 953);
+        sparseIntArray.put(R.layout.layout_multi_live_toolbar_bottom, 954);
+        sparseIntArray.put(R.layout.layout_option_number, 955);
+        sparseIntArray.put(R.layout.layout_palyback_full_bottom, 956);
+        sparseIntArray.put(R.layout.layout_play_back_fullscreen_calendar, 957);
+        sparseIntArray.put(R.layout.layout_playback_toolbar_bottom, 958);
+        sparseIntArray.put(R.layout.layout_playback_toolbar_popup, 959);
+        sparseIntArray.put(R.layout.layout_power_strip_default_states_item, 960);
+        sparseIntArray.put(R.layout.layout_power_strip_detail_bottom_ext, 961);
+        sparseIntArray.put(R.layout.layout_power_strip_detail_content_ext, 962);
+        sparseIntArray.put(R.layout.layout_power_strip_finish_setup, 963);
+        sparseIntArray.put(R.layout.layout_power_strip_group_setting_item, 964);
+        sparseIntArray.put(R.layout.layout_power_strip_qs_item, 965);
+        sparseIntArray.put(R.layout.layout_power_strip_settings_feature_ext, 966);
+        sparseIntArray.put(R.layout.layout_power_strip_settings_feature_ext_kasa_style, 967);
+        sparseIntArray.put(R.layout.layout_power_strip_settings_item, 968);
+        sparseIntArray.put(R.layout.layout_power_strip_settings_item_kasa_style, 969);
+        sparseIntArray.put(R.layout.layout_re_power_setting, 970);
+        sparseIntArray.put(R.layout.layout_re_power_setting_kasa_style, 971);
+        sparseIntArray.put(R.layout.layout_rect_loading, 972);
+        sparseIntArray.put(R.layout.layout_request_two_much_code, 973);
+        sparseIntArray.put(R.layout.layout_robot_battery_view, 974);
+        sparseIntArray.put(R.layout.layout_robot_clean_setting, 975);
+        sparseIntArray.put(R.layout.layout_robot_custom_task, 976);
+        sparseIntArray.put(R.layout.layout_robot_detail_extended_panel, 977);
+        sparseIntArray.put(R.layout.layout_robot_edit, 978);
+        sparseIntArray.put(R.layout.layout_robot_map_manager_panel, 979);
+        sparseIntArray.put(R.layout.layout_robot_schedule_clean_config, 980);
+        sparseIntArray.put(R.layout.layout_robot_schedule_clean_settings, 981);
+        sparseIntArray.put(R.layout.layout_robot_schedule_cleaning_setting, 982);
+        sparseIntArray.put(R.layout.layout_robot_schedule_custom_empty, 983);
+        sparseIntArray.put(R.layout.layout_robot_schedule_map_config, 984);
+        sparseIntArray.put(R.layout.layout_robot_tab_offline, 985);
+        sparseIntArray.put(R.layout.layout_robot_type, 986);
+        sparseIntArray.put(R.layout.layout_robot_whole_home_clean, 987);
+        sparseIntArray.put(R.layout.layout_schedule_view, 988);
+        sparseIntArray.put(R.layout.layout_secure_account_with_mfa, 989);
+        sparseIntArray.put(R.layout.layout_select_report_interval, 990);
+        sparseIntArray.put(R.layout.layout_sensor_detail_bottom_ext, 991);
+        sparseIntArray.put(R.layout.layout_sensor_detail_content_ext, 992);
+        sparseIntArray.put(R.layout.layout_sensor_settings_feature_ext, 993);
+        sparseIntArray.put(R.layout.layout_sensor_settings_feature_ext_kasa_style, 994);
+        sparseIntArray.put(R.layout.layout_sign_out_bottom_sheet, 995);
+        sparseIntArray.put(R.layout.layout_simple_scanning, 996);
+        sparseIntArray.put(R.layout.layout_step_text_title, 997);
+        sparseIntArray.put(R.layout.layout_summary_time_axis, 998);
+        sparseIntArray.put(R.layout.layout_switch_detail_bottom_ext, 999);
+        sparseIntArray.put(R.layout.layout_switch_detail_content_ext, 1000);
+    }
+
+    private static void y() {
+        SparseIntArray sparseIntArray = f23036a;
+        sparseIntArray.put(R.layout.layout_switch_settings_feature_ext, 1001);
+        sparseIntArray.put(R.layout.layout_switch_strip_settings_feature_ext_kasa_style, 1002);
+        sparseIntArray.put(R.layout.layout_temp_report_mark_view, 1003);
+        sparseIntArray.put(R.layout.layout_temperature_seekbar, 1004);
+        sparseIntArray.put(R.layout.layout_ths_detail_bottom_ext, GeofenceStatusCodes.GEOFENCE_REQUEST_TOO_FREQUENT);
+        sparseIntArray.put(R.layout.layout_ths_detail_content_ext, PointerIconCompat.TYPE_CELL);
+        sparseIntArray.put(R.layout.layout_ths_settings_feature_ext, PointerIconCompat.TYPE_CROSSHAIR);
+        sparseIntArray.put(R.layout.layout_ths_settings_feature_ext_kasa_style, PointerIconCompat.TYPE_TEXT);
+        sparseIntArray.put(R.layout.layout_time_hms_picker, PointerIconCompat.TYPE_VERTICAL_TEXT);
+        sparseIntArray.put(R.layout.layout_time_hms_picker_rtl, PointerIconCompat.TYPE_ALIAS);
+        sparseIntArray.put(R.layout.layout_title_list_item_device, PointerIconCompat.TYPE_COPY);
+        sparseIntArray.put(R.layout.layout_toolbar_message_edit, PointerIconCompat.TYPE_NO_DROP);
+        sparseIntArray.put(R.layout.layout_toolbar_trv_left_arrow_center_title_right_iv, PointerIconCompat.TYPE_ALL_SCROLL);
+        sparseIntArray.put(R.layout.layout_toolbar_trv_left_arrow_center_title_right_save, PointerIconCompat.TYPE_HORIZONTAL_DOUBLE_ARROW);
+        sparseIntArray.put(R.layout.layout_trusted_activity, PointerIconCompat.TYPE_VERTICAL_DOUBLE_ARROW);
+        sparseIntArray.put(R.layout.layout_trv_detail_bottom_ext, PointerIconCompat.TYPE_TOP_RIGHT_DIAGONAL_DOUBLE_ARROW);
+        sparseIntArray.put(R.layout.layout_trv_detail_content_ext, PointerIconCompat.TYPE_TOP_LEFT_DIAGONAL_DOUBLE_ARROW);
+        sparseIntArray.put(R.layout.layout_trv_kasa_settings_feature_ext, PointerIconCompat.TYPE_ZOOM_IN);
+        sparseIntArray.put(R.layout.layout_trv_one_select_settings, PointerIconCompat.TYPE_ZOOM_OUT);
+        sparseIntArray.put(R.layout.layout_trv_setting_title_item, PointerIconCompat.TYPE_GRAB);
+        sparseIntArray.put(R.layout.layout_trv_settings_feature_ext, PointerIconCompat.TYPE_GRABBING);
+        sparseIntArray.put(R.layout.layout_trv_sunrise_offset_pick, 1022);
+        sparseIntArray.put(R.layout.layout_trv_sunset_offset_pick, 1023);
+        sparseIntArray.put(R.layout.layout_trv_time_combine_pick, 1024);
+        sparseIntArray.put(R.layout.layout_tss_scanning, InputDeviceCompat.SOURCE_GAMEPAD);
+        sparseIntArray.put(R.layout.layout_turn_on_off_mfa_guide, 1026);
+        sparseIntArray.put(R.layout.layout_uncomfortable_tips_kasa, 1027);
+        sparseIntArray.put(R.layout.layout_various_image_view, 1028);
+        sparseIntArray.put(R.layout.layout_voice_talk_panel, 1029);
+        sparseIntArray.put(R.layout.layout_wifi_switch_detail_bottom_ext, 1030);
+        sparseIntArray.put(R.layout.layout_wifi_switch_detail_content_ext, 1031);
+        sparseIntArray.put(R.layout.layout_wifi_switch_settings_ext_kasa_style, 1032);
+        sparseIntArray.put(R.layout.layout_wifi_switch_settings_feature_ext, 1033);
+        sparseIntArray.put(R.layout.login_record_item, 1034);
+        sparseIntArray.put(R.layout.menu_save, 1035);
+        sparseIntArray.put(R.layout.menu_save_kasa, 1036);
+        sparseIntArray.put(R.layout.mode_setting_footer_view, 1037);
+        sparseIntArray.put(R.layout.number_with_unit_picker, 1038);
+        sparseIntArray.put(R.layout.play_back_date_selector, 1039);
+        sparseIntArray.put(R.layout.play_back_ruler_layout, 1040);
+        sparseIntArray.put(R.layout.play_back_time_ruler, 1041);
+        sparseIntArray.put(R.layout.play_back_top_bar, 1042);
+        sparseIntArray.put(R.layout.view_cloud_terrace_control_sensitivity_panel, 1043);
+        sparseIntArray.put(R.layout.view_energy_calendar, 1044);
+        sparseIntArray.put(R.layout.view_energy_calendar_kasa_style, 1045);
+        sparseIntArray.put(R.layout.view_energy_monitoring_v2, 1046);
+        sparseIntArray.put(R.layout.view_energy_monitoring_v2_kasa_style, 1047);
+        sparseIntArray.put(R.layout.view_firmware_error_status, 1048);
+        sparseIntArray.put(R.layout.view_firmware_error_status_kasaui, 1049);
+        sparseIntArray.put(R.layout.view_founded_device_item, 1050);
+        sparseIntArray.put(R.layout.view_home_battery, 1051);
+        sparseIntArray.put(R.layout.view_item_setting_title_layout_new, 1052);
+        sparseIntArray.put(R.layout.view_kasa_trv_current_select_rule_card, 1053);
+        sparseIntArray.put(R.layout.view_multi_features_grid, 1054);
+        sparseIntArray.put(R.layout.view_preview_display, 1055);
+        sparseIntArray.put(R.layout.view_preview_kasa_display, 1056);
+        sparseIntArray.put(R.layout.view_time_hour_min_sec_picker, 1057);
+        sparseIntArray.put(R.layout.view_video_surface_layout, 1058);
+        sparseIntArray.put(R.layout.widget_tips_bar, 1059);
+    }
+
+    @Override // androidx.databinding.DataBinderMapper
+    public List<DataBinderMapper> collectDependencies() {
+        ArrayList arrayList = new ArrayList(25);
+        arrayList.add(new androidx.databinding.library.baseAdapters.DataBinderMapperImpl());
+        arrayList.add(new com.caverock.androidsvg.DataBinderMapperImpl());
+        arrayList.add(new com.chad.library.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.hellotp.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.iab.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libbasenetwork.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libbaseui.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libcloud.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libcommonapi.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libkasaapi.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libkasanetwork.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtapocameraapi.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtapocameranetwork.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtapoiotapi.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtapoiotnetwork.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtdp.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtpgoogleassistant.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtplivemedia.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtpnetwork.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtpp2plocalserver.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libtpvodmedia.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libutility.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.libwidgetui.DataBinderMapperImpl());
+        arrayList.add(new com.tplink.zxing.DataBinderMapperImpl());
+        arrayList.add(new com.tplinkra.DataBinderMapperImpl());
+        return arrayList;
+    }
+
+    @Override // androidx.databinding.DataBinderMapper
+    public String convertBrIdToString(int i11) {
+        return a.f23037a.get(i11);
+    }
+
+    @Override // androidx.databinding.DataBinderMapper
+    public ViewDataBinding getDataBinder(DataBindingComponent dataBindingComponent, View view, int i11) {
+        int i12 = f23036a.get(i11);
+        if (i12 <= 0) {
+            return null;
+        }
+        Object tag = view.getTag();
+        if (tag == null) {
+            throw new RuntimeException("view must have a tag");
+        }
+        switch ((i12 - 1) / 50) {
+            case 0:
+                return a(dataBindingComponent, view, i12, tag);
+            case 1:
+                return b(dataBindingComponent, view, i12, tag);
+            case 2:
+                return m(dataBindingComponent, view, i12, tag);
+            case 3:
+                return p(dataBindingComponent, view, i12, tag);
+            case 4:
+                return q(dataBindingComponent, view, i12, tag);
+            case 5:
+                return r(dataBindingComponent, view, i12, tag);
+            case 6:
+                return s(dataBindingComponent, view, i12, tag);
+            case 7:
+                return t(dataBindingComponent, view, i12, tag);
+            case 8:
+                return u(dataBindingComponent, view, i12, tag);
+            case 9:
+                return v(dataBindingComponent, view, i12, tag);
+            case 10:
+                return c(dataBindingComponent, view, i12, tag);
+            case 11:
+                return d(dataBindingComponent, view, i12, tag);
+            case 12:
+                return e(dataBindingComponent, view, i12, tag);
+            case 13:
+                return f(dataBindingComponent, view, i12, tag);
+            case 14:
+                return g(dataBindingComponent, view, i12, tag);
+            case 15:
+                return h(dataBindingComponent, view, i12, tag);
+            case 16:
+                return i(dataBindingComponent, view, i12, tag);
+            case 17:
+                return j(dataBindingComponent, view, i12, tag);
+            case 18:
+                return k(dataBindingComponent, view, i12, tag);
+            case 19:
+                return l(dataBindingComponent, view, i12, tag);
+            case 20:
+                return n(dataBindingComponent, view, i12, tag);
+            case 21:
+                return o(dataBindingComponent, view, i12, tag);
+            default:
+                return null;
+        }
+    }
+
+    @Override // androidx.databinding.DataBinderMapper
+    public int getLayoutId(String str) {
+        Integer num;
+        if (str == null || (num = b.f23038a.get(str)) == null) {
+            return 0;
+        }
+        return num.intValue();
+    }
+
+    @Override // androidx.databinding.DataBinderMapper
+    public ViewDataBinding getDataBinder(DataBindingComponent dataBindingComponent, View[] viewArr, int i11) {
+        int i12;
+        if (viewArr != null && viewArr.length != 0 && (i12 = f23036a.get(i11)) > 0) {
+            Object tag = viewArr[0].getTag();
+            if (tag == null) {
+                throw new RuntimeException("view must have a tag");
+            }
+            if (i12 == 1014) {
+                if ("layout/layout_toolbar_trv_left_arrow_center_title_right_save_0".equals(tag)) {
+                    return new LayoutToolbarTrvLeftArrowCenterTitleRightSaveBindingImpl(dataBindingComponent, viewArr);
+                }
+                throw new IllegalArgumentException("The tag for layout_toolbar_trv_left_arrow_center_title_right_save is invalid. Received: " + tag);
+            }
+        }
+        return null;
+    }
+}

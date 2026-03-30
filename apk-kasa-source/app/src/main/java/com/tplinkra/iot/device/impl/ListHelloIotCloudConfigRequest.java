@@ -1,0 +1,11 @@
+package com.tplinkra.iot.device.impl;
+
+import com.tplinkra.iot.common.ListingRequest;
+
+/* JADX INFO: loaded from: classes7.dex */
+public class ListHelloIotCloudConfigRequest extends ListingRequest {
+    @Override // com.tplinkra.iot.common.Request
+    public String getMethod() {
+        return "listHelloIotCloudConfig";
+    }
+}

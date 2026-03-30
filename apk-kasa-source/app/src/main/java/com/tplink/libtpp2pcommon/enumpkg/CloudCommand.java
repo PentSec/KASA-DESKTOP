@@ -1,0 +1,19 @@
+package com.tplink.libtpp2pcommon.enumpkg;
+
+/* JADX INFO: loaded from: classes6.dex */
+public enum CloudCommand {
+    CLOUD_CMD_MIN,
+    CLOUD_REDIRECT_STUN,
+    CLOUD_REDIRECT_RELAY,
+    CLOUD_REDIRECT_RELAYS,
+    CLOUD_REDIRECT,
+    CLOUD_GET_RELAY_SERVER_KEY,
+    CLOUD_RELAY,
+    CLOUD_RELAY_ISREADY,
+    CLOUD_P2PCONNECT,
+    CLOUD_P2PPREPARE,
+    CLOUD_P2PREADY,
+    CLOUD_P2PSTART,
+    CLOUD_P2P_ISREADY,
+    CLOUD_CMD_MAX
+}

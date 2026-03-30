@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cvr_empty_view_text_color">@color/white</color>
+    <color name="timeline_background_color_primary">@color/black_transparent_24</color>
+    <color name="timeline_background_color_secondary">@color/white_gainsboro_transparent_76</color>
+    <color name="timeline_center_dashed_line_color">@color/white</color>
+    <color name="timeline_record_area_color">@color/bon_jour_transparent_76</color>
+    <color name="timeline_time_marker_color">@color/white</color>
+</resources>

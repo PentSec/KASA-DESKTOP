@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="36dp"
+    android:width="37dp"
+    android:viewportWidth="37"
+    android:viewportHeight="36">
+    <path
+        android:fillColor="#efefef"
+        android:pathData="M0.927,18a17.645,17.625 0,1 0,35.29 0a17.645,17.625 0,1 0,-35.29 0z"
+        android:strokeColor="#000000"
+        android:strokeWidth="0.75"
+        android:strokeAlpha="0.0618"
+        android:fillAlpha="0.5992"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#00ccb4"
+        android:pathData="M0.552,18C0.552,27.941 8.62,36 18.572,36C28.524,36 36.592,27.941 36.592,18C36.592,8.059 28.524,0 18.572,0L18.572,18L0.552,18Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:strokeAlpha="0.8"
+        android:fillAlpha="0.8"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M18.5,18.5m-8.5,0a8.5,8.5 0,1 1,17 0a8.5,8.5 0,1 1,-17 0"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#252525"
+        android:pathData="M18.554,22.129C20.106,22.129 21.245,21.173 21.245,19.878L21.245,19.868C21.245,18.767 20.477,18.063 19.349,17.966L19.349,17.945C20.315,17.741 20.992,17.085 20.992,16.129L20.992,16.119C20.992,14.942 20.02,14.121 18.543,14.121C17.093,14.121 16.094,14.964 15.97,16.226L15.965,16.28L16.894,16.28L16.899,16.226C16.98,15.442 17.63,14.958 18.543,14.958C19.488,14.958 20.02,15.426 20.02,16.237L20.02,16.248C20.02,17.021 19.375,17.59 18.452,17.59L17.522,17.59L17.522,18.407L18.495,18.407C19.58,18.407 20.262,18.938 20.262,19.889L20.262,19.9C20.262,20.722 19.569,21.291 18.554,21.291C17.522,21.291 16.819,20.765 16.744,20.002L16.738,19.948L15.809,19.948L15.814,20.013C15.916,21.237 16.953,22.129 18.554,22.129Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="nonZero"/>
+</vector>

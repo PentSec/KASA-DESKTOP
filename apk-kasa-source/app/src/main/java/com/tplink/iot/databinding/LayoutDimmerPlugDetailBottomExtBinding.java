@@ -1,0 +1,41 @@
+package com.tplink.iot.databinding;
+
+import android.view.View;
+import androidx.annotation.NonNull;
+import androidx.databinding.Bindable;
+import androidx.databinding.ViewDataBinding;
+import com.tplink.iot.devices.dimmerplug.viewmodel.DimmerPlugDetailViewModel;
+import com.tplink.iot.widget.viewgroup.MultiFeaturesGridView;
+import com.tplink.libbaseui.base.widget.businessview.ThingNextEventView;
+import com.tplink.libbaseui.base.widget.businessview.ThingUsageView;
+
+/* JADX INFO: loaded from: classes4.dex */
+public abstract class LayoutDimmerPlugDetailBottomExtBinding extends ViewDataBinding {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    @NonNull
+    public final MultiFeaturesGridView f37086a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    @NonNull
+    public final ThingNextEventView f37087b;
+
+    /* JADX INFO: renamed from: c, reason: collision with root package name */
+    @NonNull
+    public final ThingUsageView f37088c;
+
+    /* JADX INFO: renamed from: d, reason: collision with root package name */
+    @Bindable
+    protected View.OnClickListener f37089d;
+
+    /* JADX INFO: renamed from: e, reason: collision with root package name */
+    @Bindable
+    protected DimmerPlugDetailViewModel f37090e;
+
+    protected LayoutDimmerPlugDetailBottomExtBinding(Object obj, View view, int i11, MultiFeaturesGridView multiFeaturesGridView, ThingNextEventView thingNextEventView, ThingUsageView thingUsageView) {
+        super(obj, view, i11);
+        this.f37086a = multiFeaturesGridView;
+        this.f37087b = thingNextEventView;
+        this.f37088c = thingUsageView;
+    }
+}

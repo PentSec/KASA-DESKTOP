@@ -1,0 +1,25 @@
+package com.tplink.cloud.bean.device.result;
+
+import java.util.List;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class DeviceUserListResult {
+    private int margin;
+    private List<DeviceUserInfoResult> userList;
+
+    public int getMargin() {
+        return this.margin;
+    }
+
+    public List<DeviceUserInfoResult> getUserList() {
+        return this.userList;
+    }
+
+    public void setMargin(int i11) {
+        this.margin = i11;
+    }
+
+    public void setUserList(List<DeviceUserInfoResult> list) {
+        this.userList = list;
+    }
+}

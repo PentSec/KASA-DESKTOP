@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="devices_num">
+        <item quantity="other">%d 設備</item>
+    </plurals>
+    <plurals name="rooms_num">
+        <item quantity="other">%d 房間</item>
+    </plurals>
+</resources>

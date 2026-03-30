@@ -1,0 +1,89 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: WCRAIllNXZPP7JSMgDpjgzA8NYw=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: 3XZw5eH6t/x/sehvp0iChBH9MFw=
+
+Name: lib/armeabi-v7a/libRSSupport.so
+SHA1-Digest: aQSCEG/rGoNanfsWtnsx2p0XO0M=
+
+Name: lib/armeabi-v7a/libaudio_proc.so
+SHA1-Digest: MyE718frs2rF/9CQI6JlcxXXmFw=
+
+Name: lib/armeabi-v7a/libavcodec.so
+SHA1-Digest: pUKSGG6MkB7bQzvdqBfBqV+8d8Q=
+
+Name: lib/armeabi-v7a/libavformat.so
+SHA1-Digest: vpksHKaSw0uEpN3kmurxNyq2vGE=
+
+Name: lib/armeabi-v7a/libavutil.so
+SHA1-Digest: SXSGoUkJ4eIWVl2OAuBL/r3DEjM=
+
+Name: lib/armeabi-v7a/libbarhopper_v2.so
+SHA1-Digest: DkFZfBfLE71mTpDsIPAM24mYKvI=
+
+Name: lib/armeabi-v7a/libblur.so
+SHA1-Digest: IGrP1YOKTwLiBVnmCsd74bmlXTo=
+
+Name: lib/armeabi-v7a/libcrashlytics-common.so
+SHA1-Digest: ykM2G3P/SBVwbF9LT8XF2ohwBfo=
+
+Name: lib/armeabi-v7a/libcrashlytics-handler.so
+SHA1-Digest: hIojYRaS9i6aSfngocFQshPBNtg=
+
+Name: lib/armeabi-v7a/libcrashlytics-trampoline.so
+SHA1-Digest: rV7M73LwpzsM1Zk19eZq/8VXynw=
+
+Name: lib/armeabi-v7a/libcrashlytics.so
+SHA1-Digest: HQCNe34Y2Ej1wHwaH1UvjQIZ+Ho=
+
+Name: lib/armeabi-v7a/libfdsan-lib.so
+SHA1-Digest: w1Zq20jtcTHNvTPliHZk8CLDsdM=
+
+Name: lib/armeabi-v7a/libffmpeg-lib.so
+SHA1-Digest: qRuX7VKrR0TyJNicNdr0qv/hSGI=
+
+Name: lib/armeabi-v7a/libfreetype-lib.so
+SHA1-Digest: tJ8bziqiz4uB5ikJ/2hydEtBoGA=
+
+Name: lib/armeabi-v7a/liblibpag.so
+SHA1-Digest: T5kIPBM1OBnOCf3Z05TcIc15sX8=
+
+Name: lib/armeabi-v7a/libmusicrhythm_process.so
+SHA1-Digest: CxtQP7cGnJqTLE0Yt8nnOLFqg10=
+
+Name: lib/armeabi-v7a/libnative-utils-lib.so
+SHA1-Digest: +YvaXScetH9B/Bb8MlfXcpjjoIo=
+
+Name: lib/armeabi-v7a/libncnn.so
+SHA1-Digest: kxxT3Mcv0NIDNuMr6z3Z8v/3w3U=
+
+Name: lib/armeabi-v7a/libopencv_java3.so
+SHA1-Digest: AMoaTggj1BqTqlEvlF2dEEQ+x/U=
+
+Name: lib/armeabi-v7a/libpanorama_core.so
+SHA1-Digest: kT9x4GwFYJwDriy/tDUgqhS5dWA=
+
+Name: lib/armeabi-v7a/librsjni.so
+SHA1-Digest: /mqfNuqpXzMKs9HehMwLGAAPbKo=
+
+Name: lib/armeabi-v7a/librsjni_androidx.so
+SHA1-Digest: AWW4lK3xxI9ITT19zXCFIKyletI=
+
+Name: lib/armeabi-v7a/libswresample.so
+SHA1-Digest: sTHMnUsYtRouau0hlCs/bP6HXhI=
+
+Name: lib/armeabi-v7a/libswscale.so
+SHA1-Digest: XeoqdBPg7TmMBWJUH/3ud3KKygo=
+
+Name: lib/armeabi-v7a/libtpcommontool.so
+SHA1-Digest: 0Ro8LoOZeNHL3cprlAjgo0aoPao=
+
+Name: lib/armeabi-v7a/libtpgenkey.so
+SHA1-Digest: 5A6y5mSOQwhO1qdHMAU6yojCPuw=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

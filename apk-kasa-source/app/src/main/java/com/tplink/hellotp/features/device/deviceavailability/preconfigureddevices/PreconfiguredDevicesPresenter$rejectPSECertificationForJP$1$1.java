@@ -1,0 +1,48 @@
+package com.tplink.hellotp.features.device.deviceavailability.preconfigureddevices;
+
+import com.tplinkra.iot.devices.DeviceContext;
+import kotlin.Metadata;
+import kotlin.coroutines.jvm.internal.SuspendLambda;
+import kotlinx.coroutines.j0;
+import pf0.j;
+import yf0.p;
+
+/* JADX INFO: compiled from: PreconfiguredDevicesPresenter.kt */
+/* JADX INFO: loaded from: classes3.dex */
+@Metadata(d1 = {"\u0000\n\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\u0010\u0002\u001a\u00020\u0001*\u00020\u0000H\u008a@"}, d2 = {"Lkotlinx/coroutines/j0;", "Lpf0/j;", "<anonymous>"}, k = 3, mv = {1, 7, 1})
+@kotlin.coroutines.jvm.internal.d(c = "com.tplink.hellotp.features.device.deviceavailability.preconfigureddevices.PreconfiguredDevicesPresenter$rejectPSECertificationForJP$1$1", f = "PreconfiguredDevicesPresenter.kt", l = {}, m = "invokeSuspend")
+final class PreconfiguredDevicesPresenter$rejectPSECertificationForJP$1$1 extends SuspendLambda implements p<j0, kotlin.coroutines.c<? super j>, Object> {
+    final /* synthetic */ DeviceContext $it;
+    int label;
+    final /* synthetic */ PreconfiguredDevicesPresenter this$0;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    PreconfiguredDevicesPresenter$rejectPSECertificationForJP$1$1(PreconfiguredDevicesPresenter preconfiguredDevicesPresenter, DeviceContext deviceContext, kotlin.coroutines.c<? super PreconfiguredDevicesPresenter$rejectPSECertificationForJP$1$1> cVar) {
+        super(2, cVar);
+        this.this$0 = preconfiguredDevicesPresenter;
+        this.$it = deviceContext;
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final kotlin.coroutines.c<j> create(Object obj, kotlin.coroutines.c<?> cVar) {
+        return new PreconfiguredDevicesPresenter$rejectPSECertificationForJP$1$1(this.this$0, this.$it, cVar);
+    }
+
+    @Override // kotlin.coroutines.jvm.internal.BaseContinuationImpl
+    public final Object invokeSuspend(Object obj) throws Throwable {
+        kotlin.coroutines.intrinsics.b.d();
+        if (this.label != 0) {
+            throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+        }
+        pf0.g.b(obj);
+        this.this$0.U8(this.$it);
+        this.this$0.S8();
+        return j.f86523a;
+    }
+
+    @Override // yf0.p
+    /* JADX INFO: renamed from: invoke, reason: avoid collision after fix types in other method and merged with bridge method [inline-methods] */
+    public final Object mo6invoke(j0 j0Var, kotlin.coroutines.c<? super j> cVar) {
+        return ((PreconfiguredDevicesPresenter$rejectPSECertificationForJP$1$1) create(j0Var, cVar)).invokeSuspend(j.f86523a);
+    }
+}

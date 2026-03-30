@@ -1,0 +1,75 @@
+package com.tplink.iot.view.quicksetup.camera.installguide.pages;
+
+import android.view.View;
+import androidx.databinding.ViewDataBinding;
+import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentViewModelLazyKt;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.lifecycle.ViewModelStore;
+import com.tplink.iot.devicecommon.view.pager.BasePageFragment;
+import com.tplink.iot.view.quicksetup.camera.installguide.viewmodel.CameraInstallGuideViewModel;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: CameraInstallGuideBaseFragment.kt */
+/* JADX INFO: loaded from: classes5.dex */
+@Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\b\b&\u0018\u0000*\b\b\u0000\u0010\u0002*\u00020\u00012\b\u0012\u0004\u0012\u00028\u00000\u00032\u00020\u0004B\u0007¢\u0006\u0004\b\r\u0010\u000eJ\u0006\u0010\u0006\u001a\u00020\u0005R\u001b\u0010\f\u001a\u00020\u00078DX\u0084\u0084\u0002¢\u0006\f\n\u0004\b\b\u0010\t\u001a\u0004\b\n\u0010\u000b¨\u0006\u000f"}, d2 = {"Lcom/tplink/iot/view/quicksetup/camera/installguide/pages/CameraInstallGuideBaseFragment;", "Landroidx/databinding/ViewDataBinding;", "VDB", "Lcom/tplink/iot/devicecommon/view/pager/BasePageFragment;", "Landroid/view/View$OnClickListener;", "Lpf0/j;", "cd", "Lcom/tplink/iot/view/quicksetup/camera/installguide/viewmodel/CameraInstallGuideViewModel;", "i", "Lpf0/f;", "gd", "()Lcom/tplink/iot/view/quicksetup/camera/installguide/viewmodel/CameraInstallGuideViewModel;", "mViewModel", "<init>", "()V", "Kasa_2.13.101(402)_20250219092900_kasaPlaystoreDistRelease"}, k = 1, mv = {1, 7, 1})
+public abstract class CameraInstallGuideBaseFragment<VDB extends ViewDataBinding> extends BasePageFragment<VDB> implements View.OnClickListener {
+
+    /* JADX INFO: renamed from: k, reason: collision with root package name */
+    public Map<Integer, View> f56133k = new LinkedHashMap();
+
+    /* JADX INFO: renamed from: i, reason: collision with root package name and from kotlin metadata */
+    private final pf0.f mViewModel = FragmentViewModelLazyKt.createViewModelLazy(this, kotlin.jvm.internal.m.b(CameraInstallGuideViewModel.class), new yf0.a<ViewModelStore>() { // from class: com.tplink.iot.view.quicksetup.camera.installguide.pages.CameraInstallGuideBaseFragment$special$$inlined$activityViewModels$default$1
+        {
+            super(0);
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // yf0.a
+        public final ViewModelStore invoke() {
+            FragmentActivity fragmentActivityRequireActivity = this.requireActivity();
+            kotlin.jvm.internal.j.d(fragmentActivityRequireActivity, "requireActivity()");
+            ViewModelStore viewModelStore = fragmentActivityRequireActivity.getViewModelStore();
+            kotlin.jvm.internal.j.d(viewModelStore, "requireActivity().viewModelStore");
+            return viewModelStore;
+        }
+    }, new yf0.a<ViewModelProvider.Factory>() { // from class: com.tplink.iot.view.quicksetup.camera.installguide.pages.CameraInstallGuideBaseFragment$special$$inlined$activityViewModels$default$2
+        {
+            super(0);
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // yf0.a
+        public final ViewModelProvider.Factory invoke() {
+            FragmentActivity fragmentActivityRequireActivity = this.requireActivity();
+            kotlin.jvm.internal.j.d(fragmentActivityRequireActivity, "requireActivity()");
+            ViewModelProvider.Factory defaultViewModelProviderFactory = fragmentActivityRequireActivity.getDefaultViewModelProviderFactory();
+            kotlin.jvm.internal.j.d(defaultViewModelProviderFactory, "requireActivity().defaultViewModelProviderFactory");
+            return defaultViewModelProviderFactory;
+        }
+    });
+
+    @Override // com.tplink.iot.devicecommon.view.pager.BasePageFragment, com.tplink.iot.devicecommon.view.base.DataBindingBaseFragment
+    public void _$_clearFindViewByIdCache() {
+        this.f56133k.clear();
+    }
+
+    public final void cd() {
+        FragmentActivity activity = getActivity();
+        if (activity != null) {
+            activity.finish();
+        }
+    }
+
+    protected final CameraInstallGuideViewModel gd() {
+        return (CameraInstallGuideViewModel) this.mViewModel.getValue();
+    }
+
+    @Override // com.tplink.iot.devicecommon.view.pager.BasePageFragment, com.tplink.iot.devicecommon.view.base.DataBindingBaseFragment, com.tplink.libbaseui.base.core.BaseFragment, androidx.fragment.app.Fragment
+    public /* synthetic */ void onDestroyView() {
+        super.onDestroyView();
+        _$_clearFindViewByIdCache();
+    }
+}

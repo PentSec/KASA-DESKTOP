@@ -1,0 +1,158 @@
+package com.google.common.collect;
+
+import java.io.Serializable;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+
+/* JADX INFO: loaded from: classes2.dex */
+public class HashBasedTable<R, C, V> extends StandardTable<R, C, V> {
+    private static final long serialVersionUID = 0;
+
+    private static class Factory<C, V> implements com.google.common.base.q<Map<C, V>>, Serializable {
+        private static final long serialVersionUID = 0;
+        final int expectedSize;
+
+        Factory(int expectedSize) {
+            this.expectedSize = expectedSize;
+        }
+
+        @Override // com.google.common.base.q
+        public Map<C, V> get() {
+            return Maps.s(this.expectedSize);
+        }
+    }
+
+    HashBasedTable(Map<R, Map<C, V>> backingMap, Factory<C, V> factory) {
+        super(backingMap, factory);
+    }
+
+    public static <R, C, V> HashBasedTable<R, C, V> create() {
+        return new HashBasedTable<>(new LinkedHashMap(), new Factory(0));
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i, com.google.common.collect.b1
+    public /* bridge */ /* synthetic */ Set cellSet() {
+        return super.cellSet();
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ void clear() {
+        super.clear();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // com.google.common.collect.StandardTable
+    public /* bridge */ /* synthetic */ Map column(Object columnKey) {
+        return super.column(columnKey);
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i, com.google.common.collect.b1
+    public /* bridge */ /* synthetic */ Set columnKeySet() {
+        return super.columnKeySet();
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.b1
+    public /* bridge */ /* synthetic */ Map columnMap() {
+        return super.columnMap();
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ boolean contains(Object rowKey, Object columnKey) {
+        return super.contains(rowKey, columnKey);
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ boolean containsColumn(Object columnKey) {
+        return super.containsColumn(columnKey);
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ boolean containsRow(Object rowKey) {
+        return super.containsRow(rowKey);
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ boolean containsValue(Object value) {
+        return super.containsValue(value);
+    }
+
+    @Override // com.google.common.collect.i
+    public /* bridge */ /* synthetic */ boolean equals(Object obj) {
+        return super.equals(obj);
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ Object get(Object rowKey, Object columnKey) {
+        return super.get(rowKey, columnKey);
+    }
+
+    @Override // com.google.common.collect.i
+    public /* bridge */ /* synthetic */ int hashCode() {
+        return super.hashCode();
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ boolean isEmpty() {
+        return super.isEmpty();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ Object put(Object rowKey, Object columnKey, Object value) {
+        return super.put(rowKey, columnKey, value);
+    }
+
+    @Override // com.google.common.collect.i
+    public /* bridge */ /* synthetic */ void putAll(b1 table) {
+        super.putAll(table);
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ Object remove(Object rowKey, Object columnKey) {
+        return super.remove(rowKey, columnKey);
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.b1
+    public /* bridge */ /* synthetic */ Map row(Object rowKey) {
+        return super.row(rowKey);
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i, com.google.common.collect.b1
+    public /* bridge */ /* synthetic */ Set rowKeySet() {
+        return super.rowKeySet();
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.b1
+    public /* bridge */ /* synthetic */ Map rowMap() {
+        return super.rowMap();
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.b1
+    public /* bridge */ /* synthetic */ int size() {
+        return super.size();
+    }
+
+    @Override // com.google.common.collect.i
+    public /* bridge */ /* synthetic */ String toString() {
+        return super.toString();
+    }
+
+    @Override // com.google.common.collect.StandardTable, com.google.common.collect.i
+    public /* bridge */ /* synthetic */ Collection values() {
+        return super.values();
+    }
+
+    public static <R, C, V> HashBasedTable<R, C, V> create(int expectedRows, int expectedCellsPerRow) {
+        l.b(expectedCellsPerRow, "expectedCellsPerRow");
+        return new HashBasedTable<>(Maps.s(expectedRows), new Factory(expectedCellsPerRow));
+    }
+
+    public static <R, C, V> HashBasedTable<R, C, V> create(b1<? extends R, ? extends C, ? extends V> table) {
+        HashBasedTable<R, C, V> hashBasedTableCreate = create();
+        hashBasedTableCreate.putAll(table);
+        return hashBasedTableCreate;
+    }
+}

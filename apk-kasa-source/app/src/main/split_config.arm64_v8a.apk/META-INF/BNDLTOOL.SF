@@ -1,0 +1,89 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: DWvgXrO1holz7cO/42cMvKwyGXk=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: zX05Ijh8hVlTFr6Gbz34Qmy3pho=
+
+Name: lib/arm64-v8a/libRSSupport.so
+SHA1-Digest: LknF3TFVqSrl71B+bweYKoyx/hk=
+
+Name: lib/arm64-v8a/libaudio_proc.so
+SHA1-Digest: Ll/HX52zdlVOqUfczN1yX3hlf2Y=
+
+Name: lib/arm64-v8a/libavcodec.so
+SHA1-Digest: 8gzPs21yLpTtB8mpZJNtPCh0bu8=
+
+Name: lib/arm64-v8a/libavformat.so
+SHA1-Digest: 4VMJOn7wkTQfc1M3/CDXyQsYDK4=
+
+Name: lib/arm64-v8a/libavutil.so
+SHA1-Digest: dtxLjv/n9sWGzQq+nJfWYbsPUqg=
+
+Name: lib/arm64-v8a/libbarhopper_v2.so
+SHA1-Digest: GC6uarm02ihYZ1tIiHltjzikR3c=
+
+Name: lib/arm64-v8a/libblur.so
+SHA1-Digest: Z0gRkUhAOlA2TMnToCphMA41yhI=
+
+Name: lib/arm64-v8a/libcrashlytics-common.so
+SHA1-Digest: fTv5N2rZrIhk4nzQXINySfm28vs=
+
+Name: lib/arm64-v8a/libcrashlytics-handler.so
+SHA1-Digest: bX0wg0jCaLorVVbcDTxcvPo1JDw=
+
+Name: lib/arm64-v8a/libcrashlytics-trampoline.so
+SHA1-Digest: /EdfJSu31f8gZyvDmv/rNjG7rTk=
+
+Name: lib/arm64-v8a/libcrashlytics.so
+SHA1-Digest: 1DHqi9jn7JG7lEW7Oysbr2l+3M4=
+
+Name: lib/arm64-v8a/libfdsan-lib.so
+SHA1-Digest: aTAn84UTyEkfyK9gDSBGQKhaEVs=
+
+Name: lib/arm64-v8a/libffmpeg-lib.so
+SHA1-Digest: 482pB3LOnZRNAiRrZx2MPbEBqvw=
+
+Name: lib/arm64-v8a/libfreetype-lib.so
+SHA1-Digest: Imi/OeZ3XT3Zy2r6OCHvbrAgWDw=
+
+Name: lib/arm64-v8a/liblibpag.so
+SHA1-Digest: YH5FxFJH5i7W7HG03dJ0L6h+sMI=
+
+Name: lib/arm64-v8a/libmusicrhythm_process.so
+SHA1-Digest: I75GvU96SuvsbmRYUw7dtIS4TGc=
+
+Name: lib/arm64-v8a/libnative-utils-lib.so
+SHA1-Digest: XV2VD8BMvpllOb6cwyw0xIThgJs=
+
+Name: lib/arm64-v8a/libncnn.so
+SHA1-Digest: zXMp4LzAsPpsK9GmJRHIWcaRLrU=
+
+Name: lib/arm64-v8a/libopencv_java3.so
+SHA1-Digest: 6wCyF6FCeIZ8NS4JnjENj2EzEAA=
+
+Name: lib/arm64-v8a/libpanorama_core.so
+SHA1-Digest: DISRPRTx2T2P9fDIDsrQ0Pk1ZgQ=
+
+Name: lib/arm64-v8a/librsjni.so
+SHA1-Digest: Oe9vBtgccKuz+swAf0qtsOBuknw=
+
+Name: lib/arm64-v8a/librsjni_androidx.so
+SHA1-Digest: lQ6AuDTDdg6YY8RTBnMgwKmRkYU=
+
+Name: lib/arm64-v8a/libswresample.so
+SHA1-Digest: Hn/4gsh0nhR96uMmhmbWseU+2c4=
+
+Name: lib/arm64-v8a/libswscale.so
+SHA1-Digest: TLdYeOX8PcKUyq3wbX8IdWCx/to=
+
+Name: lib/arm64-v8a/libtpcommontool.so
+SHA1-Digest: 7+fFHOsavSwXkNnyLA8NXI+FlRg=
+
+Name: lib/arm64-v8a/libtpgenkey.so
+SHA1-Digest: k3xeqPjFZ4pPJGnyMreIZZ59RLE=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

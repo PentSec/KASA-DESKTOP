@@ -1,0 +1,29 @@
+package com.google.firebase.messaging;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import androidx.annotation.WorkerThread;
+
+/* JADX INFO: compiled from: com.google.firebase:firebase-messaging@@23.0.0 */
+/* JADX INFO: loaded from: classes2.dex */
+final class ProxyNotificationPreferences {
+    private static SharedPreferences getPreference(Context context) {
+        Context applicationContext = context.getApplicationContext();
+        if (applicationContext != null) {
+            context = applicationContext;
+        }
+        return context.getSharedPreferences("com.google.firebase.messaging", 0);
+    }
+
+    @WorkerThread
+    static boolean isProxyNotificationInitialized(Context context) {
+        return getPreference(context).getBoolean("proxy_notification_initialized", false);
+    }
+
+    @WorkerThread
+    static void setProxyNotificationsInitialized(Context context, boolean z11) {
+        SharedPreferences.Editor editorEdit = getPreference(context).edit();
+        editorEdit.putBoolean("proxy_notification_initialized", true);
+        editorEdit.apply();
+    }
+}

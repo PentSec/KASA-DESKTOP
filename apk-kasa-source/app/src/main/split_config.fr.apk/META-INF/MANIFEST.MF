@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: hBH7qzVqWukp4FJr3EycjtfiCV4=
+
+Name: res/layout-fr/view_camera_clip_control.xml
+SHA1-Digest: ORwRgPqwWZAkvPUlsldidFc0Nhc=
+
+Name: resources.arsc
+SHA1-Digest: 4YIYPHEyvg5mD3Okt02d8bkggy8=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

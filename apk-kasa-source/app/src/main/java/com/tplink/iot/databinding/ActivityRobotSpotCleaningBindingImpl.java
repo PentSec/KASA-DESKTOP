@@ -1,0 +1,132 @@
+package com.tplink.iot.databinding;
+
+import android.util.SparseIntArray;
+import android.view.View;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.databinding.DataBindingComponent;
+import androidx.databinding.ObservableBoolean;
+import androidx.databinding.ViewDataBinding;
+import androidx.databinding.library.baseAdapters.BR;
+import com.tplink.iot.robot.setting.viewmodel.RobotSettingViewModel;
+import com.tplink.iot.robot.widget.RobotMapCleanConfigView;
+import com.tplink.iot.widget.ToolBar;
+import com.tplink.kasa_android.R;
+import com.tplink.libbaseui.base.widget.CameraLoadingView;
+import vv.b;
+
+/* JADX INFO: loaded from: classes4.dex */
+public class ActivityRobotSpotCleaningBindingImpl extends ActivityRobotSpotCleaningBinding {
+
+    /* JADX INFO: renamed from: g, reason: collision with root package name */
+    @Nullable
+    private static final ViewDataBinding.IncludedLayouts f29497g = null;
+
+    /* JADX INFO: renamed from: i, reason: collision with root package name */
+    @Nullable
+    private static final SparseIntArray f29498i;
+
+    /* JADX INFO: renamed from: e, reason: collision with root package name */
+    @NonNull
+    private final ConstraintLayout f29499e;
+
+    /* JADX INFO: renamed from: f, reason: collision with root package name */
+    private long f29500f;
+
+    static {
+        SparseIntArray sparseIntArray = new SparseIntArray();
+        f29498i = sparseIntArray;
+        sparseIntArray.put(R.id.layout_toolbar, 2);
+        sparseIntArray.put(R.id.view_clean_config, 3);
+    }
+
+    public ActivityRobotSpotCleaningBindingImpl(@Nullable DataBindingComponent dataBindingComponent, @NonNull View view) {
+        this(dataBindingComponent, view, ViewDataBinding.mapBindings(dataBindingComponent, view, 4, f29497g, f29498i));
+    }
+
+    private boolean e(ObservableBoolean observableBoolean, int i11) {
+        if (i11 != 0) {
+            return false;
+        }
+        synchronized (this) {
+            this.f29500f |= 1;
+        }
+        return true;
+    }
+
+    @Override // com.tplink.iot.databinding.ActivityRobotSpotCleaningBinding
+    public void d(@Nullable RobotSettingViewModel robotSettingViewModel) {
+        this.f29496d = robotSettingViewModel;
+        synchronized (this) {
+            this.f29500f |= 2;
+        }
+        notifyPropertyChanged(BR.viewModel);
+        super.requestRebind();
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    protected void executeBindings() {
+        long j11;
+        synchronized (this) {
+            j11 = this.f29500f;
+            this.f29500f = 0L;
+        }
+        RobotSettingViewModel robotSettingViewModel = this.f29496d;
+        long j12 = j11 & 7;
+        boolean z11 = false;
+        if (j12 != 0) {
+            ObservableBoolean isLoading = robotSettingViewModel != null ? robotSettingViewModel.getIsLoading() : null;
+            updateRegistration(0, isLoading);
+            if (isLoading != null) {
+                z11 = isLoading.get();
+            }
+        }
+        if (j12 != 0) {
+            b.V(this.f29494b, Boolean.valueOf(z11));
+        }
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    public boolean hasPendingBindings() {
+        synchronized (this) {
+            return this.f29500f != 0;
+        }
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    public void invalidateAll() {
+        synchronized (this) {
+            this.f29500f = 4L;
+        }
+        requestRebind();
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    protected boolean onFieldChange(int i11, Object obj, int i12) {
+        if (i11 != 0) {
+            return false;
+        }
+        return e((ObservableBoolean) obj, i12);
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    public boolean setVariable(int i11, @Nullable Object obj) {
+        if (221 != i11) {
+            return false;
+        }
+        d((RobotSettingViewModel) obj);
+        return true;
+    }
+
+    private ActivityRobotSpotCleaningBindingImpl(DataBindingComponent dataBindingComponent, View view, Object[] objArr) {
+        super(dataBindingComponent, view, 1, (ToolBar) objArr[2], (CameraLoadingView) objArr[1], (RobotMapCleanConfigView) objArr[3]);
+        this.f29500f = -1L;
+        this.f29494b.setTag(null);
+        ConstraintLayout constraintLayout = (ConstraintLayout) objArr[0];
+        this.f29499e = constraintLayout;
+        constraintLayout.setTag(null);
+        setRootTag(view);
+        invalidateAll();
+    }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="iac_color_bottom_sheet_background">#212124</color>
+    <color name="iac_color_card_sheet_background">#0fececfe</color>
+    <color name="iac_color_error">#ffff2954</color>
+    <color name="iac_color_primary">#2facc2</color>
+    <color name="iac_color_text_color_primary">#ffffff</color>
+    <color name="iac_color_text_color_secondary">#66ffffff</color>
+    <color name="iac_gray_dark_alpha_24">#29ffffff</color>
+    <color name="iac_sheet_color_surface">#66ffffff</color>
+    <color name="iac_star_text_color">#a3ffffff</color>
+    <color name="iac_star_unselected_color">#66ffffff</color>
+    <color name="iac_toast_bg_color">#cc4d4d4d</color>
+</resources>

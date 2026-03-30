@@ -1,0 +1,12 @@
+package io.netty.channel.udt.nio;
+
+import com.barchart.udt.TypeUDT;
+import com.barchart.udt.nio.SocketChannelUDT;
+
+/* JADX INFO: loaded from: classes7.dex */
+@Deprecated
+public class NioUdtByteRendezvousChannel extends NioUdtByteConnectorChannel {
+    public NioUdtByteRendezvousChannel() {
+        super((SocketChannelUDT) NioUdtProvider.newRendezvousChannelUDT(TypeUDT.STREAM));
+    }
+}

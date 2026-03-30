@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="client_label">
+        <item quantity="one">@string/device_list_re_client</item>
+        <item quantity="other">@string/device_list_re_clients</item>
+    </plurals>
+    <plurals name="devices_num">
+        <item quantity="one">%d device</item>
+        <item quantity="other">%d devices</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="one">Fast forward %d second</item>
+        <item quantity="other">Fast forward %d seconds</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="one">Rewind %d second</item>
+        <item quantity="other">Rewind %d seconds</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d new notification</item>
+        <item quantity="other">%d new notifications</item>
+    </plurals>
+    <plurals name="rooms_num">
+        <item quantity="one">%d room</item>
+        <item quantity="other">%d rooms</item>
+    </plurals>
+    <plurals name="snapshot_timestamp_day_ago">
+        <item quantity="one">@string/text_day_ago_singular</item>
+        <item quantity="other">@string/text_day_ago_plural</item>
+    </plurals>
+    <plurals name="snapshot_timestamp_hour_ago">
+        <item quantity="one">@string/text_hour_ago_singular</item>
+        <item quantity="other">@string/text_hour_ago_plural</item>
+    </plurals>
+    <plurals name="snapshot_timestamp_min_ago">
+        <item quantity="one">@string/text_minute_ago_singular</item>
+        <item quantity="other">@string/text_minute_ago_plural</item>
+    </plurals>
+    <plurals name="trial_period">
+        <item quantity="one">@string/kasa_care_day_left</item>
+        <item quantity="other">@string/kasa_care_days_left</item>
+    </plurals>
+</resources>

@@ -1,0 +1,86 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA1-Digest: wavlx5qGN4FEAfbrE6SNoGZxtWI=
+
+Name: lib/armeabi-v7a/libRSSupport.so
+SHA1-Digest: Sv1DbPbg+QKP7R7UVvEdM1o32T8=
+
+Name: lib/armeabi-v7a/libaudio_proc.so
+SHA1-Digest: 807ky4HDHbNMa7MRXuoOGWtDqAk=
+
+Name: lib/armeabi-v7a/libavcodec.so
+SHA1-Digest: E1YvbMqL2Z4QHhe+vCJ49t6ajws=
+
+Name: lib/armeabi-v7a/libavformat.so
+SHA1-Digest: Jh6sgZkaAugwXLCbN0dd1cvH4e8=
+
+Name: lib/armeabi-v7a/libavutil.so
+SHA1-Digest: k3ZUF/ac61bbIiD6l63CG5HhOyA=
+
+Name: lib/armeabi-v7a/libbarhopper_v2.so
+SHA1-Digest: CXgdyCpE6S2vljXe4FOlc9FWW1o=
+
+Name: lib/armeabi-v7a/libblur.so
+SHA1-Digest: i5yqupJqxYnnN8iXVAyzZjsoqBo=
+
+Name: lib/armeabi-v7a/libcrashlytics-common.so
+SHA1-Digest: 2V1PpQvhHSaRt36ugAQhoaSi2HM=
+
+Name: lib/armeabi-v7a/libcrashlytics-handler.so
+SHA1-Digest: 1mO5444nyurS68tw+rjATAIQY54=
+
+Name: lib/armeabi-v7a/libcrashlytics-trampoline.so
+SHA1-Digest: jV4MnFZ2bUnEt0jNX79/dBOXjV0=
+
+Name: lib/armeabi-v7a/libcrashlytics.so
+SHA1-Digest: 3P8tlFb2t++tVPuFfKfSOjMVgP8=
+
+Name: lib/armeabi-v7a/libfdsan-lib.so
+SHA1-Digest: aEDQLICJPuuoDNrbwJ0QxmfSOfs=
+
+Name: lib/armeabi-v7a/libffmpeg-lib.so
+SHA1-Digest: HAEWx7niGiCl5dLts+33C5BTgnM=
+
+Name: lib/armeabi-v7a/libfreetype-lib.so
+SHA1-Digest: uVAAZuMXjtJKc4MZhZAjGYJQSUg=
+
+Name: lib/armeabi-v7a/liblibpag.so
+SHA1-Digest: PyNlnL9WkK8xqHdLsyYvEBISFAI=
+
+Name: lib/armeabi-v7a/libmusicrhythm_process.so
+SHA1-Digest: Dwuk52tE1GcGLq/Gjp9QJg/67ZA=
+
+Name: lib/armeabi-v7a/libnative-utils-lib.so
+SHA1-Digest: /t9ilCkTEvYI/lv/zwBvCrAbybY=
+
+Name: lib/armeabi-v7a/libncnn.so
+SHA1-Digest: gvUhEXllJT5nf4Gl9cKXqcA27m0=
+
+Name: lib/armeabi-v7a/libopencv_java3.so
+SHA1-Digest: gmav2MBF9nkYAvEJGZz4gBhkXHQ=
+
+Name: lib/armeabi-v7a/libpanorama_core.so
+SHA1-Digest: 6cxo6Tjfh8sHlw0jKF4YHNhANwU=
+
+Name: lib/armeabi-v7a/librsjni.so
+SHA1-Digest: gd+tLQWB/YKsCLql4b+V1ZB+eU4=
+
+Name: lib/armeabi-v7a/librsjni_androidx.so
+SHA1-Digest: HGGwwu/J2rQ/8AEjgrEQqYW7/A4=
+
+Name: lib/armeabi-v7a/libswresample.so
+SHA1-Digest: zby81OVLP/kex9QGiH++993xWz8=
+
+Name: lib/armeabi-v7a/libswscale.so
+SHA1-Digest: ZzeHce+xRciZfrv3mpo6IvyZvV0=
+
+Name: lib/armeabi-v7a/libtpcommontool.so
+SHA1-Digest: xDITlQ2tltbqZuL+6bLmlxV3X54=
+
+Name: lib/armeabi-v7a/libtpgenkey.so
+SHA1-Digest: un8lPs0udmixKNkBsHsdnr6inDw=
+
+Name: stamp-cert-sha256
+SHA1-Digest: 5vTkm69vqAbusD/fho7oWwc7j+I=
+

@@ -1,0 +1,17 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: WPHCgKB27MlO9s8Uw9behUlANEg=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: wzlWU6wXHGuzGtVE7oG7RWd/2Eg=
+
+Name: res/layout-fr/view_camera_clip_control.xml
+SHA1-Digest: FfVgexBBkRL3VPu77m+4/ZyDOVY=
+
+Name: resources.arsc
+SHA1-Digest: L9eIfHxo4aRAspt2IMVv0Ty7Zlg=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

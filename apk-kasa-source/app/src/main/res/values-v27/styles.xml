@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SplashScreen" parent="@style/Theme.SplashScreenBase">
+        <item name="android:windowLayoutInDisplayCutoutMode">0</item>
+    </style>
+</resources>

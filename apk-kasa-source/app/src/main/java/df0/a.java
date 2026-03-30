@@ -1,0 +1,7 @@
+package df0;
+
+/* JADX INFO: compiled from: Action.java */
+/* JADX INFO: loaded from: classes7.dex */
+public interface a {
+    void run() throws Exception;
+}

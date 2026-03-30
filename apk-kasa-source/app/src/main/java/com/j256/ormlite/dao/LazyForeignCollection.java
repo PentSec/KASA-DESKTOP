@@ -1,0 +1,301 @@
+package com.j256.ormlite.dao;
+
+import com.j256.ormlite.field.FieldType;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
+
+/* JADX INFO: loaded from: classes2.dex */
+public class LazyForeignCollection<T, ID> extends BaseForeignCollection<T, ID> {
+    private static final long serialVersionUID = -5460708106909626233L;
+    private transient CloseableIterator<T> lastIterator;
+
+    public LazyForeignCollection(Dao<T, ID> dao, Object obj, Object obj2, FieldType fieldType, String str, boolean z11) {
+        super(dao, obj, obj2, fieldType, str, z11);
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public CloseableIterator<T> seperateIteratorThrow(int i11) throws SQLException {
+        Dao<T, ID> dao = this.dao;
+        if (dao != null) {
+            return dao.iterator(getPreparedQuery(), i11);
+        }
+        throw new IllegalStateException("Internal DAO object is null.  Lazy collections cannot be used if they have been deserialized.");
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public void closeLastIterator() throws SQLException {
+        CloseableIterator<T> closeableIterator = this.lastIterator;
+        if (closeableIterator != null) {
+            closeableIterator.close();
+            this.lastIterator = null;
+        }
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection, com.j256.ormlite.dao.CloseableIterable
+    public CloseableIterator<T> closeableIterator() {
+        return closeableIterator(-1);
+    }
+
+    @Override // java.util.Collection
+    public boolean contains(Object obj) {
+        CloseableIterator<T> it = iterator();
+        while (it.hasNext()) {
+            try {
+                if (it.next().equals(obj)) {
+                    try {
+                        return true;
+                    } catch (SQLException unused) {
+                        return true;
+                    }
+                }
+            } finally {
+                try {
+                    it.close();
+                } catch (SQLException unused2) {
+                }
+            }
+        }
+        try {
+            it.close();
+            return false;
+        } catch (SQLException unused3) {
+            return false;
+        }
+    }
+
+    @Override // java.util.Collection
+    public boolean containsAll(Collection<?> collection) {
+        HashSet hashSet = new HashSet(collection);
+        CloseableIterator<T> it = iterator();
+        while (it.hasNext()) {
+            try {
+                hashSet.remove(it.next());
+            } finally {
+                try {
+                    it.close();
+                } catch (SQLException unused) {
+                }
+            }
+        }
+        return hashSet.isEmpty();
+    }
+
+    @Override // java.util.Collection
+    public boolean equals(Object obj) {
+        return super.equals(obj);
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public CloseableWrappedIterable<T> getWrappedIterable() {
+        return getWrappedIterable(-1);
+    }
+
+    @Override // java.util.Collection
+    public int hashCode() {
+        return super.hashCode();
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public boolean isEager() {
+        return false;
+    }
+
+    @Override // java.util.Collection
+    public boolean isEmpty() {
+        CloseableIterator<T> it = iterator();
+        try {
+            return !it.hasNext();
+        } finally {
+            try {
+                it.close();
+            } catch (SQLException unused) {
+            }
+        }
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public CloseableIterator<T> iteratorThrow() throws SQLException {
+        return iteratorThrow(-1);
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public int refreshAll() {
+        throw new UnsupportedOperationException("Cannot call updateAll() on a lazy collection.");
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public int refreshCollection() {
+        return 0;
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, java.util.Collection
+    public boolean remove(Object obj) {
+        CloseableIterator<T> it = iterator();
+        while (it.hasNext()) {
+            try {
+                if (it.next().equals(obj)) {
+                    it.remove();
+                    try {
+                        return true;
+                    } catch (SQLException unused) {
+                        return true;
+                    }
+                }
+            } finally {
+                try {
+                    it.close();
+                } catch (SQLException unused2) {
+                }
+            }
+        }
+        try {
+            it.close();
+            return false;
+        } catch (SQLException unused3) {
+            return false;
+        }
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, java.util.Collection
+    public boolean removeAll(Collection<?> collection) {
+        CloseableIterator<T> it = iterator();
+        boolean z11 = false;
+        while (it.hasNext()) {
+            try {
+                if (collection.contains(it.next())) {
+                    it.remove();
+                    z11 = true;
+                }
+            } finally {
+                try {
+                    it.close();
+                } catch (SQLException unused) {
+                }
+            }
+        }
+        return z11;
+    }
+
+    @Override // java.util.Collection
+    public int size() {
+        CloseableIterator<T> it = iterator();
+        int i11 = 0;
+        while (it.hasNext()) {
+            try {
+                it.moveToNext();
+                i11++;
+            } finally {
+                try {
+                    it.close();
+                } catch (SQLException unused) {
+                }
+            }
+        }
+        return i11;
+    }
+
+    @Override // java.util.Collection
+    public Object[] toArray() {
+        ArrayList arrayList = new ArrayList();
+        CloseableIterator<T> it = iterator();
+        while (it.hasNext()) {
+            try {
+                arrayList.add(it.next());
+            } finally {
+                try {
+                    it.close();
+                } catch (SQLException unused) {
+                }
+            }
+        }
+        return arrayList.toArray();
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public int updateAll() {
+        throw new UnsupportedOperationException("Cannot call updateAll() on a lazy collection.");
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public CloseableIterator<T> closeableIterator(int i11) {
+        try {
+            return iteratorThrow(i11);
+        } catch (SQLException e11) {
+            throw new IllegalStateException("Could not build lazy iterator for " + this.dao.getDataClass(), e11);
+        }
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public CloseableWrappedIterable<T> getWrappedIterable(final int i11) {
+        return new CloseableWrappedIterableImpl(new CloseableIterable<T>() { // from class: com.j256.ormlite.dao.LazyForeignCollection.1
+            @Override // com.j256.ormlite.dao.CloseableIterable
+            public CloseableIterator<T> closeableIterator() {
+                try {
+                    return LazyForeignCollection.this.seperateIteratorThrow(i11);
+                } catch (Exception e11) {
+                    throw new IllegalStateException("Could not build lazy iterator for " + LazyForeignCollection.this.dao.getDataClass(), e11);
+                }
+            }
+
+            @Override // java.lang.Iterable
+            public CloseableIterator<T> iterator() {
+                return closeableIterator();
+            }
+        });
+    }
+
+    @Override // java.util.Collection, java.lang.Iterable
+    public CloseableIterator<T> iterator() {
+        return closeableIterator(-1);
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public CloseableIterator<T> iteratorThrow(int i11) throws SQLException {
+        CloseableIterator<T> closeableIteratorSeperateIteratorThrow = seperateIteratorThrow(i11);
+        this.lastIterator = closeableIteratorSeperateIteratorThrow;
+        return closeableIteratorSeperateIteratorThrow;
+    }
+
+    @Override // com.j256.ormlite.dao.BaseForeignCollection, com.j256.ormlite.dao.ForeignCollection
+    public CloseableIterator<T> iterator(int i11) {
+        return closeableIterator(i11);
+    }
+
+    @Override // java.util.Collection
+    public <E> E[] toArray(E[] eArr) {
+        CloseableIterator<T> it = iterator();
+        ArrayList arrayList = null;
+        int i11 = 0;
+        while (it.hasNext()) {
+            try {
+                T next = it.next();
+                if (i11 >= eArr.length) {
+                    if (arrayList == null) {
+                        arrayList = new ArrayList();
+                        for (E e11 : eArr) {
+                            arrayList.add(e11);
+                        }
+                    }
+                    arrayList.add(next);
+                } else {
+                    eArr[i11] = next;
+                }
+                i11++;
+            } finally {
+                try {
+                    it.close();
+                } catch (SQLException unused) {
+                }
+            }
+        }
+        if (arrayList == null) {
+            if (i11 < eArr.length - 1) {
+                eArr[i11] = 0;
+            }
+            return eArr;
+        }
+        return (E[]) arrayList.toArray(eArr);
+    }
+}

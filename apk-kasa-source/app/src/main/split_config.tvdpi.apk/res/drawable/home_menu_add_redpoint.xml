@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:right="3dp">
+        <bitmap
+            android:gravity="center"
+            android:src="@mipmap/home_menu_add"/>
+    </item>
+    <item>
+        <bitmap
+            android:gravity="top|right"
+            android:src="@mipmap/home_menu_message_red_point"/>
+    </item>
+</layer-list>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="device_setting_img_height">73.5dp</dimen>
+    <dimen name="device_setting_img_margin_bottom">11.2dp</dimen>
+    <dimen name="device_setting_img_margin_end">12dp</dimen>
+    <dimen name="device_setting_img_margin_start">16dp</dimen>
+    <dimen name="device_setting_img_margin_top">11.2dp</dimen>
+    <dimen name="device_setting_model_margin_top">2.5dp</dimen>
+    <dimen name="device_setting_name_margin_top">20.7dp</dimen>
+    <dimen name="quick_setup_search_device_status_bottom">40dp</dimen>
+    <dimen name="tp_material_dialog_card_margin">12dp</dimen>
+    <dimen name="tp_material_dialog_margin">20dp</dimen>
+    <dimen name="tp_material_dialog_text_margin">20dp</dimen>
+</resources>

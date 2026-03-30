@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="iot_generic_product_item_padding_right">10dp</dimen>
+</resources>

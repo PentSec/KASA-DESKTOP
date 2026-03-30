@@ -1,0 +1,12 @@
+package com.tplinkra.lightingeffects.impl;
+
+import com.tplinkra.iot.common.ListingRequest;
+import com.tplinkra.lightingeffects.AbstractLightingEffects;
+
+/* JADX INFO: loaded from: classes7.dex */
+public class ListAllPredefinedEffectsRequest extends ListingRequest {
+    @Override // com.tplinkra.iot.common.Request
+    public String getMethod() {
+        return AbstractLightingEffects.listAllPredefinedEffects;
+    }
+}

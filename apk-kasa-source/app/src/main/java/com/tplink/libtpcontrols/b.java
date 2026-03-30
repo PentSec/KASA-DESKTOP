@@ -1,0 +1,56 @@
+package com.tplink.libtpcontrols;
+
+/* JADX INFO: loaded from: classes6.dex */
+public final class b {
+    public static final int abc_fade_in = 2130771968;
+    public static final int abc_fade_out = 2130771969;
+    public static final int abc_grow_fade_in_from_bottom = 2130771970;
+    public static final int abc_popup_enter = 2130771971;
+    public static final int abc_popup_exit = 2130771972;
+    public static final int abc_shrink_fade_out_from_bottom = 2130771973;
+    public static final int abc_slide_in_bottom = 2130771974;
+    public static final int abc_slide_in_top = 2130771975;
+    public static final int abc_slide_out_bottom = 2130771976;
+    public static final int abc_slide_out_top = 2130771977;
+    public static final int abc_tooltip_enter = 2130771978;
+    public static final int abc_tooltip_exit = 2130771979;
+    public static final int blur_window_in = 2130771990;
+    public static final int blur_window_out = 2130771991;
+    public static final int btn_checkbox_to_checked_box_inner_merged_animation = 2130771996;
+    public static final int btn_checkbox_to_checked_box_outer_merged_animation = 2130771997;
+    public static final int btn_checkbox_to_checked_icon_null_animation = 2130771998;
+    public static final int btn_checkbox_to_unchecked_box_inner_merged_animation = 2130771999;
+    public static final int btn_checkbox_to_unchecked_check_path_merged_animation = 2130772000;
+    public static final int btn_checkbox_to_unchecked_icon_null_animation = 2130772001;
+    public static final int btn_radio_to_off_mtrl_dot_group_animation = 2130772002;
+    public static final int btn_radio_to_off_mtrl_ring_outer_animation = 2130772003;
+    public static final int btn_radio_to_off_mtrl_ring_outer_path_animation = 2130772004;
+    public static final int btn_radio_to_on_mtrl_dot_group_animation = 2130772005;
+    public static final int btn_radio_to_on_mtrl_ring_outer_animation = 2130772006;
+    public static final int btn_radio_to_on_mtrl_ring_outer_path_animation = 2130772007;
+    public static final int design_bottom_sheet_slide_in = 2130772008;
+    public static final int design_bottom_sheet_slide_out = 2130772009;
+    public static final int design_snackbar_in = 2130772010;
+    public static final int design_snackbar_out = 2130772011;
+    public static final int dialog_dismiss = 2130772014;
+    public static final int dialog_show = 2130772019;
+    public static final int item_fade_in = 2130772037;
+    public static final int item_fade_out = 2130772038;
+    public static final int mtrl_bottom_sheet_slide_in = 2130772039;
+    public static final int mtrl_bottom_sheet_slide_out = 2130772040;
+    public static final int mtrl_card_lowers_interpolator = 2130772041;
+    public static final int pop_dismiss = 2130772048;
+    public static final int pop_left_dismiss = 2130772051;
+    public static final int pop_left_show = 2130772052;
+    public static final int pop_show = 2130772053;
+    public static final int slide_in_from_bottom = 2130772074;
+    public static final int slide_in_from_top = 2130772075;
+    public static final int slide_out_to_bottom = 2130772082;
+    public static final int slide_out_to_top = 2130772083;
+    public static final int translate_between_interface_bottom_in = 2130772091;
+    public static final int translate_between_interface_bottom_out = 2130772092;
+    public static final int translate_between_interface_fade_in = 2130772093;
+    public static final int translate_between_interface_fade_out = 2130772094;
+    public static final int translate_between_interface_left_out = 2130772095;
+    public static final int translate_between_interface_right_in = 2130772096;
+}
