@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/graph_temp_hmdt_sensor_featured_action"
+    app:startDestination="@+id/tempHmdtSensorFeaturedActionChooseFragment">
+    <fragment
+        android:label="TempHmdtSensorFeaturedActionChooseFragment"
+        android:name="com.tplink.iot.devices.featuredactions.view.TempHmdtSensorFeaturedActionChooseFragment"
+        android:id="@+id/tempHmdtSensorFeaturedActionChooseFragment">
+        <action
+            android:id="@+id/action_tempHmdtSensorFeaturedActionChooseFragment_to_tempHmdtSensorFATurnOnFanWhenTooWarmFragment"
+            app:destination="@+id/tempHmdtSensorFATurnOnFanWhenTooWarmFragment"
+            app:enterAnim="@anim/push_in_from_right"
+            app:exitAnim="@anim/push_out_to_left"
+            app:popEnterAnim="@anim/push_in_from_left"
+            app:popExitAnim="@anim/push_out_to_right"/>
+        <action
+            android:id="@+id/action_tempHmdtSensorFeaturedActionChooseFragment_to_tempHmdtSensotFATurnOnHumidifierWhenTooDryFragment"
+            app:destination="@+id/tempHmdtSenosrFATurnOnHumidifierWhenTooDryFragment"
+            app:enterAnim="@anim/push_in_from_right"
+            app:exitAnim="@anim/push_out_to_left"
+            app:popEnterAnim="@anim/push_in_from_left"
+            app:popExitAnim="@anim/push_out_to_right"/>
+    </fragment>
+    <fragment
+        android:label="TempHmdtSensorFATurnOnFanWhenTooWarmFragment"
+        android:name="com.tplink.iot.devices.featuredactions.view.TempHmdtSensorFATurnOnFanWhenTooWarmFragment"
+        android:id="@+id/tempHmdtSensorFATurnOnFanWhenTooWarmFragment"/>
+    <fragment
+        android:label="TempHmdtSenosrFATurnOnHumidifierWhenTooDryFragment"
+        android:name="com.tplink.iot.devices.featuredactions.view.TempHmdtSensorFATurnOnHumidifierWhenTooDryFragment"
+        android:id="@+id/tempHmdtSenosrFATurnOnHumidifierWhenTooDryFragment"/>
+</navigation>

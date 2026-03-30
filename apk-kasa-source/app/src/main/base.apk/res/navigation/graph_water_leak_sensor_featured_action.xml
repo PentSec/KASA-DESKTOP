@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/graph_water_leak_sensor_featured_action"
+    app:startDestination="@+id/waterLeakSensorFeaturedActionChooseFragment">
+    <fragment
+        android:label="WaterLeakSensorFeaturedActionChooseFragment"
+        android:name="com.tplink.iot.devices.featuredactions.view.WaterLeakSensorFeaturedActionChooseFragment"
+        android:id="@+id/waterLeakSensorFeaturedActionChooseFragment">
+        <action
+            android:id="@+id/action_waterLeakSensorFeaturedActionChooseFragment_to_waterLeakSensorFAWaterLeakAlarmFragment"
+            app:destination="@+id/waterLeakSensorFAWaterLeakAlarmFragment"
+            app:enterAnim="@anim/push_in_from_right"
+            app:exitAnim="@anim/push_out_to_left"
+            app:popEnterAnim="@anim/push_in_from_left"
+            app:popExitAnim="@anim/push_out_to_right"/>
+        <action
+            android:id="@+id/action_waterLeakSensorFeaturedActionChooseFragment_to_waterLeakSensorFATurnOffDeviceWhenWaterLeakDetectedFragment"
+            app:destination="@+id/waterLeakSensorFATurnOffDeviceWhenWaterLeakDetectedFragment"
+            app:enterAnim="@anim/push_in_from_right"
+            app:exitAnim="@anim/push_out_to_left"
+            app:popEnterAnim="@anim/push_in_from_left"
+            app:popExitAnim="@anim/push_out_to_right"/>
+    </fragment>
+    <fragment
+        android:label="WaterLeakSensorFAWaterLeakAlarmFragment"
+        android:name="com.tplink.iot.devices.featuredactions.view.WaterLeakSensorFAWaterLeakAlarmFragment"
+        android:id="@+id/waterLeakSensorFAWaterLeakAlarmFragment"/>
+    <fragment
+        android:label="WaterLeanSensorFATurnOffDeviceWhenWaterLeakDetectedFragment"
+        android:name="com.tplink.iot.devices.featuredactions.view.WaterLeanSensorFATurnOffDeviceWhenWaterLeakDetectedFragment"
+        android:id="@+id/waterLeakSensorFATurnOffDeviceWhenWaterLeakDetectedFragment"/>
+</navigation>

@@ -1,0 +1,57 @@
+package com.google.android.exoplayer2.ui;
+
+/* JADX INFO: loaded from: classes.dex */
+public final class r {
+    public static final int exo_controls_cc_disabled_description = 2131955038;
+    public static final int exo_controls_cc_enabled_description = 2131955039;
+    public static final int exo_controls_custom_playback_speed = 2131955040;
+    public static final int exo_controls_fastforward_description = 2131955041;
+    public static final int exo_controls_fullscreen_enter_description = 2131955042;
+    public static final int exo_controls_fullscreen_exit_description = 2131955043;
+    public static final int exo_controls_hide = 2131955044;
+    public static final int exo_controls_next_description = 2131955045;
+    public static final int exo_controls_overflow_hide_description = 2131955046;
+    public static final int exo_controls_overflow_show_description = 2131955047;
+    public static final int exo_controls_pause_description = 2131955048;
+    public static final int exo_controls_play_description = 2131955049;
+    public static final int exo_controls_playback_speed = 2131955050;
+    public static final int exo_controls_playback_speed_normal = 2131955051;
+    public static final int exo_controls_previous_description = 2131955052;
+    public static final int exo_controls_repeat_all_description = 2131955053;
+    public static final int exo_controls_repeat_off_description = 2131955054;
+    public static final int exo_controls_repeat_one_description = 2131955055;
+    public static final int exo_controls_rewind_description = 2131955056;
+    public static final int exo_controls_seek_bar_description = 2131955057;
+    public static final int exo_controls_settings_description = 2131955058;
+    public static final int exo_controls_show = 2131955059;
+    public static final int exo_controls_shuffle_off_description = 2131955060;
+    public static final int exo_controls_shuffle_on_description = 2131955061;
+    public static final int exo_controls_stop_description = 2131955062;
+    public static final int exo_controls_time_placeholder = 2131955063;
+    public static final int exo_controls_vr_description = 2131955064;
+    public static final int exo_download_completed = 2131955065;
+    public static final int exo_download_description = 2131955066;
+    public static final int exo_download_downloading = 2131955067;
+    public static final int exo_download_failed = 2131955068;
+    public static final int exo_download_notification_channel_name = 2131955069;
+    public static final int exo_download_removing = 2131955070;
+    public static final int exo_item_list = 2131955071;
+    public static final int exo_track_bitrate = 2131955072;
+    public static final int exo_track_mono = 2131955073;
+    public static final int exo_track_resolution = 2131955074;
+    public static final int exo_track_role_alternate = 2131955075;
+    public static final int exo_track_role_closed_captions = 2131955076;
+    public static final int exo_track_role_commentary = 2131955077;
+    public static final int exo_track_role_supplementary = 2131955078;
+    public static final int exo_track_selection_auto = 2131955079;
+    public static final int exo_track_selection_none = 2131955080;
+    public static final int exo_track_selection_title_audio = 2131955081;
+    public static final int exo_track_selection_title_text = 2131955082;
+    public static final int exo_track_selection_title_video = 2131955083;
+    public static final int exo_track_stereo = 2131955084;
+    public static final int exo_track_surround = 2131955085;
+    public static final int exo_track_surround_5_point_1 = 2131955086;
+    public static final int exo_track_surround_7_point_1 = 2131955087;
+    public static final int exo_track_unknown = 2131955088;
+    public static final int status_bar_notification_info_overflow = 2131961459;
+}

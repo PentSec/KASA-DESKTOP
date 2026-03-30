@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-path
+        name="photo_path"
+        path="Pictures/kasa"/>
+    <external-path
+        name="camera_path"
+        path="DCIM/Camera"/>
+    <external-path
+        name="portrait_path"
+        path="TPLINK/Portrait"/>
+    <external-path
+        name="temp_path"
+        path="TPLINK/Temp"/>
+    <external-files-path
+        name="logs_file_path"
+        path="/LogFiles"/>
+    <external-files-path
+        name="temp_path"
+        path="."/>
+</paths>

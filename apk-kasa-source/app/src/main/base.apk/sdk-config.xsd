@@ -1,0 +1,2582 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xmlns="http://iot.tplinkra.com/1.0/sdk-config"
+            targetNamespace="http://iot.tplinkra.com/1.0/sdk-config"
+            elementFormDefault="qualified">
+
+    <xsd:element name="SDKConfig" type="SDKConfig"/>
+    <xsd:complexType name="SDKConfig">
+        <xsd:sequence>
+            <xsd:element name="IOT" type="IOT" minOccurs="0"/>
+            <xsd:element name="Device" type="DeviceConfig" minOccurs="0"/>
+            <xsd:element name="Database" type="DatabaseConfig" minOccurs="0"/>
+            <xsd:element name="TPLINKAppServer" type="TPLINKAppServer" minOccurs="0"/>
+            <xsd:element name="TPLINKDeviceServer" type="TPLINKDeviceServerConfig" minOccurs="0"/>
+            <xsd:element name="TPLINKAppServerExtensions" type="TPLINKAppServerExtensions" minOccurs="0"/>
+            <xsd:element name="TPLINKEmailProxy" type="TPLINKEmailProxy" minOccurs="0"/>
+            <xsd:element name="Factory" type="Factory" minOccurs="0"/>
+            <xsd:element name="Test" type="Test" minOccurs="0"/>
+            <xsd:element name="Network" type="Network" minOccurs="0"/>
+            <xsd:element name="OAuth" type="AuthConfig" minOccurs="0"/>
+            <xsd:element name="AmazonAWS" type="AmazonAWSConfig" minOccurs="0"/>
+            <xsd:element name="BackOffice" type="BackOfficeConfig" minOccurs="0"/>
+            <xsd:element name="CloudStorage" type="CloudStorageConfig" minOccurs="0"/>
+            <xsd:element name="MessageBroker" type="MessageBrokerConfig" minOccurs="0"/>
+            <xsd:element name="Scenes" type="SceneConfig" minOccurs="0"/>
+            <xsd:element name="Rules" type="RuleConfig" minOccurs="0"/>
+            <xsd:element name="Google" type="GoogleConfig" minOccurs="0"/>
+            <xsd:element name="Logging" type="LoggingConfig" minOccurs="0"/>
+            <xsd:element name="Json" type="JsonConfig" minOccurs="0"/>
+            <xsd:element name="ActivityCenter" type="ActivityCenterConfig" minOccurs="0"/>
+            <xsd:element name="Notifications" type="NotificationsConfig" minOccurs="0"/>
+            <xsd:element name="CameraStorage" type="CameraStorageConfig" minOccurs="0"/>
+            <xsd:element name="CameraServer" type="CameraServerConfig" minOccurs="0"/>
+            <xsd:element name="Environment" type="EnvironmentConfig" minOccurs="0"/>
+            <xsd:element name="SubscriptionGateway" type="SubscriptionGatewayConfig" minOccurs="0"/>
+            <xsd:element name="Amazon" type="AmazonConfig" minOccurs="0"/>
+            <xsd:element name="AmazonSES" type="AmazonSESConfig" minOccurs="0"/>
+            <xsd:element name="Mock" type="MockConfig" minOccurs="0"/>
+            <xsd:element name="DeviceTelemetry" type="DeviceTelemetryConfig" minOccurs="0"/>
+            <xsd:element name="SmartActions" type="SmartActionsConfig" minOccurs="0"/>
+            <xsd:element name="IAM" type="IAMConfig" minOccurs="0"/>
+            <xsd:element name="ComplianceServer" type="ComplianceServerConfig" minOccurs="0"/>
+            <xsd:element name="Audits" type="AuditsConfig" minOccurs="0"/>
+            <xsd:element name="Legalese" type="LegaleseConfig" minOccurs="0"/>
+            <xsd:element name="DeviceGroups" type="DeviceGroupsConfig" minOccurs="0"/>
+            <xsd:element name="AppleHomeKit" type="AppleHomeKitConfig" minOccurs="0"/>
+            <xsd:element name="IntellivisionVAE" type="VideoAlgorithmConfig" minOccurs="0"/>
+            <xsd:element name="IntellivisionVSE" type="VideoAlgorithmConfig" minOccurs="0"/>
+            <xsd:element name="TimezoneIndex" type="TimezoneIndexConfig" minOccurs="0"/>
+            <xsd:element name="DistributedLock" type="DistributedLockConfig" minOccurs="0"/>
+            <xsd:element name="VideoAnalytics" type="VideoAnalyticsConfig" minOccurs="0"/>
+            <xsd:element name="Prismic" type="PrismicConfig" minOccurs="0"/>
+            <xsd:element name="MessageRouter" type="MessageRouterConfig" minOccurs="0"/>
+            <xsd:element name="Api" type="ApiConfig" minOccurs="0"/>
+            <xsd:element name="AppServerEvents" type="AppServerEventsConfig" minOccurs="0"/>
+            <xsd:element name="EventsServer" type="EventsServerConfig" minOccurs="0"/>
+            <xsd:element name="Mailchimp" type="MailchimpConfig" minOccurs="0"/>
+            <xsd:element name="Campaign" type="CampaignConfig" minOccurs="0"/>
+            <xsd:element name="PlatformCloud" type="PlatformCloudConfig" minOccurs="0"/>
+            <xsd:element name="DeviceCache" type="DeviceCacheConfig" minOccurs="0"/>
+            <xsd:element name="Shortener" type="ShortenerConfig" minOccurs="0"/>
+            <xsd:element name="AppSetting" type="AppSettingConfig" minOccurs="0"/>
+            <xsd:element name="DeepLink" type="DeepLinkConfig" minOccurs="0"/>
+            <xsd:element name="VideoSharing" type="VideoSharingConfig" minOccurs="0"/>
+            <xsd:element name="Websocket" type="WebsocketConfig" minOccurs="0"/>
+            <xsd:element name="Whitelisting" type="WhitelistingConfig" minOccurs="0"/>
+            <xsd:element name="Webrtc" type="WebrtcConfig" minOccurs="0"/>
+            <xsd:element name="VideoProcessing" type="VideoProcessingConfig" minOccurs="0"/>
+            <xsd:element name="EnergyMonitoring" type="EnergyMonitoringConfig" minOccurs="0"/>
+            <xsd:element name="OutboundLinks" type="OutboundLinksConfig" minOccurs="0"/>
+            <xsd:element name="CacheProviders" type="CacheProvidersConfig" minOccurs="0"/>
+            <xsd:element name="ApiGateway" type="ApiGatewayConfig" minOccurs="0"/>
+            <xsd:element name="Server" type="ServerConfig" minOccurs="0"/>
+            <xsd:element name="LightingEffects" type="LightingEffectsConfig" minOccurs="0"/>
+            <xsd:element name="SamsungSmartThings" type="SamsungSmartThingsConfig" minOccurs="0"/>
+            <xsd:element name="Scheduler" type="SchedulerConfig" minOccurs="0"/>
+            <xsd:element name="Compliance" type="ComplianceConfig" minOccurs="0"/>
+            <xsd:element name="Flags" type="FlagsConfig" minOccurs="0"/>
+            <xsd:element name="MetricsCollection" type="MetricsCollectionConfig" minOccurs="0"/>
+            <xsd:element name="Sapient" type="SapientConfig" minOccurs="0"/>
+            <xsd:element name="SapientDev" type="SapientConfig" minOccurs="0"/>
+            <xsd:element name="AlexaSmartEnergy" type="AlexaSmartEnergyConfig" minOccurs="0"/>
+            <xsd:element name="Multipart" type="MultipartConfig" minOccurs="0"/>
+            <xsd:element name="DirectedCustomer" type="DirectedCustomerConfig" minOccurs="0"/>
+            <xsd:element name="TargetGroupIPDiscovery" type="TargetGroupIPDiscoveryConfig" minOccurs="0"/>
+            <xsd:element name="TplinkVAE" type="VideoAlgorithmConfig" minOccurs="0"/>
+            <xsd:element name="TplinkVSE" type="VideoAlgorithmConfig" minOccurs="0"/>
+            <xsd:element name="Lifecycle" type="LifecycleConfig" minOccurs="0"/>
+            <xsd:element name="IFTTT" type="IFTTTConfig" minOccurs="0"/>
+            <xsd:element name="UserAccount" type="UserAccountConfig" minOccurs="0"/>
+            <xsd:element name="Geofence" type="GeofenceConfig" minOccurs="0"/>
+            <xsd:element name="ElasticsearchProxy" type="ElasticsearchProxyConfig" minOccurs="0"/>
+            <xsd:element name="CoturnDiscovery" type="CoturnDiscoveryConfig" minOccurs="0"/>
+
+            <!--
+                KubernetesCluster:
+                All cluster related common configuration, namespace should be configured here. The configuration may be overriden based on the KubernetesClient.Cluster configuration
+            -->
+            <xsd:element name="KubernetesCluster" type="KubernetesClusterConfig" minOccurs="0"/>
+
+            <!-- KubernetesClient:
+                 This config must be avoided and should not be used by individual services.
+                 Each service must define it's own KubernetesClient property.
+             -->
+            <xsd:element name="KubernetesClient" type="KubernetesClientConfig" minOccurs="0"/>
+            <xsd:element name="KubernetesPodDiscovery" type="KubernetesPodDiscoveryConfig" minOccurs="0"/>
+            <xsd:element name="ExternalApi" type="ExternalApiConfig" minOccurs="0"/>
+            <xsd:element name="AccountFeatures" type="AccountFeaturesConfig" minOccurs="0"/>
+            <xsd:element name="FeatureRegistry" type="FeatureRegistryConfig" minOccurs="0"/>
+            <xsd:element name="KasaCareV3" type="KasaCareV3Config" minOccurs="0"/>
+            <xsd:element name="Ingress" type="IngressConfig" minOccurs="0"/>
+            <xsd:element name="DeviceControlJms" type="DeviceControlJmsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:simpleType name="Environment">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="local"/>
+            <xsd:enumeration value="development"/>
+            <xsd:enumeration value="staging"/>
+            <xsd:enumeration value="production"/>
+            <xsd:enumeration value="stub"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:complexType name="IOT">
+        <xsd:sequence>
+            <xsd:element name="EnableRawRequest" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="EnableRawResponse" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="IOTCloud" type="IOTCloud" minOccurs="0"/>
+            <xsd:element name="Installers" type="Installers" minOccurs="0"/>
+            <xsd:element name="Database" type="DatabaseConfig" minOccurs="0"/>
+            <xsd:element name="Services" type="IOTServices" minOccurs="0"/>
+            <xsd:element name="Events" type="EventsConfig" minOccurs="0"/>
+            <xsd:element name="Compliance" type="ComplianceConfig" minOccurs="0"/>
+            <xsd:element name="Clients" type="ClientsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IOTCloud">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Timeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="SecretKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ClientId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Region" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="MasterRegion" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="RegionEndpoints" minOccurs="0">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="Endpoint" type="RegionEndpointConfig" minOccurs="0" maxOccurs="unbounded"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="VerifyCertificate" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IOTServices">
+        <xsd:sequence>
+            <xsd:element name="Service" type="IOTService" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IOTService">
+        <xsd:sequence>
+            <xsd:element name="Name" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Url" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Installers">
+        <xsd:sequence>
+            <xsd:element name="Installer" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DatabaseConfig">
+        <xsd:sequence>
+            <xsd:element name="ReadOnlyConnection" type="DatabaseConnectionConfig" minOccurs="0"/>
+            <xsd:element name="ReadWriteConnection" type="DatabaseConnectionConfig" minOccurs="0"/>
+            <xsd:element name="ReadWriteStrongConsistency" type="ReadWriteStrongConsistencyConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DatabaseConnectionConfig">
+        <xsd:sequence>
+            <xsd:element name="Location" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Driver" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Version" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ConnectionMaxAge" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="CryptoProvider" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="UsePooledConnectionSource" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ReadWriteStrongConsistencyConfig">
+        <xsd:sequence>
+            <xsd:element name="RetryLimit" type="xsd:integer"/>
+            <xsd:element name="WaitBetweenRetryInMs" type="xsd:integer"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EventsConfig">
+        <xsd:sequence>
+            <xsd:element name="Post" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="Subscribe" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EndpointConfig">
+        <xsd:sequence>
+            <xsd:element name="Id" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Host" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Port" type="xsd:integer" minOccurs="0"/>
+            <!-- deprecated. use ConnectionTimeout instead-->
+            <xsd:element name="Timeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ConnectionTimeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ReadTimeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="SSLConfigUsingParamStore" type="SSLConfigUsingParamStoreConfig" minOccurs="0"/>
+            <xsd:element name="BasicAuthentication" type="BasicAuthenticationConfig" minOccurs="0"/>
+            <xsd:element name="IsMock" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="MinThreads" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxThreads" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="CircuitBreaker" type="CircuitBreakerConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CircuitBreakerConfig">
+        <xsd:sequence>
+            <xsd:element name="EventCountCircuitBreaker" type="EventCountCircuitBreakerConfig" minOccurs="0"/>
+
+            <!--
+                IotErrorCodes: A comma-separated list of IOT error codes which will be used to identify a circuit breaker opening event. No-value or blank values are ignored.
+
+                eg. <IotErrorCodes>-99066,-99067,-99103</IotErrorCodes>
+            -->
+
+            <xsd:element name="IotErrorCodes" type="xsd:string" minOccurs="0"/>
+
+            <!--
+                HttpStatusCodes: A comma-separated list of HTTP status codes which will be used to identify a circuit breaker opening event. No-value or blank values are ignored.
+
+                eg. <HttpStatusCodes>503,400,500</HttpStatusCodes>
+            -->
+            <xsd:element name="HttpStatusCodes" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <!--
+
+        EventCountCircuitBreaker
+
+        Eg. 1) Deal with an unreliable service
+
+        In the below configuration, we accept up to 10 errors in 1 minute;
+        if this limit is reached, the service is given a rest time of 10 seconds
+
+        <EventCountCircuitBreaker>
+            <OpeningThreshold>10</OpeningThreshold>
+            <OpeningInterval>1</OpeningInterval>
+            <OpeningUnit>MINUTES</OpeningUnit>
+            <ClosingThreshold>2</ClosingThreshold> <- ClosingThreshold is ignored in this case by the Java implementation.
+            <ClosingInterval>10</ClosingInterval>
+            <ClosingUnit>SECONDS</ClosingUnit>
+        </EventCountCircuitBreaker>
+
+        Sample Java Implementation
+
+        ...
+
+        // EventCountCircuitBreaker breaker = new EventCountCircuitBreaker(OpeningThreshold, OpeningInterval, OpeningUnit, ClosingThreshold, ClosingInterval, ClosingUnit);
+        EventCountCircuitBreaker breaker = new EventCountCircuitBreaker(10, 1, TimeUnit.MINUTES, 2, 10, TimeUnit.SECONDS);
+        ..
+        ..
+        public void handleRequest(Request request) {
+            if (breaker.checkState()) {
+                try {
+                    service.doSomething();
+                } catch (ServiceException ex) {
+                    breaker.incrementAndCheckState();
+                }
+            } else {
+                // return an error code, use an alternative service, etc.
+            }
+        }
+
+        ...
+
+
+    -->
+
+    <xsd:complexType name="EventCountCircuitBreakerConfig">
+        <xsd:sequence>
+            <!--
+                OpeningThreshold: the threshold for opening the circuit breaker; if this
+                number of events is received in the time span determined by the opening interval,
+                the circuit breaker is opened
+            -->
+            <xsd:element name="OpeningThreshold" type="xsd:integer" minOccurs="0"/>
+
+            <!--
+                OpeningInterval: The interval for opening the circuit breaker
+            -->
+            <xsd:element name="OpeningInterval" type="xsd:long" minOccurs="0"/>
+
+            <!--
+                OpeningUnit:  The java.util.concurrent.TimeUnit defining the opening interval.
+
+                Values: MILLISECONDS, SECONDS, MINUTES, HOURS
+            -->
+            <xsd:element name="OpeningUnit" type="xsd:string" minOccurs="0"/>
+
+            <!--
+                ClosingThreshold: The threshold for closing the circuit breaker; if the
+                number of events received in the time span determined by the closing interval goes
+                below this threshold, the circuit breaker is closed again
+            -->
+            <xsd:element name="ClosingThreshold" type="xsd:integer" minOccurs="0"/>
+
+            <!--
+                ClosingInterval: The interval for closing the circuit breaker
+            -->
+            <xsd:element name="ClosingInterval" type="xsd:long" minOccurs="0"/>
+
+            <!--
+                ClosingUnit:  The java.util.concurrent.TimeUnit defining the closing interval.
+
+                Values: MILLISECONDS, SECONDS, MINUTES, HOURS
+            -->
+            <xsd:element name="ClosingUnit" type="xsd:string" minOccurs="0"/>
+
+
+            <!--
+                CheckInterval: The check interval for opening or closing the circuit breaker
+            -->
+            <xsd:element name="CheckInterval" type="xsd:long" minOccurs="0"/>
+
+            <!--
+                CheckUnit:  The java.util.concurrent.TimeUnit defining the check interval.
+
+                Values: MILLISECONDS, SECONDS, MINUTES, HOURS
+            -->
+            <xsd:element name="CheckUnit" type="xsd:string" minOccurs="0"/>
+
+
+            <!--
+                Threshold:  the threshold for changing the status of the circuit breaker; if
+                the number of events received in a check interval is greater than this value, the
+                circuit breaker is opened; if it is lower than this value, it is closed again
+            -->
+            <xsd:element name="Threshold" type="xsd:integer" minOccurs="0"/>
+
+
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="BasicAuthenticationConfig">
+        <xsd:sequence>
+            <xsd:element name="Username" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Password" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="RegionEndpointConfig">
+        <xsd:sequence>
+            <xsd:element name="Region" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="CameraStorageS3BucketName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:simpleType name="TokenGenerationScheme">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="REMOTE"/>
+            <xsd:enumeration value="LOCAL"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:complexType name="TPLINKAppServer">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Timeout" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="AppType" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AppPackageName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="TcspVersion" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="TerminalUUID" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="EndpointParams" type="EndpointParams" minOccurs="0"/>
+            <xsd:element name="IOTServiceKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="VerifyCertificate" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="IsMock" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="AppServerEndpoints" minOccurs="0">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="Endpoint" type="RegionEndpointConfig" minOccurs="0" maxOccurs="unbounded"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="AccessKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SecretKey" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TPLINKDeviceServerConfig">
+        <xsd:sequence>
+            <xsd:element name="DeviceServer" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="DeviceSefServer" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TPLINKAppServerExtensions">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Timeout" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="EndpointParams" type="EndpointParams" minOccurs="0"/>
+            <xsd:element name="IsMock" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EndpointParams">
+        <xsd:sequence>
+            <xsd:element name="AppName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AppVersion" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="TerminalID" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="OSPlatform" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="NetworkType" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Locale" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="BizCloudType" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceServerConfig">
+        <xsd:sequence>
+            <xsd:element name="DeviceServerEndpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="DeviceSefServerEndpoint" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TPLINKEmailProxy">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Timeout" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="Platform" type="xsd:string" maxOccurs="1"/>
+            <xsd:element name="SenderEmail" type="EmailAddress" minOccurs="1"/>
+            <xsd:element name="TemplateLocation" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="EmailTemplates" type="EmailTemplates" maxOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EmailAddress">
+        <xsd:sequence>
+            <xsd:element name="Title" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Email" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EmailTemplates">
+        <xsd:sequence>
+            <xsd:element name="EmailTemplate" type="EmailTemplate" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EmailTemplate">
+        <xsd:sequence>
+            <xsd:element name="Type" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Location" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+
+    <xsd:complexType name="AppServerParams">
+        <xsd:sequence>
+            <xsd:element name="AppName" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="AppVersion" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="TerminalID" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="OSPlatform" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="NetworkType" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Locale" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Factory">
+        <xsd:sequence>
+            <xsd:element name="DeviceTypes" type="DeviceTypes" minOccurs="0"/>
+            <xsd:element name="Devices" type="Devices" minOccurs="0"/>
+            <xsd:element name="DiscoveryAgents" type="DiscoveryAgents" minOccurs="0"/>
+            <xsd:element name="DiscoverUnknownDevices" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="DeviceConfigSupplierInitialDelaySeconds" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="DeviceConfigSupplierPeriodSeconds" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Test">
+        <xsd:sequence>
+            <xsd:element name="ConfigLocation" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="StubType" type="StubType" minOccurs="0"/>
+            <xsd:element name="StubLocation" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="StubUrl" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Namespace" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:simpleType name="StubType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="local"/>
+            <xsd:enumeration value="remote"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:complexType name="DeviceTypes">
+        <xsd:sequence>
+            <xsd:element name="DeviceType" type="DeviceType" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceType">
+        <xsd:sequence>
+            <xsd:element name="Type" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="CapabilitiesLocation" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="CapabilitiesUrl" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DiscoveryAgents">
+        <xsd:sequence>
+            <xsd:element name="DiscoveryAgent" type="DiscoveryAgent" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DiscoveryAgent">
+        <xsd:sequence>
+            <xsd:element name="Key" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Implementation" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="LocalDiscoveryInterval" type="xsd:integer" minOccurs="1"/>
+            <xsd:element name="RemoteDiscoveryInterval" type="xsd:integer" minOccurs="1"/>
+            <xsd:element name="LocalTTL" type="xsd:integer" minOccurs="1"/>
+            <xsd:element name="RemoteTTL" type="xsd:integer" minOccurs="1"/>
+            <xsd:element name="CellularDiscoveryInterval" type="xsd:integer" minOccurs="1"/>
+            <xsd:element name="IsHubDeviceAgent" type="xsd:boolean" minOccurs="0" default="false"/>
+            <xsd:element name="HubDeviceType" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="DisableAging" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Devices">
+        <xsd:sequence>
+            <xsd:element name="Device" type="Device" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Device">
+        <xsd:sequence>
+            <xsd:element name="Id" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Name" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="DeviceType" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="DeviceCategory" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Model" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Implementation" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="DeviceCapabilitiesLocation" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="DeviceCapabilitiesUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="DiscoveryAgentKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="IsHub" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="HubDeviceDiscoveryAgentKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="RemoveLocalAgedDevice" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="RemoveRemoteAgedDevice" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="DisableLocalDiscovery" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="UseTerminalID" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="IsParent" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="ParentClassification" type="xsd:string" minOccurs="0"/> <!-- One of (ClassA, ClassB) -->
+            <xsd:element name="IsParentDiscoverable" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="IsChild" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="Module" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Network">
+        <xsd:sequence>
+            <xsd:element name="TCPConfig" type="TCPConfig" minOccurs="0"/>
+            <xsd:element name="UDPConfig" type="UDPConfig" minOccurs="0"/>
+            <xsd:element name="TDPConfig" type="TDPConfig" minOccurs="0"/>
+            <xsd:element name="HTTPConfig" type="HTTPConfig" minOccurs="0"/>
+
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TCPConfig">
+        <xsd:sequence>
+            <xsd:element name="TCPSocketProvider" type="xsd:string"/>
+            <xsd:element name="ConnectionTimeout" type="xsd:integer"/>
+            <xsd:element name="ReadTimeout" type="xsd:integer"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="UDPConfig">
+        <xsd:sequence>
+            <xsd:element name="UDPSocketProvider" type="xsd:string"/>
+            <xsd:element name="Timeout" type="xsd:integer"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TDPConfig">
+        <xsd:sequence>
+            <xsd:element name="TDPSocketProvider" type="xsd:string"/>
+            <xsd:element name="Timeout" type="xsd:integer"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="HTTPConfig">
+        <xsd:sequence>
+            <xsd:element name="HTTPURLConnectionProvider" type="xsd:string"/>
+            <xsd:element name="ConnectionTimeout" type="xsd:integer"/>
+            <xsd:element name="ReadTimeout" type="xsd:integer"/>
+            <xsd:element name="SSLConfig" type="SSLConfig" minOccurs="0"/>
+            <xsd:element name="LogLevel" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SSLConfig">
+        <xsd:sequence>
+            <xsd:element name="TrustAllCertificates" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="TrustAllHostnames" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="AllowedCertificates" type="SSLCertificatesConfig" minOccurs="0"/>
+            <xsd:element name="AllowedHostnames" type="SSLHostnamesConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SSLCertificatesConfig">
+        <xsd:sequence>
+            <xsd:element name="Certificates" type="SSLCertificates" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SSLCertificates">
+        <xsd:sequence>
+            <xsd:element name="Certificate" type="SSLCertificateConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SSLCertificateConfig">
+        <xsd:sequence>
+            <xsd:element name="Key" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Url" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ResourcePath" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SSLConfigUsingParamStoreConfig">
+        <xsd:sequence>
+            <xsd:element name="PublicKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="PrivateKey" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SSLHostnamesConfig">
+        <xsd:sequence>
+            <xsd:element name="Hostnames" type="SSLHostnames" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SSLHostnames">
+        <xsd:sequence>
+            <xsd:element name="Hostname" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AuthConfig">
+        <xsd:sequence>
+            <xsd:element name="CloudServicesClientId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AppServicesClientId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="DeviceServicesClientId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="DirectedCustomerClientId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Database" type="DatabaseConfig" minOccurs="0"/>
+            <xsd:element name="IntegrationProviders" type="IntegrationProviders" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+            <xsd:element name="DynamoDbConfig" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="CountryCodeValidation" type="CountryCodeConfig" minOccurs="0"/>
+            <xsd:element name="AdminJwtProvider" type="JwtAuthConfig" minOccurs="0"/>
+            <xsd:element name="DeviceJwtProvider" type="JwtAuthConfig" minOccurs="0"/>
+            <xsd:element name="DeviceRefreshJwtProvider" type="JwtAuthConfig" minOccurs="0"/>
+            <xsd:element name="NewsletterSubscriberJwtProvider" type="JwtAuthConfig" minOccurs="0"/>
+            <xsd:element name="VideoSharingJwtProvider" type="JwtAuthConfig" minOccurs="0"/>
+            <xsd:element name="InternalOAuthIntegrationSupportedNetworks"
+                         type="InternalOAuthIntegrationSupportedNetworks" minOccurs="0"/>
+            <xsd:element name="RunMigrationUntil" type="xsd:long" minOccurs="0"/>
+
+            <!--for mock-->
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IntegrationProviders">
+        <xsd:sequence>
+            <xsd:element name="IntegrationProvider" type="IntegrationProvider" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+        <xsd:attribute name="defaultIntegrationLimit" type="xsd:positiveInteger"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="IntegrationProvider">
+        <xsd:sequence>
+            <xsd:element name="Network" type="xsd:string"/>
+            <xsd:element name="Implementation" type="xsd:string"/>
+            <xsd:element name="IntegrationLimit" type="xsd:positiveInteger" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="BackOfficeConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="DatabaseConfig"/>
+            <xsd:element name="UserFeedback" type="UserFeedbackConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="UserFeedbackConfig">
+        <xsd:sequence>
+            <xsd:element name="SNSTopicArn" type="xsd:string"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AmazonAWSConfig">
+        <xsd:sequence>
+            <xsd:element name="Region" type="xsd:string"/>
+            <xsd:element name="CredentialProvider" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Profile" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SocketTimeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="AccountId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AccessKeyId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SecretAccessKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="MaxConnections" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceLogsConfig">
+        <xsd:sequence>
+            <xsd:element name="AmazonAWS" type="AmazonAWSConfig" minOccurs="0"/>
+            <xsd:element name="AmazonS3" type="AmazonS3Config"/>
+            <xsd:element name="S3ExpirationInSecs" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="GoogleAnalyticsConfig">
+        <xsd:sequence>
+            <xsd:element name="TrackingID" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="AppName" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="AppVersion" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CloudStorageConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="DatabaseConfig"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ECommerceConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="DatabaseConfig"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="PaymentGatewayConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="DatabaseConfig"/>
+            <xsd:element name="Subscription" type="SubscriptionConfig"/>
+            <xsd:element name="Stripe" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="Paypal" type="IntegrationClient" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IntegrationClient">
+        <xsd:sequence>
+            <xsd:element name="Title" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="IntegrationClientId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="PublicKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SecretKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="RedirectUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AuthorizationUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AccessTokenUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="InvocationUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ApiVersion" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Permissions" type="Permissions" minOccurs="0"/>
+            <xsd:element name="IntegrationImplementation" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="CredentialsFileLocation" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="PermanentToken" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="KinesisProducer" type="AWSKinesisProducerConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Permissions">
+        <xsd:sequence>
+            <xsd:element name="Permission" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MessageBrokerConfig">
+        <xsd:sequence>
+            <xsd:element name="MessageBrokerProvider" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Topic" type="JMSDestinationConfig" minOccurs="0"/>
+            <xsd:element name="StreamConsumer" type="AWSKinesisConsumerConfig" minOccurs="0"/>
+            <xsd:element name="StreamProducer" type="AWSKinesisProducerConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AWSKinesisProducerConfig">
+        <xsd:sequence>
+            <xsd:element name="Region" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="StreamName" type="xsd:string" minOccurs="0"/>
+
+            <xsd:element name="RecordMaxBufferTime" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="RecordTtl" type="xsd:unsignedLong" minOccurs="0"/>
+
+            <xsd:element name="MinConnections" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxConnections" type="xsd:integer" minOccurs="0"/>
+
+            <xsd:element name="RequestTimeout" type="AWSKinesisRequestTimeout" minOccurs="0"/>
+
+            <xsd:element name="AggregationEnabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="AggregationMaxCount" type="xsd:unsignedLong" minOccurs="0"/>
+            <xsd:element name="AggregationMaxSize" type="xsd:integer" minOccurs="0"/>
+
+            <xsd:element name="CollectionMaxCount" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="CollectionMaxSize" type="xsd:unsignedLong" minOccurs="0"/>
+
+            <xsd:element name="ConnectTimeout" type="xsd:integer" minOccurs="0"/>
+
+            <xsd:element name="FailIfThrottled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="RateLimit" type="xsd:unsignedLong" minOccurs="0"/>
+
+            <xsd:element name="LogLevel" type="xsd:string" minOccurs="0"/> <!-- info|warning|error -->
+
+            <xsd:element name="KinesisEndpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="KinesisPort" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="VerifyCertificate" type="xsd:boolean" minOccurs="0"/>
+
+            <xsd:element name="MetricsGranularity" type="xsd:string" minOccurs="0"/> <!-- global|stream|shard -->
+            <xsd:element name="MetricsLevel" type="xsd:string" minOccurs="0"/> <!-- none|summary|detailed -->
+            <xsd:element name="MetricsNamespace" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="MetricsUploadDelay" type="xsd:integer" minOccurs="0"/>
+
+            <xsd:element name="ThreadingModel" type="xsd:string"
+                         minOccurs="0"/> <!-- PER_REQUEST, POOLED. Default: PER_REQUEST -->
+            <xsd:element name="ThreadPoolSize" type="xsd:integer" minOccurs="0"/>
+
+            <xsd:element name="CredentialsRefreshDelay" type="xsd:long" minOccurs="0"/>
+
+            <xsd:element name="DisableCbor" type="xsd:boolean" minOccurs="0"/>
+
+            <xsd:element name="CheckPostedMessage" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="CheckPostedMessageTimeoutMs" type="xsd:long" minOccurs="0"/>
+
+            <xsd:element name="AccessKeyId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SecretAccessKey" type="xsd:string" minOccurs="0"/>
+
+            <xsd:element name="ExternalAccountRegion" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ExternalRoleArn" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ExternalRoleId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ExternalRoleSessionName" type="xsd:string" minOccurs="0"/>
+
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:simpleType name="AWSKinesisRequestTimeout">
+        <xsd:restriction base="xsd:integer">
+            <xsd:minInclusive value="100"/>
+            <xsd:maxInclusive value="600000"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="LambdaLogLevel">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="debug"/>
+            <xsd:enumeration value="info"/>
+            <xsd:enumeration value="warn"/>
+            <xsd:enumeration value="error"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:complexType name="AWSKinesisConsumerConfig">
+        <xsd:sequence>
+            <xsd:element name="Region" type="xsd:string"/>
+            <xsd:element name="StreamName" type="xsd:string"/>
+            <xsd:element name="AppName" type="xsd:string"/>
+            <xsd:element name="InitialStreamPosition" type="xsd:string"/>
+            <xsd:element name="IdleTimeBetweenReadsInMillis" type="xsd:long"/>
+            <xsd:element name="MaxRecords" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxGetRecordsThreadPool" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxPendingProcessRecordsInput" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxRecordsCount" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="CheckpointIntervalInMillis" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="BackoffTimeInMillis" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="ThreadPoolSize" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ThreadPoolTimeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="DisableCbor" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="DisableCertChecking" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="MetricsLevel" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ShutdownTimeoutSecs" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SubscriptionConfig">
+        <xsd:sequence>
+            <xsd:element name="SystemCouponPrefix" type="xsd:string"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SceneConfig">
+        <xsd:sequence>
+            <xsd:element name="ExecutionPoolSize" type="xsd:integer"/>
+            <xsd:element name="ExecutionTimeout" type="xsd:integer"/>
+            <xsd:element name="PoolSize" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Elasticsearch" type="ElasticSearchConfig" minOccurs="0"/>
+            <xsd:element name="SceneIndex" type="IndexConfig" minOccurs="0"/>
+            <xsd:element name="MaxLimit" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="RuleConfig">
+        <xsd:sequence>
+            <xsd:element name="PoolSize" type="xsd:integer"/>
+            <xsd:element name="ExecutionTimeout" type="xsd:integer"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="GoogleConfig">
+        <xsd:sequence>
+            <xsd:element name="ApiKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Analytics" type="GoogleAnalyticsConfig" minOccurs="0"/>
+            <xsd:element name="AppIntegrationClient" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="WeaveIntegrationClient" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="EventsIntegrationClient" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="LoggingConfig">
+        <xsd:sequence>
+            <xsd:element name="Handlers" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="RootLevel" type="LogLevel" minOccurs="1"/>
+            <xsd:element name="LoggerLevel" type="LoggerLevelConfig" minOccurs="0" maxOccurs="unbounded"/>
+            <xsd:element name="LoggingFormatter" type="LoggingFormatterConfig" minOccurs="1" maxOccurs="unbounded"/>
+            <xsd:element name="LoggingHandler" type="LoggingHandlerConfig" minOccurs="1" maxOccurs="unbounded"/>
+            <xsd:element name="EnableComplianceAwareLogging" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="LoggingHandlerConfig">
+        <xsd:sequence>
+            <xsd:element name="Name" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="LogLevel" type="LogLevel" minOccurs="0"/>
+            <xsd:element name="Formatter" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Pattern" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Append" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="Limit" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="Count" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="LoggerLevelConfig">
+        <xsd:sequence>
+            <xsd:element name="LoggerName" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Level" type="LogLevel" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="LoggingFormatterConfig">
+        <xsd:sequence>
+            <xsd:element name="Name" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Format" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:simpleType name="LogLevel">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="all"/>
+            <xsd:enumeration value="debug"/>
+            <xsd:enumeration value="info"/>
+            <xsd:enumeration value="warn"/>
+            <xsd:enumeration value="error"/>
+            <xsd:enumeration value="off"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:complexType name="JsonConfig">
+        <xsd:sequence>
+            <xsd:element name="GsonAdapters" type="GsonAdapters" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="GsonAdapters">
+        <xsd:sequence>
+            <xsd:element name="GsonAdapter" type="GsonAdapter" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="GsonAdapter">
+        <xsd:sequence>
+            <xsd:element name="ClassName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AdapterClassName" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AppTypeConfig">
+        <xsd:sequence>
+            <xsd:element name="AppType" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AWSDynamoDBConfig">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Region" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CountryCodeConfig">
+        <xsd:sequence>
+            <xsd:element name="ConfigFileName" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="CountryNameField" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="CountryCodeField" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ActivityCenterConfig">
+        <xsd:sequence>
+            <xsd:element name="ActivityExpirationInSecs" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="Database" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Elasticsearch" type="ElasticSearchConfig" minOccurs="0"/>
+            <xsd:element name="ElasticsearchProxyClient" type="ElasticsearchProxyClientConfig" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="ActivityIndex" type="IndexConfig" minOccurs="0"/>
+
+            <!--
+                Activity Indexing Config:
+
+                BlacklistedEvents:
+                Indicates if the activity should be skipped, irrespective of the activity level
+                Format: Comma separated list of <EVENT_TYPE>:<EVENT_NAME> pairs
+                Eg. IOT.DEVICE:ONLINE, IOT.DEVICE:OFFLINE
+
+                WhitelistedEvents:
+                Indicates if the activity should be indexed, irrespective of the activity level
+                Format: Comma separated list of <EVENT_TYPE>:<EVENT_NAME> pairs
+                Eg. IOT.DEVICE:BIND, IOT.DEVICE:UNBIND, IOT.ACCOUNT:link, IOT.ACCOUNT:unlink
+
+                MinActivityLevelToIndex:
+                The min. level of events that should be indexed.
+                Defaults to 0.
+                The BlacklistedEvents and WhitelistedEvents override the MinActivityLevelToIndex config.
+            -->
+            <xsd:element name="BlacklistedEvents" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="WhitelistedEvents" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="MinActivityLevelToIndex" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="LooseCoupled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="AutoDeletionInDays" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+
+            <!--for mock-->
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="NotificationsConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+            <xsd:element name="EmailChannel" type="EmailChannelConfig" minOccurs="0"/>
+            <xsd:element name="PushChannel" type="PushChannelConfig" minOccurs="0"/>
+            <xsd:element name="SmsChannel" type="SMSChannelConfig" minOccurs="0"/>
+            <xsd:element name="PhoneChannel" type="PhoneChannelConfig" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="EnableWhitelist" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="EnableSnapshotNotificationWhitelist" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="PlansWithSnapshotNotification" type="StringList" minOccurs="0"/>
+            <xsd:element name="Throttle" type="ThrottleConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ThrottleConfig">
+        <xsd:sequence>
+            <xsd:element name="Enabled" type="xsd:boolean"/>
+            <xsd:element name="TimeoutInMs" type="xsd:long"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IndexConfig">
+        <xsd:sequence>
+            <xsd:element name="Name" type="xsd:string"/>
+            <xsd:element name="Alias" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Type" type="xsd:string"/>
+
+            <!-- Specifies the maximum number of indices. This is mainly used to calculate the lowerbound while quering the index. -->
+            <xsd:element name="MaxIntervals" type="xsd:integer" minOccurs="0"/>
+
+            <!-- Specifies the interval at which a new index must be created. MINUTE and HOUR must be used only during dev/testing -->
+            <xsd:element name="Interval" minOccurs="0">
+                <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                        <xsd:enumeration value="MINUTE"/>
+                        <xsd:enumeration value="HOUR"/>
+                        <xsd:enumeration value="DAY"/>
+                        <xsd:enumeration value="WEEK"/>
+                        <xsd:enumeration value="MONTH"/>
+                        <xsd:enumeration value="YEAR"/>
+                    </xsd:restriction>
+                </xsd:simpleType>
+            </xsd:element>
+            <xsd:element name="BulkIndexSize" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EmailChannelConfig">
+        <xsd:sequence>
+            <xsd:element name="Enabled" type="xsd:boolean"/>
+            <xsd:element name="DefaultSetting" type="xsd:boolean"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="PushChannelConfig">
+        <xsd:sequence>
+            <xsd:element name="Enabled" type="xsd:boolean" minOccurs="1"/>
+            <xsd:element name="DefaultSetting" type="xsd:boolean"/>
+            <xsd:element name="AppTypes" type="AppTypeConfig" minOccurs="1"/>
+            <xsd:element name="TimeoutMs" type="xsd:long" minOccurs="1"/>
+            <xsd:element name="Android" type="PushChannelAppConfig" minOccurs="1"/>
+            <xsd:element name="IOS" type="PushChannelAppConfig" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="PushChannelAppConfig">
+        <xsd:sequence>
+            <xsd:element name="Sound" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SMSChannelConfig">
+        <xsd:sequence>
+            <xsd:element name="Enabled" type="xsd:boolean"/>
+            <xsd:element name="DefaultSetting" type="xsd:boolean"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="PhoneChannelConfig">
+        <xsd:sequence>
+            <xsd:element name="Enabled" type="xsd:boolean"/>
+            <xsd:element name="DefaultSetting" type="xsd:boolean"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CameraStorageConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="S3Bucket" type="AmazonS3Config" minOccurs="0"/>
+            <xsd:element name="TmpDir" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="PoolSize" type="xsd:positiveInteger" minOccurs="0"/>
+            <xsd:element name="ClassifierUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="WhitelistsFile" type="xsd:string" minOccurs="0"/>
+
+            <xsd:element name="ActivitySnapshotTTL" type="xsd:positiveInteger" minOccurs="0"/>
+            <xsd:element name="ActivityTimeLimit" type="xsd:positiveInteger" minOccurs="0"/>
+            <xsd:element name="ActivitySizeLimit" type="xsd:positiveInteger" minOccurs="0"/>
+
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+
+            <xsd:element name="SubscriptionNotificationsQueue" type="JMSDestinationConfig" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="DynamodbStreamTopic" type="JMSDestinationConfig" minOccurs="0"/>
+            <xsd:element name="DynamodbStreamListener" type="JMSDestinationConfig" minOccurs="0"/>
+            <xsd:element name="ActivityDynamodbConsumer" type="AWSKinesisConsumerConfig" minOccurs="0"/>
+            <xsd:element name="ActivityVideoDynamodbConsumer" type="AWSKinesisConsumerConfig" minOccurs="0"/>
+
+            <xsd:element name="EnforceCameraLimit" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="FreePlanCameraLimit" type="xsd:positiveInteger" minOccurs="0"/>
+
+            <!--for mock-->
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+
+            <xsd:element name="SubscriptionBufferSeconds" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="LooseCoupled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="IndexSync" type="xsd:boolean" minOccurs="0"/>
+
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CameraServerConfig">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="RelayServicePort" type="xsd:positiveInteger" minOccurs="0"/>
+            <xsd:element name="RelayServiceIPCandidates" type="IPCandidateConfig" minOccurs="0"/>
+            <xsd:element name="RelayServiceKubernetesDiscovery" type="KubernetesPodDiscoveryConfig" minOccurs="0"/>
+            <xsd:element name="RelayServiceTargetGroupDiscovery" type="TargetGroupIPDiscoveryConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EnvironmentConfig">
+        <xsd:sequence>
+            <xsd:element name="Name" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ElasticSearchConfig">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="ClusterType" type="xsd:string" minOccurs="1">
+                <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                        <xsd:enumeration value="AWS"/>
+                        <xsd:enumeration value="LOCAL"/>
+                    </xsd:restriction>
+                </xsd:simpleType>
+            </xsd:element>
+            <xsd:element name="IsMultiThreaded" type="xsd:boolean" minOccurs="1"/>
+            <xsd:element name="MaxTotalConnections" type="xsd:integer" minOccurs="1"/>
+            <xsd:element name="MaxTotalConnectionPerRoute" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ConnectionTimeoutInMillis" type="xsd:integer" minOccurs="1"/>
+            <xsd:element name="ReadTimeoutInMillis" type="xsd:integer" minOccurs="1"/>
+            <xsd:element name="UseAWS4Signer" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDBConfig" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+            <xsd:element name="ElasticSearchConfig" type="ElasticSearchConfig" minOccurs="0"/>
+            <xsd:element name="DeviceIndex" type="IndexConfig" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="DeviceLogs" type="DeviceLogsConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+            <xsd:element name="HelloIotCloudNotificationsTopic" type="JMSDestinationConfig" minOccurs="0"/>
+            <xsd:element name="FFS" type="FFSForDeviceConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SubscriptionGatewayConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="DatabaseConfig" minOccurs="0"/>
+            <xsd:element name="Recurly" type="RecurlyConfig" minOccurs="0"/>
+            <xsd:element name="DynamoDbConfig" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+            <xsd:element name="Programs" type="SubscriptionPrograms" minOccurs="0"/>
+            <xsd:element name="SubscriptionNotificationsTopic" type="JMSDestinationConfig" minOccurs="0"/>
+            <xsd:element name="CountryCurrency" type="CountryCurrencyConfig" minOccurs="0"/>
+            <xsd:element name="TaxJar" type="TaxJarConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+            <xsd:element name="ValidateSubscription" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="PlanFeaturesRegistryUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="DeviceHelloIotCloudNotificationQueue" type="JMSDestinationConfig" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SubscriptionPrograms">
+        <xsd:sequence>
+            <xsd:element name="Program" type="SubscriptionProgramConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SubscriptionProgramConfig">
+        <xsd:sequence>
+            <xsd:element name="ProgramKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ProgramManagerClass" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ProgramConfigUrl" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="RecurlyConfig">
+        <xsd:sequence>
+            <xsd:element name="Domain" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="BulkMode" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="DebugLogging" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="Client" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="Webhooks" type="RecurlyWebhookConfig" minOccurs="0"/>
+            <xsd:element name="WebhooksV3" type="RecurlyWebhookConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="JMSDestinationConfig">
+        <xsd:sequence>
+            <xsd:element name="Name" type="xsd:string"/>
+            <xsd:element name="Type" type="xsd:string">
+                <xsd:simpleType>
+                    <xsd:restriction base="xsd:string">
+                        <xsd:enumeration value="QUEUE"/>
+                        <xsd:enumeration value="TOPIC"/>
+                    </xsd:restriction>
+                </xsd:simpleType>
+            </xsd:element>
+            <xsd:element name="Transacted" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="AcknowledgeMode" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Provider" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Broker" type="JMSBrokerConfig" minOccurs="0"/>
+            <xsd:element name="AWS" type="AmazonAWSConfig" minOccurs="0"/>
+            <xsd:element name="ReceiveTimeout" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="BackOff" type="BackOffConfig" minOccurs="0"/>
+            <xsd:element name="IdleConsumerLimit" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="IdleTaskExecutionLimit" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ConcurrentConsumers" type="xsd:integer" minOccurs="0">
+                <xsd:simpleType>
+                    <xsd:restriction base="xsd:integer">
+                        <xsd:minInclusive value="1"/>
+                        <xsd:maxInclusive value="100"/>
+                    </xsd:restriction>
+                </xsd:simpleType>
+            </xsd:element>
+            <xsd:element name="MaxConcurrentConsumers" type="xsd:integer" minOccurs="0">
+                <xsd:simpleType>
+                    <xsd:restriction base="xsd:integer">
+                        <xsd:minInclusive value="1"/>
+                        <xsd:maxInclusive value="100"/>
+                    </xsd:restriction>
+                </xsd:simpleType>
+            </xsd:element>
+            <xsd:element name="CacheLevel" type="xsd:integer" minOccurs="0">
+                <xsd:simpleType>
+                    <xsd:restriction base="xsd:integer">
+                        <xsd:enumeration value="0"/> <!-- CACHE_NONE -->
+                        <xsd:enumeration value="1"/> <!-- CACHE_CONNECTION -->
+                        <xsd:enumeration value="2"/> <!-- CACHE_SESSION -->
+                        <xsd:enumeration value="3"/> <!-- CACHE_CONSUMER -->
+                        <xsd:enumeration value="4"/> <!-- CACHE_AUTO -->
+                    </xsd:restriction>
+                </xsd:simpleType>
+            </xsd:element>
+            <xsd:element name="ExplicitQosEnabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="TimeToLive" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="BackOffConfig">
+        <xsd:sequence>
+            <xsd:element name="InitialInterval" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="MaxInterval" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="Multiplier" type="xsd:double" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="JMSBrokerConfig">
+        <xsd:sequence>
+            <xsd:element name="Username" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Password" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="BrokerUrl" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AmazonConfig">
+        <xsd:sequence>
+            <xsd:element name="EventsIntegrationClient" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="AverageNumberOfIntegrationsPerAccount" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="AmazonAlexaSkill" type="AmazonAlexaSkillConfig" minOccurs="0"/>
+            <xsd:element name="AlexaAppToAppLinking" type="AppToAppLinkingConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+            <xsd:element name="DeviceHelloIotCloudNotificationQueue" type="JMSDestinationConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AmazonSESConfig">
+        <xsd:sequence>
+            <xsd:element name="SourceArn" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Region" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AmazonS3Config">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="BucketName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SseEncrypt" type="xsd:boolean" default="true" minOccurs="0"/>
+            <xsd:element name="Region" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MockConfig">
+        <xsd:sequence>
+            <xsd:element name="IntegrationClient" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="EventDispatcher" type="MessageRouterConfig" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="Database" type="DatabaseConfig" minOccurs="0"/>
+            <xsd:element name="CacheMaxDocuments" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="CacheTtlMs" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="AmazonS3" type="AmazonS3Config" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceTelemetryConfig">
+        <xsd:sequence>
+            <xsd:element name="StreamProducer" type="AWSKinesisProducerConfig"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SmartActionsConfig">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Quota" type="SmartActionsQuotaConfig" minOccurs="0"/>
+            <xsd:element name="DefaultCoolDownPeriodInSecs" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="EnableWhitelist" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="WhitelistConfigUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="CloudWatchMetrics" type="MetricsConfig" minOccurs="0"/>
+            <xsd:element name="Rule" type="SmartActionRuleConfig" minOccurs="0"/>
+            <xsd:element name="ObjectCache" type="ObjectCacheConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ObjectCacheConfig">
+        <xsd:sequence>
+            <xsd:element name="Entries" type="ObjectCacheEntriesConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ObjectCacheEntriesConfig">
+        <xsd:sequence>
+            <xsd:element name="Entry" type="ObjectCacheEntryConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ObjectCacheEntryConfig">
+        <xsd:sequence>
+            <xsd:element name="Key" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="MaxObjects" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="DefaultExpirationInMs" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SmartActionsQuotaConfig">
+        <xsd:sequence>
+            <xsd:element name="MaxNoOfRules" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SmartActionRuleConfig">
+        <xsd:sequence>
+            <xsd:element name="MinScheduleIntervalInSeconds" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxCronExprListSize" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceGroupsConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="MaxLimit" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IAMConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="DatabaseConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ComplianceServerConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="DatabaseConfig" minOccurs="0"/>
+            <xsd:element name="EmailTemplateLocation" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="S3Config" type="AmazonS3Config" minOccurs="0"/>
+            <xsd:element name="MessageConsumer" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="MessagePublisher" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="MessageRouterConsumer" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="ProxyUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ProxyReadTimeoutMs" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="IAMApproverGroupName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ComplianceHandlers" type="ComplianceHandlersConfig" minOccurs="0"/>
+            <xsd:element name="DefaultTimeoutInMS" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AuditsConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDBConfig" type="AWSDynamoDBConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="LegaleseConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig"/>
+            <xsd:element name="Database" type="DatabaseConfig"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ComplianceConfig">
+        <xsd:sequence>
+            <xsd:element name="TmpLocalStoragePath" type="xsd:string"/>
+            <xsd:element name="ThreadPoolSize" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ThreadPoolTimeoutInSecs" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ThreadShutdownTimeoutInSecs" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AmazonSQSConfig">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="QueueURL" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="VisibilityTimeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxNumberOfMessages" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="WaitTimeSeconds" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="RetryTimeMillis" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="PollingIntervalMillis" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="EnableListener" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="PoolSize" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="WorkerTimeoutInSeconds" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxQueueEmptyTimeMillis" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ComplianceHandlersConfig">
+        <xsd:sequence>
+            <xsd:element name="Internal" type="ComplianceHandlerService" minOccurs="0"/>
+            <xsd:element name="External" type="ComplianceHandlerService" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ComplianceHandlerService">
+        <xsd:sequence>
+            <xsd:element name="Handler" type="ComplianceHandlersServiceConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ComplianceHandlersServiceConfig">
+        <xsd:sequence>
+            <xsd:element name="Name" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="EndpointType" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AppleHomeKitConfig">
+        <xsd:sequence>
+            <xsd:element name="Client" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="TokenQueue" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="FileQueue" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="Storage" type="StorageConfig" minOccurs="0"/>
+            <xsd:element name="FactoryBucket" type="AmazonS3Config" minOccurs="0"/>
+            <xsd:element name="TokenBatchSize" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="RetrieveTokensPoolSize" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MockHomeKitClient" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="StorageConfig">
+        <xsd:sequence>
+            <xsd:element name="S3" type="AmazonS3Config" minOccurs="0"/>
+            <xsd:element name="LocalStorageDirectory" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:element name="MaxNumberOfMessages">
+        <xsd:simpleType>
+            <xsd:restriction base="xsd:integer">
+                <xsd:minInclusive value="0"/>
+                <xsd:maxInclusive value="10"/>
+            </xsd:restriction>
+        </xsd:simpleType>
+    </xsd:element>
+
+    <xsd:element name="WaitTimeSeconds">
+        <xsd:simpleType>
+            <xsd:restriction base="xsd:integer">
+                <xsd:minInclusive value="0"/>
+                <xsd:maxInclusive value="20"/>
+            </xsd:restriction>
+        </xsd:simpleType>
+    </xsd:element>
+
+    <xsd:complexType name="VideoAlgorithmConfig">
+        <xsd:sequence>
+            <xsd:element name="JobQueue" type="JMSDestinationConfig"/>
+            <xsd:element name="WebhookUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="DebugLevel" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TimezoneIndexConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DistributedLockConfig">
+        <xsd:sequence>
+            <xsd:element name="DefaultTimeoutInSeconds" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="VideoAnalyticsConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="SummaryJobQueue" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="DeviceSummaryJobQueue" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="SummaryGenerationTimeRange" type="TimeRangeConfig" minOccurs="0"/>
+            <xsd:element name="PlansWithVideoAnalytics" type="StringList" minOccurs="0"/>
+            <xsd:element name="PlansWithVideoSummary" type="StringList" minOccurs="0"/>
+            <xsd:element name="VideoAnalyticsWhitelistEnabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="VideoSummaryWhitelistEnabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+            <xsd:element name="Elasticsearch" type="ElasticSearchConfig" minOccurs="0"/>
+            <xsd:element name="Index" type="IndexConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MailchimpConfig">
+        <xsd:sequence>
+            <xsd:element name="EndpointConfig" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="UserName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ApiKey" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TimeRangeConfig"> <!-- Format: HH:mm:ss eg. 08:30:00, 20:00:00 -->
+        <xsd:sequence>
+            <xsd:element name="Start" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="End" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="StringList">
+        <xsd:sequence>
+            <xsd:element name="item" type="xsd:string" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:element name="SQSPeriodicTimeInS">
+        <xsd:simpleType>
+            <xsd:restriction base="xsd:long">
+                <xsd:minInclusive value="30"/>
+            </xsd:restriction>
+        </xsd:simpleType>
+    </xsd:element>
+
+    <xsd:complexType name="PrismicConfig">
+        <xsd:sequence>
+            <xsd:element name="IntegrationClient" type="IntegrationClient" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MessageRouterConfig">
+        <xsd:sequence>
+            <xsd:element name="MessageTypes" type="MessageTypes" minOccurs="0"/>
+            <xsd:element name="OutboundEndpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="KinesisRecordProcessor" type="AWSKinesisProcessorConfig" minOccurs="0"/>
+            <xsd:element name="OutboundStreamConsumer" type="AWSKinesisConsumerConfig" minOccurs="0"/>
+            <xsd:element name="OutboundStreamProducer" type="AWSKinesisProducerConfig" minOccurs="0"/>
+            <xsd:element name="InboundStreamConsumer" type="AWSKinesisConsumerConfig" minOccurs="0"/>
+            <xsd:element name="InboundStreamProducers" type="AWSKinesisProducers" minOccurs="0"/>
+            <xsd:element name="InboundDestinations" type="InboundDestinations" minOccurs="0"/>
+            <xsd:element name="Provider" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AWSKinesisProcessorConfig">
+        <xsd:sequence>
+            <xsd:element name="BackoffTimeInMills" type="xsd:long"/>
+            <xsd:element name="CheckpointIntervalInMills" type="xsd:long"/>
+            <xsd:element name="Retries" type="xsd:integer"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AWSKinesisProducers">
+        <xsd:sequence>
+            <xsd:element name="StreamProducer" type="AWSKinesisProducerConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="InboundDestination">
+        <xsd:sequence>
+            <xsd:element name="Type" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Kinesis" type="AWSKinesisProducerConfig" minOccurs="0"/>
+            <xsd:element name="SQS" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="HTTP" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="InboundDestinations">
+        <xsd:sequence>
+            <xsd:element name="InboundDestination" type="InboundDestination" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MessageTypes">
+        <xsd:sequence>
+            <xsd:element name="MessageType" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ApiConfig">
+        <xsd:sequence>
+            <xsd:element name="ApiEndpoint" type="ApiEndpointConfig" minOccurs="0" maxOccurs="unbounded"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+            <xsd:element name="LoggingMaxCharactersRequest" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="LoggingMaxCharactersResponse" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Logging" type="ApiLoggingConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ApiEndpointConfig">
+        <xsd:sequence>
+            <xsd:element name="Region" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Module" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="IsStandalone" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="SkipAuthorization" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="IsTiedToSpecificRegion" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="SkipRedirection" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ApiLoggingConfig">
+        <xsd:sequence>
+            <!--
+                Indicates if ApiInvoker logging should be enabled or disabled.
+                Default: true
+            -->
+            <xsd:element name="Enabled" type="xsd:boolean" minOccurs="0"/>
+
+            <!--
+                 Applicable, only if Enabled = false.
+                 If LogFailures = true, All responses where STATUS != SUCCESS will be logged.
+                 Default: true
+            -->
+            <xsd:element name="LogFailures" type="xsd:boolean" minOccurs="0"/>
+
+            <!--
+                 Applicable, only if Enabled = false.
+                 If LogRequestIdOnly = true, Only requestId will be logged if available in the response
+                 Default: false
+            -->
+            <xsd:element name="RequestIdOnly" type="xsd:boolean" minOccurs="0"/>
+
+            <!--
+                Clips request log payload > RequestMaxLength.
+                Applicable only when Enabled = true
+                Default: 5000
+            -->
+            <xsd:element name="RequestMaxLength" type="xsd:integer" minOccurs="0"/>
+
+            <!--
+                Clips response log payload > ResponseMaxLength.
+                Applicable only when Enabled = true
+                Default: 10000
+            -->
+            <xsd:element name="ResponseMaxLength" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="JwtAuthConfig">
+        <xsd:sequence>
+            <xsd:element name="Issuer" type="xsd:string"/>
+            <xsd:element name="VerifyKeyId" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="ExpirationInSecs" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="JwtKey" type="JwtKeyConfig" minOccurs="0"/>
+            <xsd:element name="WellKnownUrl" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="JwtKeyConfig">
+        <xsd:sequence>
+            <xsd:element name="Id" type="xsd:string"/>
+            <xsd:element name="Type" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="PrivateKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="PublicKey" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AppServerEventsConfig">
+        <xsd:sequence>
+            <xsd:element name="StreamConsumer" type="AWSKinesisConsumerConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EventsServerConfig">
+        <xsd:sequence>
+            <xsd:element name="EventBus" type="EventBusConfig" minOccurs="0"/>
+            <xsd:element name="StreamConsumer" type="AWSKinesisConsumerConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EventBusConfig">
+        <xsd:sequence>
+            <xsd:element name="Id" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Async" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="ExecutorThreadPoolSize" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ExecutorThreadPoolTimeout" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EventBusSubscriberConfig">
+        <xsd:sequence>
+            <xsd:element name="Id" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ExecutorThreadPool" type="ExecutorThreadPoolConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ExecutorThreadPoolConfig">
+        <xsd:sequence>
+            <xsd:element name="Key" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ExecutorThreadPoolSize" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ExecutorThreadPoolTimeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ExecutorThreadPoolMaxQueueSize" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MetricsConfig">
+        <xsd:sequence>
+            <xsd:element name="Namespace" type="xsd:string"/>
+            <xsd:element name="RegistryName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="GlobalDimension" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="StorageResolution" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ReportInterval" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Provider" type="xsd:string"/>
+            <xsd:element name="Enabled" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AWSRedshiftConfig">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="UserName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Password" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Driver" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CampaignConfig">
+        <xsd:sequence>
+            <xsd:element name="EndpointConfig" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="Database" type="DatabaseConfig" minOccurs="0"/>
+            <xsd:element name="Redshift" type="AWSRedshiftConfig" minOccurs="0"/>
+            <xsd:element name="LambdaFunction" type="AmazonLambdaConfig" minOccurs="0"/>
+            <xsd:element name="SQSEmailQueue" type="CampaignSQSConfig" minOccurs="0"/>
+            <xsd:element name="SQSPushQueue" type="CampaignSQSConfig" minOccurs="0"/>
+            <xsd:element name="Mailchimp" type="CampaignMailchimpConfig" minOccurs="0"/>
+            <xsd:element name="Email" type="EmailAddress" minOccurs="0"/>
+            <xsd:element name="NotifyTemplateDir" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ExcludeRegex" type="StringList" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CampaignMailchimpConfig">
+        <xsd:sequence>
+            <xsd:element name="Company" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Address" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="City" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="State" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Zip" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Country" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SenderName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SenderEmail" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Language" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="PermissionReminder" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="CampaignWebhookUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="UnsubscribeWebhookUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="BatchSize" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AmazonLambdaConfig">
+        <xsd:sequence>
+            <xsd:element name="Name" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SourceARN" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Alias" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TwoWaySSLConfig">
+        <xsd:sequence>
+            <xsd:element name="ClientPublicKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ClientPrivateKey" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ServerPublicKey" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="PlatformCloudConfig">
+        <xsd:sequence>
+            <xsd:element name="EndpointConfig" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Email" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Password" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SSLConfig" type="TwoWaySSLConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceCacheConfig">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="EnableWhitelist" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+            <xsd:element name="CacheExpirationInS" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CampaignSQSConfig">
+        <xsd:sequence>
+            <xsd:element name="SQSConfig" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="BatchSize" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="WhitelistingConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheProviderConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CountryCurrencyConfig">
+        <xsd:sequence>
+            <xsd:element name="ConfigFile" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="CountryFieldName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="CurrencyFieldName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ShortenerConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="DomainName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ErrorPage" type="xsd:string" minOccurs="0"/>
+
+            <!--for mock-->
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AppSettingConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeepLinkConfig">
+        <xsd:sequence>
+            <xsd:element name="Prefix" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="VideoSharingConfig">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="SharedEndpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="VideoSharingJwtProvider" type="JwtAuthConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="WebsocketConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDBConfig" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="ApiGatewayEndpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+            <xsd:element name="HttpSocketTimeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="HttpConnectTimeout" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="WebrtcConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="RecordingDirectory" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="RecordingRemuxJobQueue" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="KurentoServicePort" type="xsd:positiveInteger" minOccurs="0"/>
+            <xsd:element name="KurentoAddresses" type="KurentoAddressesConfig" minOccurs="0"/>
+            <xsd:element name="ObjectCache" type="ObjectCacheConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="KurentoAddressesConfig">
+        <xsd:sequence>
+            <xsd:element name="Address" type="ServiceAddressConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ServiceAddressConfig">
+        <xsd:sequence>
+            <xsd:element name="InternalIP" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ExternalIP" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="port" type="xsd:positiveInteger" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="VideoProcessingConfig">
+        <xsd:sequence>
+            <xsd:element name="StorageEndpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="S3Bucket" type="AmazonS3Config" minOccurs="0"/>
+            <xsd:element name="VideoQueue" type="AmazonSQSConfig" minOccurs="0"/>
+            <xsd:element name="PoolSize" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="OutputPath" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="OutputFilename" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SnapshotEnabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="SnapshotFilename" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="HlsFlags" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="HlsTime" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="HlsAllowCache" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="HlsPlaylistType" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="HlsSegmentFilename" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="PollLogLevel" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="EnergyMonitoringConfig">
+        <xsd:sequence>
+            <xsd:element name="EventBus" type="EventBusConfig" minOccurs="0"/>
+            <xsd:element name="StreamProducer" type="AWSKinesisProducerConfig" minOccurs="0"/>
+            <xsd:element name="StreamConsumer" type="AWSKinesisConsumerConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AmazonAlexaSkillConfig">
+        <xsd:sequence>
+            <xsd:element name="AlexaSkillEnablementUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AlexaSkillEnablementRedirectUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SkillId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="SkillStage" type="AlexaSkillStage" minOccurs="0"/>
+            <xsd:element name="AlexaGetApiEndpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AlexaEndpoints" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="InternalOAuthIntegrationSupportedNetworks">
+        <xsd:sequence>
+            <xsd:element name="InternalOAuthIntegrationSupportedNetwork" type="InternalOAuthIntegrationSupportedNetwork"
+                         minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="InternalOAuthIntegrationSupportedNetwork">
+        <xsd:sequence>
+            <xsd:element name="Network" type="xsd:string"/>
+            <xsd:element name="ClientId" type="xsd:string"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:simpleType name="AlexaSkillStage">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="live"/>
+            <xsd:enumeration value="development"/>
+            <xsd:enumeration value="certification"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:complexType name="OutboundLinksConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+
+    <xsd:complexType name="TaxJarConfig">
+        <xsd:sequence>
+            <xsd:element name="Client" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="DisabledCountries" type="TaxDisabledCountriesConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TaxDisabledCountriesConfig">
+        <xsd:sequence>
+            <xsd:element name="CountryCode" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AppToAppLinkingConfig">
+        <xsd:sequence>
+            <xsd:element name="IOS" type="IOSAppToAppLinkingConfig" minOccurs="0"/>
+            <xsd:element name="Android" type="AndroidAppToAppLinkingConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IOSAppToAppLinkingConfig">
+        <xsd:sequence>
+            <xsd:element name="ThirdPartyAppLinkingUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AppleAppSiteAssociationFileUrl" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AndroidAppToAppLinkingConfig">
+        <xsd:sequence>
+            <xsd:element name="ThirdPartyAppLinkingUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="AndroidAppSiteAssociationFileUrl" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CacheProvidersConfig">
+        <xsd:sequence>
+            <xsd:element name="CacheProvider" type="CacheProviderConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CacheConfig">
+        <xsd:sequence>
+            <!--
+
+            * Namespace: A string used to Namespace all keys from the module
+            Eg. auth
+
+            * Provider: A comma separated list of provider keys used to identify, which providers should be initialized for the module.
+            Eg. redis-aws, memcached-aws
+
+            The provider configuration must be available in SDKConfig.CacheProviders.
+            The implementations must be available in the classpath for each of the provider.
+
+            -->
+            <xsd:element name="Namespace" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Providers" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CacheProviderConfig">
+        <xsd:sequence>
+            <xsd:element name="Key" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Implementation" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Redis" type="RedisConfig" minOccurs="0"/>
+            <xsd:element name="Memcached" type="MemcachedConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="RedisConfig">
+        <xsd:sequence>
+            <xsd:element name="Host" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Port" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxIdle" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxTotal" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="TimeoutMillis" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxWaitMillis" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="ShardedEnabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="IsLocal" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="AWS" type="AWSElasticacheRedisConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MemcachedConfig">
+        <xsd:sequence>
+            <xsd:element name="Host" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Port" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="IsLocal" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AWSElasticacheRedisConfig">
+        <xsd:sequence>
+            <xsd:element name="ReplicationGroupId" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ApiGatewayConfig">
+        <xsd:sequence>
+            <xsd:element name="RoutesFile" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ServerConfig">
+        <xsd:sequence>
+            <xsd:element name="MinThreads" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MaxThreads" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="IdleTimeoutMs" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="DrainingTimeoutMs" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="LightingEffectsConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SamsungSmartThingsConfig">
+        <xsd:sequence>
+            <xsd:element name="EventsIntegrationClient" type="IntegrationClient" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="AverageNumberOfIntegrationsPerAccount" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SchedulerConfig">
+        <xsd:sequence>
+            <xsd:element name="Database" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+            <xsd:element name="PooingIntervalMillis" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="MaxNumberOfSchedules" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="PoolSize" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MetricsCollectionConfig">
+        <xsd:sequence>
+            <xsd:element name="Enabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="NamespacePrefix" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="FlagsConfig">
+        <xsd:sequence>
+            <xsd:element name="Flag" type="FlagConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <!--
+
+        Usage:
+
+        boolean com.tplinkra.common.flags.Flags.isEnabled(String flagName);
+        boolean com.tplinkra.common.flags.Flags.isEnabled(String flagName, String value);
+
+        eg. Flags.isEnabled("auth.alc")
+
+    -->
+
+    <xsd:complexType name="FlagConfig">
+        <xsd:sequence>
+            <!--
+                Name: Name of the flag.
+                (mandatory)
+
+                If flag is available in the config, it is treated as enabled.
+
+                In general, the flag name should be of below format:
+
+                <module>.<flag-name>, where:
+                    * module: is the name of the module in lower-kebab-case
+                    * flag-name: is the name of the flag in lower-kebab-case
+
+                eg. auth.alc
+            -->
+            <xsd:element name="Name" type="xsd:string" minOccurs="0"/>
+
+            <!--
+                Value: Value of the flag.
+                (optional)
+                Any arbitrary value based on requirements.
+
+                If Value is provided, and isEnabled(String flagName) is called, value will be ignored.
+                If Value is provided, and isEnabled(String flagName, String value) is called, the values must match for the flag to be enabled.
+
+                Eg. 1, yes, beta etc.
+            -->
+            <xsd:element name="Value" type="xsd:string" minOccurs="0"/>
+
+
+            <!--
+                EnableAt: DateTime in UTC format after which the flag will be enabled.
+                (optional)
+
+                Flag is enabled if CurrentTimestamp > EnableAt
+
+                eg. 2019-09-05 21:06:33 UTC
+                eg. 2019-09-05 21:06:43 PDT
+            -->
+            <xsd:element name="EnableAt" type="xsd:dateTime" minOccurs="0"/>
+
+            <!--
+                DisableAt: DateTime in UTC format after which the flag will be disabled.
+                (optional)
+
+                Flag is disabled if CurrentTimestamp > DisableAt
+
+                If both EnableAt and DisableAt are provided then flag is enabled if: EnableAt > CurrentTimestamp < DisableAt
+
+                eg. 2019-09-05 21:06:43 UTC
+                eg. 2019-09-05 21:06:43 PDT
+            -->
+            <xsd:element name="DisableAt" type="xsd:dateTime" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DirectedCustomerConfig">
+        <xsd:sequence>
+            <xsd:element name="EmailPostFix" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SapientConfig">
+        <xsd:sequence>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="EventDispatcher" type="MessageRouterConfig" minOccurs="0"/>
+            <xsd:element name="IntegrationClient" type="IntegrationClient" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AlexaSmartEnergyConfig">
+        <xsd:sequence>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="EventDispatcher" type="MessageRouterConfig" minOccurs="0"/>
+            <xsd:element name="IntegrationClient" type="IntegrationClient" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MultipartConfig">
+        <xsd:sequence>
+            <xsd:element name="TmpLocalStoragePath" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="MaxFileSize" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="MaxRequestSize" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="FileSizeThreshold" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ExecutorThreadPool" type="ExecutorThreadPoolConfig" minOccurs="0"/>
+            <xsd:element name="ConnectionTimeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ReadTimeout" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ClientsConfig">
+        <xsd:sequence>
+            <xsd:element name="Client" type="EndpointConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="TargetGroupIPDiscoveryConfig">
+        <xsd:sequence>
+            <xsd:element name="TargetGroupArn" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="InitialDelay" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="Period" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="KubernetesClusterConfig">
+        <xsd:sequence>
+            <!--
+                Provider: String. One of:
+                 external: Use external, if the Kubernetes Client needs to be initialized to access the API from a service hosted outside the cluster.
+                 minikube:  Use minikube, if the pods are running within minikube.
+                 aws-eks: Use aws-eks if the pods are running within an AWS EKS cluster.
+                 standalone: Use standalone if the pods are running within a custom kubernetes cluster. (not used currently)
+            -->
+            <xsd:element name="Provider" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ClusterName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Namespace" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ClusterEndpoint" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="VerifySsl" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="CaCert" type="xsd:string" minOccurs="0"/>
+
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="KubernetesPodDiscoveryConfig">
+        <xsd:sequence>
+            <xsd:element name="ServiceName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="InitialDelay" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="Period" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="KubernetesClientConfig">
+        <xsd:sequence>
+
+            <!--
+                CredentialsProvider: String. One of:
+
+                ServiceAccountToken
+                    The primary provider if the pod is running within the Kubernetes cluster.
+                    When used, the client will initialize the token from:
+                        /var/run/secrets/kubernetes.io/serviceaccount/token
+                BearerToken:
+                    The JWT token for to access the API Server.
+                    This method can be used to get the Bearer token for any kubernetes cluster, including minikube.
+                    Required Properties:
+                        - Token
+                KubeConfig
+                    The primary way to configure access from local development environment.
+                    Make sure the correct kubectl context is set to query the API on the right cluster.
+                AWSEKS
+                    To enable access using IAM and Kubernetes RBAC.
+                    Required Properties:
+                        - AWSIAMRoleArn
+
+            -->
+            <xsd:element name="CredentialsProvider" type="xsd:string" minOccurs="0"/>
+
+            <!--
+                Token:
+                The JWT token to access the API Server.
+                Do not configure the token in Plain Text in staging or production environments.
+                Use the parameter store to configure the token.
+            -->
+            <xsd:element name="Token" type="xsd:string" minOccurs="0"/>
+
+            <!--
+                AWSIAMRoleArn:
+                The IAM Role ARN which is mapped to Kubernetes RBAC
+            -->
+
+            <xsd:element name="AWSIAMRoleArn" type="xsd:string" minOccurs="0"/>
+
+            <xsd:element name="Cluster" type="KubernetesClusterConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="LifecycleConfig">
+        <xsd:sequence>
+            <xsd:element name="LifecycleEventQueue" type="AmazonSQSConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IFTTTConfig">
+        <xsd:sequence>
+            <xsd:element name="ChannelKey" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="UserAccountConfig">
+        <xsd:sequence>
+            <xsd:element name="SupportGeofencing" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="UserProfile" type="UserProfileConfig" minOccurs="0"/>
+            <xsd:element name="UserPlace" type="UserPlaceConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="UserProfileConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="UserPlaceConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ProactiveStateReportConfig">
+        <xsd:sequence>
+            <xsd:element name="Consumer" type="IntegrationClient" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ExternalApiConfig">
+        <xsd:sequence>
+            <xsd:element name="ProactiveStateReport" type="ProactiveStateReportConfig" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AccountFeaturesConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="GeofenceManagerConfig">
+        <xsd:sequence>
+            <xsd:element name="MultiplePeople" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="DelayFirstEventProcess" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="FirstEventProcessDelayInSeconds" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="RedundantNotificationDropped" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="NotificationThrottled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="NotificationThrottlePeroidInSeconds" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="GeofenceConfig">
+        <xsd:sequence>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig" minOccurs="0"/>
+            <xsd:element name="EventListener" type="EventBusSubscriberConfig" minOccurs="0"/>
+            <xsd:element name="EnableWhitelist" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="WhitelistConfigUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="CloudWatchMetrics" type="MetricsConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+            <xsd:element name="MaximumLocationHistories" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="GeofencingManager" type="GeofenceManagerConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+
+    <xsd:complexType name="FeatureRegistryConfig">
+        <xsd:sequence>
+            <xsd:element name="FeatureConfigUrl" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="KasaCareV3Config">
+        <xsd:sequence>
+            <xsd:element name="Recurly" type="RecurlyConfig" minOccurs="0"/>
+            <xsd:element name="DynamoDB" type="AWSDynamoDBConfig"/>
+            <xsd:element name="Database" type="DatabaseConfig" minOccurs="0"/>
+            <xsd:element name="Programs" type="SubscriptionPrograms" minOccurs="0"/>
+            <xsd:element name="CountryCurrency" type="CountryCurrencyConfig" minOccurs="0"/>
+            <xsd:element name="TaxJar" type="TaxJarConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+            <xsd:element name="PlanFeaturesRegistryUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="GatewayMapperUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ConfigUrl" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Cache" type="CacheConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IngressConfig">
+        <xsd:sequence>
+            <xsd:element name="ExternalIngress" type="IngressEndpointConfig" minOccurs="0"/>
+            <xsd:element name="InternalIngress" type="IngressEndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="IngressEndpointConfig">
+        <xsd:sequence>
+            <xsd:element name="RegionalEndpoint" type="RegionalEndpointConfig" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="RegionalEndpointConfig">
+        <xsd:sequence>
+            <xsd:element name="Region" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Endpoint" type="EndpointConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ElasticsearchProxyConfig">
+        <xsd:sequence>
+            <xsd:element name="IndexClient" type="ElasticSearchConfig"/>
+            <xsd:element name="IndexSyncClient" type="ElasticSearchConfig" minOccurs="0"/>
+            <xsd:element name="GetClient" type="ElasticSearchConfig"/>
+            <xsd:element name="SearchClient" type="ElasticSearchConfig"/>
+            <xsd:element name="BulkClient" type="ElasticSearchConfig"/>
+            <xsd:element name="BulkStreamConsumer" type="AWSKinesisConsumerConfig" minOccurs="0"/>
+            <xsd:element name="Metrics" type="MetricsConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ElasticsearchProxyClientConfig">
+        <xsd:sequence>
+            <xsd:element name="ServerEndpoint" type="EndpointConfig"/>
+            <xsd:element name="BulkStreamProducer" type="AWSKinesisProducerConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CoturnDiscoveryConfig">
+        <xsd:sequence>
+            <xsd:element name="IPCandidates" type="IPCandidateConfig" minOccurs="0"/>
+            <xsd:element name="CoturnPodDiscovery" type="KubernetesPodDiscoveryConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="IPCandidateConfig">
+        <xsd:sequence>
+            <xsd:element name="IPCandidate" type="xsd:string" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceControlJmsConfig">
+        <xsd:sequence>
+            <xsd:element name="DeviceControlReqQueue" type="JMSDestinationConfig" minOccurs="0"/>
+            <xsd:element name="DeviceControlResQueue" type="JMSDestinationConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="RecurlyWebhookConfig">
+        <xsd:sequence>
+            <xsd:element name="WebhookClientId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="WebhookClientSecret" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="WebhooksQueue" type="JMSDestinationConfig"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="FFSForDeviceConfig">
+        <xsd:sequence>
+            <xsd:element name="DynamoDBConfig" type="AWSDynamoDBConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+</xsd:schema>

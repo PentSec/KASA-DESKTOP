@@ -1,0 +1,18 @@
+package com.google.android.gms.internal.mlkit_vision_barcode;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-mlkit-barcode-scanning@@16.1.0 */
+/* JADX INFO: loaded from: classes2.dex */
+final class zzha implements zzhl {
+    zzha() {
+    }
+
+    @Override // com.google.android.gms.internal.mlkit_vision_barcode.zzhl
+    public final boolean zza(Class<?> cls) {
+        return false;
+    }
+
+    @Override // com.google.android.gms.internal.mlkit_vision_barcode.zzhl
+    public final zzhi zzb(Class<?> cls) {
+        throw new IllegalStateException("This should never be called.");
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?><!--TODO find the root cause of why only these two images throws drawable not found exception, not all other uk assets or eu assets-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_kasa_plug_uk
+    , @drawable/ic_kasa_plug_aus
+    , @drawable/ic_kasa_hs_105_uk
+    , @drawable/ic_kasa_hs_105_aus
+" />

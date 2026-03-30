@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph_name_custom_effect"
+    app:startDestination="@+id/custom_effect_set_name">
+    <fragment
+        android:name="com.tplink.hellotp.features.lightingeffects.createedit.setname.SetEffectNameFragment"
+        android:id="@+id/custom_effect_set_name">
+        <argument
+            android:name="current_name"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true"/>
+        <argument
+            android:name="edit_mode"
+            android:defaultValue="false"
+            app:argType="boolean"/>
+        <argument
+            android:name="nav_graph_id"
+            android:defaultValue="-1"
+            app:argType="integer"/>
+    </fragment>
+</navigation>

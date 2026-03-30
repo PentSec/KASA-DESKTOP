@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="40dp"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/tapo_plug_widget_onoff"
+    android:configure="com.tplink.libwidgetui.plugwidget.WidgetOnOffConfigureActivity"
+    android:previewImage="@drawable/widgetui_on_off_preview_image"
+    android:resizeMode="horizontal"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:widgetCategory="home_screen"/>

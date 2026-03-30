@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://iot.tplinkra.com/1.0/scenes"
+            targetNamespace="http://iot.tplinkra.com/1.0/scenes" elementFormDefault="qualified">
+
+    <xsd:element name="Scene" type="Scene"/>
+
+    <xsd:complexType name="Scene">
+        <xsd:sequence>
+            <xsd:element name="playScene" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="createScene" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="editScene" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="removeScene" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="getScene" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="listScenes" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="addControl" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="editControl" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="removeControl" type="xsd:int" minOccurs="1"/>
+            <xsd:element name="reorderControl" type="xsd:int" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+</xsd:schema>

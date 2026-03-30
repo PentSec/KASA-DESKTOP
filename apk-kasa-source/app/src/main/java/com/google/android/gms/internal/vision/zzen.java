@@ -1,0 +1,15 @@
+package com.google.android.gms.internal.vision;
+
+import com.google.android.gms.internal.vision.zzef;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-vision-common@@19.1.0 */
+/* JADX INFO: loaded from: classes2.dex */
+final class zzen implements zzha<zzef.zzg.zzc> {
+    zzen() {
+    }
+
+    @Override // com.google.android.gms.internal.vision.zzha
+    public final /* synthetic */ zzhb zzh(int i11) {
+        return zzef.zzg.zzc.zzw(i11);
+    }
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/kasa_widget_trv"
+    android:configure="com.tplink.libwidgetui.trvwidget.TrvWidgetConfigureActivity"
+    android:previewImage="0x7f08155b"
+    android:resizeMode="horizontal"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="40dp"
+    android:widgetCategory="home_screen"/>

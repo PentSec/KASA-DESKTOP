@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph_delete_custom_effect"
+    app:startDestination="@+id/delete_custom_effect">
+    <fragment
+        android:name="com.tplink.hellotp.features.lightingeffects.createedit.delete.DeleteCustomizedEffectFragment"
+        android:id="@+id/delete_custom_effect">
+        <argument
+            android:name="effect_id"
+            app:argType="string"/>
+        <action
+            android:id="@+id/action_delete_custom_effect_to_replace_effect"
+            app:destination="@+id/replace_effect"/>
+    </fragment>
+    <fragment
+        android:name="com.tplink.hellotp.features.lightingeffects.createedit.delete.ReplacementEffectPickerFragment"
+        android:id="@+id/replace_effect">
+        <argument
+            android:name="effect_id"
+            app:argType="string"/>
+        <argument
+            android:name="effect_used_by_bulb"
+            android:defaultValue="false"
+            app:argType="boolean"/>
+        <argument
+            android:name="replacement_effect_id"
+            android:defaultValue="@null"
+            app:argType="string"
+            app:nullable="true"/>
+    </fragment>
+</navigation>
