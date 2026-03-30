@@ -100,6 +100,14 @@ def tp_decode(data: bytes) -> bytes:
 
 
 def send_ptz(direction=None, stop=False):
+    """Sends a PTZ command to the camera.
+
+    According to the APK, the command structure is:
+    - Move: {"smartlife.cam.ipcamera.ptz": {"set_move": {"direction": "top", "speed": 1}}}
+    - Stop: {"smartlife.cam.ipcamera.ptz": {"set_stop": {}}}
+
+    Valid directions: top, bottom, left, right, "top left", "top right", "bottom left", "bottom right"
+    """
     if stop:
         command = {"smartlife.cam.ipcamera.ptz": {"set_stop": {}}}
     else:
@@ -120,7 +128,7 @@ def send_ptz(direction=None, stop=False):
             verify=False,
             timeout=3,
         )
-        # Descifrar respuesta
+        # Decrypt response
         raw = resp.content
         decrypted = tp_decode(base64.b64decode(raw))
         result = json.loads(decrypted.decode())
@@ -134,48 +142,93 @@ def send_ptz(direction=None, stop=False):
 # =====================
 # state (PTZ + movement)
 # =====================
+# Rate limiting basado en el APK: 600ms para local, 250ms para cloud
+MIN_COMMAND_INTERVAL = 0.6  # seconds between commands
+
+
 class State:
     running = True
+    # We use "up"/"down" internally and convert to "top"/"bottom" when sending.
     keys = {"up": False, "down": False, "left": False, "right": False}
     current = None
+    last_command_time = 0
     lock = threading.Lock()
 
 
 state = State()
 
 
+def get_direction():
+    """Calculates the direction based on the pressed keys.
+    The camera supports diagonal directions by combining horizontal and vertical inputs.
+    Valid directions according to the APK: top, bottom, left, right, "top left", "top right", "bottom left", "bottom right".
+    """
+    horizontal = None
+    vertical = None
+
+    if state.keys["left"]:
+        horizontal = "left"
+    elif state.keys["right"]:
+        horizontal = "right"
+
+    if state.keys["up"]:
+        vertical = "top"
+    elif state.keys["down"]:
+        vertical = "bottom"
+
+    # Combine for diagonal directions (APK format: "top left", "bottom right", etc)
+    if horizontal and vertical:
+        return f"{vertical} {horizontal}"  # ej: "top left"
+    elif vertical:
+        return vertical  # "top" o "bottom"
+    elif horizontal:
+        return horizontal  # "left" o "right"
+    return None
+
+
 def movement_loop():
+    """Main movement loop with rate limiting.
+
+    The APK implements a 600ms rate limit for local commands.
+    This prevents the camera from becoming overloaded and disconnecting the stream.
+    """
     while state.running:
+        current_time = time.time()
+
         with state.lock:
-            direction = None
-            if state.keys["left"]:
-                direction = "left"
-            elif state.keys["right"]:
-                direction = "right"
+            direction = get_direction()
 
+            # Only send command if direction changed AND minimum interval passed
             if direction != state.current:
-                if direction:
-                    send_ptz(direction=direction)
-                else:
-                    send_ptz(stop=True)
-                state.current = direction
-        time.sleep(0.5)
+                # Check rate limiting
+                time_since_last = current_time - state.last_command_time
+
+                if time_since_last >= MIN_COMMAND_INTERVAL:
+                    if direction:
+                        send_ptz(direction=direction)
+                    else:
+                        send_ptz(stop=True)
+                    state.current = direction
+                    state.last_command_time = current_time
+
+        time.sleep(0.1)  # Check more frequently but send with rate limiting
 
 
 # =====================
-# keyboard control (we have issues because cam work like a joystick)
+# keyboard control
 # =====================
+#
 KEY_MAP = {
-    keyboard.Key.up: "top",
-    keyboard.Key.down: "bottom",
+    keyboard.Key.up: "up",
+    keyboard.Key.down: "down",
     keyboard.Key.left: "left",
     keyboard.Key.right: "right",
 }
 CHAR_MAP = {
-    "w": "top",
-    "W": "top",
-    "s": "bottom",
-    "S": "bottom",
+    "w": "up",
+    "W": "up",
+    "s": "down",
+    "S": "down",
     "a": "left",
     "A": "left",
     "d": "right",
