@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/fragment_turn_on_custom_duration_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/img_close"
+            android:tag="binding_1"
+            android:background="?attr/actionBarItemBackground"
+            android:padding="@dimen/quick_setup_close_new_vi_padding"
+            android:layout_width="@dimen/quick_setup_close_new_vi_width"
+            android:layout_height="@dimen/quick_setup_close_new_vi_width"
+            android:src="0x7f08047d"
+            android:contentDescription="@null"/>
+        <TextView
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:id="@+id/tv_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/smart_action_on_duration_v2"
+            android:layout_marginStart="@dimen/quick_setup_close_new_vi_width"
+            android:layout_marginEnd="@dimen/quick_setup_close_new_vi_width"
+            style="@style/common_text_main_dark_medium_20dp"/>
+    </FrameLayout>
+    <View style="@style/m6_common_divider"/>
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <androidx.recyclerview.widget.RecyclerView
+                android:orientation="vertical"
+                android:id="@+id/rv_durations"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+            <com.tplink.iot.widget.time.TimeMinSecSelectView
+                android:id="@+id/time_min_sec_select"
+                android:background="@color/standard_background"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="64dp"/>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

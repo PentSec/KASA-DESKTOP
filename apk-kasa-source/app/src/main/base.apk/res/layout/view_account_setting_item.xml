@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.ErrorStateCheckableImageView
+        android:id="@+id/select_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:src="@drawable/radio_button_teal"
+        android:layout_centerVertical="true"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/offset_text_view"
+        android:layout_toRightOf="@+id/select_indicator"
+        app:customFont="Roboto/Roboto-Light.ttf"
+        style="@style/CheckBoxTitleText"/>
+</RelativeLayout>

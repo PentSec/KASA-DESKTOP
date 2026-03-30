@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="239px" height="46px" viewBox="0 0 239 46" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>5-1-3 01</title>
+    <g id="页面-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="5-1-3-01" transform="translate(-61.000000, -112.000000)">
+            <g transform="translate(61.000000, 112.000000)">
+                <path d="M10.2555408,-4.14336123e-16 L228.744459,4.14336123e-16 C232.310534,-2.4074122e-16 233.603679,0.371302445 234.907383,1.06853082 C236.211087,1.76575919 237.234241,2.78891348 237.931469,4.09261719 C238.628698,5.39632089 239,6.68946584 239,10.2555408 L239,35.7444592 C239,39.3105342 238.628698,40.6036791 237.931469,41.9073828 C237.234241,43.2110865 236.211087,44.2342408 234.907383,44.9314692 C233.603679,45.6286976 232.310534,46 228.744459,46 L10.2555408,46 C6.68946584,46 5.39632089,45.6286976 4.09261719,44.9314692 C2.78891348,44.2342408 1.76575919,43.2110865 1.06853082,41.9073828 C0.371302445,40.6036791 1.60494146e-16,39.3105342 -2.76224082e-16,35.7444592 L7.29641152e-16,10.2555408 C-4.23942521e-16,6.68946584 0.371302445,5.39632089 1.06853082,4.09261719 C1.76575919,2.78891348 2.78891348,1.76575919 4.09261719,1.06853082 C5.39632089,0.371302445 6.68946584,2.4074122e-16 10.2555408,-4.14336123e-16 Z" id="矩形" fill="#FFFFFF"></path>
+                <text id="TO" font-family="Roboto-Light, Roboto" font-size="12" font-weight="300" letter-spacing="0.3333333" fill="#4F4F4F">
+                    <tspan x="137" y="30">TO</tspan>
+                </text>
+                <text id="23:00" font-family="Roboto-Bold, Roboto" font-size="22" font-weight="bold" letter-spacing="0.61111116" fill="#252525">
+                    <tspan x="61" y="34">23:00</tspan>
+                </text>
+                <text id="06:00" font-family="Roboto-Bold, Roboto" font-size="22" font-weight="bold" letter-spacing="0.61111116" fill="#252525">
+                    <tspan x="163" y="34">06:00</tspan>
+                </text>
+                <text id="FROM" font-family="Roboto-Light, Roboto" font-size="12" font-weight="300" letter-spacing="0.3333333" fill="#4F4F4F">
+                    <tspan x="16" y="30">FROM</tspan>
+                </text>
+            </g>
+        </g>
+    </g>
+</svg>

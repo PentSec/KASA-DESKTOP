@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:paddingLeft="20dp"
+    android:paddingTop="8dp"
+    android:paddingRight="20dp"
+    android:paddingBottom="8dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="20dp"
+    android:paddingVertical="8dp">
+    <TextView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/tv_low_battery"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/switch_low_battery"
+        android:drawablePadding="9dp"
+        app:drawableStartCompat="0x7f08049c"
+        style="@style/common_text_main_dark_medium_16dp"/>
+    <TextView
+        android:textColor="@color/common_gray_black_color_transparent_60"
+        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/tv_remind_replace_battery"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/switch_remind_replace_battery"
+        style="@style/common_text_body_regular_14dp"/>
+    <TextView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/tv_replace_battery_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/switch_how_to_replace_battery"
+        style="@style/common_text_purple_regular_16dp"/>
+</LinearLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/fragment_camera_trigger_type_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/card_view_under_toolbar_margin_top"
+        style="@style/CustomCardView.CommonWhite">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <com.tplink.libbaseui.base.widget.ItemSettingLayout
+                android:id="@+id/item_event_detected"
+                android:tag="binding_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:item_bottom_divider_visible="false"
+                app:item_right_arrow_visible="false"
+                app:item_set_title_hint="@string/doorbell_wakeup_when_detect_events"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</androidx.core.widget.NestedScrollView>

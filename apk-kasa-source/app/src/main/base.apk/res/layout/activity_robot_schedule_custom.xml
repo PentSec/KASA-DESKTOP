@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_robot_schedule_custom_0"
+    android:background="@color/robot_common_bg_color"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.iot.widget.ToolBar
+        android:id="@+id/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:toolBarTitle="@string/common_custom"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_week"
+        android:background="@drawable/bg_robot_setting"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+</LinearLayout>

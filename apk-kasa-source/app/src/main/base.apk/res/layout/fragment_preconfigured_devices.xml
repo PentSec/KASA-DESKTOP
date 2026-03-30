@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/toolbar"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_nav_icon_enable_exit_on_click="true"
+        app:tbv_title="@string/preconfig_title"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <androidx.recyclerview.widget.RecyclerView
+        android:orientation="vertical"
+        android:id="@+id/preconfigured_device_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@+id/button_link_text"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_link_text"
+        android:padding="13dp"
+        android:text="@string/what_discoveryed_device_title"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/preconfigured_device_list"
+        style="@style/LinkTextButton"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

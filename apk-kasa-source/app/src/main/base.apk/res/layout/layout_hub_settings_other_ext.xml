@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/layout_hub_settings_other_ext_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.libbaseui.base.widget.ItemSettingLayout
+        android:id="@+id/item_memory_load"
+        android:tag="binding_1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_bottom_divider_visible="true"
+        app:item_right_arrow_visible="false"
+        app:item_set_title_hint="@string/hub_setting_load_level"/>
+    <TextView
+        android:id="@+id/tv_load_high_hint"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/hub_load_high_level_tip"
+        android:paddingStart="20dp"
+        android:paddingEnd="16dp"/>
+</LinearLayout>

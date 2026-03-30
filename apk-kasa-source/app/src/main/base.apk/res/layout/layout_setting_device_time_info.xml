@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:text="@string/device_settings_device_time_uppercase"
+        style="@style/SectionHeaderText"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <com.tplink.hellotp.features.devicesettings.common.time.timezone.DeviceTimeZoneView
+        android:id="@+id/view_timezone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <include layout="@layout/layout_setting_control_row_view_no_arrow_template"/>
+    </com.tplink.hellotp.features.devicesettings.common.time.timezone.DeviceTimeZoneView>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <com.tplink.hellotp.features.devicesettings.common.time.location.DeviceTimeLocationView
+        android:id="@+id/view_location"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <include layout="@layout/layout_setting_control_row_view_no_arrow_template"/>
+    </com.tplink.hellotp.features.devicesettings.common.time.location.DeviceTimeLocationView>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <com.tplink.hellotp.features.devicesettings.common.time.DeviceTimeView
+        android:id="@+id/view_device_time"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <include layout="@layout/layout_setting_control_row_view_no_arrow_template"/>
+    </com.tplink.hellotp.features.devicesettings.common.time.DeviceTimeView>
+</merge>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.ui.pagination.PullToRefreshHeaderFooter xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:paddingTop="5dp"
+    android:paddingBottom="5dp"
+    android:layout_width="50dp"
+    android:layout_height="@dimen/camera_detail_activity_list_height">
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:id="@+id/progressIndicator"
+        android:layout_width="31dp"
+        android:layout_height="31dp"
+        android:layout_centerInParent="true"
+        app:cpv_animAutostart="true"
+        app:cpv_color="@color/camera_detail_activity_list_spinner"
+        app:cpv_indeterminate="true"
+        app:cpv_thickness="4dp"/>
+</com.tplink.hellotp.ui.pagination.PullToRefreshHeaderFooter>

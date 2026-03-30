@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="72dp"
+    android:width="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M17.556,14L54.444,14A3.556,3.556 0,0 1,58 17.556L58,54.444A3.556,3.556 0,0 1,54.444 58L17.556,58A3.556,3.556 0,0 1,14 54.444L14,17.556A3.556,3.556 0,0 1,17.556 14z"
+        android:strokeColor="#cfcfcf"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M35.732,22.854L35.732,22.854A12.878,12.878 0,0 1,48.61 35.732L48.61,35.732A12.878,12.878 0,0 1,35.732 48.61L35.732,48.61A12.878,12.878 0,0 1,22.854 35.732L22.854,35.732A12.878,12.878 0,0 1,35.732 22.854z"
+        android:strokeColor="#cfcfcf"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="@drawable/_ic_s200d_eu_off__0_res_0x7f0800c1"
+        android:pathData="M35.732,35.732m-9.268,0a9.268,9.268 0,1 1,18.537 0a9.268,9.268 0,1 1,-18.537 0"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillAlpha="0.6"
+        android:fillType="evenOdd"/>
+</vector>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/fragment_sec_bottom_scroll_picker_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.libbaseui.base.widget.NumberPickerView
+        android:id="@+id/picker_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="33dp"
+        android:layout_marginBottom="34dp"
+        app:npv_DividerColor="@color/color_F5F5F5"
+        app:npv_DividerStyle="rect"
+        app:npv_ItemPaddingHorizontal="4dp"
+        app:npv_ItemPaddingVertical="4dp"
+        app:npv_MarginStartOfHint="17dp"
+        app:npv_RespondChangeOnDetached="false"
+        app:npv_ShowCount="5"
+        app:npv_ShowDivider="true"
+        app:npv_TextColorHint="@color/color_252525"
+        app:npv_TextColorNormal="@color/color_B4B4B4"
+        app:npv_TextColorSelected="@color/color_252525"
+        app:npv_TextSizeHint="18sp"
+        app:npv_TextSizeNormal="24sp"
+        app:npv_TextSizeSelected="24sp"
+        app:npv_WrapSelectorWheel="false"/>
+    <TextView
+        android:textSize="18sp"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:id="@+id/tv_done"
+        android:background="@color/color_00CCB4"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="@string/common_save"
+        android:includeFontPadding="false"/>
+</LinearLayout>

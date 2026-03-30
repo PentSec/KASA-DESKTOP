@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/layout_hub_detail_bottom_ext_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.iot.widget.viewgroup.MultiFeaturesGridView
+        android:id="@+id/multi_features_grid"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"/>
+    <View
+        android:tag="binding_1"
+        style="@style/common_divider_block_8dp"/>
+    <com.tplink.libbaseui.base.widget.ItemSettingLayout
+        android:id="@+id/item_alarm_log"
+        android:tag="binding_2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_bottom_divider_visible="false"
+        app:item_right_arrow_visible="true"
+        app:item_set_title_hint="@string/sensor_event_log"/>
+</LinearLayout>

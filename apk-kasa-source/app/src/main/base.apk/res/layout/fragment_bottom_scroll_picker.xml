@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/fragment_bottom_scroll_picker_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp">
+        <TextView
+            android:layout_gravity="start"
+            android:id="@+id/tv_cancel"
+            android:background="?attr/selectableItemBackground"
+            android:padding="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/common_cancel"
+            style="@style/common_text_main_dark_medium_16dp"/>
+        <TextView
+            android:layout_gravity="end"
+            android:id="@+id/tv_done"
+            android:background="?attr/selectableItemBackground"
+            android:padding="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/common_done"
+            style="@style/common_text_main_dark_medium_16dp"/>
+    </FrameLayout>
+    <View style="@style/common_divider_1px"/>
+    <com.tplink.libbaseui.base.widget.NumberPickerView
+        android:id="@+id/picker_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        app:npv_DividerColor="@color/common_iot_divider"
+        app:npv_ItemPaddingHorizontal="4dp"
+        app:npv_ItemPaddingVertical="6dp"
+        app:npv_MarginStartOfHint="16dp"
+        app:npv_RespondChangeOnDetached="false"
+        app:npv_ShowCount="5"
+        app:npv_ShowDivider="true"
+        app:npv_TextColorHint="@color/color_1CC6FF"
+        app:npv_TextColorNormal="@color/color_999999"
+        app:npv_TextColorSelected="@color/color_1CC6FF"
+        app:npv_TextSizeHint="16sp"
+        app:npv_TextSizeNormal="16sp"
+        app:npv_TextSizeSelected="22sp"
+        app:npv_WrapSelectorWheel="false"/>
+</LinearLayout>

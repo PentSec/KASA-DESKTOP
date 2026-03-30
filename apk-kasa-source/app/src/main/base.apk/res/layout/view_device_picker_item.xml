@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="88dp"
+    android:weightSum="1">
+    <include
+        android:id="@+id/content"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        layout="@layout/view_device_item_with_radio_button"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="15sp"
+        android:textColor="@color/scarlet"
+        android:gravity="center_horizontal"
+        android:id="@+id/tv_device_state"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="16dp"
+        android:text="@string/sensor_state_motion"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:id="@+id/layout_device_state_on"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="16dp">
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="0x7f080ebd"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="10sp"
+            android:textColor="@color/greyish_brown"
+            android:gravity="center_horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/device_on"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+    </LinearLayout>
+</LinearLayout>

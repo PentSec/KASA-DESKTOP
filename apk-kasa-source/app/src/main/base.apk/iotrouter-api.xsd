@@ -1,0 +1,2122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://tpra.tp-link.com/"
+            xmlns:jaxb="http://java.sun.com/xml/ns/jaxb"
+            targetNamespace="http://tpra.tp-link.com/" elementFormDefault="qualified">
+
+    <!-- reboot -->
+    <xsd:element name="reboot" type="reboot"/>
+    <xsd:element name="rebootResponse" type="rebootResponse"/>
+
+    <!-- set_login_credential -->
+    <xsd:element name="set_login_credential" type="set_login_credential"/>
+    <xsd:element name="set_login_credentialResponse" type="set_login_credentialResponse"/>
+
+    <!--  change_password -->
+    <xsd:element name="change_password" type="change_password"/>
+    <xsd:element name="change_passwordResponse" type="change_passwordResponse"/>
+
+    <!--  get_system_info  -->
+    <xsd:element name="get_system_info" type="get_system_info"/>
+    <xsd:element name="get_system_infoResponse" type="get_system_infoResponse"/>
+
+    <!--  get_device_info -->
+    <xsd:element name="get_device_info" type="get_device_info"/>
+    <xsd:element name="get_device_infoResponse" type="get_device_infoResponse"/>
+
+    <!--  get_device_name -->
+    <xsd:element name="get_device_name" type="get_device_name"/>
+    <xsd:element name="get_device_nameResponse" type="get_device_nameResponse"/>
+
+    <!--  set_device_alias -->
+    <xsd:element name="set_device_name" type="set_device_name"/>
+    <xsd:element name="set_device_nameResponse" type="set_device_nameResponse"/>
+
+    <!--  get_region -->
+    <xsd:element name="get_region" type="get_region"/>
+    <xsd:element name="get_regionResponse" type="get_regionResponse"/>
+
+    <!--  set_region -->
+    <xsd:element name="set_region" type="set_region"/>
+    <xsd:element name="set_regionResponse" type="set_regionResponse"/>
+
+    <!--  get_location -->
+    <xsd:element name="get_location" type="get_location"/>
+    <xsd:element name="get_locationResponse" type="get_locationResponse"/>
+
+    <!--  set_location -->
+    <xsd:element name="set_location" type="set_location"/>
+    <xsd:element name="set_locationResponse" type="set_locationResponse"/>
+
+    <!--  set_wireless -->
+    <xsd:element name="set_wireless" type="set_wireless"/>
+    <xsd:element name="set_wirelessResponse" type="set_wirelessResponse"/>
+
+    <!--  set_wireless_advanced -->
+    <xsd:element name="set_wireless_advanced" type="set_wireless_advanced"/>
+    <xsd:element name="set_wireless_advancedResponse" type="set_wireless_advancedResponse"/>
+
+    <!--  set_wireless_dual -->
+    <xsd:element name="set_wireless_dual" type="set_wireless_dual"/>
+    <xsd:element name="set_wireless_dualResponse" type="set_wireless_dualResponse"/>
+
+    <!--  get_wireless_config -->
+    <xsd:element name="get_wireless_config" type="get_wireless_config"/>
+    <xsd:element name="get_wireless_configResponse" type="get_wireless_configResponse"/>
+
+    <!--  enable_wireless -->
+    <xsd:element name="enable_wireless" type="enable_wireless"/>
+    <xsd:element name="enable_wirelessResponse" type="enable_wirelessResponse"/>
+    
+    <!--  start_internet_speed_test -->
+    <xsd:element name="start_internet_speed_test" type="start_internet_speed_test"/>
+    <xsd:element name="start_internet_speed_testResponse" type="start_internet_speed_testResponse"/>
+
+    <!--  get_internet_speed -->
+    <xsd:element name="get_internet_speed" type="get_internet_speed"/>
+    <xsd:element name="get_internet_speedResponse" type="get_internet_speedResponse"/>
+
+    <!--  disable_wireless -->
+    <xsd:element name="disable_wireless" type="disable_wireless"/>
+    <xsd:element name="disable_wirelessResponse" type="disable_wirelessResponse"/>
+
+    <!--  get_guest_wireless -->
+    <xsd:element name="get_guest_wireless_config" type="get_guest_wireless_config"/>
+    <xsd:element name="get_guest_wireless_configResponse" type="get_guest_wireless_configResponse"/>
+
+    <!--  set_guest_wireless -->
+    <xsd:element name="set_guest_wireless" type="set_guest_wireless"/>
+    <xsd:element name="set_guest_wirelessResponse" type="set_guest_wirelessResponse"/>
+
+    <!--  set_guest_wireless_dual -->
+    <xsd:element name="set_guest_wireless_dual" type="set_guest_wireless_dual"/>
+    <xsd:element name="set_guest_wireless_dualResponse" type="set_guest_wireless_dualResponse"/>
+
+    <!--  enable_guest_wireless -->
+    <xsd:element name="enable_guest_wireless" type="enable_guest_wireless"/>
+    <xsd:element name="enable_guest_wirelessResponse" type="enable_guest_wirelessResponse"/>
+
+    <!--  disable_guest_wireless -->
+    <xsd:element name="disable_guest_wireless" type="disable_guest_wireless"/>
+    <xsd:element name="disable_guest_wirelessResponse" type="disable_guest_wirelessResponse"/>
+
+    <!--  get_wan_connectivity -->
+    <xsd:element name="get_wan_connectivity" type="get_wan_connectivity"/>
+    <xsd:element name="get_wan_connectivityResponse" type="get_wan_connectivityResponse"/>
+
+    <!--  get_wan_config -->
+    <xsd:element name="get_wan_config" type="get_wan_config"/>
+    <xsd:element name="get_wan_configResponse" type="get_wan_configResponse"/>
+
+    <!--  set_wan_config -->
+    <xsd:element name="set_wan_config" type="set_wan_config"/>
+    <xsd:element name="set_wan_configResponse" type="set_wan_configResponse"/>
+
+    <!--  bind_cloud -->
+    <xsd:element name="bind_cloud" type="bind_cloud"/>
+    <xsd:element name="bind_cloudResponse" type="bind_cloudResponse"/>
+
+    <!--  unbind_cloud -->
+    <xsd:element name="unbind_cloud" type="unbind_cloud"/>
+    <xsd:element name="unbind_cloudResponse" type="unbind_cloudResponse"/>
+
+    <!--  get_cloud_bind_status -->
+    <xsd:element name="get_cloud_bind_status" type="get_cloud_bind_status"/>
+    <xsd:element name="get_cloud_bind_statusResponse" type="get_cloud_bind_statusResponse"/>
+
+    <!--  get_client_list -->
+    <xsd:element name="get_client_list" type="get_client_list"/>
+    <xsd:element name="get_client_listResponse" type="get_client_listResponse"/>
+
+    <!--  factory_restore -->
+    <xsd:element name="factory_restore" type="factory_restore"/>
+    <xsd:element name="factory_restoreResponse" type="factory_restoreResponse"/>
+
+    <!--  get_iot_device_list -->
+    <xsd:element name="get_iot_device_list" type="get_iot_device_list"/>
+    <xsd:element name="get_iot_device_listResponse" type="get_iot_device_listResponse"/>
+
+    <!--  get_iot_device_list_by_category -->
+    <xsd:element name="get_iot_device_list_by_category" type="get_iot_device_list_by_category"/>
+    <xsd:element name="get_iot_device_list_by_categoryResponse" type="get_iot_device_list_by_categoryResponse"/>
+
+    <!--  get_iot_device_info -->
+    <xsd:element name="get_iot_device_info" type="get_iot_device_info"/>
+    <xsd:element name="get_iot_device_infoResponse" type="get_iot_device_infoResponse"/>
+
+    <!--  set_iot_device_name -->
+    <xsd:element name="set_iot_device_name" type="set_iot_device_name"/>
+    <xsd:element name="set_iot_device_nameResponse" type="set_iot_device_nameResponse"/>
+
+    <!--  set_iot_device control -->
+    <xsd:element name="set_iot_device_control" type="set_iot_device_control"/>
+    <xsd:element name="set_iot_device_controlResponse" type="set_iot_device_controlResponse"/>
+
+    <!--notify_onboarding_status-->
+    <xsd:element name="notify_onboarding_status" type="notify_onboarding_status"/>
+    <xsd:element name="notify_onboarding_statusResponse" type="notify_onboarding_statusResponse"/>
+
+
+    <!--  add_iot_scene -->
+    <xsd:element name="add_iot_scene" type="add_iot_scene"/>
+    <xsd:element name="add_iot_sceneResponse" type="add_iot_sceneResponse"/>
+
+    <!--  delete_iot_scene -->
+    <xsd:element name="delete_iot_scene" type="delete_iot_scene"/>
+    <xsd:element name="delete_iot_sceneResponse" type="delete_iot_sceneResponse"/>
+
+    <!--  execute_iot_scene -->
+    <xsd:element name="execute_iot_scene" type="execute_iot_scene"/>
+    <xsd:element name="execute_iot_sceneResponse" type="execute_iot_sceneResponse"/>
+
+    <!--  get_iot_scene -->
+    <xsd:element name="get_iot_scene" type="get_iot_scene"/>
+    <xsd:element name="get_iot_sceneResponse" type="get_iot_sceneResponse"/>
+
+    <!--  get_iot_scene_list -->
+    <xsd:element name="get_iot_scene_list" type="get_iot_scene_list"/>
+    <xsd:element name="get_iot_scene_listResponse" type="get_iot_scene_listResponse"/>
+
+    <!--  set_iot_scene_name -->
+    <xsd:element name="set_iot_scene_name" type="set_iot_scene_name"/>
+    <xsd:element name="set_iot_scene_nameResponse" type="set_iot_scene_nameResponse"/>
+
+    <!--  add_iot_scene_action -->
+    <xsd:element name="add_iot_scene_action" type="add_iot_scene_action"/>
+    <xsd:element name="add_iot_scene_actionResponse" type="add_iot_scene_actionResponse"/>
+
+    <!--  delete_iot_scene_actions -->
+    <xsd:element name="delete_iot_scene_actions" type="delete_iot_scene_actions"/>
+    <xsd:element name="delete_iot_scene_actionsResponse" type="delete_iot_scene_actionsResponse"/>
+
+    <!-- rules -->
+    <!--  add_iot_rule -->
+    <xsd:element name="add_iot_rule" type="add_iot_rule"/>
+    <xsd:element name="add_iot_ruleResponse" type="add_iot_ruleResponse"/>
+
+    <!--  edit_iot_rule -->
+    <xsd:element name="edit_iot_rule" type="edit_iot_rule"/>
+    <xsd:element name="edit_iot_ruleResponse" type="edit_iot_ruleResponse"/>
+
+    <!--  get_iot_rule -->
+    <xsd:element name="get_iot_rule" type="get_iot_rule"/>
+    <xsd:element name="get_iot_ruleResponse" type="get_iot_ruleResponse"/>
+
+    <!--  get_iot_rule_list -->
+    <xsd:element name="get_iot_rule_list" type="get_iot_rule_list"/>
+    <xsd:element name="get_iot_rule_listResponse" type="get_iot_rule_listResponse"/>
+
+    <!--&lt;!&ndash;  get_iot_rule_summary &ndash;&gt;-->
+    <!--<xsd:element name="get_iot_rule_summary" type="get_iot_rule_summary"/>-->
+    <!--<xsd:element name="get_iot_rule_summaryResponse" type="get_iot_rule_summaryResponse"/>-->
+
+    <!--  delete_iot_rule -->
+    <xsd:element name="delete_iot_rule" type="delete_iot_rule"/>
+    <xsd:element name="delete_iot_ruleResponse" type="delete_iot_ruleResponse"/>
+
+    <!--&lt;!&ndash;  delete_all_iot_rules &ndash;&gt;-->
+    <!--<xsd:element name="delete_all_iot_rules" type="delete_all_iot_rules"/>-->
+    <!--<xsd:element name="delete_all_iot_rulesResponse" type="delete_all_iot_rulesResponse"/>-->
+
+    <!--&lt;!&ndash;  delete_iot_rule_conditions &ndash;&gt;-->
+    <!--<xsd:element name="delete_iot_rule_conditions" type="delete_iot_rule_conditions"/>-->
+    <!--<xsd:element name="delete_iot_rule_conditionsResponse" type="delete_iot_rule_conditionsResponse"/>-->
+
+    <!--&lt;!&ndash;  delete_iot_rule_actions &ndash;&gt;-->
+    <!--<xsd:element name="delete_iot_rule_actions" type="delete_iot_rule_actions"/>-->
+    <!--<xsd:element name="delete_iot_rule_actionsResponse" type="delete_iot_rule_actionsResponse"/>-->
+
+    <!--&lt;!&ndash;  commit_iot_rules &ndash;&gt;-->
+    <!--<xsd:element name="commit_iot_rules" type="commit_iot_rules"/>-->
+    <!--<xsd:element name="commit_iot_rulesResponse" type="commit_iot_rulesResponse"/>-->
+
+    <!--&lt;!&ndash;  change_iot_rule_email &ndash;&gt;-->
+    <!--<xsd:element name="change_iot_rule_email" type="change_iot_rule_email"/>-->
+    <!--<xsd:element name="change_iot_rule_emailResponse" type="change_iot_rule_emailResponse"/>-->
+
+    <!--&lt;!&ndash;  change_iot_rule_schedule &ndash;&gt;-->
+    <!--<xsd:element name="change_iot_rule_schedule" type="change_iot_rule_schedule"/>-->
+    <!--<xsd:element name="change_iot_rule_scheduleResponse" type="change_iot_rule_scheduleResponse"/>-->
+
+    <!--&lt;!&ndash;  change_iot_rule_condition &ndash;&gt;-->
+    <!--<xsd:element name="change_iot_rule_condition" type="change_iot_rule_condition"/>-->
+    <!--<xsd:element name="change_iot_rule_conditionResponse" type="change_iot_rule_conditionResponse"/>-->
+
+    <!--&lt;!&ndash;  change_iot_rule_action &ndash;&gt;-->
+    <!--<xsd:element name="change_iot_rule_action" type="change_iot_rule_action"/>-->
+    <!--<xsd:element name="change_iot_rule_actionResponse" type="change_iot_rule_actionResponse"/>-->
+
+    <!--&lt;!&ndash;  add_iot_rule_condition &ndash;&gt;-->
+    <!--<xsd:element name="add_iot_rule_condition" type="add_iot_rule_condition"/>-->
+    <!--<xsd:element name="add_iot_rule_conditionResponse" type="add_iot_rule_conditionResponse"/>-->
+
+    <!--&lt;!&ndash;  add_iot_rule_action &ndash;&gt;-->
+    <!--<xsd:element name="add_iot_rule_action" type="add_iot_rule_action"/>-->
+    <!--<xsd:element name="add_iot_rule_actionResponse" type="add_iot_rule_actionResponse"/>-->
+
+    <!--&lt;!&ndash;  suspend_iot_rules &ndash;&gt;-->
+    <!--<xsd:element name="suspend_iot_rules" type="suspend_iot_rules"/>-->
+    <!--<xsd:element name="suspend_iot_rulesResponse" type="suspend_iot_rulesResponse"/>-->
+
+    <!--&lt;!&ndash;  resume_iot_rule &ndash;&gt;-->
+    <!--<xsd:element name="resume_iot_rule" type="resume_iot_rule"/>-->
+    <!--<xsd:element name="resume_iot_ruleResponse" type="resume_iot_ruleResponse"/>-->
+
+    <!--&lt;!&ndash;  notify_iot_event &ndash;&gt;-->
+    <!--<xsd:element name="notify_iot_event" type="notify_iot_event"/>-->
+    <!--<xsd:element name="notify_iot_eventResponse" type="notify_iot_eventResponse"/>-->
+
+    <!--  set_system_time -->
+    <xsd:element name="set_system_time" type="set_system_time"/>
+    <xsd:element name="set_system_timeResponse" type="set_system_timeResponse"/>
+
+
+    <!--  get blocked client num -->
+    <xsd:element name="get_blocked_client_count" type="get_blocked_client_count"/>
+    <xsd:element name="get_blocked_client_countResponse" type="get_blocked_client_countResponse"/>
+
+    <!--  get blocked client list -->
+    <xsd:element name="get_blocked_client_list" type="get_blocked_client_list"/>
+    <xsd:element name="get_blocked_client_listResponse" type="get_blocked_client_listResponse"/>
+
+    <!--pause client-->
+    <xsd:element name="pause_internet_access" type="pause_internet_access"/>
+    <xsd:element name="pause_internet_accessResponse" type="pause_internet_accessResponse"/>
+
+    <!--resume client-->
+    <xsd:element name="resume_internet_access" type="resume_internet_access"/>
+    <xsd:element name="resume_internet_accessResponse" type="resume_internet_accessResponse"/>
+
+    <!--block client-->
+    <xsd:element name="block_client_mac" type="block_client_mac"/>
+    <xsd:element name="block_client_macResponse" type="block_client_macResponse"/>
+
+    <!--unblock client-->
+    <xsd:element name="unblock_client_mac" type="unblock_client_mac"/>
+    <xsd:element name="unblock_client_macResponse" type="unblock_client_macResponse"/>
+
+    <!--get new firmware info-->
+    <xsd:element name="get_cloud_firmware_info" type="get_cloud_firmware_info"/>
+    <xsd:element name="get_cloud_firmware_infoResponse" type="get_cloud_firmware_infoResponse"/>
+
+    <!--start firmware upgrade-->
+    <xsd:element name="start_firmware_upgrade" type="start_firmware_upgrade"/>
+    <xsd:element name="start_firmware_upgradeResponse" type="start_firmware_upgradeResponse"/>
+
+    <!--get firmware upgrade status-->
+    <xsd:element name="get_firmware_upgrade_status" type="get_firmware_upgrade_status"/>
+    <xsd:element name="get_firmware_upgrade_statusResponse" type="get_firmware_upgrade_statusResponse"/>
+
+    <!--set device time zone index-->
+    <xsd:element name="set_timezone_index" type="set_timezone_index"/>
+    <xsd:element name="set_timezone_indexResponse" type="set_timezone_indexResponse"/>
+
+    <!--get device time-->
+    <xsd:element name="get_system_time" type="get_system_time"/>
+    <xsd:element name="get_system_timeResponse" type="get_system_timeResponse"/>
+    
+    <!--get timezone index-->
+    <xsd:element name="get_timezone_index" type="get_timezone_index"/>
+    <xsd:element name="get_timezone_indexResponse" type="get_timezone_indexResponse"/>
+
+    <!-- open iot network enrollment -->
+    <xsd:element name="open_iot_network_enrollment" type="open_iot_network_enrollment"/>
+    <xsd:element name="open_iot_network_enrollmentResponse" type="open_iot_network_enrollmentResponse"/>
+
+    <!-- close iot network enrollment -->
+    <xsd:element name="close_iot_network_enrollment" type="close_iot_network_enrollment"/>
+    <xsd:element name="close_iot_network_enrollmentResponse" type="close_iot_network_enrollmentResponse"/>
+
+    <!-- force iot device reset -->
+    <xsd:element name="force_iot_device_reset" type="force_iot_device_reset"/>
+    <xsd:element name="force_iot_device_resetResponse" type="force_iot_device_resetResponse"/>
+
+    <!-- stop force iot device reset -->
+    <xsd:element name="stop_force_iot_device_reset" type="stop_force_iot_device_reset"/>
+    <xsd:element name="stop_force_iot_device_resetResponse" type="stop_force_iot_device_resetResponse"/>
+
+    <!-- remove iot device -->
+    <xsd:element name="remove_iot_device" type="remove_iot_device"/>
+    <xsd:element name="remove_iot_deviceResponse" type="remove_iot_deviceResponse"/>
+
+    <!-- remove failed iot device -->
+    <xsd:element name="remove_failed_iot_device" type="remove_failed_iot_device"/>
+    <xsd:element name="remove_failed_iot_deviceResponse" type="remove_failed_iot_deviceResponse"/>
+
+    <!-- get iot device remove status -->
+    <xsd:element name="get_iot_device_remove_status" type="get_iot_device_remove_status"/>
+    <xsd:element name="get_iot_device_remove_statusResponse" type="get_iot_device_remove_statusResponse"/>
+
+    <!-- notify screen access pin -->
+    <xsd:element name="notify_screen_access_pin" type="notify_screen_access_pin"/>
+    <xsd:element name="notify_screen_access_pinResponse" type="notify_screen_access_pinResponse"/>
+
+    <!-- notify screen access pin -->
+    <xsd:element name="get_screen_access_pin" type="get_screen_access_pin"/>
+    <xsd:element name="get_screen_access_pinResponse" type="get_screen_access_pinResponse"/>
+
+    <!-- clone mac address -->
+    <xsd:element name="wan_mac_clone" type="wan_mac_clone"/>
+    <xsd:element name="wan_mac_cloneResponse" type="wan_mac_cloneResponse"/>
+
+    <!--set client nick name-->
+    <xsd:element name="set_nickname" type="set_nickname"/>
+    <xsd:element name="set_nicknameResponse" type="set_nicknameResponse"/>
+
+    <!-- deprecated? not available in SOAP API Specification - Rev D -->
+    <xsd:element name="open_iot_network" type="open_iot_network"/>
+    <xsd:element name="close_iot_network" type="close_iot_network"/>
+    <xsd:element name="get_guest_password" type="get_guest_password"/>
+    <xsd:element name="get_parental_control_info" type="get_parental_control_info"/>
+    <xsd:element name="lights_on" type="lights_on"/>
+    <xsd:element name="login" type="login"/>
+    <xsd:element name="parental_content_restriction" type="parental_content_restriction"/>
+    <xsd:element name="parental_control_add" type="parental_control_add"/>
+    <xsd:element name="parental_control_delete" type="parental_control_delete"/>
+    <xsd:element name="parental_control_disable" type="parental_control_disable"/>
+    <xsd:element name="parental_control_enable" type="parental_control_enable"/>
+    <xsd:element name="parental_control_update" type="parental_control_update"/>
+
+
+    <xsd:complexType name="reboot">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="rebootResponse">
+        <xsd:sequence>
+            <xsd:element name="rebootResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_login_credential">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="UserCredential" type="Credential" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_login_credentialResponse">
+        <xsd:sequence>
+            <xsd:element name="set_login_credentialResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="notify_screen_access_pin">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="enabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="pincode" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="notify_screen_access_pinResponse">
+        <xsd:sequence>
+            <xsd:element name="notify_screen_access_pinResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_screen_access_pin">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_screen_access_pinResponse">
+        <xsd:sequence>
+            <xsd:element name="get_screen_access_pinResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="enabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="pincode" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+
+    <xsd:complexType name="change_password">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="CurrentCredential" type="Credential" minOccurs="0"/>
+            <xsd:element name="new_password" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="confirm_new_password" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="change_passwordResponse">
+        <xsd:sequence>
+            <xsd:element name="change_passwordResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_device_info">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_system_info">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_device_infoResponse">
+        <xsd:sequence>
+            <xsd:element name="get_device_infoResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="RouterDeviceInfo" type="RouterDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="RouterDeviceInfo">
+        <xsd:sequence>
+            <xsd:element name="model" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="fw_version" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="hw_version" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="region" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="timezone" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="sys_uptime" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="sys_time" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="eth_macaddr" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="w2g_macaddr" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="w5g_macaddr" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="device_type" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="device_name" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ip_addr" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_system_infoResponse">
+        <xsd:sequence>
+            <xsd:element name="get_system_infoResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="RouterSystemInfo" type="RouterSystemInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="RouterSystemInfo">
+        <xsd:sequence>
+            <xsd:element name="w2g_mac" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="w5g_mac" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="w2g_enable" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="w5g_enable" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="w2g_guest_enable" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="w5g_guest_enable" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="wired_clients" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="wireless_clients" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="guest_clients" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="region" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="time_zone" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="lan_mac" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="lan_ip_addr" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="wan_connection_type" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="wan_connection_status" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="system_time" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="system_uptime" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="longitude" type="xsd:decimal" minOccurs="0"/>
+            <xsd:element name="latitude" type="xsd:decimal" minOccurs="0"/>
+            <xsd:element name="dev_name" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="hwId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="oemId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="sw_ver" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="alias" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="deviceId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="hw_ver" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="type" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="model" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="cloud_bind_email" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="updating" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_device_name">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_device_nameResponse">
+        <xsd:sequence>
+            <xsd:element name="get_device_nameResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="device_name" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_device_name">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="device_name" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_device_nameResponse">
+        <xsd:sequence>
+            <xsd:element name="set_device_nameResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_wan_config">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="WanConfig" type="WanConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="WanConfig">
+        <xsd:sequence>
+            <xsd:element name="wan_type" type="WanType" minOccurs="0"/>
+            <xsd:element name="ip_addr" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="subnet_mask" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="gateway" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="primary_dns" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="secondary_dns" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="username" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ip_mode" type="IPMode" minOccurs="0"/>
+            <xsd:element name="server_ip" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_location">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="latitude" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="longitude" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_region">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="region" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_regionResponse">
+        <xsd:sequence>
+            <xsd:element name="set_regionResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="parental_control_update">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="device" type="device" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="parental_control_enable">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="parental_control_disable">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="parental_control_delete">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="mac_address" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="parental_control_add">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="device" type="device" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="device">
+        <xsd:sequence>
+            <xsd:element name="control_status" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="device_name" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="mac" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="time_schedule" type="time_schedule" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="time_schedule">
+        <xsd:sequence>
+            <xsd:element name="sunday" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="monday" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="tuesday" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="wednesday" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="thursday" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="friday" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="saturday" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="parental_content_restriction">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="access_mode" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="keyword_list" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_system_time">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="hour" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="minute" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="second" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_system_timeResponse">
+        <xsd:sequence>
+            <xsd:element name="set_system_timeResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="open_iot_network">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="network_type" minOccurs="0" type="NetworkType"/>
+            <xsd:element name="time_seconds" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="night_fall">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="login">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="UserCredential" type="Credential" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="lights_on">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_wan_config">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="get_wan_configResponse">
+        <xsd:sequence>
+            <xsd:element name="get_wan_configResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="WanConfig" type="WanConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+
+    <xsd:complexType name="get_location">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_wan_connectivity">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+
+    <xsd:complexType name="get_region">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_regionResponse">
+        <xsd:sequence>
+            <xsd:element name="get_regionResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="region" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+
+    <xsd:complexType name="get_parental_control_info">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_device_list">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="network_type" minOccurs="0" type="NetworkType"/>
+            <xsd:element name="start_index" minOccurs="0" type="xsd:integer"/>
+            <xsd:element name="devices_count" minOccurs="0" type="xsd:integer"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_device_listResponse">
+        <xsd:sequence>
+            <xsd:element name="get_iot_device_listResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_devices" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="DeviceList" type="DeviceList" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceList">
+        <xsd:sequence>
+            <xsd:element name="NetworkNode" type="DeviceInfo" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceInfo">
+        <xsd:sequence>
+            <xsd:element name="network_type" minOccurs="0" type="NetworkType"/>
+            <xsd:element name="device_category" minOccurs="0" type="DeviceCategory"/>
+            <xsd:element name="device_name" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="device_addr" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="addr_len" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="endpoint" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="device_uid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="endpoint_status" type="EndpointStatus" minOccurs="0"/>
+            <xsd:element name="manufacture" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="model" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="fw_version" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="hw_version" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_controls" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="device_controls" type="DeviceControls" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceControls">
+        <xsd:sequence>
+            <xsd:element name="DeviceControl" type="DeviceControl" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceControl">
+        <xsd:sequence>
+            <xsd:element name="category" minOccurs="0" type="ControlCategory"/>
+            <xsd:element name="config" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="status" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="status_flag" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="max" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="min" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="unit" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="data_len" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="data" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="action_vetting_time" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="action_lifetime" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="timestamp" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_device_list_by_category">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="network_type" minOccurs="0" type="NetworkType"/>
+            <xsd:element name="device_category" minOccurs="0" type="xsd:string"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_device_list_by_categoryResponse">
+        <xsd:sequence>
+            <xsd:element name="get_iot_device_list_by_categoryResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_devices" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="DeviceList" type="DeviceList" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_device_info">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="DeviceAddress" type="DeviceAddress" minOccurs="0"/>
+            <xsd:element name="device_uid" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceAddress">
+        <xsd:sequence>
+            <xsd:element name="network_type" minOccurs="0" type="NetworkType"/>
+            <xsd:element name="endpoint" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="addr_len" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="dev_addr" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_device_infoResponse">
+        <xsd:sequence>
+            <xsd:element name="get_iot_device_infoResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_devices" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="DeviceInfo" type="DeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_iot_device_name">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="device_address" type="DeviceAddress" minOccurs="0"/>
+            <xsd:element name="device_uid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="device_name" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_iot_device_nameResponse">
+        <xsd:sequence>
+            <xsd:element name="set_iot_device_nameResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_guest_password">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_wirelessResponse">
+        <xsd:sequence>
+            <xsd:element name="set_wirelessResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_wireless_advancedResponse">
+        <xsd:sequence>
+            <xsd:element name="set_wireless_advancedResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_wireless_dualResponse">
+        <xsd:sequence>
+            <xsd:element name="set_wireless_dualResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+
+    <xsd:complexType name="set_locationResponse">
+        <xsd:sequence>
+            <xsd:element name="set_locationResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_locationResponse">
+        <xsd:sequence>
+            <xsd:element name="get_locationResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="latitude" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="longitude" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_wan_connectivityResponse">
+        <xsd:sequence>
+            <xsd:element name="get_wan_connectivityResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="wan_connectivity" type="WANConnectivity" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_wan_configResponse">
+        <xsd:sequence>
+            <xsd:element name="set_wan_configResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="bind_cloud">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="email" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="bind_cloudResponse">
+        <xsd:sequence>
+            <xsd:element name="bind_cloudResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="cloud_status" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="unbind_cloud">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="unbind_cloudResponse">
+        <xsd:sequence>
+            <xsd:element name="unbind_cloudResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="cloud_status" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_cloud_bind_status">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_cloud_bind_statusResponse">
+        <xsd:sequence>
+            <xsd:element name="get_cloud_bind_statusResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="email" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="bind_status" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="connect_status" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="server_url" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_client_list">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="connection_mode" type="ConnectionMode" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_client_listResponse">
+        <xsd:sequence>
+            <xsd:element name="get_client_listResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_clients" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ClientList" type="ClientList" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ClientList">
+        <xsd:sequence>
+            <xsd:element name="ClientInfo" type="ClientInfo" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ClientInfo">
+        <xsd:sequence>
+            <xsd:element name="hostname" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ip_addr" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="mac_addr" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="connection_type" type="ClientConnectionType" minOccurs="0"/>
+            <xsd:element name="is_paused" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="pause_remaining_seconds" type = "xsd:int" minOccurs="0"/>
+            <xsd:element name="nickname" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+
+    <xsd:complexType name="get_wireless_config">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_wireless_configResponse">
+        <xsd:sequence>
+            <xsd:element name="get_wireless_configResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="WlanConfig" type="WlanConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="WlanConfig">
+        <xsd:sequence>
+            <xsd:element name="WlanInterface" type="WlanInterface" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="WlanInterface">
+        <xsd:sequence>
+            <xsd:element name="enabled" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="wireless_band" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="security_type" type="SecurityType" minOccurs="0"/>
+            <xsd:element name="ssid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="WpaInfo" type="WpaInfo" minOccurs="0"/>
+            <xsd:element name="WepInfo" type="WepInfo" minOccurs="0"/>
+            <xsd:element name="password_change_frequency" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="factory_restore">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="factory_restoreResponse">
+        <xsd:sequence>
+            <xsd:element name="factory_restoreResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="enable_wireless">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="wireless_band" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="enable_wirelessResponse">
+        <xsd:sequence>
+            <xsd:element name="enable_wirelessResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="start_internet_speed_test">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="start_internet_speed_testResponse">
+        <xsd:sequence>
+            <xsd:element name="start_internet_speed_testResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_internet_speed">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_internet_speedResponse">
+        <xsd:sequence>
+            <xsd:element name="get_internet_speedResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="status" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="latency" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="upload_speed" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="download_speed" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="timestamp" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="provider" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="enable_guest_wireless">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="wireless_band" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="enable_guest_wirelessResponse">
+        <xsd:sequence>
+            <xsd:element name="enable_guest_wirelessResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="disable_wireless">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="wireless_band" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="disable_wirelessResponse">
+        <xsd:sequence>
+            <xsd:element name="disable_wirelessResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_guest_wireless">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="wireless_band" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ssid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password_change_frequency" type="PasswordChangeFrequency" minOccurs="0"/>
+            <xsd:element name="security_type" type="SecurityType" minOccurs="0"/>
+            <xsd:element name="WpaInfo" type="WpaInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_guest_wirelessResponse">
+        <xsd:sequence>
+            <xsd:element name="set_guest_wirelessResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password" type="xsd:string"  minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_guest_wireless_dual">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="w2g_enable" type="xsd:boolean" minOccurs="1" />
+            <xsd:element name="w5g_enable" type="xsd:boolean" minOccurs="1" />
+            <xsd:element name="w2g_ssid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="w5g_ssid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password_change_frequency" type="PasswordChangeFrequency" minOccurs="0"/>
+            <xsd:element name="security_type" type="SecurityType" minOccurs="0"/>
+            <xsd:element name="WpaInfo" type="WpaInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_guest_wireless_dualResponse">
+        <xsd:sequence>
+            <xsd:element name="set_guest_wireless_dualResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password" type="xsd:string"  minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_guest_wireless_config">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_guest_wireless_configResponse">
+        <xsd:sequence>
+            <xsd:element name="get_guest_wireless_configResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="GuestWlanConfig" type="GuestWlanConfig" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="disable_guest_wireless">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="wireless_band" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="disable_guest_wirelessResponse">
+        <xsd:sequence>
+            <xsd:element name="disable_guest_wirelessResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_wireless">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="wireless_band" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ssid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_wireless_advanced">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="wireless_band" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ssid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="security_type" type="SecurityType" minOccurs="0"/>
+            <xsd:element name="WpaInfo" type="WpaInfo" minOccurs="0"/>
+            <xsd:element name="WepInfo" type="WepInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_wireless_dual">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="WlanConfig_2G" type="WlanInterface" minOccurs="0"/>
+            <xsd:element name="WlanConfig_5G" type="WlanInterface" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="configure_guest_wireless">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="wireless_band" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="ssid" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_iot_device_control">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="device_uid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="device_address" type="DeviceAddress" minOccurs="0"/>
+            <xsd:element name="device_control" type="DeviceControl"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_iot_device_controlResponse">
+        <xsd:sequence>
+            <xsd:element name="set_iot_device_controlResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="notify_onboarding_status">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="status" minOccurs="0" type="OnboardingStatus"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="notify_onboarding_statusResponse">
+        <xsd:sequence>
+            <xsd:element name="notify_onboarding_statusResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Credential">
+        <xsd:sequence>
+            <xsd:element name="username" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="password" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="close_iot_network">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="network_type" minOccurs="0" type="NetworkType"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="MobileDeviceInfo">
+        <xsd:sequence>
+            <xsd:element name="manufacturer" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="model" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="uuid" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="DeviceProperties">
+        <xsd:sequence>
+            <xsd:element name="device_uid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="device_address" type="device_address" minOccurs="0"/>
+            <xsd:element name="device_control" type="DeviceControl" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="device_address">
+        <xsd:sequence>
+            <xsd:element name="network_type" type="NetworkType" minOccurs="0"/>
+            <xsd:element name="endpoint" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="groupaddr" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="addr_len" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="dev_addr" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="WpaInfo">
+        <xsd:sequence>
+            <xsd:element name="encryption" type="Encryption" minOccurs="0"/>
+            <xsd:element name="password" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="WepInfo">
+        <xsd:sequence>
+            <xsd:element name="key_format" type="KeyFormat" minOccurs="0"/>
+            <xsd:element name="key_value" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="GuestWlanConfig">
+        <xsd:sequence>
+            <xsd:element name="WlanInterface" type="WlanInterface" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_blocked_client_count">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_blocked_client_countResponse">
+        <xsd:sequence>
+            <xsd:element name="get_blocked_client_countResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_clients" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:complexType name="get_blocked_client_list">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="start_index" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="clients_count" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_blocked_client_listResponse">
+        <xsd:sequence>
+            <xsd:element name="get_blocked_client_listResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_clients" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ClientList" type="ClientList" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:complexType name="pause_internet_access">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="minutes" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="ClientList" type="ClientList" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="pause_internet_accessResponse">
+        <xsd:sequence>
+            <xsd:element name="pause_internet_accessResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="resume_internet_access">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="ClientList" type="ClientList" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="resume_internet_accessResponse">
+        <xsd:sequence>
+            <xsd:element name="resume_internet_accessResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="block_client_mac">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="mac_addr" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="block_client_macResponse">
+        <xsd:sequence>
+            <xsd:element name="block_client_macResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="unblock_client_mac">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="mac_addr" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="unblock_client_macResponse">
+        <xsd:sequence>
+            <xsd:element name="unblock_client_macResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_cloud_firmware_info">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_cloud_firmware_infoResponse">
+        <xsd:sequence>
+            <xsd:element name="get_cloud_firmware_infoResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="fw_version" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="fw_url" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="fw_type" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="fw_location" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="release_date" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="release_log" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="release_log_url" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="start_firmware_upgrade">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="fw_url" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="start_firmware_upgradeResponse">
+        <xsd:sequence>
+            <xsd:element name="start_firmware_upgradeResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_firmware_upgrade_status">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_firmware_upgrade_statusResponse">
+            <xsd:sequence>
+                <xsd:element name="get_firmware_upgrade_statusResult" type="xsd:string" minOccurs="0"/>
+                <xsd:element name="router_reflash_time" type="xsd:int" minOccurs="0"/>
+                <xsd:element name="router_reboot_time" type="xsd:int" minOccurs="0"/>
+                <xsd:element name="lcd_reflash_time" type="xsd:int" minOccurs="0"/>
+                <xsd:element name="status" type="xsd:int" minOccurs="0"/>
+            </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_system_time">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_system_timeResponse">
+        <xsd:sequence>
+            <xsd:element name="get_system_timeResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="epoch_time" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="timezone_index" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <xsd:complexType name="set_timezone_index">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="timezone_index" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_timezone_indexResponse">
+        <xsd:sequence>
+            <xsd:element name="set_timezone_indexResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="timezone_index" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_timezone_index">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_timezone_indexResponse">
+        <xsd:sequence>
+            <xsd:element name="get_timezone_indexResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="timezone_index" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="open_iot_network_enrollment">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="network_type" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="seconds" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="open_iot_network_enrollmentResponse">
+        <xsd:sequence>
+            <xsd:element name="open_iot_network_enrollmentResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="close_iot_network_enrollment">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="network_type" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="close_iot_network_enrollmentResponse">
+        <xsd:sequence>
+            <xsd:element name="close_iot_network_enrollmentResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="force_iot_device_reset">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="network_type" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="seconds" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="force_iot_device_resetResponse">
+        <xsd:sequence>
+            <xsd:element name="force_iot_device_resetResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="stop_force_iot_device_reset">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="network_type" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="stop_force_iot_device_resetResponse">
+        <xsd:sequence>
+            <xsd:element name="stop_force_iot_device_resetResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="remove_iot_device">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="device_address" type="DeviceAddress" minOccurs="0"/>
+            <xsd:element name="device_uid" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="remove_iot_deviceResponse">
+        <xsd:sequence>
+            <xsd:element name="remove_iot_deviceResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="remove_failed_iot_device">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="device_address" type="DeviceAddress" minOccurs="0"/>
+            <xsd:element name="device_uid" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="remove_failed_iot_deviceResponse">
+        <xsd:sequence>
+            <xsd:element name="remove_failed_iot_deviceResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_device_remove_status">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_device_remove_statusResponse">
+        <xsd:sequence>
+            <xsd:element name="get_iot_device_remove_statusResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="status" type="xsd:int" minOccurs="0"/>
+            <xsd:element name="device_address" type="DeviceAddress" minOccurs="0"/>
+            <xsd:element name="device_uid" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="device_category" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="wan_mac_clone">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="mac_clone_type" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="custom_mac" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="wan_mac_cloneResponse">
+        <xsd:sequence>
+            <xsd:element name="wan_mac_cloneResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_nickname">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="nickname" type="xsd:string" maxOccurs="0"/>
+            <xsd:element name="mac_addr" type="xsd:string" maxOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_nicknameResponse">
+        <xsd:sequence>
+            <xsd:element name="set_nicknameResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="status" type="xsd:int" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    
+    <!-- Scenes -->
+
+    <xsd:complexType name="add_iot_scene">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="Scene" type="Scene" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="add_iot_sceneResponse">
+        <xsd:sequence>
+            <xsd:element name="add_iot_sceneResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="scene_id" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Scene">
+        <xsd:sequence>
+            <xsd:element name="scene_id" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="cloud_timestamp" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="cloud_scene_id" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="scene_name" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_actions" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Action" type="SceneAction" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SceneAction">
+        <xsd:sequence>
+            <xsd:element name="DeviceProperties" type="DeviceProperties" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="delete_iot_scene">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="scene_id" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="cloud_scene_id" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="delete_iot_sceneResponse">
+        <xsd:sequence>
+            <xsd:element name="delete_iot_sceneResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="scene_id" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="execute_iot_scene">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="scene_id" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="cloud_scene_id" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="exclude_wifi_devices" type="xsd:boolean" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="execute_iot_sceneResponse">
+        <xsd:sequence>
+            <xsd:element name="execute_iot_sceneResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_scene">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="scene_id" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="get_iot_sceneResponse">
+        <xsd:sequence>
+            <xsd:element name="get_iot_sceneResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Scene" type="Scene" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_scene_list">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_scene_listResponse">
+        <xsd:sequence>
+            <xsd:element name="get_iot_scene_listResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_scenes" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Scenes" type="Scenes" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="Scenes">
+        <xsd:sequence>
+            <xsd:element name="SceneInfo" type="Scene" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_iot_scene_name">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="scene_id" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="scene_name" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="set_iot_scene_nameResponse">
+        <xsd:sequence>
+            <xsd:element name="set_iot_scene_nameResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="add_iot_scene_action">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="scene_id" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Action" type="DeviceProperties" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="add_iot_scene_actionResponse">
+        <xsd:sequence>
+            <xsd:element name="add_iot_scene_actionResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="delete_iot_scene_actions">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="scene_id" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="action_list" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="delete_iot_scene_actionsResponse">
+        <xsd:sequence>
+            <xsd:element name="delete_iot_scene_actionsResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <!-- Scenes End -->
+
+
+    <!-- Rules -->
+    <xsd:complexType name="add_iot_rule">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="Rule" type="Rule" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="add_iot_ruleResponse">
+        <xsd:sequence>
+            <xsd:element name="add_iot_ruleResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="rule_id" type="xsd:long" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="Rule">
+        <xsd:sequence>
+            <xsd:element name="rule_id" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="cloud_rule_id" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="rule_name" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="notify_mobile_app" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="suspend" type="xsd:boolean" minOccurs="0"/>
+            <xsd:element name="Schedule" type="RuleSchedule" minOccurs="0"/>
+            <xsd:element name="scene_map" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="cloud_scene_map" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="email_list" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="cloud_timestamp" type="xsd:long" minOccurs="0"/>
+            <xsd:element name="Condition" type="RuleCondition" minOccurs="0" />
+            <xsd:element name="Action" type="RuleAction" minOccurs="0" />
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="RuleCondition">
+        <xsd:sequence>
+            <xsd:element name="DeviceProperties" type="DeviceProperties" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="RuleAction">
+        <xsd:sequence>
+            <xsd:element name="DeviceProperties" type="DeviceProperties" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="RuleSchedule">
+        <xsd:sequence>
+            <xsd:element name="enabled" type="xsd:boolean" minOccurs="1" />
+            <xsd:element name="start_time" type="xsd:integer" minOccurs="0" />
+            <xsd:element name="end_time" type="xsd:integer" minOccurs="0" />
+            <xsd:element name="days_of_week" type="xsd:integer" minOccurs="0" />
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_rule">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+            <xsd:element name="rule_id" type="xsd:integer" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="get_iot_ruleResponse">
+        <xsd:sequence>
+            <xsd:element name="get_iot_ruleResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="Rule" type="Rule" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_rule_list">
+        <xsd:sequence>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="get_iot_rule_listResponse">
+        <xsd:sequence>
+            <xsd:element name="get_iot_rule_listResult" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="num_rules" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="Rules" type="Rules" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="Rules">
+        <xsd:sequence>
+            <xsd:element name="Rule" type="Rule" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="edit_iot_rule">
+        <xsd:sequence>
+            <xsd:element name="rule_id" type="xsd:integer" minOccurs="1" maxOccurs="1"/>
+            <xsd:element name="Rule" type="Rule" minOccurs="1" maxOccurs="1"/>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="edit_iot_ruleResponse">
+        <xsd:sequence>
+            <xsd:element name="edit_iot_ruleResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="delete_iot_rule">
+        <xsd:sequence>
+            <xsd:element name="rule_id" type="xsd:integer" minOccurs="0"/>
+            <xsd:element name="MobileDeviceInfo" type="MobileDeviceInfo" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="delete_iot_ruleResponse">
+        <xsd:sequence>
+            <xsd:element name="delete_iot_ruleResult" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <!-- Rules End -->
+
+
+    <xsd:simpleType name="SecurityType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="WPA_PSK"/>
+            <xsd:enumeration value="WPA2_PSK"/>
+            <xsd:enumeration value="WPA_AUTO"/>
+            <xsd:enumeration value="WEP64"/>
+            <xsd:enumeration value="WEP128"/>
+            <xsd:enumeration value="NONE"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="Encryption">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="AUTO"/>
+            <xsd:enumeration value="AES"/>
+            <xsd:enumeration value="TKIP"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="KeyFormat">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ASCII"/>
+            <xsd:enumeration value="HEX"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="PasswordChangeFrequency">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="DAILY"/>
+            <xsd:enumeration value="WEEKLY"/>
+            <xsd:enumeration value="MONTHLY"/>
+            <xsd:enumeration value="NEVER"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="WANConnectivity">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="CONNECTED"/>
+            <xsd:enumeration value="NOT_CONNECTED"/>
+            <xsd:enumeration value="POORLY_CONNECTED"/>
+            <xsd:enumeration value="CONNECTING"/>
+            <xsd:enumeration value="UNPLUGGED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="WanType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="DHCP"/>
+            <xsd:enumeration value="STATIC"/>
+            <xsd:enumeration value="PPPOE"/>
+            <xsd:enumeration value="L2TP"/>
+            <xsd:enumeration value="PPTP"/>
+            <xsd:enumeration value="NONE"/>
+            <xsd:enumeration value="UNPLUGGED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="IPMode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="DHCP"/>
+            <xsd:enumeration value="STATIC"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="OnboardingStatus">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="WELCOME"/>
+            <xsd:enumeration value="CONNECTING_MOBILE"/>
+            <xsd:enumeration value="CONNECTING_CLOUD"/>
+            <xsd:enumeration value="BUILDING_NETWORK"/>
+            <xsd:enumeration value="NETWORK_CREATED"/>
+            <xsd:enumeration value="CONGRATULATION"/>
+            <xsd:enumeration value="FINISHED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="ConnectionMode">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="WIRED"/>
+            <xsd:enumeration value="WIRELESS"/>
+            <xsd:enumeration value="GUEST_WIRELESS"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="NetworkType">
+        <xsd:restriction base="xsd:integer">
+            <xsd:enumeration value="0"/>
+            <xsd:enumeration value="1"/>
+            <xsd:enumeration value="2"/>
+            <xsd:enumeration value="3"/>
+            <xsd:enumeration value="4"/>
+            <xsd:enumeration value="5"/>
+            <xsd:enumeration value="6"/>
+            <xsd:enumeration value="7"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="DeviceCategory">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="DEVICE_DEFAULT"/>
+            <xsd:enumeration value="DEVICE_ON_OFF_LIGHT"/>
+            <xsd:enumeration value="DEVICE_DIMMABLE_LIGHT"/>
+            <xsd:enumeration value="DEVICE_COLORED_DIMMABLE_LIGHT"/>
+            <xsd:enumeration value="DEVICE_ON_OFF_SWITCH"/>
+            <xsd:enumeration value="DEVICE_DIMMER_SWITCH"/>
+            <xsd:enumeration value="DEVICE_COLOR_DIMMER_SWITCH"/>
+            <xsd:enumeration value="DEVICE_DOOR_LOCK"/>
+            <xsd:enumeration value="DEVICE_THERMOSTAT"/>
+            <xsd:enumeration value="DEVICE_HEATING_COOLING_UNIT"/>
+            <xsd:enumeration value="DEVICE_ZONE_CONTROLLER"/>
+            <xsd:enumeration value="DEVICE_SHADE"/>
+            <xsd:enumeration value="DEVICE_WINDOW_COVERING"/>
+            <xsd:enumeration value="DEVICE_PUMP"/>
+            <xsd:enumeration value="DEVICE_SENSOR"/>
+            <xsd:enumeration value="DEVICE_ALARM"/>
+            <xsd:enumeration value="DEVICE_METER"/>
+            <xsd:enumeration value="DEVICE_SMART_PLUG"/>
+            <xsd:enumeration value="DEVICE_MONITOR"/>
+            <xsd:enumeration value="DEVICE_REMOTE_CONTROL"/>
+            <xsd:enumeration value="DEVICE_MULTI_SENSOR"/>
+            <xsd:enumeration value="DEVICE_MOTION_SENSOR"/>
+            <xsd:enumeration value="DEVICE_CONTACT_SENSOR"/>
+            <xsd:enumeration value="DEVICE_LEAK_SENSOR"/>
+            <xsd:enumeration value="DEVICE_CO_SENSOR"/>
+            <xsd:enumeration value="DEVICE_CO2_SENSOR"/>
+            <xsd:enumeration value="DEVICE_TILT_SENSOR"/>
+            <xsd:enumeration value="DEVICE_VIBRATION_SENSOR"/>
+            <xsd:enumeration value="DEVICE_GESTURE_CONTROL"/>
+            <xsd:enumeration value="DEVICE_GLASS_BREAK_SENSOR"/>
+            <xsd:enumeration value="DEVICE_SMOKE_SENSOR"/>
+            <xsd:enumeration value="DEVICE_TAMPER_SENSOR"/>
+            <xsd:enumeration value="DEVICE_HEAT_SENSOR"/>
+            <xsd:enumeration value="DEVICE_FREEZE_SENSOR"/>
+            <xsd:enumeration value="DEVICE_SIREN"/>
+            <xsd:enumeration value="DEVICE_REMOTE_CONTROL_PANIC"/>
+            <xsd:enumeration value="DEVICE_KEY_FOB_PANIC"/>
+            <xsd:enumeration value="DEVICE_KEYPAD_PANIC"/>
+            <xsd:enumeration value="DEVICE_PANIC_BUTTON"/>
+            <xsd:enumeration value="DEVICE_LIGHT_SENSOR"/>
+            <xsd:enumeration value="DEVICE_OCCUPANCY_SENSOR"/>
+            <xsd:enumeration value="DEVICE_TEMPERATURE_DIMMABLE_LIGHT"/>
+            <xsd:enumeration value="DEVICE_COLORED_AND_TEMPERATURE_DIMMABLE_LIGHT"/>
+            <xsd:enumeration value="DEVICE_TEMPERATURE_SENSOR"/>
+            <xsd:enumeration value="DEVICE_PRESSURE_SENSOR"/>
+            <xsd:enumeration value="DEVICE_FLOW_SENSOR"/>
+            <xsd:enumeration value="DEVICE_HUMIDITY_SENSOR"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="EndpointStatus">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="NEWLY_ADDED"/>
+            <xsd:enumeration value="USER_SAVED"/>
+            <xsd:enumeration value="OFFLINE"/>
+            <xsd:enumeration value="REMOVED"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="ControlCategory">
+        <xsd:restriction base="xsd:integer">
+            <xsd:enumeration value="0"/>
+            <xsd:enumeration value="1"/>
+            <xsd:enumeration value="2"/>
+            <xsd:enumeration value="3"/>
+            <xsd:enumeration value="4"/>
+            <xsd:enumeration value="5"/>
+            <xsd:enumeration value="6"/>
+            <xsd:enumeration value="7"/>
+            <xsd:enumeration value="8"/>
+            <xsd:enumeration value="9"/>
+            <xsd:enumeration value="10"/>
+            <xsd:enumeration value="11"/>
+            <xsd:enumeration value="12"/>
+            <xsd:enumeration value="13"/>
+            <xsd:enumeration value="14"/>
+            <xsd:enumeration value="15"/>
+            <xsd:enumeration value="16"/>
+            <xsd:enumeration value="17"/>
+            <xsd:enumeration value="18"/>
+            <xsd:enumeration value="19"/>
+            <xsd:enumeration value="20"/>
+            <xsd:enumeration value="21"/>
+            <xsd:enumeration value="22"/>
+            <xsd:enumeration value="23"/>
+            <xsd:enumeration value="24"/>
+            <xsd:enumeration value="25"/>
+            <xsd:enumeration value="26"/>
+            <xsd:enumeration value="27"/>
+            <xsd:enumeration value="28"/>
+            <xsd:enumeration value="29"/>
+            <xsd:enumeration value="30"/>
+            <xsd:enumeration value="31"/>
+            <xsd:enumeration value="32"/>
+            <xsd:enumeration value="33"/>
+            <xsd:enumeration value="34"/>
+            <xsd:enumeration value="35"/>
+            <xsd:enumeration value="36"/>
+            <xsd:enumeration value="37"/>
+            <xsd:enumeration value="38"/>
+            <xsd:enumeration value="39"/>
+            <xsd:enumeration value="40"/>
+            <xsd:enumeration value="41"/>
+            <xsd:enumeration value="42"/>
+            <xsd:enumeration value="43"/>
+            <xsd:enumeration value="44"/>
+            <xsd:enumeration value="45"/>
+            <xsd:enumeration value="46"/>
+            <xsd:enumeration value="47"/>
+            <xsd:enumeration value="48"/>
+            <xsd:enumeration value="49"/>
+            <xsd:enumeration value="50"/>
+            <xsd:enumeration value="51"/>
+            <xsd:enumeration value="52"/>
+            <xsd:enumeration value="53"/>
+            <xsd:enumeration value="54"/>
+            <xsd:enumeration value="55"/>
+            <xsd:enumeration value="56"/>
+            <xsd:enumeration value="57"/>
+            <xsd:enumeration value="58"/>
+            <xsd:enumeration value="59"/>
+            <xsd:enumeration value="60"/>
+            <xsd:enumeration value="61"/>
+            <xsd:enumeration value="62"/>
+            <xsd:enumeration value="63"/>
+            <xsd:enumeration value="64"/>
+            <xsd:enumeration value="65"/>
+            <xsd:enumeration value="66"/>
+            <xsd:enumeration value="67"/>
+            <xsd:enumeration value="68"/>
+            <xsd:enumeration value="69"/>
+            <xsd:enumeration value="70"/>
+            <xsd:enumeration value="71"/>
+            <xsd:enumeration value="72"/>
+            <xsd:enumeration value="73"/>
+            <xsd:enumeration value="74"/>
+            <xsd:enumeration value="75"/>
+            <xsd:enumeration value="76"/>
+            <xsd:enumeration value="77"/>
+            <xsd:enumeration value="78"/>
+            <xsd:enumeration value="79"/>
+            <xsd:enumeration value="80"/>
+            <xsd:enumeration value="81"/>
+            <xsd:enumeration value="82"/>
+            <xsd:enumeration value="83"/>
+            <xsd:enumeration value="84"/>
+            <xsd:enumeration value="85"/>
+            <xsd:enumeration value="86"/>
+            <xsd:enumeration value="87"/>
+            <xsd:enumeration value="88"/>
+            <xsd:enumeration value="89"/>
+            <xsd:enumeration value="256"/>
+            <xsd:enumeration value="512"/>
+            <xsd:enumeration value="513"/>
+            <xsd:enumeration value="529"/>
+            <xsd:enumeration value="530"/>
+            <xsd:enumeration value="540"/>
+            <xsd:enumeration value="2064"/>
+            <xsd:enumeration value="2080"/>
+            <xsd:enumeration value="2096"/>
+            <xsd:enumeration value="2112"/>
+            <xsd:enumeration value="2304"/>
+            <xsd:enumeration value="5151"/>
+            <xsd:enumeration value="61440"/>
+            <xsd:enumeration value="16746753"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+    <xsd:simpleType name="ClientConnectionType">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="WIRED"/>
+            <xsd:enumeration value="WIRELESS_2G"/>
+            <xsd:enumeration value="WIRELESS_5G"/>
+            <xsd:enumeration value="GUEST_WIRELESS_2G"/>
+            <xsd:enumeration value="GUEST_WIRELESS_5G"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+</xsd:schema>

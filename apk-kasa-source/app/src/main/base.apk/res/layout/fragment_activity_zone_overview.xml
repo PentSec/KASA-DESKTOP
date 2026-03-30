@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_title="@string/kc_activity_zone_setting"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/activity_zone_overview_text"
+        android:layout_width="match_parent"
+        android:layout_marginBottom="10dp"
+        android:minHeight="0dp"
+        android:text="@string/activity_zone_overview_text"
+        style="@style/SectionBodyText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/activity_zones_note"
+        android:paddingTop="0dp"
+        android:layout_width="match_parent"
+        android:minHeight="0dp"
+        android:text="@string/activity_zone_apply_to_motion_detection_title_note"
+        style="@style/SectionBodyText"/>
+    <include
+        android:id="@+id/layout_overview_component"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        layout="@layout/view_overview_component"/>
+</LinearLayout>

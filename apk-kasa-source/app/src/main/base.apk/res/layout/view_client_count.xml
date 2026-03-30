@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.clientlist.view.ClientCountView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:id="@+id/band_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/text_two_g_label"
+            android:layout_centerHorizontal="true"
+            app:customFont="Roboto/Roboto-Medium.ttf"/>
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="0x7f080d9b"
+            android:layout_below="@+id/band_title"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="40sp"
+            android:textColor="@color/muted_blue"
+            android:id="@+id/client_num"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="@string/text_zero"
+            android:layout_below="@+id/band_title"
+            android:layout_centerHorizontal="true"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+    </RelativeLayout>
+</com.tplink.hellotp.features.clientlist.view.ClientCountView>

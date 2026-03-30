@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.common.deviceiconview.DevicePortraitAliasView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minWidth="108dp"
+    android:minHeight="105dp"
+    android:contentDescription="@string/talkback_set_device_icon"
+    android:importantForAccessibility="yes">
+    <FrameLayout
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/frame_root"
+        android:background="@drawable/device_portrait_border"
+        android:layout_width="74dp"
+        android:layout_height="74dp">
+        <ImageView
+            android:id="@+id/iv_default_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/iv_device_icon"
+            android:scaleType="centerCrop"
+            style="@style/DeviceIconView"/>
+        <ImageView
+            android:layout_gravity="bottom|right"
+            android:id="@+id/iv_edit"
+            android:visibility="visible"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:layout_marginRight="5dp"
+            android:layout_marginBottom="5dp"
+            android:src="@drawable/ic_edit_grey"/>
+    </FrameLayout>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/tv_device_alias"
+        android:layout_marginTop="12dp"
+        style="@style/DeviceAliasText"/>
+</com.tplink.hellotp.features.devicesettings.common.deviceiconview.DevicePortraitAliasView>

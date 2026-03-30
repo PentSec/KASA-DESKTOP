@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.ui.SetNameView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.ClearableEditTextPlus
+        android:textSize="28sp"
+        android:textColor="@color/light_blue"
+        android:gravity="center_horizontal"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/name_edit_text"
+        android:background="@drawable/edit_text_bgd"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="30dp"
+        android:layout_marginRight="30dp"
+        android:maxLines="1"
+        android:maxLength="32"
+        android:drawableRight="0x7f0806e5"
+        android:inputType="text"
+        android:textCursorDrawable="@drawable/color_cursor"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+    <include
+        android:id="@+id/action_button"
+        layout="@layout/view_button_with_progress"/>
+</com.tplink.hellotp.ui.SetNameView>

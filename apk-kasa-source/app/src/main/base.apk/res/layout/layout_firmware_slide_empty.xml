@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="96dp"
+            android:src="@mipmap/fw_update_empty"
+            android:contentDescription="@string/firmware_up_to_date_tips"/>
+        <TextView
+            android:gravity="center"
+            android:visibility="visible"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/firmware_up_to_date_tips_v2"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            style="@style/common_text_secondary_regular_14dp"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

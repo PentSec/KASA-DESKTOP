@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.camera.powersavemode.overlay.PowerSaveModeEnabledOverlayView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center"
+        android:background="@color/overlay_dialog_control_view_background"
+        android:padding="@dimen/default_android_margin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="4"
+        android:minHeight="80dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="15sp"
+            android:textColor="@color/text_primary_inverse"
+            android:id="@+id/description_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="3"
+            app:customFont="Roboto/Roboto-Regular.ttf"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="15sp"
+            android:textColor="@color/text_body_highlight"
+            android:gravity="center"
+            android:id="@+id/turn_off_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/button_turn_off_uppercase"
+            android:layout_weight="1"
+            app:customFont="Roboto/Roboto-Medium.ttf"/>
+    </LinearLayout>
+</com.tplink.hellotp.features.devicesettings.camera.powersavemode.overlay.PowerSaveModeEnabledOverlayView>

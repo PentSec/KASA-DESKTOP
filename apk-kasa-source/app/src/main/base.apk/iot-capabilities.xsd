@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://iot.tplinkra.com/1.0/device/capabilities"
+            targetNamespace="http://iot.tplinkra.com/1.0/device/capabilities" elementFormDefault="qualified">
+
+    <xsd:element name="SmartDevice" type="SmartDevice"/>
+    <xsd:element name="SmartPlug" type="SmartPlug"/>
+    <xsd:element name="RangeExtender" type="RangeExtender"/>
+    <xsd:element name="Router" type="Router"/>
+    <xsd:element name="Light" type="Light"/>
+    <xsd:element name="Sensor" type="Sensor"/>
+    <xsd:element name="Camera" type="Camera"/>
+    <xsd:element name="Hub" type="Hub"/>
+    <xsd:element name="PanTiltZoomCamera" type="PanTiltZoomCamera"/>
+
+
+    <xsd:complexType name="SmartDevice">
+        <xsd:sequence>
+            <xsd:element name="getDeviceCategory" type="Capability" minOccurs="1"/>
+            <xsd:element name="updateFw" type="Capability" minOccurs="1"/>
+            <xsd:element name="getSystemInfo" type="Capability" minOccurs="1"/>
+            <xsd:element name="getDeviceContext" type="Capability" minOccurs="1"/>
+            <xsd:element name="reboot" type="Capability" minOccurs="1"/>
+            <xsd:element name="reset" type="Capability" minOccurs="1"/>
+            <xsd:element name="setDeviceAlias" type="Capability" minOccurs="1"/>
+            <xsd:element name="setDeviceIcon" type="Capability" minOccurs="1"/>
+            <xsd:element name="getCloudInfo" type="Capability" minOccurs="1"/>
+            <xsd:element name="bindCloud" type="Capability" minOccurs="1"/>
+            <xsd:element name="unbindCloud" type="Capability" minOccurs="1"/>
+            <xsd:element name="getFirmwareList" type="Capability" minOccurs="1"/>
+            <xsd:element name="getTime" type="Capability" minOccurs="1"/>
+            <xsd:element name="getTimeZone" type="Capability" minOccurs="1"/>
+            <xsd:element name="setTimeZone" type="Capability" minOccurs="1"/>
+            <xsd:element name="setDeviceLocation" type="Capability" minOccurs="1"/>
+            <xsd:element name="getDeviceLocation" type="Capability" minOccurs="1"/>
+            <xsd:element name="setWiFiInfo" type="Capability" minOccurs="1"/>
+            <xsd:element name="getWiFiInfo" type="Capability" minOccurs="1"/>
+            <xsd:element name="scanWiFi" type="Capability" minOccurs="1"/>
+            <xsd:element name="setLed" type="Capability" minOccurs="1"/>
+            <xsd:element name="getLed" type="Capability" minOccurs="1"/>
+            <xsd:element name="setDeviceServer" type="Capability" minOccurs="1"/>
+            <xsd:element name="enableThirdPartyIntegration" type="Capability" minOccurs="1"/>
+            <xsd:element name="getThirdPartyIntegrationInfo" type="Capability" minOccurs="1"/>
+            <xsd:element name="disableThirdPartyIntegration" type="Capability" minOccurs="1"/>
+            <xsd:element name="setOnboardingStatus" type="Capability" minOccurs="1"/>
+            <xsd:element name="getOnboardingStatus" type="Capability" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="SmartPlug">
+        <xsd:complexContent>
+            <xsd:extension base="SmartDevice">
+                <xsd:sequence>
+                    <xsd:element name="setRelayState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getRealTimePowerConsumption" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPowerConsumption" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setPowerConsumption" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPowerConsumptionDailyStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPowerConsumptionMonthlyStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="erasePowerConsumptionStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getSchedule" type="Capability" minOccurs="1"/>
+                    <xsd:element name="createScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="updateScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteAllScheduledEvents" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setSchedule" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getNextScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getRuntimeDailyStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getRuntimeMonthlyStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="eraseRuntimeStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getAwayModeSchedule" type="Capability" minOccurs="1"/>
+                    <xsd:element name="createAwayModeScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="updateAwayModeScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteAwayModeScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteAllAwayModeScheduledEvents" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setAwayMode" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getTimers" type="Capability" minOccurs="1"/>
+                    <xsd:element name="createTimer" type="Capability" minOccurs="1"/>
+                    <xsd:element name="updateTimer" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteTimer" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteAllTimers" type="Capability" minOccurs="1"/>
+                    <xsd:element name="notifyEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPreferredState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setPreferredState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setSlotsInfo" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getSlotsInfo" type="Capability" minOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="RangeExtender">
+        <xsd:complexContent>
+            <xsd:extension base="SmartDevice">
+                <xsd:sequence>
+                    <xsd:element name="login" type="Capability" minOccurs="1"/>
+                    <xsd:element name="logout" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setUplinkWiFiInfo" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setDownlinkWiFiInfo" type="Capability" minOccurs="1"/>
+                    <xsd:element name="applyChanges" type="Capability" minOccurs="1"/>
+                    <xsd:element name="restartNetworkInterface" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getUplinkWiFiRSSI" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getUplinkWiFiInfo" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDownlinkWiFiInfo" type="Capability" minOccurs="1"/>
+                    <xsd:element name="resetDownlinkWiFi" type="Capability" minOccurs="1"/>
+                    <xsd:element name="resetUplinkWiFi" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setAdminCredentials" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getAdminCredentials" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getClients" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setDownlinkWiFiWEP" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setUplinkWiFiWEP" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setHighSpeedMode" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getHighSpeedMode" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setRegion" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setACLSettings" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getACLSettings" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getACL" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getLed" type="Capability" minOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="Router">
+        <xsd:complexContent>
+            <xsd:extension base="SmartDevice">
+                <xsd:sequence>
+                    <xsd:element name="login" type="Capability" minOccurs="1"/>
+                    <xsd:element name="logout" type="Capability" minOccurs="1"/>
+                    <xsd:element name="controlIOTDevice" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getIOTDeviceList" type="Capability" minOccurs="1"/>
+                    <xsd:element name="changePassword" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setLoginCredentials" type="Capability" minOccurs="1"/>
+                    <xsd:element name="closeIOTNetwork" type="Capability" minOccurs="1"/>
+                    <xsd:element name="configureGuestWiFi" type="Capability" minOccurs="1"/>
+                    <xsd:element name="configureWiFi" type="Capability" minOccurs="1"/>
+                    <xsd:element name="configureWiFiAdvanced" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setGuestWiFi" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setWiFi" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getClients" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getGuestWiFiCredentials" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getIOTDeviceCategories" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getWANConfig" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setWANConfig" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setParentalContentRestrictions" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getParentalControlInfo" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setParentalControlInfo" type="Capability" minOccurs="1"/>
+                    <xsd:element name="addParentalControl" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteParentalControl" type="Capability" minOccurs="1"/>
+                    <xsd:element name="updateParentalControl" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getInternetConnectivityStatus" type="Capability" minOccurs="1"/>
+                    <xsd:element name="notifyOnboardingStatus" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getInternetSpeed" type="Capability" minOccurs="1"/>
+                    <xsd:element name="startInternetSpeedTest" type="Capability" minOccurs="1"/>
+                    <xsd:element name="notifyScreenAccessPin" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getScreenAccessPin" type="Capability" minOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="Light">
+        <xsd:complexContent>
+            <xsd:extension base="SmartDevice">
+                <xsd:sequence>
+                    <xsd:element name="setRelayState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="connect" type="Capability" minOccurs="1"/>
+                    <xsd:element name="disconnect" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getLightParameters" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getLightDetails" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getLightState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="transitionLightState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setBrightness" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setColorTemperature" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setColor" type="Capability" minOccurs="1"/>
+                    <xsd:element name="applyPulseEffect" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDefaultBehavior" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setDefaultBehavior" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPreferredState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setPreferredState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deletePreset" type="Capability" minOccurs="1"/>
+                    <xsd:element name="resetConfig" type="Capability" minOccurs="1"/>
+                    <xsd:element name="eraseConfig" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getRealTimePowerConsumption" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPowerConsumption" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setPowerConsumption" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPowerConsumptionDailyStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPowerConsumptionMonthlyStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="erasePowerConsumptionStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getSchedule" type="Capability" minOccurs="1"/>
+                    <xsd:element name="createScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="updateScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteAllScheduledEvents" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setSchedule" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getNextScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getRuntimeDailyStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getRuntimeMonthlyStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="eraseRuntimeStats" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getAwayModeSchedule" type="Capability" minOccurs="1"/>
+                    <xsd:element name="createAwayModeScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="updateAwayModeScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteAwayModeScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteAllAwayModeScheduledEvents" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setAwayMode" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getTimers" type="Capability" minOccurs="1"/>
+                    <xsd:element name="createTimer" type="Capability" minOccurs="1"/>
+                    <xsd:element name="updateTimer" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteTimer" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteAllTimers" type="Capability" minOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="Sensor">
+        <xsd:complexContent>
+            <xsd:extension base="SmartDevice">
+                <xsd:sequence>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="Lock">
+        <xsd:complexContent>
+            <xsd:extension base="SmartDevice">
+                <xsd:sequence>
+                    <xsd:element name="setLockState" type="Capability" minOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="Camera">
+        <xsd:complexContent>
+            <xsd:extension base="Siren">
+                <xsd:sequence>
+                    <xsd:element name="setVideoChannelQuality" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getVideoChannelQuality" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setVideoRotationDegree" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getVideoRotationDegree" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setVideoLDCAttribute" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getVideoLDCAttribute" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setDayNightMode" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDayNightMode" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setSoundDetectEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getSoundDetectEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setSoundDetectSensitivity" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getSoundDetectSensitivity" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setMotionDetectEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getMotionDetectEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setMotionDetectSensitivity" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getMotionDetectSensitivity" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setMotionDetectArea" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getMotionDetectArea" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setDeliveryEmailStatus" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDeliveryEmailStatus" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setDeliveryVideoClipEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDeliveryVideoClipEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setOSDTimeEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getOSDTimeEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setOSDLogoEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getOSDLogoEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setSchedule" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getSchedule" type="Capability" minOccurs="1"/>
+                    <xsd:element name="createScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="updateScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteScheduledEvent" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteAllScheduledEvents" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setResetConfig" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setPowerFrequency" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPowerFrequency" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setClipAudioEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getClipAudioEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setSensitivityLevel" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getSensitivityLevel" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setMinTriggerTime" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getMinTriggerTime" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setPowerSaveMode" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPowerSaveMode" type="Capability" minOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="Siren">
+        <xsd:complexContent>
+            <xsd:extension base="SmartDevice">
+                <xsd:sequence>
+                    <xsd:element name="getSirenState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setSirenState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getSirenConfig" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setSirenConfig" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getSirenAudioFiles" type="Capability" minOccurs="1"/>
+                    <xsd:element name="addSirenAudioFile" type="Capability" minOccurs="1"/>
+                    <xsd:element name="editSirenAudioFile" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteSirenAudioFile" type="Capability" minOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="Hub">
+        <xsd:complexContent>
+            <xsd:extension base="Siren">
+                <xsd:sequence>
+                    <xsd:element name="startDiscovery" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDeviceDiscoveryResult" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDeviceList" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDiscoveryResult" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deleteDevice" type="Capability" minOccurs="1"/>
+                    <xsd:element name="controlDevice" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDeviceStatistics" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getNetworkWanStatus" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getNetworkLanStatus" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getNetworkWifiStatus" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getNetworkSubgStatus" type="Capability" minOccurs="1"/>
+                    <xsd:element name="buildNetwork" type="Capability" minOccurs="1"/>
+                    <xsd:element name="restartNetwork" type="Capability" minOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="Capability">
+        <xsd:simpleContent>
+            <xsd:extension base="xsd:int">
+                <xsd:attribute name="title" type="xsd:string" use="optional"/>
+                <xsd:attribute name="description" type="xsd:string" use="optional"/>
+                <xsd:attribute name="group" type="xsd:string" use="optional"/>
+            </xsd:extension>
+        </xsd:simpleContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="VideoOnDemandCamera">
+        <xsd:complexContent>
+            <xsd:extension base="Camera">
+                <xsd:sequence>
+                    <xsd:element name="getSdCardState" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setFormatSdCard" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getRecordZoneRange" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getRecordZoneBrief" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getRecordZoneList" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDetectZoneRange" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDetectZoneBrief" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getDetectZoneList" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setStartPlayback" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setPausePlayback" type="Capability" maxOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+    <xsd:complexType name="PanTiltZoomCamera">
+        <xsd:complexContent>
+            <xsd:extension base="VideoOnDemandCamera">
+                <xsd:sequence>
+                    <xsd:element name="startMovingDevice" type="Capability" minOccurs="1"/>
+                    <xsd:element name="stopMovingDevice" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setPatrolIsEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getPatrolIsEnable" type="Capability" minOccurs="1"/>
+                    <xsd:element name="addPreset" type="Capability" minOccurs="1"/>
+                    <xsd:element name="deletePreset" type="Capability" minOccurs="1"/>
+                    <xsd:element name="getAllPreset" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setRunToPreset" type="Capability" minOccurs="1"/>
+                    <xsd:element name="editPreset" type="Capability" minOccurs="1"/>
+                    <xsd:element name="setPanTiltMotionTrackingEnabled" type="Capability" maxOccurs="1"/>
+                    <xsd:element name="getPanTiltMotionTrackingEnabled" type="Capability" maxOccurs="1"/>
+                </xsd:sequence>
+            </xsd:extension>
+        </xsd:complexContent>
+    </xsd:complexType>
+
+</xsd:schema>

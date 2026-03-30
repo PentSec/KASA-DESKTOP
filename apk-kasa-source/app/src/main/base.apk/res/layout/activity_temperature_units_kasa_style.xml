@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:tag="layout/activity_temperature_units_kasa_style_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar_kasa_new"/>
+    <RadioGroup
+        android:id="@+id/schedule_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.tplink.libtpcontrols.materialnormalcompat.radio.TPRadioButton
+            android:textColor="@color/color_333333"
+            android:id="@+id/celsius_item"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:button="@null"
+            android:text="°C"
+            android:drawableEnd="@drawable/radio_button_background_kasa"
+            android:textAlignment="viewStart"
+            android:layout_marginStart="@dimen/device_setting_common_margin_start"
+            android:layout_marginEnd="@dimen/device_setting_common_margin_start"
+            style="@style/ItemHeaderText"/>
+        <View style="@style/common_divider_1dp_margin_start_20dp"/>
+        <com.tplink.libtpcontrols.materialnormalcompat.radio.TPRadioButton
+            android:textColor="@color/color_333333"
+            android:id="@+id/fahrenheit_item"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:button="@null"
+            android:text="°F"
+            android:drawableEnd="@drawable/radio_button_background_kasa"
+            android:textAlignment="viewStart"
+            android:layout_marginStart="@dimen/device_setting_common_margin_start"
+            android:layout_marginEnd="@dimen/device_setting_common_margin_start"
+            style="@style/ItemHeaderText"/>
+    </RadioGroup>
+    <TextView
+        android:tag="binding_1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/switch_temperature_unit_tips"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        style="@style/common_light_gray_regular_text_14dp"/>
+    <com.tplink.iot.devicecommon.widget.VariousImageViewLayout
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/iv_operation"
+        android:tag="binding_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

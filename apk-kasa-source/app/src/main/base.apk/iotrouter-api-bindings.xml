@@ -1,0 +1,117 @@
+<bindings>
+    <NetworkType id="NetworkType">
+        <binding value="0" name="DEFAULT" />
+        <binding value="1" name="ZIGBEE" />
+        <binding value="2" name="ZWAVE_IP" />
+        <binding value="3" name="BLUETOOTH" />
+        <binding value="4" name="WIFI2G" />
+        <binding value="5" name="WIFI5G" />
+        <binding value="6" name="NFC" />
+        <binding value="7" name="ALLJOYN" />
+    </NetworkType>
+    <ControlCategory>
+        <binding value="0"  name="CONTROL_ACT_DEFAULT"/>
+        <binding value="1"  name="CONTROL_GET_DEV_LIST"/>
+        <binding value="2"  name="CONTROL_GET_DEV_INFO"/>
+        <binding value="3"  name="CONTROL_GET_DEV_STATUS"/>
+        <binding value="4"  name="CONTROL_ON_OFF"/>
+        <binding value="5"  name="CONTROL_LEVEL"/>
+        <binding value="6"  name="CONTROL_COLOR"/>
+        <binding value="7"  name="CONTROL_SATURATION"/>
+        <binding value="8"  name="CONTROL_OPEN_CLOSE"/>
+        <binding value="9"  name="CONTROL_DOOR_LOCK"/>
+        <binding value="10" name="CONTROL_USER_CODE"/>
+        <binding value="11" name="CONTROL_ID_GET_DEV_CONTROL"/>
+        <binding value="12" name="CONTROL_ID_CLOUD_CLIENT_UPDATE_TO_HOST"/>
+        <binding value="13" name="CONTROL_ID_CLOUD_CLIENT_NOTIFY_FROM_HOST"/>
+        <binding value="14" name="CONTROL_ID_14"/>
+        <binding value="15" name="CONTROL_ID_13"/>
+        <binding value="16" name="CONTROL_NETWORK_START"/>
+        <binding value="17" name="CONTROL_GET_NETWORK_INFO"/>
+        <binding value="18" name="CONTROL_DISCOVER_DEVICE"/>
+        <binding value="19" name="CONTROL_PRMT_JOIN"/>
+        <binding value="20" name="CONTROL_REMOVE_DEV"/>
+        <binding value="21" name="CONTROL_SET_DEV_NAME"/>
+        <binding value="22" name="CONTROL_ID_DOOR_LOCK_SPECIFIC"/>
+        <binding value="23" name="CONTROL_ID_COLOR_TEMP"/>
+        <binding value="24" name="CONTROL_ID_BATTERY"/>
+        <binding value="25" name="CONTROL_ID_25"/>
+        <binding value="26" name="CONTROL_ID_26"/>
+        <binding value="27" name="CONTROL_ID_REMOVE_FAILED_DEVICE"/>
+        <binding value="28" name="CONTROL_ID_MOTION"/>
+        <binding value="29" name="CONTROL_ID_29"/>
+        <binding value="30" name="CONTROL_ID_FACTORY_RESET_IOT_MODULE"/>
+        <binding value="31" name="CONTROL_ID_31"/>
+        <binding value="32" name="CONTROL_ID_THERMOSTAT"/>
+        <binding value="33" name="CONTROL_ID_HVAC_THERMOSTAT_STATUS_READ_WRITE"/>
+        <binding value="34" name="CONTROL_ID_HVAC_FAN_STATUS_READ_WRITE"/>
+        <binding value="35" name="CONTROL_ID_HVAC_DEHUMIDIFICATION_STATUS_READ_WRITE"/>
+        <binding value="36" name="CONTROL_ID_HVAC_USER_INTERFACE_CONFIG_READ_WRITE"/>
+        <binding value="37" name="CONTROL_ID_HVAC_THERMOSTAT_SETPOINT_ADJUST"/>
+        <binding value="38" name="CONTROL_ID_HVAC_THERMOSTAT_COOLING_SETPOINT"/>
+        <binding value="39" name="CONTROL_ID_HVAC_THERMOSTAT_HEATING_SETPOINT"/>
+        <binding value="40" name="CONTROL_ID_HVAC_THERMOSTAT_UNOCCUPIED_COOLING_SETPOINT"/>
+        <binding value="41" name="CONTROL_ID_HVAC_THERMOSTAT_UNOCCUPIED_HEATING_SETPOINT"/>
+        <binding value="42" name="CONTROL_ID_HVAC_THERMOSTAT_SYSTEM_MODE"/>
+        <binding value="43" name="CONTROL_ID_HVAC_THERMOSTAT_WEEKLY_SCHEDULE"/>
+        <binding value="44" name="CONTROL_ID_HVAC_THERMOSTAT_HOLD_SETTING"/>
+        <binding value="45" name="CONTROL_ID_HVAC_THERMOSTAT_HOLD_DURATION"/>
+        <binding value="46" name="CONTROL_ID_HVAC_DEHUMIDIFICATION_RELATIVE_HUM_SETPOINT"/>
+        <binding value="47" name="CONTROL_ID_HVAC_DEHUMIDIFICATION_ALLOWED"/>
+        <binding value="48" name="CONTROL_ID_HVAC_THERMOSTAT_UI_CONFIG_TEMP_DISPLAY_MODE"/>
+        <binding value="49" name="CONTROL_ID_HVAC_THERMOSTAT_UI_CONFIG_KEYPAD_LOCKOUT"/>
+        <binding value="50" name="CONTROL_ID_HVAC_THERMOSTAT_UI_LOCAL_PROGRAMMING_VISIBILITY"/>
+        <binding value="51" name="CONTROL_ID_HVAC_FAN_CONFIG"/>
+        <binding value="52" name="CONTROL_ID_HVAC_THERMOSTAT_LOCAL_TEMPERATURE"/>
+        <binding value="53" name="CONTROL_ID_HVAC_THERMOSTAT_OUTDOOR_TEMPERATURE"/>
+        <binding value="54" name="CONTROL_ID_HVAC_THERMOSTAT_OCCUPANCY"/>
+        <binding value="55" name="CONTROL_ID_HVAC_THERMOSTAT_ABS_MIN_HEAT_SETPOINT_LIMIT"/>
+        <binding value="56" name="CONTROL_ID_HVAC_THERMOSTAT_ABS_MAX_HEAT_SETPOINT_LIMIT"/>
+        <binding value="57" name="CONTROL_ID_HVAC_THERMOSTAT_ABS_MIN_COOL_SETPOINT_LIMIT"/>
+        <binding value="58" name="CONTROL_ID_HVAC_THERMOSTAT_ABS_MAX_COOL_SETPOINT_LIMIT"/>
+        <binding value="59" name="CONTROL_ID_HVAC_THERMOSTAT_PI_COOLING_DEMAND"/>
+        <binding value="60" name="CONTROL_ID_HVAC_THERMOSTAT_PI_HEATING_DEMAND"/>
+        <binding value="61" name="CONTROL_ID_HVAC_THERMOSTAT_SYSTEM_TYPE_CONFIGURATION"/>
+        <binding value="62" name="CONTROL_ID_HEATING_COOLING_UNIT"/>
+        <binding value="63" name="CONTROL_ID_63"/>
+        <binding value="64" name="CONTROL_ID_ZONE_CONTROLLER"/>
+        <binding value="65" name="CONTROL_ID_SHADE"/>
+        <binding value="66" name="CONTROL_ID_WINDOW_COVERING"/>
+        <binding value="67" name="CONTROL_ID_PUMP"/>
+        <binding value="68" name="CONTROL_ID_SENSOR"/>
+        <binding value="69" name="CONTROL_ID_TEMP_SENSOR"/>
+        <binding value="70" name="CONTROL_ID_OCCUPANCY_SENSOR"/>
+        <binding value="71" name="CONTROL_ID_LIGHT_SENSOR"/>
+        <binding value="72" name="CONTROL_ID_LIGHT_SENSING_CONFIG"/>
+        <binding value="73" name="CONTROL_ID_HUMIDITY_SENSOR"/>
+        <binding value="74" name="CONTROL_ID_PRESSURE_SENSOR"/>
+        <binding value="75" name="CONTROL_ID_FLOW_SENSOR"/>
+        <binding value="76" name="CONTROL_ID_ALARM"/>
+        <binding value="77" name="CONTROL_ID_ALARM_SMOKE"/>
+        <binding value="78" name="CONTROL_ID_ALARM_CO"/>
+        <binding value="79" name="CONTROL_ID_ALARM_INTRUDER_DET"/>
+        <binding value="80" name="CONTROL_ID_ALARM_SS_IAS_ZONE"/>
+        <binding value="81" name="CONTROL_ID_ALARM_SS_IAS_ACE"/>
+        <binding value="82" name="CONTROL_ID_ALARM_SS_IAS_WD"/>
+        <binding value="83" name="CONTROL_ID_METER"/>
+        <binding value="84" name="CONTROL_ID_SMART_PLUG"/>
+        <binding value="85" name="CONTROL_ID_MONITOR"/>
+        <binding value="86" name="CONTROL_ID_BIND_UNBIND"/>
+        <binding value="87" name="CONTROL_ID_GROUP_ADD_REMOVE"/>
+        <binding value="88" name="CONTROL_ID_SCENE_STORE_REMOVE"/>
+        <binding value="89" name="CONTROL_ID_SCENE_RECALL"/>
+        <binding value="256" name="CONTROL_DOOR_LOCK_SPECIFIC"/>
+        <binding value="512" name="CONTROL_THERMOSTAT"/>
+        <binding value="513" name="CONTROL_HVAC_THERMOSTAT_STATUS_READ_WRITE"/>
+        <binding value="529" name="CONTROL_HVAC_THERMOSTAT_COOLING_SETPOINT"/>
+        <binding value="530" name="CONTROL_HVAC_THERMOSTAT_HEATING_SETPOINT"/>
+        <binding value="540" name="CONTROL_HVAC_THERMOSTAT_SYSTEM_MODE"/>
+        <binding value="2064" name="CONTROL_TEMP_SENSOR"/>
+        <binding value="2080" name="CONTROL_OCCUPANCY_SENSOR"/>
+        <binding value="2096" name="CONTROL_LIGHT_SENSOR"/>
+        <binding value="2112" name="CONTROL_HUMIDITY_SENSOR"/>
+        <binding value="2304" name="CONTROL_ALARM"/>
+        <binding value="61440" name="CONTROL_LAST_ONLINE_TIMESTAMP"/>
+    </ControlCategory>
+</bindings>
+

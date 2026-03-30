@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:state_selected="true">
+        <layer-list>
+            <item android:drawable="@drawable/shape_custom_icon_selected"/>
+            <item android:drawable="@drawable/icon_sliding_door_on"/>
+        </layer-list>
+    </item>
+    <item
+        android:drawable="@drawable/icon_sliding_door_triggered"
+        app:state_triggered="true"/>
+    <item
+        android:state_checked="true"
+        android:drawable="@drawable/icon_sliding_door_on"/>
+    <item
+        android:drawable="@drawable/icon_sliding_door_on"
+        android:state_activated="true"/>
+    <item android:drawable="@drawable/icon_sliding_door_off"/>
+</selector>

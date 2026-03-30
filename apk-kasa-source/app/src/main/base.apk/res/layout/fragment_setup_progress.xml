@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true">
+    <ProgressBar
+        android:id="@+id/connecting_progress"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:indeterminateDrawable="@drawable/progressbar_custom"
+        android:layout_centerInParent="true"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="24sp"
+        android:textColor="@color/dark_gray"
+        android:gravity="center"
+        android:id="@+id/connecting_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="111dp"
+        android:text="@string/connecting_progress_title"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="16sp"
+        android:textColor="@color/brownish_grey"
+        android:gravity="center"
+        android:id="@+id/connecting_text"
+        android:paddingLeft="@dimen/setup_progress_text_left_right_padding"
+        android:paddingRight="@dimen/setup_progress_text_left_right_padding"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/connecting_progress_text"
+        android:layout_below="@+id/connecting_title"
+        android:layout_centerHorizontal="true"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+</RelativeLayout>

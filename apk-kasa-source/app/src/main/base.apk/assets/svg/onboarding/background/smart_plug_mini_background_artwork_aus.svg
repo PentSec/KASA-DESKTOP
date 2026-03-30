@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="640" viewBox="0 0 640 640">
+    <defs>
+        <linearGradient id="prefix__c" x1="50%" x2="50%" y1="0%" y2="149.212%">
+            <stop offset="0%" stop-color="#EFEFEF"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+        </linearGradient>
+        <path id="prefix__a" d="M0 0H640V640H0z"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <mask id="prefix__b" fill="#ffffff">
+            <use xlink:href="#prefix__a"/>
+        </mask>
+        <g mask="url(#prefix__b)">
+            <g>
+                <path fill="url(#prefix__c)" d="M752.516 1630L3689.363 1630 3689.363 2705.996 752.516 2705.996z" transform="translate(-1403.75 -1468.125)"/>
+                <path fill="#FAFAFA" d="M3843.653 1954.223L3843.653 2037.927 1625.122 2041.044 1625.122 1956.879 1630.66 1956.879z" transform="translate(-1403.75 -1468.125)"/>
+                <path fill="#FFFFFF" d="M1631.237 1748.599L1636.198 0.172 1640.929 0.172 3843.653 0.172 3843.653 1953.645 3843.653 1954.222 1630.66 1956.877 1630.66 1944.986 1631.122 1799.976z" transform="translate(-1403.75 -1468.125)"/>
+                <path fill="#FAFAFA" d="M1636.195 0.173L1631.233 1748.6 1121.253 1749.062 1121.253 441.898 1121.253 425.504 231.44 423.541 231.44 1749.64 0.218 1749.87 0.218 1749.64 0.218 0.173z" transform="translate(-1403.75 -1468.125)"/>
+                <path fill="#FAFAFA" d="M1631.237 1748.599L1631.122 1799.976 1121.256 1800.438 1121.256 1749.061z" transform="translate(-1403.75 -1468.125)"/>
+                <path fill="#EAEAEA" d="M1630.657 1944.983L1630.657 1956.368 1625.118 1956.368z" transform="translate(-1403.75 -1468.125)"/>
+                <g stroke-linecap="round" stroke-linejoin="round">
+                    <path stroke="#EAEAEA" d="M1121.265 1.432L1630.981 1.055" transform="translate(-1403.75 -1468.125) translate(0 1746.876)"/>
+                    <path stroke="#CFCFCF" d="M1625.159 209.806L3843.691 207.135" transform="translate(-1403.75 -1468.125) translate(0 1746.876)"/>
+                </g>
+                <g stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1636.201.212L1630.616 1956.248M1630.836 1799.413L678.51 1800.216.178 1800.794.178 1749.086.178.214 1640.92.214 3843.679.214 3843.679 1952.995 3843.679 2037.285 1625.147 2040.378 1625.147 1956.25 1630.651 1944.42" transform="translate(-1403.75 -1468.125)"/>
+                </g>
+                <g>
+                    <path fill="#E8E8E8" d="M299.334 949.866L299.334 971.125 298.283 972.951 180.945 338.456 183.573 273.881z" transform="translate(-1403.75 -1468.125) translate(1331.25 973.75)"/>
+                    <path fill="#FFFFFF" d="M299.334 885.292L299.334 949.867 183.573 273.883 183.573 271.975 194.521 272.415zM182.116 271.386L151.168 1020.898 138.468 1021.192 143.724 430.183 145.037 285.769 145.183 271.68 145.183 270.946z" transform="translate(-1403.75 -1468.125) translate(1331.25 973.75)"/>
+                    <path fill="#FFFFFF" d="M145.186 271.68L145.04 285.769 43.147 995.802 33.513 995.215 137.303 271.827z" transform="translate(-1403.75 -1468.125) translate(1331.25 973.75)"/>
+                    <path fill="#F0F0F0" d="M145.037 285.768L143.724 430.181 50.881 994.48 43.144 995.801z" transform="translate(-1403.75 -1468.125) translate(1331.25 973.75)"/>
+                    <path stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round" d="M151.189 1020.873L152.853 1019.347M138.451 1021.132L151.195 1020.867M50.814 994.466L143.759 430.183M145.052 285.804L43.115 995.779M33.536 995.284L137.268 271.866M180.897 338.404L298.318 973.076 299.28 971.138M183.549 273.944L152.85 1019.347M194.562 272.368L299.346 885.274M145.186 271.021L138.457 1021.135" transform="translate(-1403.75 -1468.125) translate(1331.25 973.75)"/>
+                    <path stroke="#F0F0F0" stroke-linejoin="round" d="M149.605 1019.344L180.335 272.919" transform="translate(-1403.75 -1468.125) translate(1331.25 973.75)"/>
+                    <path stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round" d="M299.341 949.858L183.672 273.506" transform="translate(-1403.75 -1468.125) translate(1331.25 973.75)"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

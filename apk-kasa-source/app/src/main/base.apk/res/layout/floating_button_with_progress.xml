@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.onboarding.template.ButtonWithProgress xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/FloatingButtonWithProgress">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:layout_gravity="center"
+        android:id="@+id/button_primary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/preconfigured_device_reset"
+        style="@style/FloatingButton.TextAppearance"/>
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:layout_gravity="center"
+        android:id="@+id/progress_indicator"
+        android:visibility="invisible"
+        style="@style/ButtonCircularProgressView"/>
+</com.tplink.hellotp.features.onboarding.template.ButtonWithProgress>

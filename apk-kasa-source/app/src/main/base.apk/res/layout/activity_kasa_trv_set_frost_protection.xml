@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_kasa_trv_set_frost_protection_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/titleBarView"
+        android:tag="binding_1"
+        app:tbv_nav_action_text="@string/common_save"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_nav_icon_enable_exit_on_click="true"
+        app:tbv_title="@string/trv_frost_protection"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <com.tplink.iot.widget.trv.ItemSettingLayout2
+        android:id="@+id/item_setting_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_bottom_divider_visible="true"
+        app:item_right_arrow_visible="true"
+        app:item_set_title_hint="@string/trv_frost_protection_item_title"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/tv_tip1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/trv_frost_protection_hint_intro"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        style="@style/kasa_text_secondary_b4b4b4_13sp_regular"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/tv_tip2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/trv_frost_protection_hint_note"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        style="@style/kasa_text_secondary_b4b4b4_13sp_regular"/>
+</LinearLayout>

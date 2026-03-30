@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/titleBarView"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_nav_icon_enable_exit_on_click="true"
+        app:tbv_title="@string/led_offset_settings"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <com.tplink.libbaseui.base.widget.ItemSettingLayout
+        android:id="@+id/item_sunset_offset"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_right_arrow_visible="true"
+        app:item_set_title_hint="@string/sunset_offset"/>
+    <com.tplink.libbaseui.base.widget.ItemSettingLayout
+        android:id="@+id/item_sunrise_offset"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_right_arrow_visible="true"
+        app:item_set_title_hint="@string/sunrise_offset"/>
+</LinearLayout>

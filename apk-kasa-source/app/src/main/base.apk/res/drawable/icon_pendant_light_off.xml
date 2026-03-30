@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="72dp"
+    android:width="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M43.143,53.143A6.857,6.857 0,0 1,36.286 60a6.857,6.857 0,0 1,-6.857 -6.857,6.857 6.857,0 0,1 6.857,-6.857 6.857,6.857 0,0 1,6.857 6.857"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M43.143,53.143A6.857,6.857 0,0 1,36.286 60a6.857,6.857 0,0 1,-6.857 -6.857,6.857 6.857,0 0,1 6.857,-6.857 6.857,6.857 0,0 1,6.857 6.857z"
+        android:strokeColor="#cfcfcf"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#f5f5f5"
+        android:pathData="M55.664,55.429h-39.9c-1.032,0 -1.575,-1.175 -0.882,-1.91l9.51,-10.102 4.406,-4.748c0.226,-0.244 0.55,-0.383 0.89,-0.383h12.04c0.33,0 0.648,0.133 0.874,0.367l4.408,4.581 9.544,10.292c0.683,0.737 0.138,1.903 -0.89,1.903"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M55.664,55.429h-39.9c-1.032,0 -1.575,-1.175 -0.882,-1.91l9.51,-10.102 4.406,-4.748c0.226,-0.244 0.55,-0.383 0.89,-0.383h12.04c0.33,0 0.648,0.133 0.874,0.367l4.408,4.581 9.544,10.292c0.683,0.737 0.138,1.903 -0.89,1.903z"
+        android:strokeColor="#cfcfcf"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#f5f5f5"
+        android:pathData="M39.905,34.171L42,38.286H29.428l2.096,-4.115c1.862,-3.657 6.518,-3.657 8.38,0"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M39.905,34.171L42,38.286H29.428l2.096,-4.115c1.862,-3.657 6.518,-3.657 8.38,0z"
+        android:strokeColor="#cfcfcf"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M18,50.857h35.429M35.714,12.571v18.286"
+        android:strokeColor="#cfcfcf"
+        android:strokeWidth="1"
+        android:strokeLineCap="square"
+        android:fillType="evenOdd"/>
+</vector>

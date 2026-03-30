@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="88dp">
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/item_image"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_marginLeft="14dp"
+        android:layout_marginRight="12dp"
+        android:src="@drawable/icon_motion_sensor"
+        android:scaleType="centerCrop"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="16sp"
+        android:textColor="@color/brownish_grey"
+        android:id="@+id/item_main_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+</LinearLayout>

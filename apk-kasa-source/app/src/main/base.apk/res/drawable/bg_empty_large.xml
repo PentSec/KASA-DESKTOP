@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <color android:color="@color/black"/>
+    </item>
+    <item
+        android:left="30dp"
+        android:top="30dp"
+        android:right="30dp"
+        android:bottom="30dp">
+        <bitmap
+            android:gravity="center"
+            android:src="@mipmap/no_viewpoint_image"/>
+    </item>
+</layer-list>

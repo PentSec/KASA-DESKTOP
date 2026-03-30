@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.detail.camera.upgradefirmware.CameraUpgradeFwView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.blur.CameraSnapshotBlurImageView
+        android:id="@+id/blur_overlay_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="0x7f0808cd"
+        android:scaleType="fitXY"/>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="20sp"
+            android:textColor="@color/brownish_grey"
+            android:gravity="center_horizontal"
+            android:layout_gravity="center_horizontal"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/firmware_update_progress_title"
+            android:maxLines="1"
+            app:customFont="Roboto/Roboto-Regular.ttf"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="16sp"
+            android:textColor="@color/brownish_grey"
+            android:gravity="center_horizontal"
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/tv_upgrade_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="0%"
+            android:maxLines="1"
+            app:customFont="Roboto/Roboto-Medium.ttf"/>
+    </LinearLayout>
+</com.tplink.hellotp.features.device.detail.camera.upgradefirmware.CameraUpgradeFwView>

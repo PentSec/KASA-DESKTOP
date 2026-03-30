@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/fragment_robot_connect_device_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.iot.robot.widget.SearchDeviceAnimView
+        android:id="@+id/search_device_anim_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_centerInParent="true"/>
+    <ImageView
+        android:id="@+id/img_close"
+        android:tag="binding_1"
+        android:padding="@dimen/quick_setup_close_new_vi_padding"
+        android:layout_width="@dimen/quick_setup_close_new_vi_width"
+        android:layout_height="@dimen/quick_setup_close_new_vi_width"
+        android:src="@mipmap/close"
+        android:contentDescription="@null"/>
+</RelativeLayout>

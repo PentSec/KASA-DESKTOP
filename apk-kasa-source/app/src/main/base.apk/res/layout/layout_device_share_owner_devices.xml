@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <include
+        android:id="@+id/ll_owner_content"
+        android:visibility="gone"
+        layout="@layout/layout_device_share_owner_devices_content"/>
+    <include
+        android:id="@+id/ll_owner_empty"
+        layout="@layout/layout_device_share_owner_devices_empty"/>
+</FrameLayout>

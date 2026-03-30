@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024px" height="1024px" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Background/Camera@1.5x</title>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="1024" height="1024"></rect>
+    </defs>
+    <g id="Background/Camera" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Background">
+            <mask id="mask-2" fill="white">
+                <use xlink:href="#path-1"></use>
+            </mask>
+            <g id="Rectangle-3"></g>
+        </g>
+        <rect id="Rectangle-2" x="0.379145697" y="0" width="1024" height="1024"></rect>
+        <polygon id="Fill-1" fill="#FFFFFF" points="1024.29456 0.863059394 1024.29456 1022.33099 319.757741 1022.33099 319.757741 179.411423 290.266541 177.202065 -58.9981382 210.714793 -58.9981382 0.863059394 319.757741 0.863059394"></polygon>
+        <polygon id="Fill-3" fill="#F5F5F5" points="319.757492 179.411299 319.757492 1022.33086 290.266292 1022.33086 290.266292 177.201941"></polygon>
+        <polygon id="Fill-5" fill="#FAFAFA" points="290.266044 177.20219 290.266044 1022.33111 253.315159 1022.33111 253.315159 250.048929 253.315159 239.399329 -58.9986347 259.345608 -58.9986347 210.714917"></polygon>
+        <polygon id="Fill-7" fill="#FFFFFF" points="253.315159 250.048805 253.315159 1022.33099 -58.9986347 1022.33099 -58.9986347 265.675665"></polygon>
+        <polygon id="Fill-9" fill="#F0F0F0" points="253.315159 239.399205 253.315159 250.048805 -58.9986347 265.675665 -58.9986347 259.345484"></polygon>
+        <line x1="253.309077" y1="250.051039" x2="-58.9997518" y2="265.672935" id="Stroke-12" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round"></line>
+        <line x1="253.309077" y1="1022.33099" x2="253.309077" y2="239.402928" id="Stroke-14" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round"></line>
+        <line x1="290.272002" y1="1022.33099" x2="290.272002" y2="177.202065" id="Stroke-16" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round"></line>
+        <line x1="253.309077" y1="239.403053" x2="-58.9997518" y2="259.34809" id="Stroke-18" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round"></line>
+        <line x1="-59" y1="210.710945" x2="290.272126" y2="177.201941" id="Stroke-24" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></line>
+        <line x1="319.759975" y1="1022.33099" x2="319.759975" y2="179.407699" id="Stroke-21" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></line>
+        <line x1="290.272002" y1="177.201941" x2="319.759478" y2="179.407575" id="Stroke-23" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></line>
+    </g>
+</svg>

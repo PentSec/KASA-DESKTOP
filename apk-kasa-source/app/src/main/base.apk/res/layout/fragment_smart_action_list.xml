@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.iot.widget.springview.widget.PullToRefreshContainer xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/refresh_layout"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <TextView
+                android:gravity="center_horizontal"
+                android:id="@+id/tv_empty_actions"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="90dp"
+                android:text="@string/smart_my_action_empty"
+                android:drawableTop="@mipmap/empty"
+                android:drawablePadding="0x7f070208"
+                android:layout_marginStart="30dp"
+                android:layout_marginEnd="30dp"
+                style="@style/common_text_secondary_regular_14dp"/>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_smart_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+</com.tplink.iot.widget.springview.widget.PullToRefreshContainer>

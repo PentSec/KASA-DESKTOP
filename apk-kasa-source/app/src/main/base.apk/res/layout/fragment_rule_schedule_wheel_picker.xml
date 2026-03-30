@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:id="@+id/content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true">
+        <com.tplink.hellotp.features.rules.builder.schedulepickers.views.ScheduleWheelView
+            android:id="@+id/timepicker_hour"
+            android:layout_width="70dp"
+            android:layout_height="wrap_content"/>
+        <com.tplink.hellotp.features.rules.builder.schedulepickers.views.ScheduleWheelView
+            android:id="@+id/timepicker_min"
+            android:layout_width="70dp"
+            android:layout_height="wrap_content"/>
+        <com.tplink.hellotp.features.rules.builder.schedulepickers.views.ScheduleWheelView
+            android:id="@+id/timepicker_period"
+            android:layout_width="50dp"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+    <TextView
+        android:textSize="@dimen/away_mode_picker_filler_text_size"
+        android:textColor="@color/navy_blue"
+        android:background="@color/off_white"
+        android:paddingBottom="2dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=" "
+        android:layout_toLeftOf="@+id/content"
+        android:layout_centerVertical="true"/>
+    <TextView
+        android:textSize="@dimen/away_mode_picker_filler_text_size"
+        android:textColor="@color/navy_blue"
+        android:background="@color/off_white"
+        android:paddingBottom="2dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=" "
+        android:layout_toRightOf="@+id/content"
+        android:layout_centerVertical="true"/>
+</RelativeLayout>

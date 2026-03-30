@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scroll_view"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.tplink.hellotp.ui.titlebar.TitleBarView
+            android:id="@+id/toolbar"
+            app:tbv_nav_icon="@drawable/ic_arrow_back"
+            app:tbv_nav_icon_enable_exit_on_click="true"
+            app:tbv_title="@string/kc_sensitivity_title"
+            style="@style/TitleBarView">
+            <include layout="@layout/layout_common_title_bar_template"/>
+        </com.tplink.hellotp.ui.titlebar.TitleBarView>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/tv_description"
+            android:layout_marginBottom="24dp"
+            android:minHeight="0dp"
+            android:text="@string/dimmer_motion_sensor_sensitivity_description"
+            style="@style/DeviceSettingsDescription"/>
+        <include
+            android:id="@+id/far_range"
+            layout="@layout/view_settings_cell_with_radio_button"/>
+        <View
+            android:background="@drawable/list_divider_with_margin_20"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"/>
+        <include
+            android:id="@+id/mid_range"
+            layout="@layout/view_settings_cell_with_radio_button"/>
+        <View
+            android:background="@drawable/list_divider_with_margin_20"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"/>
+        <include
+            android:id="@+id/close_range"
+            layout="@layout/view_settings_cell_with_radio_button"/>
+        <View
+            android:background="@drawable/list_divider_with_margin_20"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"/>
+    </LinearLayout>
+</ScrollView>

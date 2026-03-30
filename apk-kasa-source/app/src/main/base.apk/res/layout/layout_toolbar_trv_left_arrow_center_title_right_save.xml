@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:tag="layout/layout_toolbar_trv_left_arrow_center_title_right_save_0"
+        android:layout_width="match_parent"
+        android:layout_height="66dp"
+        android:layout_marginBottom="2dp"
+        android:elevation="0dp"
+        app:navigationIcon="@drawable/common_back_selector"
+        app:popupTheme="@style/TP.Theme.PopupOverlay"
+        app:titleTextColor="@color/common_iot_dark_black"
+        style="@style/kasa_toolbar_style">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <com.tplink.hellotp.ui.TextViewPlus
+                android:ellipsize="end"
+                android:gravity="center"
+                android:id="@+id/toolbar_title"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text=""
+                android:maxLines="2"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_toStartOf="@+id/toolbar_right_save_tv"
+                android:layout_alignParentStart="true"
+                style="@style/kasa_text_toolbar_title_252525_20sp_regular"/>
+            <com.tplink.hellotp.ui.TextViewPlus
+                android:layout_gravity="end|center_vertical"
+                android:id="@+id/toolbar_right_save_tv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/common_save"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="22dp"
+                android:layout_alignParentEnd="true"
+                style="@style/kasa_text_select_00ccb4_17sp_regular"/>
+        </RelativeLayout>
+    </androidx.appcompat.widget.Toolbar>
+</merge>

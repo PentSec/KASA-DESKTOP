@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/screen_background"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/title_bar"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_title="@string/kd_setting_sd_card_encryption"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <include
+        android:id="@+id/sd_card_encrypt_switch"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/title_bar"
+        layout="@layout/layout_setting_control_row_view_with_switch_template"/>
+    <View
+        android:id="@+id/sd_card_encrypt_switch_divider"
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="0dp"
+        android:layout_height="0.5dp"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/sd_card_encrypt_switch"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:gravity="start"
+        android:text="@string/kd_setting_sd_card_content_encrypt_remind"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/sd_card_encrypt_switch_divider"
+        style="@style/SectionBodyText"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="240dp"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp">
+    <FrameLayout
+        android:id="@+id/message_background"
+        android:background="0x7f081161"
+        android:padding="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="16dp">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="13sp"
+            android:textColor="@color/black_two"
+            android:layout_gravity="start"
+            android:id="@+id/message_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+    </FrameLayout>
+</LinearLayout>

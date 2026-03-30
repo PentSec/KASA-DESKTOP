@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="140dp"
+    android:width="335dp"
+    android:viewportWidth="335"
+    android:viewportHeight="140">
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M10,0L325,0A10,10 0,0 1,335 10L335,130A10,10 0,0 1,325 140L10,140A10,10 0,0 1,0 130L0,10A10,10 0,0 1,10 0z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#f0f9f8"
+        android:pathData="M28.43,14L306.43,14A8,8 0,0 1,314.43 22L314.43,119A8,8 0,0 1,306.43 127L28.43,127A8,8 0,0 1,20.43 119L20.43,22A8,8 0,0 1,28.43 14z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M268.12,68.73l-0,28.53l-30.59,0"
+        android:strokeColor="#ffa450"
+        android:strokeWidth="4"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="@drawable/_ic_geofencing_more_power_consumption__0_res_0x7f080057"
+        android:pathData="M175.25,48.26l-2.84,2.82l32.54,32.78l21.25,-21.06l40.59,35.96l2.65,-2.99l-43.4,-38.44l-21.07,20.88z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="nonZero"/>
+    <path
+        android:fillColor="#d8faf6"
+        android:pathData="M88.17,30.41L80.33,30.41C76.03,30.41 72.5,33.93 72.5,38.23L72.5,104.68C72.5,108.98 76.03,112.5 80.33,112.5L111.67,112.5C115.97,112.5 119.5,108.98 119.5,104.68L119.5,38.23C119.5,33.93 115.97,30.41 111.67,30.41L103.83,30.41C103.83,28.26 102.07,26.5 99.92,26.5L92.08,26.5C89.93,26.5 88.17,28.26 88.17,30.41Z"
+        android:strokeColor="#00ccb4"
+        android:strokeWidth="1"
+        android:fillType="nonZero"/>
+    <path
+        android:fillColor="#00ccb4"
+        android:pathData="M92.08,34.32L99.92,34.32L111.67,34.32C113.82,34.32 115.58,36.08 115.58,38.23L115.58,104.68C115.58,106.83 113.82,108.59 111.67,108.59L80.33,108.59C78.18,108.59 76.42,106.83 76.42,104.68L76.42,38.23C76.42,36.08 78.18,34.32 80.33,34.32L92.08,34.32Z"
+        android:strokeColor="#ffffff"
+        android:strokeWidth="2"
+        android:fillType="nonZero"/>
+    <path
+        android:fillColor="@drawable/_ic_geofencing_more_power_consumption__1_res_0x7f080058"
+        android:pathData="M114.58,43.85L114.58,59.59L114.58,59.59L110.72,59.59L81.12,59.59L77.42,59.59L77.42,43.85C77.42,39.43 81,35.85 85.42,35.85L106.58,35.85C111,35.85 114.58,39.43 114.58,43.85Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="nonZero"/>
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M114.58,38.07L114.58,48.2L114.58,48.2L110.72,48.2L81.12,48.2L77.42,48.2L77.42,38.07C77.42,36.41 78.76,35.07 80.42,35.07L111.58,35.07C113.24,35.07 114.58,36.41 114.58,38.07Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="nonZero"/>
+</vector>

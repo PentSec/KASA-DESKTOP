@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.detail.camera.activitylist.CameraActivityListView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.pagination.horizontal.TPPaginationHorizontalRecyclerView
+        android:id="@+id/notification_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:loadMoreEnabled="true"
+        app:loadMoreFooterLayout="@layout/view_camera_detail_activity_loading"
+        app:refreshEnabled="true"
+        app:refreshHeaderLayout="@layout/view_camera_detail_activity_loading"/>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:id="@+id/camera_activity_list_empty"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_empty_state_cloud"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="10sp"
+            android:textColor="@color/camera_detail_activity_list_text"
+            android:gravity="center"
+            android:id="@+id/empty_list_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="30dp"
+            android:layout_marginTop="9dp"
+            android:layout_marginRight="30dp"
+            android:text="@string/camera_detail_activity_list_empty_text"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+    </LinearLayout>
+</com.tplink.hellotp.features.device.detail.camera.activitylist.CameraActivityListView>

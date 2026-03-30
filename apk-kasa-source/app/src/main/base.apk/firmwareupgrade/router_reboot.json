@@ -1,0 +1,4 @@
+{
+  "method": "system",
+  "param": {"reboot": {"delay": 5}}
+}

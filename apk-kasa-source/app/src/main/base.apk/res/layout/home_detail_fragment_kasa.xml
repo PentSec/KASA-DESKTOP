@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/kasa_family_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar_without_elevation"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycle_room_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_margin="10dp"
+        app:layout_constraintBottom_toTopOf="@+id/btn_delete_home"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"/>
+    <Button
+        android:id="@+id/btn_delete_home"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="24dp"
+        android:text="@string/delete_home"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/recycle_room_list"
+        style="@style/iot_common_flat_white_button_with_red_stroke"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

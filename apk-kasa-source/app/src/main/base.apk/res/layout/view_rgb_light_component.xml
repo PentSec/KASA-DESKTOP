@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.detail.light.picker.components.rgblight.RgbLightComponentView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/rgbLightComponentView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <ViewSwitcher
+        android:id="@+id/pickerSwitcherView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.features.device.detail.light.picker.grid.ColorGridPickerView
+            android:id="@+id/rgbLightPickerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <com.tplink.hellotp.features.device.detail.light.picker.spectrum.RgbLightSpectrumPickerView
+            android:id="@+id/rgbSpectrumPickerView"
+            android:background="@color/dark_blue"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+    </ViewSwitcher>
+</com.tplink.hellotp.features.device.detail.light.picker.components.rgblight.RgbLightComponentView>

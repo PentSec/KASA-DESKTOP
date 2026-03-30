@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.ErrorStateCheckableImageView
+        android:layout_gravity="center"
+        android:id="@+id/device_checkbox"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:clickable="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/radio_button_with_error"
+        android:scaleType="centerInside"/>
+    <com.tplink.hellotp.ui.TriggeredStateContainerView
+        android:id="@+id/triggered_container_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/device_image"
+            android:duplicateParentState="true"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:src="0x7f0807f9"
+            android:state_activated="true"/>
+    </com.tplink.hellotp.ui.TriggeredStateContainerView>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="16sp"
+        android:textColor="@color/brownish_grey"
+        android:ellipsize="end"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/device_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:maxLines="1"
+        android:layout_weight="1"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+</LinearLayout>

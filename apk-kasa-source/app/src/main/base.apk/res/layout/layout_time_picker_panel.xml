@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.tab.SlidingSelectorTabLayout
+        android:layout_gravity="center"
+        android:id="@+id/layout_sliding_selector_tab"
+        android:background="@drawable/shape_sliding_selector_tab_bgd"
+        android:layout_width="match_parent"
+        android:layout_height="31dp"
+        android:layout_marginLeft="24dp"
+        android:layout_marginRight="24dp"
+        app:sstl_customFont="Roboto/Roboto-Regular.ttf"
+        app:sstl_customFontSelected="Roboto/Roboto-Bold.ttf"
+        app:sstl_slidingBackground="@drawable/shape_sliding_selector_tab_thumb"
+        app:tabBackground="@android:color/transparent"
+        app:tabSelectedTextColor="@color/sliding_selector_tab_text_selected"
+        app:tabTextAppearance="@style/SlidingSelectorTabLayout.TextAppearance"
+        app:tabTextColor="@color/sliding_selector_tab_text_unselected"/>
+    <com.tplink.hellotp.ui.NonSwipeableViewPager
+        android:id="@+id/view_pager"
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:layout_marginTop="15dp"/>
+</merge>

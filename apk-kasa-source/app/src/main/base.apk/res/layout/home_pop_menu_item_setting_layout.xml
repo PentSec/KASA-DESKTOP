@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="50dp"
+    android:minWidth="220dp">
+    <View
+        android:id="@+id/line_view"
+        style="@style/m6_common_divider"/>
+    <TextView
+        android:ellipsize="end"
+        android:gravity="center_vertical"
+        android:id="@+id/tv_setting"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:text="@string/home_manager_settings"
+        android:singleLine="true"
+        android:drawablePadding="3dp"
+        android:layout_below="@+id/line_view"
+        android:layout_centerVertical="true"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:layout_alignParentStart="true"
+        app:drawableEndCompat="0x7f08045d"
+        style="@style/common_text_secondary_regular_14dp"/>
+</RelativeLayout>

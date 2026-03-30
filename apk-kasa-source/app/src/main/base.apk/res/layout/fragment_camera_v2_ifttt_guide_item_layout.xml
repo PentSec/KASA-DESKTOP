@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="start"
+    android:orientation="vertical"
+    android:id="@+id/ll_content"
+    android:tag="layout/fragment_camera_v2_ifttt_guide_item_layout_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="24dp">
+        <ImageView
+            android:layout_gravity="start|center_vertical"
+            android:background="@color/color_home_divide"
+            android:layout_width="3dp"
+            android:layout_height="12dp"/>
+        <TextView
+            android:gravity="center"
+            android:layout_gravity="start"
+            android:id="@+id/install_guide_page_no"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1"
+            android:layout_marginStart="7dp"
+            style="@style/common_text_main_dark_medium_16dp"/>
+    </FrameLayout>
+    <TextView
+        android:textColor="#212121"
+        android:gravity="start"
+        android:layout_gravity="start"
+        android:id="@+id/tv_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        style="@style/common_light_gray_medium_text_14dp"/>
+    <ImageView
+        android:id="@+id/iv_content"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"/>
+</LinearLayout>

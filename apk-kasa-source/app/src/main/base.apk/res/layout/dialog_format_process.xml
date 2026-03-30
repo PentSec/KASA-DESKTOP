@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/dialog_format_process_0"
+    android:paddingBottom="20dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingStart="60dp"
+    android:paddingEnd="60dp">
+    <FrameLayout
+        android:id="@+id/fl_progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp">
+        <com.tplink.iot.view.ipcamera.setting.battery.CircularProgressView
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/progress"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            app:progColor="@color/common_iot_main_blue"/>
+        <TextView
+            android:layout_gravity="center"
+            android:id="@+id/tv_progress"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            style="@style/common_dark_gray_regular_text_16dp"/>
+    </FrameLayout>
+    <TextView
+        android:layout_gravity="center_horizontal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/device_setting_formatting"
+        android:layout_below="@+id/fl_progress_bar"/>
+</RelativeLayout>

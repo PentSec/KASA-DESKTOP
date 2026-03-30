@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/fragment_thermostat_trigger_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/card_view_under_toolbar_margin_top"
+    style="@style/CustomCardView.CommonWhite">
+    <RadioGroup
+        android:orientation="vertical"
+        android:id="@+id/radio_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioButton
+            android:id="@+id/rb_window_open"
+            android:text="@string/smart_trigger_open_window_detected"
+            style="@style/common_text_main_dark_regular_16dp_radio_button_check"/>
+        <RadioButton
+            android:id="@+id/rb_temp_above"
+            android:text="@string/smart_trigger_inside_temperature_above"
+            style="@style/common_text_main_dark_regular_16dp_radio_button_check"/>
+        <com.tplink.libtpcontrols.materialnormalcompat.edittext.MaterialEditText
+            android:id="@+id/met_temp_above"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:inputType="numberSigned"
+            style="@style/CustomMaterialEditText.MainBlue"/>
+        <RadioButton
+            android:id="@+id/rb_temp_below"
+            android:text="@string/smart_trigger_inside_temperature_below"
+            style="@style/common_text_main_dark_regular_16dp_radio_button_check"/>
+        <com.tplink.libtpcontrols.materialnormalcompat.edittext.MaterialEditText
+            android:id="@+id/met_temp_below"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:inputType="numberSigned"
+            style="@style/CustomMaterialEditText.MainBlue"/>
+    </RadioGroup>
+</androidx.cardview.widget.CardView>

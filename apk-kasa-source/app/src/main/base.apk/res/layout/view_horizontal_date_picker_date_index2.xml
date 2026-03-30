@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:layout_width="55dp"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="10sp"
+        android:textColor="@color/grey_shady_lady"
+        android:id="@+id/week_days_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="16sp"
+        android:textColor="@color/greyish_brown"
+        android:gravity="center"
+        android:id="@+id/date_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="6dp"
+        android:minWidth="28dp"
+        android:minHeight="22dp"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+    <View
+        android:id="@+id/select_indicator_line"
+        android:background="@color/blue_robins_egg"
+        android:visibility="invisible"
+        android:layout_width="match_parent"
+        android:layout_height="2dp"/>
+</LinearLayout>

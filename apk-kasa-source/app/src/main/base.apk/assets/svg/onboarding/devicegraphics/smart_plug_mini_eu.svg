@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="640" viewBox="0 0 640 640">
+    <defs>
+        <path id="b" d="M11.376 108.892h54.606c9.235 0 11.376-3.502 11.376-12.25v-85.45c0-.436-.013-.872-.043-1.307a18.971 18.971 0 0 0-.15-1.393 28.956 28.956 0 0 0-.302-1.684 16.125 16.125 0 0 0-.343-1.41 7.738 7.738 0 0 0-.31-.852 6.759 6.759 0 0 0-.398-.772 7.134 7.134 0 0 0-1.104-1.404 7.33 7.33 0 0 0-2.4-1.58 7.946 7.946 0 0 0-.93-.312c-.331-.09-.668-.16-1.007-.217a15.87 15.87 0 0 0-1.21-.151c-.49-.043-.98-.07-1.473-.085A51.977 51.977 0 0 0 65.982 0H11.376c-.569 0-1.137.006-1.706.025-.492.016-.983.042-1.473.085-.405.036-.81.084-1.21.15-.338.057-.675.128-1.006.218A8.044 8.044 0 0 0 5.05.79a7.365 7.365 0 0 0-2.4 1.58c-.425.42-.797.892-1.104 1.404a6.842 6.842 0 0 0-.707 1.624c-.141.463-.246.936-.343 1.41-.116.56-.221 1.12-.302 1.684a18.727 18.727 0 0 0-.194 2.7v85.45c0 8.748 2.14 12.25 11.376 12.25z"/>
+        <filter id="a" width="122%" height="115.6%" x="-11%" y="-7.8%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="2.5"/>
+            <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+        </filter>
+        <path id="d" d="M13.76 85.523V73.235H9.25"/>
+        <filter id="c" width="386.3%" height="217.9%" x="-144.9%" y="-51.9%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".375" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="2"/>
+            <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+        </filter>
+        <path id="f" d="M68.156 73.235h-4.51v12.288"/>
+        <filter id="e" width="386.3%" height="217.9%" x="-141.3%" y="-51.9%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".375" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="2"/>
+            <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+        </filter>
+        <path id="h" d="M63.645 53.23v12.288h4.511"/>
+        <filter id="g" width="386.3%" height="217.9%" x="-141.3%" y="-66%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".375" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="2"/>
+            <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+        </filter>
+        <path id="j" d="M9.25 65.518h4.51V53.23l-2.255 4.337-1.948 6.202z"/>
+        <filter id="i" width="384.3%" height="213.2%" x="-142.9%" y="-61.3%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".375" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="2"/>
+            <feComposite in="shadowBlurOuter1" in2="SourceAlpha" operator="out" result="shadowBlurOuter1"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+        </filter>
+        <path id="l" d="M68.407 69.376c0 16.421-13.299 29.733-29.704 29.733S8.998 85.797 8.998 69.376c0-16.42 13.3-29.732 29.705-29.732 16.405 0 29.704 13.312 29.704 29.732z"/>
+        <filter id="k" width="110.1%" height="110.1%" x="-5%" y="-5%" filterUnits="objectBoundingBox">
+            <feGaussianBlur in="SourceAlpha" result="shadowBlurInner1" stdDeviation="2.5"/>
+            <feOffset in="shadowBlurInner1" result="shadowOffsetInner1"/>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" k2="-1" k3="1" operator="arithmetic" result="shadowInnerInner1"/>
+            <feColorMatrix in="shadowInnerInner1" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+        </filter>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g stroke-linecap="round" stroke-linejoin="round" transform="translate(281.25 253.75)">
+            <use fill="#000000" filter="url(#a)" xlink:href="#b"/>
+            <use fill="#FFFFFF" stroke="#9B9B9B" stroke-width="2" xlink:href="#b"/>
+        </g>
+        <path fill="#F0F0F0" fill-opacity=".6" d="M349.657 323.126c0 16.421-13.299 29.733-29.704 29.733s-29.705-13.312-29.705-29.733c0-16.42 13.3-29.732 29.705-29.732 16.405 0 29.704 13.312 29.704 29.732z"/>
+        <path fill="#EAEAEA" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round" d="M309.915 323.126a4.325 4.325 0 0 1-4.323 4.328 4.325 4.325 0 0 1-4.324-4.328 4.325 4.325 0 0 1 4.324-4.327 4.325 4.325 0 0 1 4.323 4.327zM338.637 323.126a4.325 4.325 0 0 1-4.323 4.328 4.325 4.325 0 0 1-4.324-4.328 4.325 4.325 0 0 1 4.324-4.327 4.325 4.325 0 0 1 4.323 4.327z"/>
+        <path fill="#EAEAEA" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round" stroke-width=".75" d="M321.729 352.805V346.201h-3.552V352.805"/>
+        <path fill="#FFFFFF" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round" stroke-width=".75" d="M295.01 339.273v-12.288h-4.51"/>
+        <path fill="#EAEAEA" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round" stroke-width=".75" d="M318.177 293.448v6.604h3.552v-6.604"/>
+        <path fill="#FFFFFF" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round" stroke-width=".75" d="M349.406 326.985h-4.51v12.288M344.895 306.98v12.288h4.511M290.5 319.268h4.51V306.98l-2.255 4.337-1.948 6.202z"/>
+        <path fill="#D4D4D4" stroke="#9B9B9B" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5" d="M309.915 323.126a4.325 4.325 0 0 1-4.323 4.328 4.325 4.325 0 0 1-4.324-4.328 4.325 4.325 0 0 1 4.324-4.327 4.325 4.325 0 0 1 4.323 4.327zM338.637 323.126a4.325 4.325 0 0 1-4.323 4.328 4.325 4.325 0 0 1-4.324-4.328 4.325 4.325 0 0 1 4.324-4.327 4.325 4.325 0 0 1 4.323 4.327zM321.729 352.805V346.201h-3.552V352.805"/>
+        <g stroke-linecap="round" stroke-linejoin="round" transform="translate(281.25 253.75)">
+            <use fill="#000000" filter="url(#c)" xlink:href="#d"/>
+            <use fill="#FFFFFF" stroke="#D4D4D4" stroke-width=".75" xlink:href="#d"/>
+        </g>
+        <path fill="#D4D4D4" stroke="#9B9B9B" stroke-linecap="round" stroke-linejoin="round" stroke-width=".5" d="M318.177 293.448v6.604h3.552v-6.604"/>
+        <g stroke-linecap="round" stroke-linejoin="round" transform="translate(281.25 253.75)">
+            <use fill="#000000" filter="url(#e)" xlink:href="#f"/>
+            <use fill="#FFFFFF" stroke="#D4D4D4" stroke-width=".75" xlink:href="#f"/>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" transform="translate(281.25 253.75)">
+            <use fill="#000000" filter="url(#g)" xlink:href="#h"/>
+            <use fill="#FFFFFF" stroke="#D4D4D4" stroke-width=".75" xlink:href="#h"/>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" transform="translate(281.25 253.75)">
+            <use fill="#000000" filter="url(#i)" xlink:href="#j"/>
+            <use fill="#FFFFFF" stroke="#D4D4D4" stroke-width=".75" xlink:href="#j"/>
+        </g>
+        <g stroke-linecap="round" stroke-linejoin="round" transform="translate(281.25 253.75)">
+            <use stroke="#9B9B9B" xlink:href="#l"/>
+        </g>
+        <path fill="#7ED321" stroke="#7ED321" stroke-linecap="round" stroke-linejoin="round" d="M319.017 261.16a.91.91 0 0 1 1.82 0 .91.91 0 0 1-1.82 0z"/>
+    </g>
+</svg>

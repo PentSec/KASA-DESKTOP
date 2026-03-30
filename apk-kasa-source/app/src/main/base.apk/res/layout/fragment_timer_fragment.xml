@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar
+        android:theme="@style/ToolbarTheme"
+        android:id="@+id/toolbar"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"/>
+    <include
+        android:id="@+id/drop_shadow"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_below="@+id/toolbar"
+        layout="@layout/view_horizontal_drop_shadow"/>
+    <ViewSwitcher
+        android:id="@+id/timer_view_switcher"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/drop_shadow">
+        <include layout="@layout/view_edit_timer"/>
+        <include layout="@layout/view_timer_on"/>
+    </ViewSwitcher>
+    <com.tplink.hellotp.ui.ButtonPlus
+        android:textSize="18sp"
+        android:textColor="@color/white"
+        android:id="@+id/countdown_button"
+        android:background="@color/common_iot_main_blue"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/button_start"
+        android:layout_alignParentBottom="true"
+        android:textAllCaps="true"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+</RelativeLayout>

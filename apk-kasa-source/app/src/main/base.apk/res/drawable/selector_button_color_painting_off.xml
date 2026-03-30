@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <size
+                android:height="@dimen/color_painting_paint_tools_off_button_size"
+                android:width="@dimen/color_painting_paint_tools_off_button_size"/>
+            <solid android:color="@color/color_painting_off_paint_tool_background_pressed"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <size
+                android:height="@dimen/color_painting_paint_tools_off_button_size"
+                android:width="@dimen/color_painting_paint_tools_off_button_size"/>
+            <solid android:color="@color/color_painting_off_paint_tool_background"/>
+        </shape>
+    </item>
+</selector>

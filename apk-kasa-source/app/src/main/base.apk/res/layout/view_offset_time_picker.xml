@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.schedule.builder.ui.timepicker.OffsetTimePickerView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/schedule_time_picker_height"
+    android:baselineAligned="false">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/iv_default_image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="0x7f081440"
+        android:importantForAccessibility="yes"/>
+    <RelativeLayout
+        android:id="@+id/layout_offset"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="yes">
+        <LinearLayout
+            android:orientation="horizontal"
+            android:id="@+id/content"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:importantForAccessibility="no">
+            <com.tplink.hellotp.features.rules.builder.schedulepickers.views.ScheduleWheelView
+                android:id="@+id/timepicker_min"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="yes"
+                app:swv_items_txt_alignment="ALIGN_OPPOSITE"
+                app:swv_value_txt_alignment="ALIGN_OPPOSITE"/>
+            <TextView
+                android:textSize="24sp"
+                android:layout_gravity="center_vertical"
+                android:background="@color/time_picker_highlight_color"
+                android:layout_width="30dp"
+                android:layout_height="wrap_content"
+                android:text=" "
+                android:importantForAccessibility="no"/>
+            <com.tplink.hellotp.features.rules.builder.schedulepickers.views.ScheduleWheelView
+                android:id="@+id/timepicker_offset"
+                android:layout_width="100dp"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="yes"
+                app:swv_items_txt_alignment="ALIGN_NORMAL"
+                app:swv_value_txt_alignment="ALIGN_NORMAL"/>
+        </LinearLayout>
+        <TextView
+            android:textSize="24sp"
+            android:background="@color/time_picker_highlight_color"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=" "
+            android:layout_toLeftOf="@+id/content"
+            android:layout_centerVertical="true"
+            android:importantForAccessibility="no"/>
+        <TextView
+            android:textSize="24sp"
+            android:background="@color/time_picker_highlight_color"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=" "
+            android:layout_toRightOf="@+id/content"
+            android:layout_centerVertical="true"
+            android:importantForAccessibility="no"/>
+    </RelativeLayout>
+</com.tplink.hellotp.features.device.schedule.builder.ui.timepicker.OffsetTimePickerView>

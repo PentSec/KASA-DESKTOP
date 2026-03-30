@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:tag="layout/fragment_bill_type_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar"/>
+    <RadioGroup
+        android:id="@+id/radio_group"
+        android:background="@drawable/clickable_item_background"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp">
+        <RadioButton
+            android:textColor="@color/color_333333"
+            android:id="@+id/rb_singular"
+            android:background="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:checked="true"
+            android:button="@null"
+            android:text="@string/singular_billing"
+            android:drawableEnd="@drawable/radio_button_tick"
+            android:textAlignment="viewStart"
+            android:paddingStart="@dimen/device_setting_common_margin_start"
+            android:paddingEnd="@dimen/device_setting_common_margin_start"
+            style="@style/ItemHeaderText"/>
+        <TextView
+            android:id="@+id/tv_singular_tip"
+            android:paddingBottom="10dp"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/singular_billing_tip"
+            android:paddingStart="@dimen/device_setting_common_margin_start"
+            android:paddingEnd="@dimen/device_setting_common_margin_start"
+            style="@style/common_text_secondary_regular_14dp"/>
+        <View style="@style/common_divider_1dp_margin_start_20dp"/>
+        <RadioButton
+            android:textColor="@color/color_333333"
+            android:id="@+id/rb_periodic"
+            android:background="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:checked="true"
+            android:button="@null"
+            android:text="@string/periodic_billing"
+            android:drawableEnd="@drawable/radio_button_tick"
+            android:textAlignment="viewStart"
+            android:paddingStart="@dimen/device_setting_common_margin_start"
+            android:paddingEnd="@dimen/device_setting_common_margin_start"
+            style="@style/ItemHeaderText"/>
+        <TextView
+            android:id="@+id/tv_periodic_tip"
+            android:paddingBottom="10dp"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/periodic_billing_tip"
+            android:paddingStart="@dimen/device_setting_common_margin_start"
+            android:paddingEnd="@dimen/device_setting_common_margin_start"
+            style="@style/common_text_secondary_regular_14dp"/>
+        <View style="@style/common_divider_1dp_margin_start_20dp"/>
+    </RadioGroup>
+</LinearLayout>

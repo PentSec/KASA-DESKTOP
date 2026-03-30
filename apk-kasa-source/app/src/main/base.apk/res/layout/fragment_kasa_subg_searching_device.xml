@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/fragment_kasa_subg_searching_device_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.svg.AppSVGImageView
+        android:id="@+id/image_svg_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"/>
+    <com.tplink.hellotp.ui.lottie.KasaLottieAnimationView
+        android:id="@+id/view_animation"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"/>
+    <com.tplink.hellotp.ui.svg.AppSVGImageView
+        android:id="@+id/image_svg_foreground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"/>
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/img_close">
+        <ImageView
+            android:layout_gravity="start"
+            android:id="@+id/img_close"
+            android:tag="binding_1"
+            android:src="@drawable/ic_close_cross"
+            style="@style/NavBackImage"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:id="@+id/text_title"
+            android:layout_marginTop="16dp"
+            android:text="@string/subg_qs_connect_to_hub"
+            style="@style/TitleText"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:id="@+id/text_subtitle"
+            android:layout_below="@+id/text_title"
+            style="@style/BodyText"/>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.camera.sensitivitysettings.views.CameraSensitivityChoiceView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <include
+        android:id="@+id/high_sensitivity"
+        layout="@layout/view_settings_cell_with_radio_button"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <include
+        android:id="@+id/medium_sensitivity"
+        layout="@layout/view_settings_cell_with_radio_button"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <include
+        android:id="@+id/low_sensitivity"
+        layout="@layout/view_settings_cell_with_radio_button"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:minHeight="@dimen/action_bar_content_inset_material"
+        android:text="@string/kc_camera_sensitivity_description"
+        style="@style/SettingBodyDescription"/>
+</com.tplink.hellotp.features.devicesettings.camera.sensitivitysettings.views.CameraSensitivityChoiceView>

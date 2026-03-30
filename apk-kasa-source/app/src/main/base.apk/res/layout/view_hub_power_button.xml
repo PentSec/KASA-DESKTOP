@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.devicelisttapo.item.hub.HubPowerButtonView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/switch_progress"
+        android:visibility="invisible"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        app:cpv_color="@color/device_power_button_progress"
+        app:cpv_indeterminate="true"
+        app:cpv_thickness="3dp"/>
+    <FrameLayout
+        android:id="@+id/fl_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.ui.CheckableImageView
+            android:layout_gravity="center_vertical"
+            android:id="@+id/device_switch"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:src="@drawable/selector_button_device_power_ring"
+            android:scaleType="centerCrop"/>
+        <org.libpag.PAGView
+            android:layout_gravity="center"
+            android:id="@+id/pag_ringing"
+            android:visibility="gone"
+            android:layout_width="42dp"
+            android:layout_height="42dp"/>
+    </FrameLayout>
+</com.tplink.hellotp.features.device.devicelisttapo.item.hub.HubPowerButtonView>

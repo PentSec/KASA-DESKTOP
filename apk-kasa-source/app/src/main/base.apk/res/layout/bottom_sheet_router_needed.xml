@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/text_title"
+        android:layout_marginTop="18dp"
+        android:text="@string/check_your_router_titlecase"
+        style="@style/TitleText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/text_subtitle"
+        android:layout_marginTop="18dp"
+        android:text="@string/iot_setup_sr_required_detail"
+        style="@style/BodyText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_secondary"
+        android:layout_marginTop="18dp"
+        android:text="@string/device_settings_change_timezone_learn_more"
+        style="@style/FloatingButtonWithBorder"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_link_text"
+        android:layout_marginTop="18dp"
+        android:layout_marginBottom="18dp"
+        android:text="@string/button_cancel"
+        style="@style/LinkTextButtonNegative"/>
+</LinearLayout>

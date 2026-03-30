@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:tag="layout/fragment_auto_off_timer_setting_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar"/>
+    <RadioGroup
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioButton
+            android:id="@+id/rb_auto_off_after"
+            android:checked="true"
+            android:text="@string/smart_action_settings_auto_off_after"
+            style="@style/CustomRadioButton.RightBlueCheck"/>
+        <com.tplink.libbaseui.base.widget.InnerTimeSelectView
+            android:id="@+id/inner_time_select_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </RadioGroup>
+</LinearLayout>

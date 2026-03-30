@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/theme_off_white_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="150dp">
+        <RelativeLayout
+            android:id="@+id/wifi_switch_view"
+            android:background="@drawable/switch_background_circle"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_centerInParent="true">
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/wifi_switch"
+                android:background="@android:color/transparent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"/>
+        </RelativeLayout>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="24sp"
+            android:textColor="@color/theme_grey_2"
+            android:gravity="center_horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="@string/wifi_disabled"
+            android:layout_above="@+id/wifi_switch_view"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="14sp"
+            android:textColor="@color/theme_grey_2"
+            android:gravity="center_horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/wifi_disabled_desc"
+            android:layout_below="@+id/wifi_switch_view"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+    </RelativeLayout>
+</RelativeLayout>

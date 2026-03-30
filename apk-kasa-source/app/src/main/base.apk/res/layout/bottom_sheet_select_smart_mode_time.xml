@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.features.device.schedule.builder.ui.timepicker.TimePickerSlidingPanel
+        android:orientation="vertical"
+        android:id="@+id/routine_time_picker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="20dp">
+        <include layout="@layout/layout_time_picker_panel"/>
+    </com.tplink.hellotp.features.device.schedule.builder.ui.timepicker.TimePickerSlidingPanel>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_done"
+        android:text="@string/button_done"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintVertical_bias="1"
+        style="@style/FullBleedButton"/>
+</LinearLayout>

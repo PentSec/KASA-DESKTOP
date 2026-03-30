@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.camera.deviceinfo.powerfrequency.PowerFrequencyComponentView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:text="@string/device_settings_powerline_frequency_uppercase"
+        style="@style/SectionHeaderText"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <include
+        android:id="@+id/fifty_hertz_frequency"
+        layout="@layout/layout_setting_control_row_view_with_checkable_template"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <include
+        android:id="@+id/sixty_hertz_frequency"
+        android:layout_width="match_parent"
+        android:layout_height="78dp"
+        layout="@layout/layout_setting_control_row_view_with_checkable_template"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:text="@string/kc_region_description"
+        style="@style/SectionBodyText"/>
+</com.tplink.hellotp.features.devicesettings.camera.deviceinfo.powerfrequency.PowerFrequencyComponentView>

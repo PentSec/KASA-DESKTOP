@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024px" height="1024px" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>COP5 Copy备份</title>
+    <g id="COP5-Copy备份" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="Mask" fill="#FFFFFF" x="0" y="0" width="1024" height="1024"></rect>
+        <g id="wall" transform="translate(-9.000000, -22.000000)">
+            <g id="wall_fills" transform="translate(1.012452, 0.744951)">
+                <polygon id="Fill-1" fill="#FFFFFF" points="1089.23994 935.296364 1089.23994 1089.23973 534.753422 1089.23973 0.000613483146 868.140409 0.000613483146 614.690072"></polygon>
+                <polygon id="Fill-3" fill="#F5F5F5" points="1089.23994 912.74002 1089.23994 935.295751 0.000613483146 614.689458 0.000613483146 599.781818"></polygon>
+                <polygon id="Fill-5" fill="#FFFFFF" points="1089.23994 868.139591 1089.23994 912.739816 0.000613483146 599.781613 0.000613483146 572.072625"></polygon>
+                <polygon id="Fill-7" fill="#FFFFFF" points="1089.23994 479.641369 1089.23994 868.139796 0.000613483146 572.072829 0.000613483146 313.305638"></polygon>
+                <polygon id="Fill-9" fill="#F5F5F5" points="1089.23994 467.944699 1089.23994 479.641778 0.000613483146 313.306047 0.000613483146 305.57616"></polygon>
+                <polygon id="Fill-11" fill="#FFFFFF" points="1089.23994 407.16856 1089.23994 467.94429 0.000613483146 305.575751 0.000613483146 265.372155"></polygon>
+                <polygon id="Fill-13" fill="#FFFFFF" points="1089.23994 23.987191 1089.23994 407.168764 0.000613483146 265.37236 0.000613483146 11.9424719"></polygon>
+                <polygon id="Fill-15" fill="#FFFFFF" points="1089.23994 0 1089.23994 23.987191 0.000613483146 11.9424719 0.000613483146 0"></polygon>
+                <polygon id="Fill-17" fill="#FFFFFF" points="534.753627 1089.23933 458.783964 1089.23933 0.000817977527 893.96764 0.000817977527 868.14"></polygon>
+                <polygon id="Fill-19" fill="#F5F5F5" points="458.783146 1089.23933 397.168989 1089.23933 0 916.073483 0 893.96764"></polygon>
+                <polygon id="Fill-21" fill="#FFFFFF" points="397.169193 1089.23933 0.000204494381 1089.23933 0.000204494381 916.073483"></polygon>
+            </g>
+            <g id="wall_inner" transform="translate(0.000000, 305.000000)" stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1.02226742" y1="294.778038" x2="1090.24523" y2="607.7526" id="Stroke-24"></line>
+                <line x1="1.02226742" y1="588.979402" x2="459.797234" y2="784.234728" id="Stroke-26"></line>
+                <line x1="1.02226742" y1="0.577901124" x2="1090.24523" y2="162.94644" id="Stroke-28"></line>
+            </g>
+            <g id="wall_outer" transform="translate(1.000000, 0.000000)" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1089.24544" y1="936.048267" x2="0.0224719101" y2="615.437885" id="Stroke-34"></line>
+                <line x1="1089.24544" y1="861.879634" x2="0.0224719101" y2="565.808578" id="Stroke-36"></line>
+                <line x1="1089.24544" y1="480.389182" x2="0.0224719101" y2="314.059587" id="Stroke-38"></line>
+                <line x1="1089.24544" y1="407.91351" x2="0.0224719101" y2="266.121196" id="Stroke-40"></line>
+                <line x1="1089.24544" y1="24.7307101" x2="0.0224719101" y2="12.6798562" id="Stroke-44"></line>
+                <line x1="397.18962" y1="1089.97712" x2="0.0226764045" y2="916.817411" id="Stroke-46"></line>
+                <line x1="534.772009" y1="1089.97712" x2="0.0212449438" y2="868.879838" id="Stroke-48"></line>
+            </g>
+        </g>
+        <ellipse id="椭圆形" stroke="#00CCB4" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" transform="translate(610.500000, 550.000000) rotate(-16.000000) translate(-610.500000, -550.000000) " cx="610.5" cy="550" rx="127" ry="155"></ellipse>
+        <ellipse id="椭圆形" stroke="#00CCB4" transform="translate(695.500000, 494.500000) rotate(-11.000000) translate(-695.500000, -494.500000) " cx="695.5" cy="494.5" rx="7.5" ry="8.5"></ellipse>
+        <g id="编组" transform="translate(692.000000, 491.000000)" stroke="#00CCB4" stroke-width="0.5">
+            <g>
+                <ellipse id="Oval-Copy-5" cx="3" cy="3.5" rx="3" ry="3.5"></ellipse>
+                <line x1="0" y1="3.5" x2="6" y2="3.5" id="Line-Copy" stroke-linecap="square"></line>
+                <line x1="3" y1="0.5" x2="3" y2="6.67756382" id="Line-4-Copy" stroke-linecap="square"></line>
+            </g>
+        </g>
+        <g id="编组" transform="translate(609.000000, 673.000000)" stroke="#00CCB4" stroke-width="0.5">
+            <g id="编组备份" transform="translate(3.000000, 3.500000) rotate(-18.000000) translate(-3.000000, -3.500000) ">
+                <ellipse id="Oval-Copy-5" cx="3" cy="3.5" rx="3" ry="3.5"></ellipse>
+                <line x1="0" y1="3.5" x2="6" y2="3.5" id="Line-Copy" stroke-linecap="square"></line>
+                <line x1="3" y1="0.5" x2="3" y2="6.67756382" id="Line-4-Copy" stroke-linecap="square"></line>
+            </g>
+        </g>
+        <g id="编组" transform="translate(513.000000, 480.000000)" stroke="#00CCB4" stroke-width="0.5">
+            <g id="编组备份-2" transform="translate(2.500000, 3.000000) rotate(-18.000000) translate(-2.500000, -3.000000) ">
+                <ellipse id="Oval-Copy-5" cx="2.5" cy="3" rx="2.5" ry="3"></ellipse>
+                <line x1="0" y1="3" x2="5" y2="3" id="Line-Copy" stroke-linecap="square"></line>
+                <line x1="2.5" y1="0.428571429" x2="2.5" y2="5.72362613" id="Line-4-Copy" stroke-linecap="square"></line>
+            </g>
+        </g>
+        <ellipse id="椭圆形备份-2" stroke="#00CCB4" transform="translate(612.038445, 675.837427) rotate(-20.000000) translate(-612.038445, -675.837427) " cx="612.038445" cy="675.837427" rx="6" ry="8.5"></ellipse>
+        <ellipse id="椭圆形备份-3" stroke="#00CCB4" transform="translate(515.326309, 482.975532) rotate(-13.000000) translate(-515.326309, -482.975532) " cx="515.326309" cy="482.975532" rx="5.5" ry="7.5"></ellipse>
+        <line x1="571.994965" y1="585.190598" x2="632.522582" y2="502.487964" id="路径-9" stroke="#00CCB4" stroke-width="0.5" transform="translate(602.258774, 543.839281) rotate(-11.000000) translate(-602.258774, -543.839281) "></line>
+        <line x1="558.365113" y1="515.811236" x2="644.176737" y2="577.959643" id="路径-10" stroke="#00CCB4" stroke-width="0.5"></line>
+    </g>
+</svg>

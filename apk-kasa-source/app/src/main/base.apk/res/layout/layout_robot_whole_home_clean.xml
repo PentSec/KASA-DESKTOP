@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_whole_home_clean"
+    android:tag="layout/layout_robot_whole_home_clean_0"
+    android:background="@drawable/shape_robot_whole_home_clean"
+    android:layout_width="175dp"
+    android:layout_height="78dp">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iv_whole_home_clean"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginTop="12dp"
+        android:src="0x7f080f83"
+        android:layout_marginStart="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tv_whole_home_clean"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:text="@string/robot_clean_everywhere"
+        android:layout_marginHorizontal="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/iv_whole_home_clean"
+        app:layout_constraintVertical_bias="0.3"
+        style="@style/common_text_white_regular_14dp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

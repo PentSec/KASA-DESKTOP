@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:id="@+id/view_empty"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:layout_gravity="center"
+        android:layout_width="270dp"
+        android:layout_height="196dp"
+        android:layout_marginTop="110dp"
+        android:src="@mipmap/ic_schedule_empty"
+        android:scaleType="centerCrop"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:gravity="center"
+        android:visibility="visible"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/plug_schedule_add_tips"
+        android:layout_marginStart="38dp"
+        android:layout_marginEnd="37dp"
+        style="@style/common_text_secondary_regular_14dp"/>
+    <Button
+        android:id="@+id/btn_add_schedule"
+        android:visibility="visible"
+        android:layout_marginTop="120dp"
+        android:text="@string/common_add"
+        android:stateListAnimator="@null"
+        style="@style/base_iot_common_blue_button"/>
+</LinearLayout>

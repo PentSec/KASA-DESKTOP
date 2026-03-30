@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.activitycenterold.list.index.DateIndexItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:layout_width="49dp"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="12sp"
+        android:textColor="#979797"
+        android:id="@+id/week_days_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="17sp"
+        android:textColor="#4a4a4a"
+        android:id="@+id/date_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+</com.tplink.hellotp.features.activitycenterold.list.index.DateIndexItemView>

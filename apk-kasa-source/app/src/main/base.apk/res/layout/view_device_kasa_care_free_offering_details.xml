@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/view_device_alias"
+        android:paddingTop="10dp"
+        style="@style/SectionHeaderText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/view_free_offering_expires_date"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/SectionHeaderSubText"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <com.tplink.hellotp.features.kasacare.planview.featurelistview.KasaCareFeatureListView
+        android:id="@+id/kasa_care_feature_list_view"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginTop="16dp">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/feature_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+    </com.tplink.hellotp.features.kasacare.planview.featurelistview.KasaCareFeatureListView>
+</LinearLayout>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/arrow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginRight="20dp"
+        android:src="0x7f080461"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentRight="true"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="14dp"
+        android:textColor="@color/warm_grey"
+        android:id="@+id/no_schedule_desc"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="30dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginBottom="-15dp"
+        android:text="@string/schedule_empty_message"
+        android:layout_toLeftOf="@+id/arrow"
+        android:layout_alignBottom="@+id/arrow"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="24dp"
+        android:textColor="@color/dark_gray"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="30dp"
+        android:layout_marginRight="30dp"
+        android:text="@string/schedule_empty_title"
+        android:layout_above="@+id/no_schedule_desc"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+</RelativeLayout>

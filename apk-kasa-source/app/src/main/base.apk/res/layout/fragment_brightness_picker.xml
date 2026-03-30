@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/title_bar_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tbv_nav_icon_enable_exit_on_click="true"
+        app:tbv_title="@string/brightness_picker_title">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <com.tplink.hellotp.features.device.detail.light.picker.components.brightness.BrightnessBarComponentViewV2
+        android:id="@+id/brightnessBarComponentView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="44dp"
+        android:layout_alignParentBottom="true"
+        android:importantForAccessibility="yes"
+        android:accessibilityLiveRegion="none">
+        <com.tplink.hellotp.ui.NumberSeekBarPlus
+            android:id="@+id/brightnessBar"
+            android:focusable="true"
+            android:layout_width="match_parent"
+            android:layout_height="90dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            android:maxHeight="2dp"
+            android:max="100"
+            android:progressDrawable="@drawable/seekbar_progress"
+            android:minHeight="2dp"
+            android:thumb="@drawable/seekbar_button_shape"/>
+    </com.tplink.hellotp.features.device.detail.light.picker.components.brightness.BrightnessBarComponentViewV2>
+    <com.tplink.hellotp.features.device.detail.light.picker.compositepicker.brightness.BrightnessView
+        android:id="@+id/brightness_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="70dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginRight="70dp"
+        android:layout_marginBottom="60dp"
+        android:layout_above="@+id/brightnessBarComponentView"
+        android:layout_below="@+id/title_bar_view"
+        android:importantForAccessibility="yes"
+        android:accessibilityLiveRegion="none"/>
+</RelativeLayout>

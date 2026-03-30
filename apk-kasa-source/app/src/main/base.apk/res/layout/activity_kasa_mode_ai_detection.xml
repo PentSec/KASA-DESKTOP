@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_kasa_mode_ai_detection_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar"/>
+    <com.tplink.libbaseui.base.widget.ItemSettingLayout
+        android:id="@+id/item_ai_person"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_bottom_divider_visible="true"
+        app:item_right_arrow_visible="true"
+        app:item_set_info=""
+        app:item_set_info_visible="true"
+        app:item_set_title_hint="@string/tapo_care_person_detection"/>
+    <com.tplink.libbaseui.base.widget.ItemSettingLayout
+        android:id="@+id/item_ai_sound"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_bottom_divider_visible="true"
+        app:item_right_arrow_visible="true"
+        app:item_set_info=""
+        app:item_set_info_visible="true"
+        app:item_set_title_hint="@string/camera_sound_detection"/>
+</LinearLayout>

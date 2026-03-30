@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/kasa_common_background"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar_grey_backgroud"/>
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/card_view_under_toolbar_margin_top"
+        style="@style/CustomCardView.CommonWhite">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <com.tplink.iot.widget.ItemSmartSettingLayout
+                android:id="@+id/rl_trigger_timer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:icon_res="@mipmap/ic_blue_add"
+                app:set_title="@string/smart_action_trigger_time"
+                app:set_title_info="@string/smart_action_trigger_time_description"/>
+            <View style="@style/common_divider_1dp_margin_start_20dp"/>
+            <com.tplink.iot.widget.ItemSmartSettingLayout
+                android:id="@+id/rl_trigger_device"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:bottom_divider_visible="false"
+                app:icon_res="@mipmap/ic_blue_add"
+                app:set_title="@string/smart_action_trigger_device"
+                app:set_title_info="@string/not_add_device_remind"/>
+            <View style="@style/common_divider_1dp_margin_start_20dp"/>
+            <com.tplink.iot.widget.ItemSmartSettingLayout
+                android:id="@+id/rl_trigger_terminal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:bottom_divider_visible="false"
+                app:icon_res="@mipmap/ic_blue_add"
+                app:set_title="@string/geofencing_smart_trigger_title"
+                app:set_title_info="@string/geofencing_smart_trigger_message"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</LinearLayout>

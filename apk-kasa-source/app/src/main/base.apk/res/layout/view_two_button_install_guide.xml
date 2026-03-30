@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.setup.installguide.installguideitems.InstallGuideItemWithTwoButton xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include
+        android:id="@+id/base_view"
+        layout="@layout/view_base_install_guide"/>
+    <com.tplink.hellotp.ui.ButtonPlus
+        android:textSize="15sp"
+        android:textStyle="normal"
+        android:textColor="@color/dialog_muted_blue"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/sec_button"
+        android:background="@drawable/button_transparent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="49dp"
+        android:layout_marginRight="49dp"
+        android:layout_marginBottom="20dp"
+        android:text="@string/smart_switch_install_guide_yes_i_have"
+        android:layout_alignBottom="@+id/base_view"
+        android:textAllCaps="true"
+        app:customFont="Roboto/Roboto-Medium.ttf"/>
+</com.tplink.hellotp.features.setup.installguide.installguideitems.InstallGuideItemWithTwoButton>

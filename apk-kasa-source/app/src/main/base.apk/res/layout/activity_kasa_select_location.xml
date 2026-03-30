@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/toolbar"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_nav_icon_enable_exit_on_click="true"
+        app:tbv_title="@string/account_setting_title"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <in.myinnos.alphabetsindexfastscrollrecycler.IndexFastScrollRecyclerView
+        android:id="@+id/recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/button_save"
+        android:layout_below="@+id/toolbar"/>
+    <com.tplink.hellotp.features.onboarding.template.ButtonWithProgress
+        android:id="@+id/button_save"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        style="@style/FullBleedButtonWithProgress">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:layout_gravity="center"
+            android:id="@+id/button_primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/text_change_email"
+            style="@style/FullBleedButton.TextAppearance"/>
+        <com.github.rahatarmanahmed.cpv.CircularProgressView
+            android:layout_gravity="center"
+            android:id="@+id/progress_indicator"
+            android:visibility="invisible"
+            style="@style/ButtonCircularProgressView"/>
+    </com.tplink.hellotp.features.onboarding.template.ButtonWithProgress>
+</RelativeLayout>

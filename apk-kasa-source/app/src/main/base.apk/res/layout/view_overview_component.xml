@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.camera.activityzone.overview.ActivityZoneOverviewComponentView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list_overview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+</com.tplink.hellotp.features.devicesettings.camera.activityzone.overview.ActivityZoneOverviewComponentView>

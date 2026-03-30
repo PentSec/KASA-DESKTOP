@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.ButtonPlus
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/agree_button"
+        android:layout_marginTop="8dp"
+        android:text="同意します"
+        android:textAllCaps="true"
+        style="@style/FloatingButton"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/disagree_text"
+        android:layout_marginTop="16dp"
+        android:text="同意しません"
+        style="@style/LinkTextButton"/>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:icon="0x7f080f24"
+        android:id="@+id/resume"
+        android:title="@string/smart_router_resume_internet"/>
+    <item
+        android:icon="0x7f080f23"
+        android:id="@+id/block_forever"
+        android:title="@string/smart_router_pause_internet_block_forever"/>
+</menu>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_title="@string/schedule_fade_rate_title"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/power_setting_help_text"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:text="@string/schedule_fade_rate_message"
+        style="@style/SectionBodyText"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/fade_rate_recycler_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

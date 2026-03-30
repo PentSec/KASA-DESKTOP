@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.detail.zdevice.lock.view.LockSwitchButton xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent">
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/switch_progress"
+        android:visibility="gone"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginRight="16dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true"
+        app:cpv_color="@color/mid_gray"
+        app:cpv_indeterminate="true"
+        app:cpv_thickness="3dp"/>
+    <com.tplink.hellotp.ui.CheckableImageView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/device_switch"
+        android:paddingTop="16dp"
+        android:paddingRight="16dp"
+        android:clickable="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/icon_lock_button"
+        android:scaleType="centerCrop"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true"/>
+</com.tplink.hellotp.features.device.detail.zdevice.lock.view.LockSwitchButton>

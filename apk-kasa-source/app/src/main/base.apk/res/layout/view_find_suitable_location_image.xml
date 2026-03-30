@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_centerInParent="true">
+    <ImageView
+        android:id="@+id/guide_image_1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="0x7f0808a0"/>
+    <ImageView
+        android:id="@+id/guide_image_2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="0x7f0808a1"/>
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent">
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="0x7f0808a2"/>
+        <View
+            android:id="@+id/guide_image_center"
+            android:layout_width="1dp"
+            android:layout_height="1dp"
+            android:layout_centerVertical="true"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="14sp"
+            android:textColor="@color/muted_blue"
+            android:gravity="center_horizontal"
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="-20dp"
+            android:text="@string/wifi_no_network_weak_wifi_area"
+            android:layout_above="@+id/guide_image_center"
+            android:layout_centerHorizontal="true"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+    </RelativeLayout>
+</LinearLayout>

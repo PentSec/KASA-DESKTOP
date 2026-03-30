@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/common_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar"/>
+    <FrameLayout
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <androidx.core.widget.NestedScrollView
+            android:scrollbars="none"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:fadeScrollbars="false">
+            <FrameLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp">
+                <include
+                    android:id="@+id/ll_content"
+                    android:visibility="gone"
+                    layout="@layout/layout_device_share_user_list_content"/>
+                <include
+                    android:id="@+id/ll_empty"
+                    layout="@layout/layout_device_share_user_list_empty"/>
+            </FrameLayout>
+        </androidx.core.widget.NestedScrollView>
+        <include layout="@layout/dialog_device_share_bottom_remove"/>
+    </FrameLayout>
+</LinearLayout>

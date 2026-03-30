@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.detail.zdevice.view.ZDeviceBatteryView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/battery_status"
+        android:visibility="visible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="0x7f080d5c"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="14sp"
+        android:textColor="@color/greyish_brown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/smart_sensor_battery"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+</com.tplink.hellotp.features.device.detail.zdevice.view.ZDeviceBatteryView>

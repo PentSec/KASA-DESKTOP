@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar_kasa"/>
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_gravity="start|center_vertical"
+        android:id="@+id/layout_password"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginRight="20dp"
+        android:hint="@string/group_name"
+        android:layout_marginHorizontal="20dp"
+        style="@style/EditTextHintText">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/edit_device_name"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLength="32"
+            android:inputType="text"
+            android:paddingEnd="60dp"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_save"
+        android:text="@string/common_save"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintVertical_bias="1"
+        style="@style/FullBleedButton"/>
+</LinearLayout>

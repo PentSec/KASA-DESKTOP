@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rl_dialog"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:id="@+id/body"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp"
+        android:layout_width="170dp"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:minHeight="130dp"
+        android:layout_centerHorizontal="true">
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp">
+            <com.airbnb.lottie.LottieAnimationView
+                android:layout_gravity="center"
+                android:id="@+id/la_progress"
+                android:layout_width="@dimen/common_dialog_view_width"
+                android:layout_height="@dimen/common_dialog_view_width"
+                app:lottie_autoPlay="true"
+                app:lottie_fileName="loading_global_nvi.json"
+                app:lottie_loop="true"/>
+        </FrameLayout>
+        <TextView
+            android:textSize="14dp"
+            android:textColor="@color/color_661D2529"
+            android:ellipsize="end"
+            android:gravity="center_horizontal"
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/message"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"/>
+    </LinearLayout>
+</RelativeLayout>

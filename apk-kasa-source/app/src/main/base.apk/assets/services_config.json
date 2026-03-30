@@ -1,0 +1,14 @@
+{
+  "cloudUrl" : "https://n-wap.tplinkcloud.com",
+  "deviceUrl" : "n-devs.tplinkcloud.com",
+  "sefServerUrl" : "n-deventry.tplinkcloud.com",
+  "appType": "Kasa_Android_Mix",
+  "subscriptionUrl": "https://kasa.tplinkra.com",
+  "promotionsUrl": "https://kasa.tplinkra.com",
+  "flurryApiKey": "M3C8QG9FZRTM6WXBHX76",
+  "kasaCareConfigUrl":"https://assets.tplinkra.com/config/production/kasacare-plans-v1.json",
+  "kasaCareConfigMD5Url":"https://assets.tplinkra.com/config/production/kasacare-plans-v1.md5",
+  "outboundRedirectUrl": "https://api.tplinkra.com/v1/outbound-links/redirectTo",
+  "lighting_effects_config_url": "https://assets.tplinkra.com/config/production/lighting_effects_config.json",
+  "lighting_effects_config_MD5_url": "https://assets.tplinkra.com/config/production/lighting_effects_config.md5"
+}

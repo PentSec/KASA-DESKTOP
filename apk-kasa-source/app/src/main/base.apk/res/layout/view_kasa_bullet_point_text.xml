@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingBottom="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:orientation="vertical"
+        android:id="@+id/image_bullet_one_icon"
+        android:padding="4dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="16dp"
+        android:src="@drawable/bullet_point_circle"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/text_bullet_one_title"
+        android:layout_marginTop="0dp"
+        android:text="@string/kc200_extension_cable_installation_location_tips_tip1_title"
+        app:layout_constraintBottom_toBottomOf="@+id/image_bullet_one_icon"
+        app:layout_constraintLeft_toRightOf="@+id/image_bullet_one_icon"
+        app:layout_constraintTop_toTopOf="@+id/image_bullet_one_icon"
+        style="@style/BulletListTitleText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/text_bullet_one_text"
+        android:layout_width="0dp"
+        android:layout_marginLeft="0dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/kc200_extension_cable_installation_location_tips_tip1_detail"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/text_bullet_one_title"
+        app:layout_constraintTop_toBottomOf="@+id/text_bullet_one_title"
+        app:layout_goneMarginLeft="20dp"
+        app:layout_goneMarginTop="0dp"
+        style="@style/BulletListBodyText"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

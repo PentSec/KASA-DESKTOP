@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="61.5dp">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="15sp"
+        android:textColor="@color/black"
+        android:id="@+id/device_alias"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="56dp"
+        android:layout_marginTop="14.5dp"
+        android:text="Chrismats Gnome"
+        android:layout_alignParentLeft="true"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="12sp"
+        android:textColor="@color/brownish_grey"
+        android:id="@+id/firmware_version"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:text="@string/firmware_update_latest_version"
+        android:layout_below="@+id/device_alias"
+        android:layout_alignLeft="@+id/device_alias"
+        android:layout_alignStart="@+id/device_alias"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="12sp"
+        android:textColor="@color/brownish_grey"
+        android:id="@+id/firmware_version_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="2dp"
+        android:layout_marginTop="3dp"
+        android:layout_toRightOf="@+id/firmware_version"
+        android:layout_below="@+id/device_alias"
+        android:layout_marginStart="2dp"
+        android:layout_toEndOf="@+id/firmware_version"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <ImageView
+        android:id="@+id/fw_details"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="@dimen/firmware_update_page_new_fw_info_right_margin"
+        android:src="0x7f080df3"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="@dimen/firmware_update_page_new_fw_info_right_margin"/>
+    <View
+        android:background="@color/warm_grey"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_marginLeft="48dp"
+        android:layout_alignParentTop="true"/>
+</RelativeLayout>

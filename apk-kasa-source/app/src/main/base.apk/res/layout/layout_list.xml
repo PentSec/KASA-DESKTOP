@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ListView
+        android:id="@+id/listview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:listSelector="@drawable/selector_rounded"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="3dp"/>
+    <TextView
+        android:textSize="20dp"
+        android:id="@android:id/empty"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:text="@string/text_no_unsaved_device"
+        android:layout_centerInParent="true"/>
+</RelativeLayout>

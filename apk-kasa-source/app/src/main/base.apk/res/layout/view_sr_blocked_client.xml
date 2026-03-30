@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.clientlist.smartrouter.itemview.SRBlockedClientItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="16sp"
+            android:textColor="@color/theme_grey_1"
+            android:ellipsize="marquee"
+            android:id="@+id/client_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/default_android_margin"
+            android:layout_marginTop="@dimen/default_android_margin"
+            android:maxWidth="@dimen/client_list_device_name_max_width"
+            android:text="Chung-Han’s iPhone"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="12sp"
+            android:textColor="@color/warm_grey"
+            android:id="@+id/device_mac"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/default_android_margin"
+            android:text="88:CD:D0:F2:1C:D9"
+            android:layout_below="@+id/client_name"
+            android:layout_alignLeft="@+id/client_name"
+            app:customFont="Roboto/Roboto-Regular.ttf"/>
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/default_android_margin"
+            android:layout_marginRight="@dimen/default_android_margin"
+            android:src="0x7f080f23"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"/>
+        <View
+            android:id="@+id/divider"
+            android:background="@color/muted_blue_divider"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginLeft="13dp"
+            android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+</com.tplink.hellotp.features.clientlist.smartrouter.itemview.SRBlockedClientItemView>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xmlns="http://iot.tplinkra.com/1.0/device/factory"
+            targetNamespace="http://iot.tplinkra.com/1.0/device/factory"
+            elementFormDefault="qualified">
+
+    <xsd:complexType name="Device">
+        <xsd:sequence>
+            <xsd:element name="Name" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Model" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="DeviceType" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="Implementation" type="xsd:string" minOccurs="1"/>
+            <xsd:element name="DeviceCapabilitiesUrl" type="xsd:string" minOccurs="1"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+</xsd:schema>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/image_device"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_link_artwork"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:ellipsize="end"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/tv_camera_alias"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="4dp"
+        android:maxLines="1"
+        android:lineSpacingExtra="-1sp"
+        style="@style/SelectDeviceListSubText"/>
+</LinearLayout>

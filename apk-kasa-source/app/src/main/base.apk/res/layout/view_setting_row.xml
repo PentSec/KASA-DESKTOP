@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.ui.SettingRowView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:background="@drawable/button_white_bgd"
+    android:layout_width="match_parent"
+    android:layout_height="56dp">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="16sp"
+        android:textColor="@color/dark_gray"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/rowLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:text="@string/scene_edit_behavior"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="16sp"
+        android:textColor="@color/warm_grey"
+        android:ellipsize="end"
+        android:gravity="right"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/rowSubtext"
+        android:visibility="invisible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:singleLine="true"
+        android:layout_weight="1"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <ImageView
+        android:layout_gravity="center_vertical"
+        android:paddingRight="15dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="0x7f080d6e"/>
+</com.tplink.hellotp.ui.SettingRowView>

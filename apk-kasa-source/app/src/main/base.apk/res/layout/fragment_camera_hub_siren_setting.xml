@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/fragment_camera_hub_siren_setting_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.libbaseui.base.widget.ItemSettingLayout
+        android:id="@+id/item_custom_siren_sounds"
+        android:tag="binding_1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_bottom_divider_visible="true"
+        app:item_right_arrow_visible="true"
+        app:item_set_title_hint="@string/camera_hub_siren_custom_sounds"/>
+    <com.tplink.libbaseui.base.widget.ItemSettingLayout
+        android:id="@+id/item_siren_duration"
+        android:tag="binding_2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_bottom_divider_visible="true"
+        app:item_right_arrow_visible="true"
+        app:item_set_title_hint="@string/camera_hub_siren_duration"/>
+</LinearLayout>

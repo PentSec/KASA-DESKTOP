@@ -1,0 +1,998 @@
+[
+  {
+    "id": "pPwbwaMdBEIEKVDElumOpIlklqGQzRgu",
+    "type": "RANDOM",
+    "expansionStrategy": "REPEAT",
+    "meta": {
+      "alias": "Flash",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Flash.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "range": {
+            "from": 240,
+            "to": 240
+          }
+        },
+        "s": {
+          "range": {
+            "from": 10,
+            "to": 11
+          }
+        },
+        "b": {
+          "range": {
+            "from": 90,
+            "to": 100
+          }
+        }
+      },
+      {
+        "id": "color2",
+        "h": {
+          "absolute": 200
+        },
+        "s": {
+          "absolute": 100
+        },
+        "b": {
+          "absolute": 100
+        }
+      },
+      {
+        "id": "color3",
+        "h": {
+          "absolute": 200
+        },
+        "s": {
+          "absolute": 50
+        },
+        "b": {
+          "absolute": 10
+        }
+      },
+      {
+        "id": "color4",
+        "h": {
+          "absolute": 210
+        },
+        "s": {
+          "absolute": 10
+        },
+        "b": {
+          "absolute": 50
+        }
+      },
+      {
+        "id": "color5",
+        "h": {
+          "absolute": 240
+        },
+        "s": {
+          "absolute": 10
+        },
+        "b": {
+          "absolute": 0
+        }
+      },
+      {
+        "id": "color6",
+        "h": {
+          "absolute": 240
+        },
+        "s": {
+          "absolute": 30
+        },
+        "b": {
+          "absolute": 100
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "absolute": 50
+      },
+      "delay": {
+        "absolute": 0
+      },
+      "color": {
+        "id": "color1"
+      },
+      "randomSeed": {
+        "absolute": 600
+      },
+      "background": {
+        "fadeOff": {
+          "absolute": 150
+        },
+        "colors": {
+          "seq": [
+            {
+              "id": "color2"
+            },
+            {
+              "id": "color3"
+            },
+            {
+              "id": "color4"
+            },
+            {
+              "id": "color5"
+            }
+          ]
+        }
+      },
+      "repeat": "always"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 7,
+        "initialState": {
+          "color": {
+            "id": "color6"
+          }
+        }
+      },
+      {
+        "start": 8,
+        "end": 20
+      },
+      {
+        "start": 21,
+        "end": 23
+      },
+      {
+        "start": 24,
+        "end": 32
+      },
+      {
+        "start": 33,
+        "end": 34
+      },
+      {
+        "start": 35,
+        "end": 35
+      },
+      {
+        "start": 36,
+        "end": 49
+      },
+      {
+        "start": 50,
+        "end": 65
+      },
+      {
+        "start": 66,
+        "end": 66
+      },
+      {
+        "start": 67,
+        "end": 74
+      },
+      {
+        "start": 75,
+        "end": 80
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "RmGKjBlMLTIuuVOzBpFKTxjQBIJRQRga",
+    "type": "RANDOM",
+    "expansionStrategy": "REPEAT",
+    "meta": {
+      "alias": "Raindrop",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Raindrop.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "range": {
+            "from": 200,
+            "to": 200
+          }
+        },
+        "s": {
+          "range": {
+            "from": 10,
+            "to": 20
+          }
+        },
+        "b": {
+          "range": {
+            "from": 10,
+            "to": 30
+          }
+        }
+      },
+      {
+        "id": "color2",
+        "h": {
+          "absolute": 200
+        },
+        "s": {
+          "absolute": 40
+        },
+        "b": {
+          "absolute": 0
+        }
+      },
+      {
+        "id": "color3",
+        "h": {
+          "absolute": 200
+        },
+        "s": {
+          "absolute": 40
+        },
+        "b": {
+          "absolute": 100
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "absolute": 1000
+      },
+      "delay": {
+        "absolute": 0
+      },
+      "color": {
+        "id": "color1"
+      },
+      "randomSeed": {
+        "absolute": 24
+      },
+      "background": {
+        "fadeOff": {
+          "absolute": 1000
+        },
+        "colors": {
+          "seq": [
+            {
+              "id": "color2"
+            }
+          ]
+        }
+      },
+      "repeat": "always"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 0,
+        "initialState": {
+          "color": {
+            "id": "color3"
+          }
+        }
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "KHpGhMbuayPwehkNPVatTRrbFDODfvRv",
+    "type": "SEQUENCE",
+    "expansionStrategy": "REPEAT",
+    "meta": {
+      "alias": "Rainbow",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Rainbow.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "absolute": 0
+        },
+        "s": {
+          "absolute": 100
+        },
+        "b": {
+          "absolute": 100
+        }
+      },
+      {
+        "id": "color2",
+        "h": {
+          "absolute": 100
+        },
+        "s": {
+          "absolute": 100
+        },
+        "b": {
+          "absolute": 100
+        }
+      },
+      {
+        "id": "color3",
+        "h": {
+          "absolute": 200
+        },
+        "s": {
+          "absolute": 100
+        },
+        "b": {
+          "absolute": 100
+        }
+      },
+      {
+        "id": "color4",
+        "h": {
+          "absolute": 300
+        },
+        "s": {
+          "absolute": 100
+        },
+        "b": {
+          "absolute": 100
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "absolute": 1500
+      },
+      "delay": {
+        "absolute": 0
+      },
+      "colorSequence": {
+        "seq": [
+          {
+            "id": "color1"
+          },
+          {
+            "id": "color2"
+          },
+          {
+            "id": "color3"
+          },
+          {
+            "id": "color4"
+          }
+        ]
+      },
+      "spread": 12,
+      "repeat": "always",
+      "direction": "FORWARD"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 0
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "vxMnyBGuzkuQekGIzkbzONDHAuyGvEAF",
+    "type": "RANDOM",
+    "expansionStrategy": "STRETCH",
+    "meta": {
+      "alias": "Haunted Mansion",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Haunted_Mansion.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "range": {
+            "from": 45,
+            "to": 45
+          }
+        },
+        "s": {
+          "range": {
+            "from": 10,
+            "to": 10
+          }
+        },
+        "b": {
+          "range": {
+            "from": 0,
+            "to": 80
+          }
+        }
+      },
+      {
+        "id": "color2",
+        "h": {
+          "absolute": 45
+        },
+        "s": {
+          "absolute": 10
+        },
+        "b": {
+          "absolute": 100
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "range": {
+          "from": 50,
+          "to": 1500
+        }
+      },
+      "delay": {
+        "absolute": 0
+      },
+      "color": {
+        "id": "color1"
+      },
+      "randomSeed": {
+        "absolute": 1
+      },
+      "background": {
+        "fadeOff": {
+          "absolute": 200
+        },
+        "colors": {
+          "seq": [
+            {
+              "id": "color2"
+            }
+          ]
+        }
+      },
+      "repeat": "always"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 80,
+        "initialState": {
+          "color": {
+            "id": "color2"
+          }
+        }
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "KAklvgyNOUejuInTlbeTsosdQzkCLhyc",
+    "type": "RANDOM",
+    "expansionStrategy": "REPEAT",
+    "meta": {
+      "alias": "Spring",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Spring.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "range": {
+            "from": 0,
+            "to": 90
+          }
+        },
+        "s": {
+          "range": {
+            "from": 30,
+            "to": 100
+          }
+        },
+        "b": {
+          "range": {
+            "from": 90,
+            "to": 100
+          }
+        }
+      },
+      {
+        "id": "color2",
+        "h": {
+          "absolute": 130
+        },
+        "s": {
+          "absolute": 100
+        },
+        "b": {
+          "absolute": 40
+        }
+      },
+      {
+        "id": "color3",
+        "h": {
+          "absolute": 80
+        },
+        "s": {
+          "absolute": 30
+        },
+        "b": {
+          "absolute": 100
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "range": {
+          "from": 2000,
+          "to": 6000
+        }
+      },
+      "delay": {
+        "absolute": 600
+      },
+      "color": {
+        "id": "color1"
+      },
+      "randomSeed": {
+        "absolute": 20
+      },
+      "background": {
+        "fadeOff": {
+          "absolute": 1000
+        },
+        "colors": {
+          "seq": [
+            {
+              "id": "color2"
+            }
+          ]
+        }
+      },
+      "repeat": "always"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 0,
+        "initialState": {
+          "color": {
+            "id": "color3"
+          }
+        }
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "RNpDlwTgaxzIuKgtkLLEmhGIzHKffPRR",
+    "type": "RANDOM",
+    "expansionStrategy": "REPEAT",
+    "meta": {
+      "alias": "Flicker",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Flicker.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "range": {
+            "from": 30,
+            "to": 40
+          }
+        },
+        "s": {
+          "range": {
+            "from": 100,
+            "to": 100
+          }
+        },
+        "b": {
+          "range": {
+            "from": 50,
+            "to": 100
+          }
+        }
+      },
+      {
+        "id": "color4",
+        "h": {
+          "absolute": 30
+        },
+        "s": {
+          "absolute": 81
+        },
+        "b": {
+          "absolute": 80
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "range": {
+          "from": 375,
+          "to": 500
+        }
+      },
+      "delay": {
+        "absolute": 0
+      },
+      "color": {
+        "id": "color1"
+      },
+      "randomSeed": {
+        "absolute": 24
+      },
+      "repeat": "always"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 1,
+        "initialState": {
+          "color": {
+            "id": "color4"
+          }
+        }
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "vFPCxBlhMvkbKteoRKrmekCzHKjeotLK",
+    "type": "SEQUENCE",
+    "expansionStrategy": "REPEAT",
+    "meta": {
+      "alias": "Ocean",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Ocean.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "absolute": 198
+        },
+        "s": {
+          "absolute": 84
+        },
+        "b": {
+          "absolute": 30
+        }
+      },
+      {
+        "id": "color2",
+        "h": {
+          "absolute": 198
+        },
+        "s": {
+          "absolute": 70
+        },
+        "b": {
+          "absolute": 30
+        }
+      },
+      {
+        "id": "color3",
+        "h": {
+          "absolute": 198
+        },
+        "s": {
+          "absolute": 10
+        },
+        "b": {
+          "absolute": 30
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "absolute": 2000
+      },
+      "delay": {
+        "absolute": 0
+      },
+      "colorSequence": {
+        "seq": [
+          {
+            "id": "color1"
+          },
+          {
+            "id": "color2"
+          },
+          {
+            "id": "color3"
+          }
+        ]
+      },
+      "spread": 16,
+      "repeat": "always",
+      "direction": "PINGPONG"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 0
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "wxLBrmPFgnLBuwoAjHlIhLtqioMiGPqE",
+    "type": "SEQUENCE",
+    "expansionStrategy": "REPEAT",
+    "meta": {
+      "alias": "Icicle",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Icicle.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "absolute": 190
+        },
+        "s": {
+          "absolute": 100
+        },
+        "b": {
+          "absolute": 70
+        }
+      },
+      {
+        "id": "color2",
+        "h": {
+          "absolute": 190
+        },
+        "s": {
+          "absolute": 30
+        },
+        "b": {
+          "absolute": 50
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "absolute": 150
+      },
+      "delay": {
+        "absolute": 0
+      },
+      "colorSequence": {
+        "seq": [
+          {
+            "id": "color1"
+          },
+          {
+            "id": "color1"
+          },
+          {
+            "id": "color2"
+          },
+          {
+            "id": "color1"
+          },
+          {
+            "id": "color1"
+          }
+        ]
+      },
+      "spread": 3,
+      "repeat": "always",
+      "direction": "RANDOM"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 0
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "DqflFgLhvCuqeHfyjgsKHnLJcOMKgvSe",
+    "type": "RANDOM",
+    "expansionStrategy": "REPEAT",
+    "meta": {
+      "alias": "Cauldron",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Cauldron.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "range": {
+            "from": 100,
+            "to": 270
+          }
+        },
+        "s": {
+          "range": {
+            "from": 80,
+            "to": 100
+          }
+        },
+        "b": {
+          "range": {
+            "from": 50,
+            "to": 100
+          }
+        }
+      },
+      {
+        "id": "color2",
+        "h": {
+          "absolute": 270
+        },
+        "s": {
+          "absolute": 40
+        },
+        "b": {
+          "absolute": 50
+        }
+      },
+      {
+        "id": "color3",
+        "h": {
+          "absolute": 270
+        },
+        "s": {
+          "absolute": 100
+        },
+        "b": {
+          "absolute": 100
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "absolute": 200
+      },
+      "delay": {
+        "absolute": 0
+      },
+      "color": {
+        "id": "color1"
+      },
+      "randomSeed": {
+        "absolute": 24
+      },
+      "background": {
+        "fadeOff": {
+          "absolute": 1000
+        },
+        "colors": {
+          "seq": [
+            {
+              "id": "color2"
+            }
+          ]
+        }
+      },
+      "repeat": "always"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 0,
+        "initialState": {
+          "color": {
+            "id": "color3"
+          }
+        }
+      }
+    ],
+    "version": 1
+  },
+  {
+    "id": "hRqhdzfkqdwRugJLlnkCwCnJDxvsNnnb",
+    "type": "RANDOM",
+    "expansionStrategy": "REPEAT",
+    "meta": {
+      "alias": "Romance",
+      "imageUrl": "https://s3.amazonaws.com/assets-staging.tplinkra.com/lighting-effects/Romance.png"
+    },
+    "colorRegistry": [
+      {
+        "id": "color1",
+        "h": {
+          "range": {
+            "from": 340,
+            "to": 340
+          }
+        },
+        "s": {
+          "range": {
+            "from": 30,
+            "to": 40
+          }
+        },
+        "b": {
+          "range": {
+            "from": 90,
+            "to": 100
+          }
+        }
+      },
+      {
+        "id": "color2",
+        "h": {
+          "absolute": 340
+        },
+        "s": {
+          "absolute": 20
+        },
+        "b": {
+          "absolute": 50
+        }
+      },
+      {
+        "id": "color3",
+        "h": {
+          "absolute": 20
+        },
+        "s": {
+          "absolute": 50
+        },
+        "b": {
+          "absolute": 50
+        }
+      },
+      {
+        "id": "color4",
+        "h": {
+          "absolute": 0
+        },
+        "s": {
+          "absolute": 100
+        },
+        "b": {
+          "absolute": 50
+        }
+      },
+      {
+        "id": "color5",
+        "h": {
+          "absolute": 340
+        },
+        "s": {
+          "absolute": 30
+        },
+        "b": {
+          "absolute": 100
+        }
+      }
+    ],
+    "settings": {
+      "transition": {
+        "absolute": 2000
+      },
+      "delay": {
+        "absolute": 600
+      },
+      "color": {
+        "id": "color1"
+      },
+      "randomSeed": {
+        "absolute": 100
+      },
+      "background": {
+        "fadeOff": {
+          "absolute": 3000
+        },
+        "colors": {
+          "seq": [
+            {
+              "id": "color2"
+            },
+            {
+              "id": "color3"
+            },
+            {
+              "id": "color4"
+            }
+          ]
+        }
+      },
+      "repeat": "always"
+    },
+    "segments": [
+      {
+        "start": 0,
+        "end": 0,
+        "initialState": {
+          "color": {
+            "id": "color5"
+          }
+        }
+      }
+    ],
+    "version": 1
+  }
+]

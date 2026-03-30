@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.ErrorStateCheckableImageView
+        android:layout_gravity="center"
+        android:id="@+id/device_checkbox"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:clickable="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/radio_button_with_error"
+        android:scaleType="centerInside"
+        android:layout_centerVertical="true"/>
+    <com.tplink.hellotp.ui.TriggeredStateContainerView
+        android:id="@+id/triggered_container_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_toRightOf="@+id/device_checkbox">
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/device_image"
+            android:duplicateParentState="true"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:src="0x7f0807f9"
+            android:state_activated="true"/>
+    </com.tplink.hellotp.ui.TriggeredStateContainerView>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="16sp"
+        android:textColor="@color/brownish_grey"
+        android:ellipsize="end"
+        android:id="@+id/device_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginTop="14dp"
+        android:text="Good morning"
+        android:maxLines="1"
+        android:layout_toRightOf="@+id/triggered_container_view"
+        android:layout_toEndOf="@+id/triggered_container_view"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="12sp"
+        android:textColor="@color/brownish_grey"
+        android:id="@+id/tv_detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="4 devices"
+        android:layout_toRightOf="@+id/triggered_container_view"
+        android:layout_below="@+id/device_name"
+        android:layout_alignLeft="@+id/device_name"
+        android:layout_toEndOf="@+id/triggered_container_view"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+</RelativeLayout>

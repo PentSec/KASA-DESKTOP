@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.setup.installguide.installguideitems.InstallGuideItemWithSubText xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include
+        android:id="@+id/base_view"
+        layout="@layout/view_base_install_guide"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="15sp"
+        android:textColor="@color/dark_blue"
+        android:gravity="center_horizontal"
+        android:id="@+id/sub_text"
+        android:paddingTop="4dp"
+        android:paddingBottom="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/sp_install_guild_title_text_left_right_margin"
+        android:layout_marginRight="@dimen/sp_install_guild_title_text_left_right_margin"
+        android:layout_marginBottom="24dp"
+        android:text="@string/smart_plug_wifi_light_label"
+        android:layout_alignParentBottom="true"
+        app:customFont="Roboto/Roboto-Medium.ttf"/>
+</com.tplink.hellotp.features.setup.installguide.installguideitems.InstallGuideItemWithSubText>

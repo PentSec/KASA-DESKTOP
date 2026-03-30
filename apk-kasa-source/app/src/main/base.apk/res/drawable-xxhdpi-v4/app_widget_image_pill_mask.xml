@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:top="@dimen/app_widget_pill_mask_margin"
+        android:bottom="@dimen/app_widget_pill_mask_margin">
+        <shape android:shape="rectangle">
+            <size
+                android:height="@dimen/app_widget_preset_item_height"
+                android:width="@dimen/app_widget_preset_item_width"/>
+            <solid android:color="@color/black"/>
+            <corners android:radius="@dimen/app_widget_preset_item_corner_radius"/>
+        </shape>
+    </item>
+</layer-list>

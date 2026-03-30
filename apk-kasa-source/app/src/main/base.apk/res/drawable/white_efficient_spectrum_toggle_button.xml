@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:state_enabled="false"
+        android:drawable="0x7f081522"/>
+    <item
+        android:state_pressed="true"
+        android:drawable="0x7f081523"
+        android:state_activated="true"/>
+    <item
+        android:state_checked="true"
+        android:state_pressed="true"
+        android:drawable="0x7f081523"/>
+    <item
+        android:state_pressed="true"
+        android:drawable="0x7f081525"
+        android:state_activated="false"/>
+    <item
+        android:state_checked="false"
+        android:state_pressed="true"
+        android:drawable="0x7f081525"/>
+    <item
+        android:drawable="0x7f081521"
+        android:state_activated="true"/>
+    <item
+        android:state_checked="true"
+        android:drawable="0x7f081521"/>
+    <item android:drawable="0x7f081524"/>
+</selector>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/titleBarView"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_nav_icon_enable_exit_on_click="true"
+        app:tbv_title="@string/quicksetup_plug_firmware_title"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <include
+            android:id="@+id/ll_update_loading"
+            android:visibility="visible"
+            layout="@layout/activity_iot_firmware_loading"/>
+        <include
+            android:id="@+id/ll_update_multi_update_status"
+            android:visibility="gone"
+            layout="@layout/activity_kasa_iot_firmware_download_and_install__multi_status"/>
+    </FrameLayout>
+</LinearLayout>

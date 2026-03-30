@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar"/>
+    <View style="@style/m6_common_divider"/>
+    <com.tplink.iot.widget.ItemSmartSettingLayout
+        android:id="@+id/rl_run_shortcut"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:icon_res="@mipmap/ic_blue_add"
+        app:set_title="@string/smart_action_run_shortcut"/>
+    <View style="@style/common_divider_1dp_margin_start_20dp"/>
+    <com.tplink.iot.widget.ItemSmartSettingLayout
+        android:id="@+id/rl_enable_automation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:icon_res="@mipmap/ic_blue_add"
+        app:set_title="@string/smart_action_enable_automation"/>
+    <View style="@style/common_divider_1dp_margin_start_20dp"/>
+    <com.tplink.iot.widget.ItemSmartSettingLayout
+        android:id="@+id/rl_control_devices"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:icon_res="@mipmap/ic_blue_add"
+        app:set_title="@string/smart_action_add_tasks_control_devices"/>
+    <View style="@style/common_divider_1dp_margin_start_20dp"/>
+</LinearLayout>

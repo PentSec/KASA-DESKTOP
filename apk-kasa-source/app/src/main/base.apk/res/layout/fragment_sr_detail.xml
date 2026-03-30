@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RelativeLayout
+            android:id="@+id/sr_detail_header"
+            android:background="0x7f080480"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="21dp">
+            <include layout="@layout/view_toolbar_sr20_device_detail"/>
+            <LinearLayout
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:background="@color/sr20_detail_back_ground_color"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/toolbar">
+                <com.tplink.hellotp.ui.TextViewPlus
+                    android:textSize="24sp"
+                    android:textColor="@color/brownish_grey"
+                    android:id="@+id/device_alias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="13dp"
+                    android:text="@string/smart_router_device_detail_title"
+                    app:customFont="Roboto/Roboto-Light.ttf"/>
+                <include layout="@layout/view_sr_internet_status"/>
+            </LinearLayout>
+        </RelativeLayout>
+        <include
+            android:id="@+id/clients_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/sr_detail_header"
+            layout="@layout/view_sr_detail_clients"/>
+        <View
+            android:id="@+id/divider"
+            android:background="@drawable/dotted_divider"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginRight="16dp"
+            android:layout_below="@+id/clients_view"
+            android:layerType="software"/>
+        <include
+            android:id="@+id/guest_network_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_below="@+id/divider"
+            layout="@layout/view_sr_detail_guest_network"/>
+    </RelativeLayout>
+</ScrollView>

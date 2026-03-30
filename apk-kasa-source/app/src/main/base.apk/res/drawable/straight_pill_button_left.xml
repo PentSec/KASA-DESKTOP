@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <layer-list>
+            <item
+                android:left="@dimen/pill_button_border_thickness_negative"
+                android:right="@dimen/pill_button_border_thickness_negative">
+                <shape>
+                    <stroke
+                        android:width="@dimen/pill_button_border_thickness"
+                        android:color="@color/brownish_grey"/>
+                </shape>
+            </item>
+            <item
+                android:top="@dimen/pill_button_border_padding"
+                android:bottom="@dimen/pill_button_border_padding">
+                <shape>
+                    <solid android:color="@color/brownish_grey"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_checked="true">
+        <layer-list>
+            <item
+                android:left="@dimen/pill_button_border_thickness_negative"
+                android:right="@dimen/pill_button_border_thickness_negative">
+                <shape>
+                    <stroke
+                        android:width="@dimen/pill_button_border_thickness"
+                        android:color="@color/brownish_grey"/>
+                </shape>
+            </item>
+            <item
+                android:top="@dimen/pill_button_border_padding"
+                android:bottom="@dimen/pill_button_border_padding">
+                <shape>
+                    <solid android:color="@color/brownish_grey"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape>
+                    <stroke
+                        android:width="@dimen/pill_button_border_thickness"
+                        android:color="@color/brownish_grey"/>
+                </shape>
+            </item>
+            <item
+                android:left="@dimen/pill_button_border_thickness"
+                android:top="@dimen/pill_button_border_thickness"
+                android:right="@dimen/pill_button_border_thickness"
+                android:bottom="@dimen/pill_button_border_thickness">
+                <shape>
+                    <solid android:color="@color/white"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024px" height="1024px" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>插画/Automation-空状态⻚</title>
+    <g id="插画/Automation-空状态⻚" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <rect id="矩形" stroke="#D7F0ED" fill="#EDF6F5" x="342" y="424" width="341" height="135" rx="20"></rect>
+        <circle id="Oval" stroke="#FFFFFF" stroke-width="15" fill="#EDF6F5" cx="419.5" cy="491.5" r="44.5"></circle>
+        <path d="M464,492 C464,467.147186 443.852814,447 419,447" id="路径" stroke="#EDF6F5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect id="矩形" fill="#FFFFFF" x="504" y="458" width="73" height="15" rx="7.5"></rect>
+        <rect id="矩形备份" fill="#FFFFFF" x="504" y="485" width="149" height="15" rx="7.5"></rect>
+        <rect id="矩形备份-2" fill="#FFFFFF" x="504" y="512" width="149" height="15" rx="7.5"></rect>
+    </g>
+</svg>

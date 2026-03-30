@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="160dp"
+    android:width="335dp"
+    android:viewportWidth="335"
+    android:viewportHeight="160">
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M10,0L325,0C330.523,0 335,3.851 335,8.602L335,151.398C335,156.149 330.523,160 325,160L10,160C4.477,160 0,156.149 0,151.398L0,8.602C0,3.851 4.477,0 10,0Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillAlpha="0"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M168,86m-57,0a57,57 0,1 1,114 0a57,57 0,1 1,-114 0"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="@drawable/_ic_new_firmware_found__0_res_0x7f080082"
+        android:pathData="M155.757,97.853C152.686,107.814 161.524,135.601 167.329,135.601C173.134,135.601 182.019,107.819 178.964,97.853C176.233,88.945 158.504,88.94 155.757,97.853Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#109dff"
+        android:pathData="M188.435,65.398C194.902,75.614 196.246,85.829 192.466,96.045C188.855,93.321 185.202,91.505 181.506,90.597C177.811,89.689 180.121,81.289 188.435,65.398Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#109dff"
+        android:pathData="M147.122,65.398C140.655,75.614 139.312,85.829 143.091,96.045C146.702,93.321 150.356,91.505 154.051,90.597C157.746,89.689 155.437,81.289 147.122,65.398Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="@drawable/_ic_new_firmware_found__1_res_0x7f080083"
+        android:pathData="M167.329,15C175.551,20.682 181.244,26.96 184.409,33.835C189.223,44.288 190.29,56.309 188.993,68.516C188.128,76.653 184.753,86.433 178.866,97.853L155.792,97.853C149.905,86.433 146.53,76.653 145.665,68.516C144.368,56.309 145.436,44.288 150.249,33.835C153.414,26.96 159.108,20.682 167.329,15Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#109dff"
+        android:pathData="M178.964,97.853L155.89,97.853C154.477,95.113 153.209,92.467 152.086,89.916L182.768,89.916C181.645,92.467 180.377,95.113 178.964,97.853Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#109dff"
+        android:pathData="M167.329,15C175.551,20.682 181.244,26.96 184.409,33.835C184.653,34.363 184.886,34.895 185.111,35.431L149.548,35.431C149.772,34.895 150.006,34.363 150.249,33.835C153.414,26.96 159.108,20.682 167.329,15Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M184.409,33.835C184.653,34.363 184.886,34.895 185.111,35.431L149.548,35.431C149.772,34.895 150.006,34.363 150.249,33.835C150.635,32.996 151.059,32.166 151.52,31.346L183.138,31.346C183.6,32.166 184.023,32.996 184.409,33.835Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:strokeAlpha="0.6008"
+        android:fillAlpha="0.6008"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="@drawable/_ic_new_firmware_found__2_res_0x7f080084"
+        android:pathData="M157.629,57.906a10.393,10.216 0,1 0,20.786 0a10.393,10.216 0,1 0,-20.786 0z"
+        android:strokeColor="#ffffff"
+        android:strokeWidth="2.2059"
+        android:fillType="evenOdd"/>
+</vector>

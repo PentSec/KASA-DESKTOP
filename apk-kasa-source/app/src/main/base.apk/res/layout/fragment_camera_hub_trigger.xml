@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/fragment_camera_hub_trigger_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/card_view_under_toolbar_margin_top"
+    style="@style/CustomCardView.CommonWhite">
+    <RadioGroup
+        android:orientation="vertical"
+        android:id="@+id/radio_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <RadioButton
+            android:id="@+id/rb_ring_trigger"
+            android:text="@string/smart_trigger_ring_triggered"
+            style="@style/common_text_main_dark_regular_16dp_radio_button_check_no_divider"/>
+    </RadioGroup>
+</androidx.cardview.widget.CardView>

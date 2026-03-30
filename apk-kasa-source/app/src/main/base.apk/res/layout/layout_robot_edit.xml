@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/layout_robot_edit_0"
+    android:layout_width="78dp"
+    android:layout_height="78dp"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="26dp">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_gravity="center"
+        android:id="@+id/iv_edit"
+        android:tag="binding_1"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@mipmap/robot_edit"/>
+</FrameLayout>

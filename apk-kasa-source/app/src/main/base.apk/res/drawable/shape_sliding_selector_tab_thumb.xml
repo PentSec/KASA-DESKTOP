@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <padding
+                android:left="0dp"
+                android:top="0dp"
+                android:right="0dp"
+                android:bottom="0dp"/>
+            <solid android:color="#00cccccc"/>
+            <corners android:radius="45dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <padding
+                android:left="0dp"
+                android:top="0dp"
+                android:right="0dp"
+                android:bottom="0dp"/>
+            <solid android:color="#10cccccc"/>
+            <corners android:radius="45dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <padding
+                android:left="1dp"
+                android:top="1dp"
+                android:right="1dp"
+                android:bottom="1dp"/>
+            <solid android:color="#20cccccc"/>
+            <corners android:radius="45dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <padding
+                android:left="1dp"
+                android:top="1dp"
+                android:right="1dp"
+                android:bottom="1dp"/>
+            <solid android:color="#30cccccc"/>
+            <corners android:radius="45dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <padding
+                android:left="1dp"
+                android:top="1dp"
+                android:right="1dp"
+                android:bottom="1dp"/>
+            <solid android:color="#50cccccc"/>
+            <corners android:radius="45dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <size
+                android:height="40dp"
+                android:width="90dp"/>
+            <solid android:color="@color/sliding_selector_tab_thumb"/>
+            <corners android:radius="45dp"/>
+        </shape>
+    </item>
+</layer-list>

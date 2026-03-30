@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.media.snapshotpreview.CameraSnapshotView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.blur.CameraSnapshotBlurImageView
+        android:id="@+id/blur_overlay_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="0x7f0808cd"
+        android:scaleType="fitXY"/>
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:layout_gravity="center"
+        android:id="@+id/progress_indicator"
+        android:visibility="gone"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        app:cpv_animAutostart="true"
+        app:cpv_color="@color/muted_blue"
+        app:cpv_indeterminate="true"
+        app:cpv_thickness="4dp"/>
+</com.tplink.hellotp.features.media.snapshotpreview.CameraSnapshotView>

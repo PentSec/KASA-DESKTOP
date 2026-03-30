@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.camera.activityzone.overview.setting.ActivityZoneOverviewSettingItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="center_horizontal"
+    android:orientation="vertical"
+    android:background="@drawable/button_grey_selection_bg_top_bottom_conner"
+    android:padding="6dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="3dp">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:id="@+id/tv_viewpoint_alias"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="7dp"
+            style="@style/TextActivityZoneOverviewAlias"/>
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="0x7f08090b"
+            android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:gravity="center"
+            android:id="@+id/iv_snapshot"
+            android:layout_width="@dimen/activity_zone_overview_item_width_v2"
+            android:layout_height="@dimen/activity_zone_overview_item_height_v2"
+            android:src="@drawable/ic_overview_place_holder"/>
+        <com.tplink.hellotp.features.devicesettings.camera.activityzone.viewport.ViewPortLayout
+            android:id="@+id/layout_viewport"
+            android:visibility="invisible"
+            android:layout_width="@dimen/activity_zone_overview_item_width_v2"
+            android:layout_height="@dimen/activity_zone_overview_item_height_v2"
+            app:vpl_disable_touch_event="true"
+            app:vpl_frame_stroke_weight="2dp"/>
+    </FrameLayout>
+</com.tplink.hellotp.features.devicesettings.camera.activityzone.overview.setting.ActivityZoneOverviewSettingItemView>

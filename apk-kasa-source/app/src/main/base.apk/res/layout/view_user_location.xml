@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.accountmanagement.ui.UserLocationInputView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/white"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_gravity="start|center_vertical"
+        android:id="@+id/layout_location"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/account_setting_title"
+        style="@style/EditTextHintText">
+        <com.google.android.material.textfield.TextInputEditText
+            android:ellipsize="end"
+            android:id="@+id/et_location"
+            android:focusable="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <ImageView
+        android:id="@+id/register_country_clear"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/icon_arrow_right"
+        android:scaleType="center"
+        android:minWidth="30dp"
+        android:minHeight="25dp"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"/>
+</com.tplink.hellotp.features.accountmanagement.ui.UserLocationInputView>

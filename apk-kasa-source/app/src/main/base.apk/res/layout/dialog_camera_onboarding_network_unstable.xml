@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/quicksetup_no_find_m5_do_following"
+        style="@style/common_text_main_dark_medium_16dp"/>
+    <com.tplink.libbaseui.base.widget.PointTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:text_content="@string/camera_onboarding_network_unstable_closer"/>
+    <com.tplink.libbaseui.base.widget.PointTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:text_content="@string/onboarding_new_ipc_check_password"/>
+    <com.tplink.libbaseui.base.widget.PointTextView
+        android:id="@+id/tv_wpa3"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:text_content="@string/camera_onboarding_network_not_support_wpa3"/>
+</LinearLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape>
+            <size
+                android:height="@dimen/comm_topbar_height"
+                android:width="@dimen/comm_topbar_height"/>
+            <padding
+                android:left="7dp"
+                android:right="7dp"/>
+            <solid android:color="@color/common_topbar_focus_background"/>
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <size
+                android:height="@dimen/comm_topbar_height"
+                android:width="@dimen/comm_topbar_height"/>
+            <padding
+                android:left="7dp"
+                android:right="7dp"/>
+            <solid android:color="@color/clear"/>
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.tplink.hellotp.ui.titlebar.TitleBarView
+            android:id="@+id/titleBarView"
+            app:tbv_nav_action_text="@string/common_save"
+            app:tbv_nav_icon="@drawable/ic_arrow_back"
+            app:tbv_nav_icon_enable_exit_on_click="true"
+            app:tbv_title="@string/select_device_icon"
+            style="@style/TitleBarView">
+            <include layout="@layout/layout_common_title_bar_template"/>
+        </com.tplink.hellotp.ui.titlebar.TitleBarView>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:background="@drawable/shape_kasa_common_roung_bg"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="20dp"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"/>
+    </LinearLayout>
+    <com.tplink.libbaseui.base.widget.CameraLoadingView
+        android:layout_gravity="center"
+        android:id="@+id/live_loading_view"
+        android:padding="12dp"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:loading_block_height="90dp"
+        app:loading_block_width="90dp"/>
+</RelativeLayout>

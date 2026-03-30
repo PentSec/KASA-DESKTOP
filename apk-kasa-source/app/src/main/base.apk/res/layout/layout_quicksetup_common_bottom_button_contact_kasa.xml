@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_horizontal"
+    android:paddingTop="24dp"
+    android:paddingBottom="5dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/btn_bottom"
+            android:layout_marginBottom="5dp"
+            style="@style/FloatingButton"/>
+        <include layout="@layout/layout_quick_setup_contact_us_new_vi"/>
+    </LinearLayout>
+</RelativeLayout>

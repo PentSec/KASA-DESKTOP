@@ -1,0 +1,91 @@
+[
+  {
+    "index": 0,
+    "lightState": {
+      "hue": 5,
+      "relayState": 1,
+      "saturation": 80
+    }
+  },
+  {
+    "index": 1,
+    "lightState": {
+      "hue": 348,
+      "relayState": 1,
+      "saturation": 50
+    }
+  },
+  {
+    "index": 2,
+    "lightState": {
+      "hue": 39,
+      "relayState": 1,
+      "saturation": 100
+    }
+  },
+  {
+    "index": 3,
+    "lightState": {
+      "hue": 53,
+      "relayState": 1,
+      "saturation": 65
+    }
+  },
+  {
+    "index": 4,
+    "lightState": {
+      "hue": 90,
+      "relayState": 1,
+      "saturation": 68
+    }
+  },
+  {
+    "index": 5,
+    "lightState": {
+      "hue": 331,
+      "relayState": 1,
+      "saturation": 92
+    }
+  },
+  {
+    "index": 6,
+    "lightState": {
+      "hue": 277,
+      "relayState": 1,
+      "saturation": 86
+    }
+  },
+  {
+    "index": 7,
+    "lightState": {
+      "hue": 238,
+      "relayState": 1,
+      "saturation": 68
+    }
+  },
+  {
+    "index": 8,
+    "lightState": {
+      "hue": 194,
+      "relayState": 1,
+      "saturation": 50
+    }
+  },
+  {
+    "index": 9,
+    "lightState": {
+      "hue": 134,
+      "relayState": 1,
+      "saturation": 67
+    }
+  },
+  {
+    "index": 10,
+    "lightState": {
+      "hue": 0,
+      "relayState": 1,
+      "saturation": 0,
+      "colorTemperature": 9000
+    }
+  }
+]

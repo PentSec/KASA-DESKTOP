@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:tag="layout/item_region_list_content_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:paddingStart="20dp"
+    android:paddingEnd="30dp">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <ToggleButton
+            android:layout_gravity="center"
+            android:tag="binding_1"
+            android:background="@drawable/single_btn_radio"
+            android:clickable="false"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:maxWidth="24dp"
+            android:maxHeight="24dp"
+            android:textOn="@null"
+            android:textOff="@null"/>
+        <TextView
+            android:textSize="16sp"
+            android:textColor="@color/text_black"
+            android:layout_gravity="start|center_vertical"
+            android:tag="binding_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:singleLine="true"
+            android:textAlignment="viewStart"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"/>
+    </LinearLayout>
+    <View style="@style/common_divider_1dp"/>
+</LinearLayout>

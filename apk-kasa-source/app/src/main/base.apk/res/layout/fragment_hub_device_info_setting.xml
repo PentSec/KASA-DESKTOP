@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_title="@string/device_settings_device_info"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        style="@style/ContentScrollView">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <include layout="@layout/layout_setting_device_time_info"/>
+            <View
+                android:background="@drawable/list_divider_with_margin_20"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"/>
+            <LinearLayout
+                android:orientation="vertical"
+                android:id="@+id/connected_camera_section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.tplink.hellotp.ui.TextViewPlus
+                    android:text="@string/device_settings_connected_cameras_uppercase"
+                    style="@style/SectionHeaderText"/>
+                <View
+                    android:background="@drawable/list_divider_with_margin_20"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.5dp"/>
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/camera_recycler_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+            </LinearLayout>
+            <include layout="@layout/layout_setting_device_info"/>
+            <View
+                android:background="@drawable/list_divider_with_margin_20"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"/>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

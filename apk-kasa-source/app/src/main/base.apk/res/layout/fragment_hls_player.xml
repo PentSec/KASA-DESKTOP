@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@android:color/black"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true">
+    <include
+        android:id="@+id/hls_player_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        layout="@layout/view_clip_hls_player"/>
+</FrameLayout>

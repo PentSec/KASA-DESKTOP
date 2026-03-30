@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.tplink.hellotp.ui.titlebar.TitleBarView
+            android:id="@+id/title_bar"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tbv_title="@string/manual_off_buffer"
+            style="@style/TitleBarView">
+            <include
+                app:layout_constraintTop_toTopOf="parent"
+                layout="@layout/layout_common_title_bar_template"/>
+        </com.tplink.hellotp.ui.titlebar.TitleBarView>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:id="@+id/subtitle"
+            android:minHeight="0dp"
+            android:text="@string/manual_off_buffer_subtitle"
+            style="@style/DeviceSettingsDescription"/>
+        <include
+            android:id="@+id/view_row_manual_off_buffer"
+            layout="@layout/layout_setting_control_row_view_no_arrow_template"/>
+        <View
+            android:background="@drawable/list_divider_with_margin_20"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginBottom="20dp"/>
+        <include
+            android:id="@+id/time_sec_picker_view"
+            layout="@layout/view_time_sec_picker"/>
+    </LinearLayout>
+</ScrollView>

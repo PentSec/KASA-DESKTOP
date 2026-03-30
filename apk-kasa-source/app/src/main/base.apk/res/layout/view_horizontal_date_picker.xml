@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.ui.datepicker.HorizontalDatePicker xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@drawable/video_summary_date_picker_background"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="13sp"
+        android:textColor="@color/video_summary_month_text"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:id="@+id/month_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:customFont="Roboto/Roboto-Medium.ttf"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:orientation="horizontal"
+        android:id="@+id/date_picker"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+</com.tplink.hellotp.ui.datepicker.HorizontalDatePicker>

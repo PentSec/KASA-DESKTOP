@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <layer-list>
+            <item
+                android:left="2dp"
+                android:top="2dp"
+                android:right="2dp"
+                android:bottom="2dp">
+                <shape>
+                    <size
+                        android:height="31dp"
+                        android:width="320dp"/>
+                    <stroke
+                        android:width="1dp"
+                        android:color="@color/sliding_selector_tab_border_bgd"/>
+                    <solid android:color="@color/sliding_selector_tab_bgd"/>
+                    <corners android:radius="45dp"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

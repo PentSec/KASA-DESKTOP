@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.detail.light.picker.components.autowhite.AutoWhitePickerView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="0x7f080467"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include
+        android:id="@+id/drop_shadow"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_alignParentTop="true"
+        layout="@layout/view_horizontal_drop_shadow"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:gravity="center"
+        android:id="@+id/text"
+        android:layout_width="274dp"
+        android:layout_height="wrap_content"
+        android:text="@string/picker_white_auto_white_text"
+        android:layout_centerInParent="true"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="23dp"
+        android:src="0x7f080465"
+        android:layout_above="@+id/text"
+        android:layout_centerHorizontal="true"/>
+</com.tplink.hellotp.features.device.detail.light.picker.components.autowhite.AutoWhitePickerView>

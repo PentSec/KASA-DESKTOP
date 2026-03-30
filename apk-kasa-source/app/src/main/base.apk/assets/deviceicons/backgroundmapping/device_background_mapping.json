@@ -1,0 +1,293 @@
+[
+  {
+    "portraitName": "icon_sp",
+    "portraitBackGroundOn": "icon_sp_background_on",
+    "portraitBackGroundOff": "icon_sp_background_off"
+  },
+  {
+    "portraitName": "icon_hs300",
+    "portraitBackGroundOn": "icon_hs300_background_on",
+    "portraitBackGroundOff": "icon_hs300_background_off"
+  },
+  {
+    "portraitName": "icon_kp303",
+    "portraitBackGroundOn": "icon_kp303_background_on",
+    "portraitBackGroundOff": "icon_kp303_background_off"
+  },
+  {
+    "portraitName": "icon_hs107",
+    "portraitBackGroundOn": "icon_hs107_background_on",
+    "portraitBackGroundOff": "icon_hs107_background_off"
+  },
+  {
+    "portraitName": "icon_sp_mini",
+    "portraitBackGroundOn": "icon_hs105_background_on",
+    "portraitBackGroundOff": "icon_hs105_background_off"
+  },
+  {
+    "portraitName": "icon_sw",
+    "portraitBackGroundOn": "icon_sw_background_on",
+    "portraitBackGroundOff": "icon_sw_background_off"
+  },
+  {
+    "portraitName": "icon_bulb",
+    "portraitBackGroundOn": "icon_bulb_background_on",
+    "portraitBackGroundOff": "icon_bulb_background_off"
+  },
+  {
+    "portraitName": "icon_cfl",
+    "portraitBackGroundOn": "icon_cfl_background_on",
+    "portraitBackGroundOff": "icon_cfl_background_off"
+  },
+  {
+    "portraitName": "icon_fllamp",
+    "portraitBackGroundOn": "icon_fllamp_background_on",
+    "portraitBackGroundOff": "icon_fllamp_background_off"
+  },
+  {
+    "portraitName": "icon_desklamp",
+    "portraitBackGroundOn": "icon_desklamp_background_on",
+    "portraitBackGroundOff": "icon_desklamp_background_off"
+  },
+  {
+    "portraitName": "icon_lamp",
+    "portraitBackGroundOn": "icon_lamp_background_on",
+    "portraitBackGroundOff": "icon_lamp_background_off"
+  },
+  {
+    "portraitName": "icon_heater",
+    "portraitBackGroundOn": "icon_heater_background_on",
+    "portraitBackGroundOff": "icon_heater_background_off"
+  },
+  {
+    "portraitName": "icon_radiator",
+    "portraitBackGroundOn": "icon_radiator_background_on",
+    "portraitBackGroundOff": "icon_radiator_background_off"
+  },
+  {
+    "portraitName": "icon_humidifier",
+    "portraitBackGroundOn": "icon_humidifier_background_on",
+    "portraitBackGroundOff": "icon_humidifier_background_off"
+  },
+  {
+    "portraitName": "icon_ac",
+    "portraitBackGroundOn": "icon_ac_background_on",
+    "portraitBackGroundOff": "icon_ac_background_off"
+  },
+  {
+    "portraitName": "icon_fan",
+    "portraitBackGroundOn": "icon_fan_background_on",
+    "portraitBackGroundOff": "icon_fan_background_off"
+  },
+  {
+    "portraitName": "icon_boxfan",
+    "portraitBackGroundOn": "icon_boxfan_background_on",
+    "portraitBackGroundOff": "icon_boxfan_background_off"
+  },
+  {
+    "portraitName": "icon_powercord",
+    "portraitBackGroundOn": "icon_powercord_background_on",
+    "portraitBackGroundOff": "icon_powercord_background_off"
+  },
+  {
+    "portraitName": "icon_kettle",
+    "portraitBackGroundOn": "icon_kettle_background_on",
+    "portraitBackGroundOff": "icon_kettle_background_off"
+  },
+  {
+    "portraitName": "icon_cooker",
+    "portraitBackGroundOn": "icon_cooker_background_on",
+    "portraitBackGroundOff": "icon_cooker_background_off"
+  },
+  {
+    "portraitName": "icon_fishtank",
+    "portraitBackGroundOn": "icon_fishtank_background_on",
+    "portraitBackGroundOff": "icon_fishtank_background_off"
+  },
+  {
+    "portraitName": "icon_radio",
+    "portraitBackGroundOn": "icon_radio_background_on",
+    "portraitBackGroundOff": "icon_radio_background_off"
+  },
+  {
+    "portraitName": "icon_curlingiron",
+    "portraitBackGroundOn": "icon_curlingiron_background_on",
+    "portraitBackGroundOff": "icon_curlingiron_background_off"
+  },
+  {
+    "portraitName": "icon_xmastree",
+    "portraitBackGroundOn": "icon_xmastree_background_on",
+    "portraitBackGroundOff": "icon_xmastree_background_off"
+  },
+  {
+    "portraitName": "icon_xmaslites",
+    "portraitBackGroundOn": "icon_xmaslites_background_on",
+    "portraitBackGroundOff": "icon_xmaslites_background_off"
+  },
+  {
+    "portraitName": "icon_xmasgnome",
+    "portraitBackGroundOn": "icon_xmasgnome_background_on",
+    "portraitBackGroundOff": "icon_xmasgnome_background_off"
+  },
+  {
+    "portraitName": "icon_kp200",
+    "portraitBackGroundOn": "icon_kp200_background_on",
+    "portraitBackGroundOff": "icon_kp200_background_off"
+  },
+  {
+    "portraitName": "icon_kp400",
+    "portraitBackGroundOn": "icon_kp400_background_on",
+    "portraitBackGroundOff": "icon_kp400_background_off"
+  },
+  {
+    "portraitName": "icon_ep40",
+    "portraitBackGroundOn": "icon_kp400_background_on",
+    "portraitBackGroundOff": "icon_kp400_background_off"
+  },
+  {
+    "portraitName": "icon_kp401",
+    "portraitBackGroundOn": "icon_kp401_background_on",
+    "portraitBackGroundOff": "icon_kp401_background_off"
+  },
+  {
+    "portraitName": "icon_camera_hub",
+    "portraitBackGroundOn": "icon_camera_hub_background_on",
+    "portraitBackGroundOff": "icon_camera_hub_background_on"
+  },
+  {
+    "portraitName": "icon_camera_hub_lite",
+    "portraitBackGroundOn": "icon_camera_hub_lite_background_on",
+    "portraitBackGroundOff": "icon_camera_hub_lite_background_on"
+  },
+  {
+    "portraitName": "icon_bollard_light",
+    "portraitBackGroundOn": "icon_bollard_background_on",
+    "portraitBackGroundOff": "icon_bollard_background_off"
+  },
+  {
+    "portraitName": "icon_pathway_light",
+    "portraitBackGroundOn": "icon_pathway_light_background_on",
+    "portraitBackGroundOff": "icon_pathway_light_background_off"
+  },
+  {
+    "portraitName": "icon_fountain",
+    "portraitBackGroundOn": "icon_fountain_background_on",
+    "portraitBackGroundOff": "icon_fountain_background_off"
+  },
+  {
+    "portraitName": "icon_snowman",
+    "portraitBackGroundOn": "icon_snowman_background_on",
+    "portraitBackGroundOff": "icon_snowman_background_off"
+  },
+  {
+    "portraitName": "icon_lb",
+    "portraitBackGroundOn": "icon_lb_background_on",
+    "portraitBackGroundOff": "icon_lb_background_off"
+  },
+  {
+    "portraitName": "icon_lamp_modern",
+    "portraitBackGroundOn": "icon_lamp_modern_background_on",
+    "portraitBackGroundOff": "icon_lamp_modern_background_off"
+  },
+  {
+    "portraitName": "icon_lamp_traditional",
+    "portraitBackGroundOn": "icon_lamp_traditional_background_on",
+    "portraitBackGroundOff": "icon_lamp_traditional_background_off"
+  },
+  {
+    "portraitName": "icon_desklamp_modern",
+    "portraitBackGroundOn": "icon_desk_lamp_modern_background_on",
+    "portraitBackGroundOff": "icon_desk_lamp_modern_background_off"
+  },
+  {
+    "portraitName": "icon_fllamp_modern_1",
+    "portraitBackGroundOn": "icon_floor_lamp_modern_1_background_on",
+    "portraitBackGroundOff": "icon_floor_lamp_modern_1_background_off"
+  },
+  {
+    "portraitName": "icon_fllamp_modern_2",
+    "portraitBackGroundOn": "icon_floor_lamp_modern_2_background_on",
+    "portraitBackGroundOff": "icon_floor_lamp_modern_2_background_off"
+  },
+  {
+    "portraitName": "icon_pendant_light",
+    "portraitBackGroundOn": "icon_pendant_light_background_on",
+    "portraitBackGroundOff": "icon_pendant_light_background_off"
+  },
+  {
+    "portraitName": "icon_track_light",
+    "portraitBackGroundOn": "icon_track_light_background_on",
+    "portraitBackGroundOff": "icon_track_light_background_off"
+  },
+  {
+    "portraitName": "icon_pendant_light_triplet",
+    "portraitBackGroundOn": "icon_pendant_light_triplet_background_on",
+    "portraitBackGroundOff": "icon_pendant_light_triplet_background_off"
+  },
+  {
+    "portraitName": "icon_fixture",
+    "portraitBackGroundOn": "icon_fixture_background_on",
+    "portraitBackGroundOff": "icon_fixture_background_off"
+  },
+  {
+    "portraitName": "icon_lb_200_series",
+    "portraitBackGroundOn": "icon_lb200_series_background_on",
+    "portraitBackGroundOff": "icon_lb200_series_background_off"
+  },
+  {
+    "portraitName": "icon_zdevice_lb",
+    "portraitBackGroundOn": "icon_zdevice_lb_background_on",
+    "portraitBackGroundOff": "icon_zdevice_lb_background_off"
+  },
+  {
+    "portraitName": "icon_flourescent_ballast",
+    "portraitBackGroundOn": "icon_flourescent_ballast_background_on",
+    "portraitBackGroundOff": "icon_flourescent_ballast_background_off"
+  },
+  {
+    "portraitName": "icon_ceiling_fan",
+    "portraitBackGroundOn": "icon_ceiling_fan_background_on",
+    "portraitBackGroundOff": "icon_ceiling_fan_background_off"
+  },
+  {
+    "portraitName": "icon_ceiling_fan_modern",
+    "portraitBackGroundOn": "icon_ceiling_fan_modern_background_on",
+    "portraitBackGroundOff": "icon_ceiling_fan_modern_background_off"
+  },
+  {
+    "portraitName": "icon_light_strip",
+    "portraitBackGroundOn": "icon_ls_background_on",
+    "portraitBackGroundOff": "icon_ls_background_off"
+  },
+  {
+    "portraitName": "icon_sd",
+    "portraitBackGroundOn": "icon_sd_background_on",
+    "portraitBackGroundOff": "icon_sd_background_off"
+  },
+  {
+    "portraitName": "icon_ks200m",
+    "portraitBackGroundOn": "icon_ks200_background",
+    "portraitBackGroundOff": "icon_ks200_background"
+  },
+  {
+    "portraitName": "icon_ks220m",
+    "portraitBackGroundOn": "icon_ks220m_background",
+    "portraitBackGroundOff": "icon_ks220m_background"
+  },
+  {
+    "portraitName": "icon_ks200",
+    "portraitBackGroundOn": "icon_ks200_background_on",
+    "portraitBackGroundOff": "icon_ks200_background_off"
+  },
+  {
+    "portraitName": "icon_ks220",
+    "portraitBackGroundOn": "icon_ks220_background_on",
+    "portraitBackGroundOff": "icon_ks220_background_off"
+  },
+  {
+    "portraitName": "icon_ep40a",
+    "portraitBackGroundOn": "icon_ep40a_background",
+    "portraitBackGroundOff": "icon_ep40a_background"
+  }
+
+]

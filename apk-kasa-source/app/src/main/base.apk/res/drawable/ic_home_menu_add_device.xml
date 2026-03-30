@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="20dp"
+    android:width="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M0,0h20v20h-20z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillAlpha="0"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="@drawable/_ic_home_menu_add_device__0_res_0x7f08005c"
+        android:pathData="M18.5161,13.6048L18.5161,18.25L2,18.25L2,13.6048L18.5161,13.6048ZM16.4516,15.9274L13.3548,15.9274L13.3548,16.9597L16.4516,16.9597L16.4516,15.9274ZM18.5161,7.9274L18.5161,12.5726L2,12.5726L2,7.9274L18.5161,7.9274ZM16.4516,10.25L13.3548,10.25L13.3548,11.2823L16.4516,11.2823L16.4516,10.25ZM18.5161,2.25L18.5161,6.8952L2,6.8952L2,2.25L18.5161,2.25ZM16.4516,4.3145L13.3548,4.3145L13.3548,5.3468L16.4516,5.3468L16.4516,4.3145Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+</vector>

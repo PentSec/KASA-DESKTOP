@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.ui.dimmerslidingbar.DimmingAutoSlidingBar xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/transparent"
+    android:layout_width="50dp"
+    android:layout_height="380dp">
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/dimmer_sliding_bar_unselected"/>
+    <ImageView
+        android:id="@+id/dimmer_sliding_bar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/dimmer_sliding_bar_selected_clip"/>
+    <ImageView
+        android:id="@+id/increase_value_button_light"
+        android:layout_width="22dp"
+        android:layout_height="23dp"
+        android:layout_marginTop="27dp"
+        android:src="@drawable/test_calibrate_brightness_increase_light_clip"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"/>
+    <ImageView
+        android:id="@+id/increase_value_button_dark"
+        android:layout_width="22dp"
+        android:layout_height="23dp"
+        android:layout_marginTop="27dp"
+        android:src="@drawable/test_calibrate_brightness_increase_dark_clip"
+        android:layout_alignParentTop="true"
+        android:layout_centerHorizontal="true"/>
+    <ImageView
+        android:id="@+id/decrease_value_button_light"
+        android:layout_width="22dp"
+        android:layout_height="23dp"
+        android:layout_marginBottom="27dp"
+        android:src="@drawable/test_calibrate_brightness_decrease_light_clip"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"/>
+    <ImageView
+        android:id="@+id/decrease_value_button_dark"
+        android:layout_width="22dp"
+        android:layout_height="23dp"
+        android:layout_marginBottom="27dp"
+        android:src="@drawable/test_calibrate_brightness_decrease_dark_clip"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"/>
+</com.tplink.hellotp.ui.dimmerslidingbar.DimmingAutoSlidingBar>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:tag="layout/layout_robot_schedule_custom_empty_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/iv_empty"
+        android:layout_width="match_parent"
+        android:layout_height="146dp"
+        android:layout_marginTop="40dp"
+        android:src="@mipmap/emptylist"
+        android:contentDescription="@string/plug_schedule_add_tips"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="0x7f070205"
+        android:textColor="@color/common_iot_main_blue"
+        android:gravity="center"
+        android:id="@+id/tv_learn_more"
+        android:padding="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="60dp"
+        android:text="@string/wss_function_learn_more"/>
+</LinearLayout>

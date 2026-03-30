@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="74dp"
+    android:layout_height="wrap_content"
+    android:minHeight="94dp">
+    <ImageView
+        android:id="@+id/image_icon_border"
+        android:duplicateParentState="true"
+        android:layout_width="74dp"
+        android:layout_height="74dp"
+        android:src="@drawable/selector_lighting_effect_icon_border"
+        app:layout_constraintBottom_toBottomOf="@+id/image_icon"
+        app:layout_constraintLeft_toLeftOf="@+id/image_icon"
+        app:layout_constraintRight_toRightOf="@+id/image_icon"
+        app:layout_constraintTop_toTopOf="@+id/image_icon"/>
+    <ImageView
+        android:id="@+id/image_icon"
+        app:layout_constraintBottom_toTopOf="@+id/container_text_name"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        style="@style/LightingEffectsIconImage"/>
+    <ImageView
+        android:id="@+id/image_icon_selected_indicator"
+        android:visibility="gone"
+        android:src="@drawable/ic_circle_edit"
+        app:layout_constraintRight_toRightOf="@+id/image_icon_border"
+        app:layout_constraintTop_toTopOf="@+id/image_icon_border"
+        style="@style/LightingEffectsEditIconImage"/>
+    <me.grantland.widget.AutofitLayout
+        android:layout_gravity="center"
+        android:id="@+id/container_text_name"
+        android:duplicateParentState="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/image_icon_border">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:id="@+id/text_name"
+            android:duplicateParentState="true"
+            style="@style/LightingEffectsIconText"/>
+    </me.grantland.widget.AutofitLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

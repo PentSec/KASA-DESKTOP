@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.detail.light.picker.components.whitelight.WhiteLightComponentView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:id="@+id/whiteLightComponentView"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:gpv_numRows="4"
+    app:gpv_type="white_light_linear_efficient"
+    app:spv_type="white_light_efficient">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ViewSwitcher
+            android:id="@+id/pickerSwitcherView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <com.tplink.hellotp.features.device.detail.light.picker.grid.ColorGridPickerView
+                android:id="@+id/whiteLightLinearPickerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+            <com.tplink.hellotp.features.device.detail.light.picker.spectrum.WhiteLightSpectrumPickerView
+                android:id="@+id/whiteLightSpectrumPickerView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+        </ViewSwitcher>
+        <com.tplink.hellotp.features.device.detail.light.picker.grid.WhiteLightGridCellTextDisplayView
+            android:id="@+id/cellTextDisplayView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:minHeight="503dp"/>
+    </RelativeLayout>
+</com.tplink.hellotp.features.device.detail.light.picker.components.whitelight.WhiteLightComponentView>

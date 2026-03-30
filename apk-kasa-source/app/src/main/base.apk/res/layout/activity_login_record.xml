@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_login_record_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_default_bg_toolbar"/>
+    <TextView
+        android:textColor="@color/color_A4A7A9"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/login_record_subtitle"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        style="@style/common_text_secondary_regular_14dp"/>
+    <com.tplink.iot.widget.springview.widget.PullToRefreshContainer
+        android:id="@+id/refresh_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:background="@drawable/common_white_background_circle_corner_10"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </com.tplink.iot.widget.springview.widget.PullToRefreshContainer>
+</LinearLayout>

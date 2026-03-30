@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:tag="layout/item_geofencing_terminal_trigger_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="56dp">
+    <ImageView
+        android:id="@+id/iv_item_trigger_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_geofencing_location"
+        android:scaleType="fitCenter"
+        android:adjustViewBounds="true"
+        android:layout_marginStart="16dp"/>
+    <TextView
+        android:ellipsize="end"
+        android:id="@+id/trigger_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:layout_weight="1"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        style="@style/common_text_1D2529_body_regular_16sp"/>
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/trigger_switch"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="12dp"
+        android:checked="false"
+        app:switchMinWidth="@dimen/switch_compat_width"
+        style="@style/custom_switch_compat"/>
+</LinearLayout>

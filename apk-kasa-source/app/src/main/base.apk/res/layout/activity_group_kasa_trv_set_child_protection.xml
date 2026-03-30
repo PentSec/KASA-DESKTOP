@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_group_kasa_trv_set_child_protection_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_default_bg_toolbar_kasa"/>
+    <RadioGroup
+        android:orientation="vertical"
+        android:id="@+id/rg_child_lock_radio"
+        android:background="@drawable/shape_kasa_common_roung_bg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginHorizontal="16dp">
+        <RadioButton
+            android:id="@+id/enable_rb"
+            android:text="@string/text_enable"
+            style="@style/common_kasa_text_main_dark_regular_16dp"/>
+        <RadioButton
+            android:id="@+id/disable_rb"
+            android:text="@string/text_disable"
+            style="@style/common_kasa_text_main_dark_regular_16dp"/>
+    </RadioGroup>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/tv_tip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/trv_child_protection_hint_V2"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        style="@style/kasa_text_secondary_b4b4b4_13sp_regular"/>
+</LinearLayout>

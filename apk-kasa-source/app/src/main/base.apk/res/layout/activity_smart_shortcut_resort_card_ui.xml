@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/kasa_common_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar_grey_backgroud"/>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <TextView
+            android:gravity="center_horizontal"
+            android:id="@+id/tv_empty_shortcut"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="90dp"
+            android:text="@string/smart_action_add_tasks_no_shortcuts"
+            android:drawablePadding="0x7f070208"
+            android:layout_marginStart="30dp"
+            android:layout_marginEnd="30dp"
+            app:drawableTopCompat="0x7f080f77"
+            style="@style/common_text_secondary_regular_14dp"/>
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/card_view_under_toolbar_margin_top"
+            android:layout_marginBottom="20dp"
+            style="@style/CustomCardView.CommonWhite">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/shortcut_content"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+        </androidx.cardview.widget.CardView>
+    </FrameLayout>
+</LinearLayout>

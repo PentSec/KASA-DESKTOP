@@ -1,0 +1,128 @@
+[
+  {
+    "level": 1,
+    "value": 80,
+    "increment": 1,
+    "decrement": 0
+  },
+  {
+    "level": 2,
+    "value": 81,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 3,
+    "value": 82,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 4,
+    "value": 83,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 5,
+    "value": 84,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 6,
+    "value": 85,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 7,
+    "value": 86,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 8,
+    "value": 87,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 9,
+    "value": 88,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 10,
+    "value": 89,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 11,
+    "value": 90,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 12,
+    "value": 91,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 13,
+    "value": 92,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 14,
+    "value": 93,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 15,
+    "value": 94,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 16,
+    "value": 95,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 17,
+    "value": 96,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 18,
+    "value": 97,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 19,
+    "value": 98,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 20,
+    "value": 99,
+    "increment": 1,
+    "decrement": 1
+  },
+  {
+    "level": 21,
+    "value": 100,
+    "increment": 0,
+    "decrement": 1
+  }
+]

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="center_horizontal"
+    android:tag="layout/layout_banner_0"
+    android:layout_width="343dp"
+    android:layout_height="159dp">
+    <com.tplink.iot.robot.tab.banner.Banner
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/view_banner"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:banner_radius="6dp"/>
+    <FrameLayout
+        android:layout_gravity="end|top"
+        android:id="@+id/layout_delete"
+        android:layout_width="50dp"
+        android:layout_height="40dp"
+        android:layout_marginTop="3dp"
+        android:layout_marginEnd="3dp">
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_gravity="end|top"
+            android:id="@+id/iv_delete"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginTop="3dp"
+            android:src="0x7f08063e"
+            android:layout_marginEnd="3dp"/>
+    </FrameLayout>
+</FrameLayout>

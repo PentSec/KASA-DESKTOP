@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.appcompat.widget.Toolbar
+        android:theme="@style/ToolbarTheme"
+        android:id="@+id/toolbar"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"/>
+    <include
+        android:id="@+id/drop_shadow"
+        layout="@layout/view_horizontal_drop_shadow"/>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <androidx.viewpager.widget.ViewPager
+            android:id="@+id/time_pager"
+            android:layout_width="match_parent"
+            android:layout_height="150dp"/>
+        <com.viewpagerindicator.CirclePageIndicator
+            android:id="@+id/indicator"
+            android:padding="1.5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:pageColor="@color/circle_indicator_background"
+            style="@style/CustomCirclePageIndicator"/>
+    </LinearLayout>
+    <include layout="@layout/view_sb_energy_saving"/>
+    <include layout="@layout/view_sb_energy_predict"/>
+</LinearLayout>

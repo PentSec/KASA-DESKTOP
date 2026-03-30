@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="271dp"
+    android:width="375dp"
+    android:viewportWidth="375"
+    android:viewportHeight="271">
+    <path
+        android:fillColor="#d3d4d5"
+        android:pathData="M0,0h375v281h-375z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="@drawable/_camera_preload_4_3__0_res_0x7f080020"
+        android:pathData="M254,160L375,247.17L375,281L156.6,281L156,234L254,160Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#a7a9ac"
+        android:pathData="M86,129L297,281L0,281L0,193.94L86,129Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#a7a9ac"
+        android:pathData="M323,112m-29,0a29,29 0,1 1,58 0a29,29 0,1 1,-58 0"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+</vector>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/view_port_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="20dp">
+    <ImageView
+        android:id="@+id/iv_snapshot"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:src="@drawable/ic_overview_place_holder"
+        android:scaleType="centerCrop"
+        app:layout_constraintDimensionRatio="178:100"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.tplink.hellotp.features.devicesettings.camera.activityzone.viewport.ViewPortLayout
+        android:id="@+id/layout_viewport"
+        android:visibility="invisible"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintDimensionRatio="178:100"
+        app:layout_constraintTop_toTopOf="parent"
+        app:vpl_disable_touch_event="true"
+        app:vpl_frame_stroke_weight="2dp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

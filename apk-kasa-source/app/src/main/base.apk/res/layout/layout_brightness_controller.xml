@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:tag="layout/layout_brightness_controller_0"
+    android:paddingTop="8dp"
+    android:paddingBottom="12dp"
+    android:clipChildren="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.libbaseui.base.widget.colorbulb.SimpleTextSwitcher
+        android:id="@+id/brightness_switcher"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+    <com.tplink.iot.devices.wifiswitch.widget.BrightnessControllerView
+        android:id="@+id/brightness_controller"
+        android:layout_width="120dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"/>
+    <com.tplink.libtpcontrols.materialnormalcompat.checkbox.TPCheckboxCompat
+        android:id="@+id/cb_switch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="16dp"
+        android:button="@drawable/cb_switch_light_strip_state"
+        android:contentDescription="@null"/>
+</LinearLayout>

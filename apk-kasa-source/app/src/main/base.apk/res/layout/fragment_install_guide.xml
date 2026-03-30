@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="@dimen/install_button_text_size"
+        android:textColor="@color/theme_blue_3"
+        android:gravity="center"
+        android:id="@+id/done_button"
+        android:background="@drawable/button_blue_background"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/install_button_height"
+        android:text="@string/button_got_it_exclamation_uppercase"
+        android:layout_alignParentBottom="true"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+    <com.viewpagerindicator.CirclePageIndicator
+        android:id="@+id/guide_indicator"
+        android:padding="5dp"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:layout_above="@+id/done_button"
+        app:fillColor="@color/theme_yellow"
+        app:pageColor="@color/theme_dark_blue"
+        app:radius="@dimen/install_circle_indicator_radius"
+        app:strokeWidth="0dp"/>
+    <com.tplink.hellotp.ui.NonSwipeableViewPager
+        android:id="@+id/install_guide_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/guide_indicator"/>
+</RelativeLayout>

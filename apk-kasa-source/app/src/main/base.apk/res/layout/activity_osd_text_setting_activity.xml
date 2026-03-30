@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <include layout="@layout/common_toolbar"/>
+        <com.tplink.libbaseui.base.widget.DrawableEditText
+            android:id="@+id/osd_info_customize_et"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="6dp"
+            android:maxLength="16"
+            android:inputType="textEmailAddress"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="20dp"/>
+    </LinearLayout>
+    <com.tplink.libbaseui.base.widget.CameraLoadingView
+        android:layout_gravity="center"
+        android:id="@+id/live_loading_view"
+        android:padding="12dp"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:loading_block_height="90dp"
+        app:loading_block_width="90dp"/>
+</FrameLayout>

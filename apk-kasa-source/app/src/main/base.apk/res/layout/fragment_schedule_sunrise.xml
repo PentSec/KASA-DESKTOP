@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:background="0x7f0812bf"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/rules_schedule_custom_picker_height"
+    android:contentDescription="@string/sunrise"
+    android:importantForAccessibility="yes">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="12dp"
+        android:textColor="@color/burnt_umber"
+        android:gravity="center_horizontal"
+        android:id="@+id/text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/event_sunrise_uppercase"
+        android:importantForAccessibility="no"
+        app:customFont="Roboto/Roboto-Medium.ttf"/>
+    <ImageView
+        android:id="@+id/image"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="0x7f0812be"
+        android:layout_below="@+id/text"
+        android:layout_centerHorizontal="true"
+        android:importantForAccessibility="no"/>
+</RelativeLayout>

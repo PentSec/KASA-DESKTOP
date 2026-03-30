@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:layout_gravity="center"
+        android:orientation="horizontal"
+        android:id="@+id/tool_bar_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        style="@style/AppToolbar">
+        <ImageView
+            android:id="@+id/view_exit"
+            android:padding="20dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="0x7f0806ef"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/close"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:id="@+id/title_text_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            style="@style/TitleText"/>
+    </RelativeLayout>
+    <include
+        android:id="@+id/drop_shadow"
+        layout="@layout/view_horizontal_drop_shadow_thin"/>
+    <WebView
+        android:id="@+id/web_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+</LinearLayout>

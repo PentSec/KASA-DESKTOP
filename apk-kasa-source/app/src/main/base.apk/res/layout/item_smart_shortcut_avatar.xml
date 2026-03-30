@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/iv_selected_flag"
+        android:visibility="invisible"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/bg_blue_ring_selected_56"
+        android:contentDescription="@null"/>
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/iv_avatar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="6dp"
+        android:src="0x7f080c98"
+        android:scaleType="centerCrop"
+        android:adjustViewBounds="true"
+        android:maxWidth="42dp"
+        android:contentDescription="@null"/>
+</FrameLayout>

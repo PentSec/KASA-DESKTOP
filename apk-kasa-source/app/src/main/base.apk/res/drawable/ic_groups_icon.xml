@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:state_selected="true">
+        <layer-list>
+            <item android:drawable="@drawable/shape_custom_icon_selected"/>
+            <item android:drawable="@drawable/ic_groups_icon_enabled"/>
+        </layer-list>
+    </item>
+    <item
+        android:state_checked="true"
+        android:drawable="@drawable/ic_groups_icon_enabled"/>
+    <item
+        android:drawable="@drawable/ic_groups_icon_enabled"
+        android:state_activated="true"/>
+    <item android:drawable="@drawable/ic_groups_icon_disabled"/>
+</selector>

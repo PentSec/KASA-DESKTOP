@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+    <defs>
+        <filter id="a" width="117.3%" height="146.4%" x="-8.6%" y="-23.2%" filterUnits="objectBoundingBox">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7.586"/>
+        </filter>
+        <linearGradient id="b" x1="47.563%" x2="50%" y1="97.466%" y2="-95.157%">
+            <stop offset="0%" stop-color="#21CBB4"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+        </linearGradient>
+        <linearGradient id="c" x1="40.015%" x2="22.703%" y1="57.549%" y2="-44.963%">
+            <stop offset="0%" stop-color="#18B09C"/>
+            <stop offset="100%" stop-color="#E9F3F9"/>
+        </linearGradient>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <path fill="#F0F0F0" d="M22 185.047l124.276 49.046L285.203 136z" filter="url(#a)" opacity=".5" transform="translate(369 439)"/>
+        <g fill-rule="nonzero">
+            <path fill="#10A893" d="M448.416 541.793L425.2 586l43.167-28.27z"/>
+            <path fill="url(#b)" d="M0 39.577L134.88 147 281 0z" transform="translate(369 439)"/>
+            <path fill="url(#c)" d="M47.034 77.034L56.2 147l23.216-44.207L281 0z" transform="translate(369 439)"/>
+        </g>
+    </g>
+</svg>

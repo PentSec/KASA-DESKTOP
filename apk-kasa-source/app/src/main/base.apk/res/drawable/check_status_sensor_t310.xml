@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:duration="500"
+        android:drawable="@drawable/led_none_t310"/>
+    <item
+        android:duration="500"
+        android:drawable="@drawable/led_green_t310"/>
+</animation-list>

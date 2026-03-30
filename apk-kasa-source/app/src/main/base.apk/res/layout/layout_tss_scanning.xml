@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/layout_tss_scanning_0"
+    android:paddingTop="24dp"
+    android:paddingBottom="24dp"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp">
+    <com.tplink.libtpcontrols.tppulltorefresh.TPCircleProgressBar
+        android:id="@+id/circle_progress_bar"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <TextView
+        android:textSize="14sp"
+        android:id="@+id/tv_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/tss_scanning_for_nearby_devices"
+        app:layout_constrainedWidth="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/circle_progress_bar"
+        style="@style/BaseTextAppearance.Regular.DarkSecondary"/>
+    <TextView
+        android:textSize="18sp"
+        android:textColor="@color/color_3742FA"
+        android:gravity="center"
+        android:id="@+id/tv_count"
+        android:background="@drawable/bg_round_corner_32"
+        android:visibility="gone"
+        android:layout_width="48dp"
+        android:layout_height="30dp"
+        android:backgroundTint="#293742fa"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        style="@style/BaseTextAppearance.Medium"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

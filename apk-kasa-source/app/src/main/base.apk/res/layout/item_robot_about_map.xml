@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/item_robot_about_map_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/iv_detail"
+        android:layout_width="343dp"
+        android:layout_height="280dp"/>
+    <TextView
+        android:gravity="start"
+        android:id="@+id/tv_title"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/robot_about_map"
+        android:paddingHorizontal="20dp"
+        app:layout_constraintTop_toBottomOf="@+id/iv_detail"
+        style="@style/common_text_main_dark_medium_16dp"/>
+    <TextView
+        android:gravity="start"
+        android:id="@+id/tv_content"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/robot_about_map"
+        android:paddingHorizontal="20dp"
+        app:layout_constraintTop_toBottomOf="@+id/iv_detail"
+        style="@style/common_text_secondary_regular_14dp"/>
+</LinearLayout>

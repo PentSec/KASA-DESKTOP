@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/layout_summary_time_axis_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.iot.dailysummary.widget.SummaryTimeAxisHorizontalScrollView
+        android:layout_gravity="center"
+        android:id="@+id/time_axis_scrollview"
+        android:scrollbars="none"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="false">
+        <com.tplink.iot.dailysummary.widget.SummaryTimeAxisScaleView
+            android:id="@+id/time_axis_scaleview"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            app:recordAreaHeight="60dp"
+            app:scaleMarkColor="@color/summary_time_axis_line"
+            app:scaleMarkMinorColor="@color/summary_time_axis_light_line"
+            app:scaleTextColor="@color/summary_time_axis_text"
+            app:scaleTextMarginTop="6dp"
+            app:scaleTextSize="12dp"/>
+    </com.tplink.iot.dailysummary.widget.SummaryTimeAxisHorizontalScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

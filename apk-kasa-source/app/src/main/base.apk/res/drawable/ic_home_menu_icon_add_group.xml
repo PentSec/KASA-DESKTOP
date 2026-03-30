@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="72dp"
+    android:width="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#000"
+        android:pathData="M32.825,41.809L54.3,41.809A2.7,2.7 0,0 0,57 39.109l0,-21.409a2.7,2.7 0,0 0,-2.7 -2.7L32.825,15a2.7,2.7 0,0 0,-2.7 2.7L30.125,39.109a2.7,2.7 0,0 0,2.7 2.7z"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#fafafa"
+        android:pathData="M32.825,41.809L54.3,41.809A2.7,2.7 0,0 0,57 39.109l0,-21.409a2.7,2.7 0,0 0,-2.7 -2.7L32.825,15a2.7,2.7 0,0 0,-2.7 2.7L30.125,39.109a2.7,2.7 0,0 0,2.7 2.7z"
+        android:strokeColor="#b3b3b3"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#000"
+        android:pathData="M24.762,49.404l21.475,-0a2.7,2.7 0,0 0,2.7 -2.7l0,-21.408a2.7,2.7 45,0 0,-2.7 -2.7L24.762,22.596a2.7,2.7 45,0 0,-2.7 2.7L22.062,46.704a2.7,2.7 0,0 0,2.7 2.7z"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#fafafa"
+        android:pathData="M24.762,49.404l21.475,-0a2.7,2.7 0,0 0,2.7 -2.7l0,-21.408a2.7,2.7 45,0 0,-2.7 -2.7L24.762,22.596a2.7,2.7 45,0 0,-2.7 2.7L22.062,46.704a2.7,2.7 0,0 0,2.7 2.7z"
+        android:strokeColor="#b3b3b3"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#000"
+        android:pathData="M16.7,57l21.475,-0a2.7,2.7 0,0 0,2.7 -2.7L40.875,32.891a2.7,2.7 0,0 0,-2.7 -2.7L16.7,30.191A2.7,2.7 135,0 0,14 32.891L14,54.3a2.7,2.7 0,0 0,2.7 2.7z"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="#fafafa"
+        android:pathData="M16.7,57l21.475,-0a2.7,2.7 0,0 0,2.7 -2.7L40.875,32.891a2.7,2.7 0,0 0,-2.7 -2.7L16.7,30.191A2.7,2.7 135,0 0,14 32.891L14,54.3a2.7,2.7 0,0 0,2.7 2.7z"
+        android:strokeColor="#b3b3b3"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+</vector>

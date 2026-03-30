@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_light_strip_set_length_0"
+    android:background="@color/white"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar"/>
+    <com.google.android.material.textfield.TextInputLayout
+        android:theme="@style/CommonTextInputLayout"
+        android:id="@+id/til_strip_length"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/light_strip_length"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        app:boxBackgroundColor="@color/white"
+        app:boxStrokeColor="@color/common_iot_main_blue"
+        app:endIconMode="none"
+        app:hintAnimationEnabled="true"
+        app:hintEnabled="true"
+        app:hintTextAppearance="@style/common_text_blue_regular_14dp"
+        style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.Dense">
+        <com.google.android.material.textfield.TextInputEditText
+            android:textAppearance="@style/common_text_main_dark_medium_16dp"
+            android:id="@+id/et_strip_length"
+            android:paddingTop="32dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:inputType="numberDecimal"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp"
+            android:layout_marginStart="0dp"
+            android:layout_marginEnd="0dp"/>
+    </com.google.android.material.textfield.TextInputLayout>
+    <View
+        android:layout_marginTop="8dp"
+        style="@style/common_divider_1dp_margin_start_20dp"/>
+    <TextView
+        android:id="@+id/tv_strip_length_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        style="@style/common_text_secondary_regular_14dp"/>
+</LinearLayout>

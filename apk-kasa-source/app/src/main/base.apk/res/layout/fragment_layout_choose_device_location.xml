@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/toolbar"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_nav_icon_enable_exit_on_click="true"
+        app:tbv_title="@string/device_location_title"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:gravity="center"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/fade_settings_description"
+        android:text="@string/smart_control_choose_location_subtitle"
+        style="@style/DeviceSettingsDescription"/>
+    <GridView
+        android:scrollbarStyle="outsideInset"
+        android:gravity="center"
+        android:id="@+id/grid_view"
+        android:paddingLeft="25dp"
+        android:paddingRight="25dp"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        android:verticalSpacing="21dp"
+        android:numColumns="3"
+        android:layout_weight="1"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_primary"
+        android:clickable="true"
+        android:text="@string/button_next"
+        style="@style/FullBleedButton"/>
+</LinearLayout>

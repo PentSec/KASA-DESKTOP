@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.activitycenterold.list.items.noeventplaceholder.NoEventPlaceHolderItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="52dp">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="12sp"
+        android:textColor="@color/warm_grey"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/activity_no_events_today"
+        android:layout_centerInParent="true"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+</com.tplink.hellotp.features.activitycenterold.list.items.noeventplaceholder.NoEventPlaceHolderItemView>

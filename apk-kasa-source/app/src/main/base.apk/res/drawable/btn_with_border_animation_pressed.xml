@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="true">
+    <item
+        android:duration="1"
+        android:drawable="@drawable/btn_with_border_unpressed_state"/>
+    <item
+        android:duration="20"
+        android:drawable="@drawable/btn_animation_pressed_state_1"/>
+    <item
+        android:duration="20"
+        android:drawable="@drawable/btn_animation_pressed_state_2"/>
+    <item
+        android:duration="20"
+        android:drawable="@drawable/btn_animation_pressed_state_3"/>
+    <item
+        android:duration="20"
+        android:drawable="@drawable/btn_animation_pressed_state_4"/>
+    <item
+        android:duration="20"
+        android:drawable="@drawable/btn_animation_pressed_state_5"/>
+</animation-list>

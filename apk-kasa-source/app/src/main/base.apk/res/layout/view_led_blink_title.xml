@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <TextView
+        android:id="@+id/tv_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        style="@style/common_text_main_dark_medium_16dp"/>
+    <FrameLayout
+        android:layout_gravity="center_vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp">
+        <View
+            android:id="@+id/view_led_bg"
+            android:layout_width="10dp"
+            android:layout_height="10dp"/>
+        <View
+            android:id="@+id/view_led_color"
+            android:layout_width="10dp"
+            android:layout_height="10dp"/>
+    </FrameLayout>
+    <FrameLayout
+        android:layout_gravity="center_vertical"
+        android:id="@+id/fl_led_second"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp">
+        <View
+            android:id="@+id/view_led_bg_second"
+            android:layout_width="10dp"
+            android:layout_height="10dp"/>
+        <View
+            android:id="@+id/view_led_color_second"
+            android:layout_width="10dp"
+            android:layout_height="10dp"/>
+    </FrameLayout>
+</LinearLayout>

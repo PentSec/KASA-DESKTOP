@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.kasacare.planview.featurelistview.KasaCareFeatureItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/min_height_kasa_care_feature_item">
+    <ImageView
+        android:id="@+id/feature_icon"
+        android:layout_width="@dimen/min_height_kasa_care_feature_item"
+        android:layout_height="@dimen/min_height_kasa_care_feature_item"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toLeftOf="@+id/feature_title"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="17sp"
+        android:id="@+id/feature_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="20dp"
+        app:customFont="Roboto/Roboto-Regular.ttf"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toRightOf="@+id/feature_icon"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+</com.tplink.hellotp.features.kasacare.planview.featurelistview.KasaCareFeatureItemView>

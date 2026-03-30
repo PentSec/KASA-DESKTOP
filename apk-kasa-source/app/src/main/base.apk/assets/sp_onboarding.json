@@ -1,0 +1,37 @@
+{
+    "multicast" : {
+        "block" : "224",
+        "2g_packets" : 80,
+        "payload": [
+            {"element" : "ssid", "type" : "string"},
+            {"element" : "passphrase", "type" : "string"},
+            {"element" : "security", "type" : "int"},
+            {"element" : "encryption", "type" : "int"}
+        ],
+        "payload_type": [
+            "string",
+            "int"
+        ],
+        "payload_int_mapping": {
+            "security": [
+                "PSK2",
+                "ENT2",
+                "PSK",
+                "ENT",
+                "PSK_AUTO",
+                "NONE"
+            ],
+            "encryption": [
+                "AES",
+                "TKIP",
+                "AUTO",
+                "WEP",
+                "NONE"
+            ]
+        },
+        "port" : 20155
+    },
+    "gap" : 0.01,
+    "repeat" : 3,
+    "frequencies" : [ "2.4GHz" ]
+}

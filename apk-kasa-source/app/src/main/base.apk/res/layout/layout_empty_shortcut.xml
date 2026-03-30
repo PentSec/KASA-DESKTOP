@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="64dp"
+        android:text="@string/widgetui_select_a_shortcut"
+        style="@style/common_text_main_dark_medium_20dp"/>
+    <TextView
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/widgetui_no_shortcuts_sentence"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        style="@style/common_text_main_dark_regular_16dp"/>
+    <ImageView
+        android:background="@drawable/widgetui_no_scenes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"/>
+</LinearLayout>

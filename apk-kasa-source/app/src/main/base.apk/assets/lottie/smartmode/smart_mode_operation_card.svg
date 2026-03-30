@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="320px" height="378px" viewBox="0 0 320 378" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组 4</title>
+    <g id="页面-2" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="5-1-3-05" transform="translate(-20.000000, -110.000000)">
+            <g id="编组-4" transform="translate(20.000000, 110.000000)">
+                <rect id="矩形" fill="#FFFFFF" x="0" y="0" width="320" height="378" rx="10"></rect>
+                <text id="How-To-Turn-On-the-L" font-family="Roboto-Bold, Roboto" font-size="16" font-weight="bold" line-spacing="24" fill="#4F4F4F">
+                    <tspan x="20" y="39">How To Turn On the Light</tspan>
+                </text>
+                <text id="How-To-Turn-Off-the" font-family="Roboto-Bold, Roboto" font-size="16" font-weight="bold" line-spacing="24" fill="#4F4F4F">
+                    <tspan x="20" y="262">How To Turn Off the Light</tspan>
+                </text>
+                <line x1="22" y1="224.5" x2="299.5" y2="224.5" id="路径备份-2" stroke="#7C7C7C" stroke-width="0.5" stroke-dasharray="6"></line>
+                <text id="Trigger" font-family="Roboto-Regular, Roboto" font-size="15" font-weight="normal" fill="#4F4F4F">
+                    <tspan x="20" y="78">Trigger</tspan>
+                </text>
+                <text id="Trigger备份" font-family="Roboto-Regular, Roboto" font-size="15" font-weight="normal" fill="#4F4F4F">
+                    <tspan x="20" y="301">Trigger</tspan>
+                </text>
+                <text id="Brightness" font-family="Roboto-Regular, Roboto" font-size="15" font-weight="normal" fill="#4F4F4F">
+                    <tspan x="20" y="120">Brightness</tspan>
+                </text>
+                <text id="Footer-Text" font-family="Roboto-Regular, Roboto" font-size="13" font-weight="normal" line-spacing="18" fill="#B4B4B4">
+                    <tspan x="20" y="153">The light will automatically turn on at [100%] </tspan>
+                    <tspan x="20" y="171">brightness when [motion is detected /it is dark </tspan>
+                    <tspan x="20" y="189">and motion is detected.]</tspan>
+                </text>
+                <text id="Footer-Text备份" font-family="Roboto-Regular, Roboto" font-size="13" font-weight="normal" line-spacing="18" fill="#B4B4B4">
+                    <tspan x="20" y="334">The light will automatically power  off when no </tspan>
+                    <tspan x="20" y="352">motion is detected for 3minutes.</tspan>
+                </text>
+                <text id="Motion&amp;Dark" font-family="Roboto-Regular, Roboto" font-size="13" font-weight="normal" fill="#7C7C7C">
+                    <tspan x="206.583496" y="78">Motion&amp;Dark</tspan>
+                </text>
+                <text id="No-motion-for-3min" font-family="Roboto-Regular, Roboto" font-size="13" font-weight="normal" fill="#7C7C7C">
+                    <tspan x="169.519531" y="301">No motion for 3min</tspan>
+                </text>
+                <text id="100%" font-family="Roboto-Regular, Roboto" font-size="13" font-weight="normal" fill="#7C7C7C">
+                    <tspan x="250.579102" y="120">100%</tspan>
+                </text>
+                <g id="编组" transform="translate(288.000000, 107.000000)">
+                    <polyline id="Chevron备份" stroke="#DFDFDF" stroke-width="2" points="4.24981818 0.99922428 11.7501818 7.99956367 4.24981818 14.9992243"></polyline>
+                    <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+                </g>
+                <g id="编组" transform="translate(288.000000, 288.000000)">
+                    <polyline id="Chevron备份" stroke="#DFDFDF" stroke-width="2" points="4.24981818 0.99922428 11.7501818 7.99956367 4.24981818 14.9992243"></polyline>
+                    <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+                </g>
+                <g id="编组" transform="translate(288.000000, 65.000000)">
+                    <polyline id="Chevron备份" stroke="#DFDFDF" stroke-width="2" points="4.24981818 0.99922428 11.7501818 7.99956367 4.24981818 14.9992243"></polyline>
+                    <rect id="矩形" x="0" y="0" width="16" height="16"></rect>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

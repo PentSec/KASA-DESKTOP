@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:duration="1000"
+        android:drawable="@drawable/enable_pairing_mode_c400_led_none"/>
+    <item
+        android:duration="1000"
+        android:drawable="@drawable/enable_pairing_mode_c400_led_green"/>
+</animation-list>

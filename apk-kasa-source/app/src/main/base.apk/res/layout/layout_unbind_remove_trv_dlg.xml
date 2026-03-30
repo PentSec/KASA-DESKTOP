@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:gravity="center"
+        android:id="@+id/btn_unbind"
+        android:background="?attr/selectableItemBackground"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/action_unbind"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        style="@style/common_text_main_dark_regular_16dp"/>
+    <View
+        android:background="@color/common_tplink_light_gray_transparent_20"
+        android:layout_height="1dp"
+        style="@style/m6_common_divider"/>
+    <TextView
+        android:textColor="@color/common_iot_red"
+        android:gravity="center"
+        android:id="@+id/btn_unbind_remove"
+        android:background="?attr/selectableItemBackground"
+        android:paddingTop="24dp"
+        android:paddingBottom="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ke110_button_ubind_and_remove"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        style="@style/common_text_main_dark_regular_16dp"/>
+</LinearLayout>

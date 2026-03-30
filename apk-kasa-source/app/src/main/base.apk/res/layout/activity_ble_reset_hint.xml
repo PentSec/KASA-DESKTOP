@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:tag="layout/activity_ble_reset_hint_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:id="@+id/img_back"
+        android:tag="binding_1"
+        android:background="?attr/actionBarItemBackground"
+        android:padding="@dimen/quick_setup_close_new_vi_padding"
+        android:layout_width="@dimen/quick_setup_close_new_vi_width"
+        android:layout_height="@dimen/quick_setup_close_new_vi_width"
+        android:src="@mipmap/back"
+        android:contentDescription="@null"/>
+    <ViewStub
+        android:id="@+id/view_stub_reset_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

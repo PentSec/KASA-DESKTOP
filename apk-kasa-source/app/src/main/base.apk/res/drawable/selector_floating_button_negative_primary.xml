@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape>
+            <corners
+                android:topLeftRadius="@dimen/corner_radius_floating_button"
+                android:topRightRadius="@dimen/corner_radius_floating_button"
+                android:bottomLeftRadius="@dimen/corner_radius_floating_button"
+                android:bottomRightRadius="@dimen/corner_radius_floating_button"/>
+            <solid android:color="@color/button_primary_disabled"/>
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape>
+            <corners
+                android:topLeftRadius="@dimen/corner_radius_floating_button"
+                android:topRightRadius="@dimen/corner_radius_floating_button"
+                android:bottomLeftRadius="@dimen/corner_radius_floating_button"
+                android:bottomRightRadius="@dimen/corner_radius_floating_button"/>
+            <solid android:color="@color/button_negative_primary_pressed"/>
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners
+                android:topLeftRadius="@dimen/corner_radius_floating_button"
+                android:topRightRadius="@dimen/corner_radius_floating_button"
+                android:bottomLeftRadius="@dimen/corner_radius_floating_button"
+                android:bottomRightRadius="@dimen/corner_radius_floating_button"/>
+            <solid android:color="@color/button_negative_primary"/>
+        </shape>
+    </item>
+</selector>

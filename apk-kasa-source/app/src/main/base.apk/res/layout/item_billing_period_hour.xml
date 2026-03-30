@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="1dp"
+    android:layout_width="match_parent"
+    android:layout_height="30dp">
+    <TextView
+        android:textColor="@color/color_4D3C3C43"
+        android:gravity="center"
+        android:id="@+id/tv_hour"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        style="@style/common_text_secondary_regular_14dp"/>
+</FrameLayout>

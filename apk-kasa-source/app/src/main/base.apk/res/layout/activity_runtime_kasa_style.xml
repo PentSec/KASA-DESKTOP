@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_runtime_kasa_style_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar_kasa"/>
+    <androidx.core.widget.NestedScrollView
+        android:tag="binding_1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+        <include
+            android:id="@+id/runtime_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            layout="@layout/layout_view_runtime"/>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

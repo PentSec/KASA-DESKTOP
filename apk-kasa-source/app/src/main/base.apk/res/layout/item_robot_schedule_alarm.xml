@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/item_robot_schedule_alarm_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/iv_robot_schedule_alarm_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginTop="6dp"
+        android:src="@drawable/ic_schedule_alarm"
+        android:layout_marginStart="12dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/tv_schedule_alarm"
+        android:tag="binding_1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:paddingStart="8dp"
+        android:paddingEnd="15dp"
+        app:layout_constraintBottom_toBottomOf="@+id/iv_robot_schedule_alarm_icon"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toEndOf="@+id/iv_robot_schedule_alarm_icon"
+        app:layout_constraintTop_toTopOf="@+id/iv_robot_schedule_alarm_icon"
+        style="@style/common_text_main_dark_regular_14dp"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:gravity="end"
+        android:id="@+id/tv_cancel_cleaning"
+        android:tag="binding_2"
+        android:paddingBottom="6dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/robot_schedule_cancel_cleaning"
+        android:paddingStart="30dp"
+        android:paddingEnd="15dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tv_schedule_alarm"
+        style="@style/common_text_blue_medium_14dp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

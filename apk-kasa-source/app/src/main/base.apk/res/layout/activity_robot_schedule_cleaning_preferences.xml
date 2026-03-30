@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/activity_robot_schedule_cleaning_preferences_0"
+    android:background="@color/robot_common_bg_color"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.iot.widget.ToolBar
+        android:id="@+id/layout_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:rightAlpha="1"
+        app:rightEnabled="false"
+        app:rightText="@string/common_done"
+        app:rightVisible="false"
+        app:toolBarTitle="@string/robot_cleaning_preferences"/>
+    <androidx.core.widget.NestedScrollView
+        android:background="@color/robot_common_bg_color"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="16dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_toolbar"
+        app:layout_constraintVertical_weight="1">
+        <com.tplink.iot.robot.widget.RobotScheduleCleanSettingView
+            android:id="@+id/view_clean_setting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"/>
+    </androidx.core.widget.NestedScrollView>
+    <com.tplink.libbaseui.base.widget.CameraLoadingView
+        android:id="@+id/live_loading_view"
+        android:tag="binding_1"
+        android:padding="12dp"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:loading_block_height="90dp"
+        app:loading_block_width="90dp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

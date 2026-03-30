@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:text="@string/kc110_schedule_options_title"
+        style="@style/BottomSheetTitleText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_schedule_power"
+        android:text="@string/kc110_schedule_options_power"
+        style="@style/BottomSheetButtonTextPrimary"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_schedule_patrol"
+        android:text="@string/kc110_schedule_options_patrol_mode"
+        style="@style/BottomSheetButtonTextPrimary"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_schedule_cancel"
+        android:text="@string/button_cancel"
+        style="@style/BottomSheetButtonTextNegative"/>
+</LinearLayout>

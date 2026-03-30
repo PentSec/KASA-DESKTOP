@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
+    android:layout_marginStart="15dp"
+    android:layout_marginEnd="15dp">
+    <com.tplink.iot.view.ipcamera.sound.AutoProgressView
+        android:id="@+id/auto_progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:aTextSize="@dimen/text_size_16"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:mBackGroundColor="#fff9f9f9"
+        app:mBackGroundTextColor="#ff333333"
+        app:mBackgroundDrawableStartImage="0x7f0814ad"
+        app:mForegroundColor="#ff1bcbff"
+        app:mForegroundDrawableStartImage="0x7f0814ac"
+        app:mForegroundTextColor="#ff333333"
+        app:mText="this is a test custom sound"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

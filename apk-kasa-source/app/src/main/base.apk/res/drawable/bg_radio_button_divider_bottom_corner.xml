@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/white"/>
+            <corners
+                android:bottomLeftRadius="@dimen/common_corner_radius"
+                android:bottomRightRadius="@dimen/common_corner_radius"/>
+        </shape>
+    </item>
+    <item android:left="20dp">
+        <shape>
+            <stroke
+                android:width="0.5dp"
+                android:color="@color/common_iot_divider"/>
+        </shape>
+    </item>
+    <item android:bottom="0.5dp">
+        <ripple android:color="@color/divider_gray">
+            <item>
+                <shape>
+                    <solid android:color="@color/white"/>
+                    <corners
+                        android:bottomLeftRadius="@dimen/common_corner_radius"
+                        android:bottomRightRadius="@dimen/common_corner_radius"/>
+                </shape>
+            </item>
+        </ripple>
+    </item>
+</layer-list>

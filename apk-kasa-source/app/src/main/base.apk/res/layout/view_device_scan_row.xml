@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/device_re_image_top_margin"
+        android:layout_marginBottom="@dimen/device_list_re_image_bottom_margin"
+        android:src="0x7f081237"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="@dimen/device_list_name_font"
+        android:textColor="@color/white"
+        android:id="@+id/device_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/device_list_name_bottom_margin"
+        android:text="@string/range_extender_uppercase"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="@dimen/device_list_detail_2_font"
+        android:textColor="@color/theme_yellow"
+        android:id="@+id/device_mac_addr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/device_list_mac_addr_bottom_margin"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="@dimen/device_list_detail_1_font"
+        android:textColor="@color/theme_blue_3"
+        android:id="@+id/device_type"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/device_list_type_bottom_margin"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+    <ImageButton
+        android:id="@+id/button_configure"
+        android:background="@android:color/transparent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/device_list_button_configure_bottom_margin"
+        android:src="@drawable/button_config"/>
+</LinearLayout>

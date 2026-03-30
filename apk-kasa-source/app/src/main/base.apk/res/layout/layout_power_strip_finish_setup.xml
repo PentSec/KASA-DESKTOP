@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/layout_power_strip_finish_setup_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <TextView
+        android:id="@+id/tv_title"
+        android:paddingBottom="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="?attr/actionBarSize"
+        android:text="Almost Done"
+        android:layout_centerHorizontal="true"
+        style="@style/common_text_main_dark_medium_20dp"/>
+    <TextView
+        android:gravity="center_horizontal"
+        android:id="@+id/tv_subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="@string/quicksetup_plug_connect_complete"
+        android:layout_below="@+id/tv_title"
+        android:layout_centerHorizontal="true"
+        android:paddingStart="30dp"
+        android:paddingEnd="30dp"
+        style="@style/common_light_gray_regular_text_16dp"/>
+    <ImageView
+        android:id="@+id/iv_power_strip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:src="@mipmap/quick_set_up_preview_p300"
+        android:layout_below="@+id/tv_subtitle"
+        android:layout_centerHorizontal="true"/>
+    <Button
+        android:id="@+id/btn_bottom"
+        android:layout_marginBottom="29dp"
+        android:text="@string/quicksetup_success_check_fw"
+        android:layout_alignParentBottom="true"
+        style="@style/m6_common_blue_300_button"/>
+</RelativeLayout>

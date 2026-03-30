@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.google.android.material.tabs.TabLayout
+        android:layout_gravity="center"
+        android:id="@+id/pem_tab_layout"
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        app:tabBackground="@drawable/bg_energy_monitor_view_tabitem"
+        app:tabIndicator="@null"
+        app:tabMode="fixed"
+        app:tabRippleColor="@null"
+        app:tabSelectedTextColor="@color/common_iot_main_blue"
+        app:tabTextAppearance="@style/TabItemTextStyle"
+        app:tabTextColor="#9b9b9b">
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/usage"/>
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/plug_runtime"/>
+    </com.google.android.material.tabs.TabLayout>
+    <com.tplink.libbaseui.base.widget.WrapContentViewPager
+        android:id="@+id/pem_viewpager"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

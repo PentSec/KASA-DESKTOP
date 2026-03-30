@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minWidth="@dimen/min_width_preset_circle">
+    <ImageView
+        android:layout_gravity="center"
+        android:id="@+id/image_preset_state_indicator"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:scaleType="centerInside"
+        android:layout_marginStart="8dp"
+        app:layout_constraintBottom_toBottomOf="@+id/button_preset"
+        app:layout_constraintLeft_toLeftOf="@+id/button_preset"
+        app:layout_constraintTop_toTopOf="@+id/button_preset"/>
+    <com.tplink.hellotp.ui.CheckableImageView
+        android:gravity="center"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/button_preset"
+        android:background="@drawable/shape_preset_circle"
+        android:layout_width="@dimen/camera_preset_item_width"
+        android:layout_height="@dimen/camera_preset_item_width"
+        android:layout_margin="4dp"
+        android:src="0x7f080633"
+        android:scaleType="centerInside"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:layout_gravity="center"
+        android:id="@+id/progress_view"
+        android:visibility="invisible"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        app:cpv_animAutostart="true"
+        app:cpv_color="@color/camera_preset_circle_progress"
+        app:cpv_indeterminate="true"
+        app:cpv_thickness="3dp"
+        app:layout_constraintBottom_toBottomOf="@+id/button_preset"
+        app:layout_constraintLeft_toLeftOf="@+id/button_preset"
+        app:layout_constraintRight_toRightOf="@+id/button_preset"
+        app:layout_constraintTop_toTopOf="@+id/button_preset"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

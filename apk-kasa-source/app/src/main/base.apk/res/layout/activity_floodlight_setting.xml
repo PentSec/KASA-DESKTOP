@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/activity_floodlight_setting_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <include layout="@layout/common_toolbar"/>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <com.tplink.libbaseui.base.widget.ItemSettingLayout
+                android:id="@+id/brightness_setting"
+                android:tag="binding_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:item_bottom_divider_visible="false"
+                app:item_right_arrow_visible="true"
+                app:item_set_info=""
+                app:item_set_info_visible="false"
+                app:item_set_title_hint="@string/brightness_setting"/>
+            <TextView
+                android:background="@color/common_iot_bg"
+                android:paddingTop="14dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:text="@string/flood_manual_control"
+                android:paddingStart="16dp"/>
+            <com.tplink.libbaseui.base.widget.ItemSettingLayout
+                android:id="@+id/flood_light_auto_switch"
+                android:tag="binding_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:item_bottom_divider_visible="false"
+                app:item_right_arrow_visible="true"
+                app:item_set_info=" "
+                app:item_set_info_visible="false"
+                app:item_set_title_hint="@string/flood_light_auto_off"/>
+            <TextView
+                android:background="@color/common_iot_bg"
+                android:paddingTop="14dp"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:text="@string/flood_automatic_control"
+                android:paddingStart="16dp"/>
+            <com.tplink.libbaseui.base.widget.ItemSettingLayout
+                android:id="@+id/auto_trigger_setting"
+                android:tag="binding_3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:item_bottom_divider_visible="true"
+                app:item_right_arrow_visible="true"
+                app:item_set_info=""
+                app:item_set_info_visible="false"
+                app:item_set_title_hint="@string/auto_trigger_setting"/>
+            <com.tplink.libbaseui.base.widget.ItemSettingLayout
+                android:id="@+id/trigger_duration"
+                android:tag="binding_4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:item_bottom_divider_visible="false"
+                app:item_right_arrow_visible="true"
+                app:item_set_info=" "
+                app:item_set_info_visible="false"
+                app:item_set_title_hint="@string/flood_light_trigger_duration"/>
+            <View style="@style/common_divider_block_12dp"/>
+            <com.tplink.libbaseui.base.widget.ItemSettingLayout
+                android:id="@+id/flood_light_schedule"
+                android:tag="binding_5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:item_bottom_divider_visible="false"
+                app:item_right_arrow_visible="true"
+                app:item_set_info=" "
+                app:item_set_info_visible="false"
+                app:item_set_title_hint="@string/flood_light_schedule"/>
+        </LinearLayout>
+    </ScrollView>
+    <com.tplink.libbaseui.base.widget.CameraLoadingView
+        android:layout_gravity="center"
+        android:id="@+id/live_loading_view"
+        android:tag="binding_6"
+        android:padding="12dp"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar"
+        app:loading_block_height="90dp"
+        app:loading_block_width="90dp"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

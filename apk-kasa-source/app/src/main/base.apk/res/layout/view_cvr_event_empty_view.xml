@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="16sp"
+        android:textColor="@color/cvr_empty_event_text_color"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/camera_cvr_event_empty_title"
+        app:customFont="Roboto/Roboto-Medium.ttf"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="14sp"
+        android:textColor="@color/cvr_empty_event_text_color"
+        android:gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="70dp"
+        android:layout_marginRight="70dp"
+        android:text="@string/camera_cvr_event_empty_description"
+        app:customFont="Roboto/Roboto-Regular.ttf"/>
+</LinearLayout>

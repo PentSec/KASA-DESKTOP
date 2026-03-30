@@ -1,0 +1,144 @@
+{
+    "plans": [
+        {
+            "key": "spot",
+            "title": "Spot",
+            "locKey": "loc_kasacare_plan_spot",
+            "ids": [
+                "economy"
+            ],
+            "features": {
+                "default": [
+                    "12-hour-video-history",
+                    "manual-recording"
+                ]
+            },
+            "terms": [
+                {
+                    "key": "spot_plan_termination_term"
+                }
+            ]
+        },
+        {
+            "key": "free",
+            "title": "Basic",
+            "locKey": "loc_kasacare_plan_free",
+            "ids": [
+                "default"
+            ],
+            "features": {
+                "default": [
+                    "2-day-video-history",
+                    "manual-recording"
+                ]
+            },
+            "terms": [
+                {
+                    "key": "free_plan_termination_term"
+                }
+            ]
+        },
+        {
+            "key": "plus",
+            "title": "Plus",
+            "locKey": "loc_kasacare_plan_plus",
+            "ids": [
+                "kc02plm",
+                "kc02ply"
+            ],
+            "features": {
+                "default": [
+                    "14-day-video-history",
+                    "video-summary",
+                    "manual-recording",
+                    "rich-notifications"
+                ]
+            }
+        },
+        {
+            "key": "premium",
+            "title": "Premium",
+            "locKey": "loc_kasacare_plan_premium",
+            "ids": [
+                "kc02prm-freetrial",
+                "kc02prm",
+                "kc02pry",
+                "kc02prm-mock"
+            ],
+            "features": {
+                "default": [
+                    "30-day-video-history",
+                    "video-summary",
+                    "manual-recording",
+                    "rich-notifications"
+                ],
+                "basic": [
+                    "30-day-video-history",
+                    "manual-recording"
+                ]
+            }
+        }
+    ],
+    "features": [
+        {
+            "key": "12-hour-video-history",
+            "locKey": "loc_kasa_care_twelve_hour_storage",
+            "title": "Up to 12 hours of video history"
+        },
+        {
+            "key": "2-day-video-history",
+            "locKey": "loc_kasa_care_two_day_video_history",
+            "title": "Up to 2 days of video history"
+        },
+        {
+            "key": "14-day-video-history",
+            "locKey": "loc_kasa_care_fourteen_day_video_history",
+            "title": "Up to 14 days of video history"
+        },
+        {
+            "key": "30-day-video-history",
+            "locKey": "loc_kasa_care_thirty_day_video_history",
+            "title": "Up to 30 days of video history"
+        },
+        {
+            "key": "video-summary",
+            "locKey": "loc_kasa_care_video_summary",
+            "title": "Video Summary",
+            "descLocKey": "loc_kasa_care_video_summary_desc",
+            "desc": "Review the day’s events with a quick time-lapse synopsis"
+        },
+        {
+            "key": "person-detection",
+            "locKey": "loc_kasa_care_person_detection",
+            "title": "Person Detection"
+        },
+        {
+            "key": "manual-recording",
+            "locKey": "loc_kasa_care_manual_recording",
+            "title": "Manual Recording"
+        },
+        {
+            "key": "rich-notifications",
+            "locKey": "loc_kasa_care_rich_notifications",
+            "title": "Rich Notifications",
+            "descLocKey": "loc_kasa_care_rich_notifications_desc",
+            "desc": "See your camera’s activity in notifications without opening the Kasa app"
+        }
+    ],
+    "terms": [
+        {
+            "key": "spot_plan_termination_term",
+            "locKey": "loc_free_plan_two_year_free_text",
+            "title": "Free for two years after which a subscription is required."
+        },
+        {
+            "key": "free_plan_termination_term",
+            "locKey": "loc_free_plan_two_year_free_text",
+            "title": "Free for two years after which a subscription is required."
+        }
+    ],
+    "settings": {
+        "assetsPath": "https://assets.tplinkra.com/assets/images/app/kasacare",
+        "freeTrialPlanId" : "kc02prm-freetrial"
+    }
+}

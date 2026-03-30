@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/kasa_common_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/titleBarView"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_title="@string/add_device_to_hub"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <TextView
+            android:gravity="center"
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/tv_title"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="@string/add_device_to_hub"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            style="@style/common_text_main_dark_medium_20dp"/>
+        <TextView
+            android:id="@+id/tv_sub_title"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="@string/guard_mode_add_device_sub_title"
+            android:paddingStart="36dp"
+            android:paddingEnd="36dp"
+            style="@style/common_dark_gray_regular_text_14dp"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+        <Button
+            android:id="@+id/btn_later"
+            android:visibility="gone"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="24dp"
+            android:text="@string/common_later"
+            style="@style/iot_common_flat_white_button_with_blue_stroke"/>
+    </LinearLayout>
+</LinearLayout>

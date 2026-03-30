@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/common_topbar">
+    <ImageView
+        android:id="@+id/back_btn"
+        android:layout_alignParentLeft="true"
+        android:layout_centerVertical="true"
+        style="@style/common_topbar_back"/>
+    <TextView
+        android:id="@+id/cancle_txt"
+        android:visibility="gone"
+        android:layout_marginLeft="10dp"
+        android:text="@string/button_cancel"
+        android:layout_alignParentLeft="true"
+        android:layout_centerVertical="true"
+        style="@style/common_topbar_text"/>
+    <TextView
+        android:id="@+id/oper_txt"
+        android:visibility="gone"
+        android:layout_marginRight="10dp"
+        android:text="@string/text_select_all"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        style="@style/common_topbar_text"/>
+    <ImageView
+        android:id="@+id/oper_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:src="0x7f080ed0"
+        android:scaleType="centerInside"
+        android:minWidth="40dp"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"/>
+</RelativeLayout>

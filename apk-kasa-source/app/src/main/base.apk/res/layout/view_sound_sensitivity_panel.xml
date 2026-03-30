@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/min_height_body_text_cell"
+        android:text="@string/kc_camera_sensitivity_sound_sensitivity"
+        style="@style/SectionHeaderText"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:layout_gravity="center_vertical"
+        android:orientation="horizontal"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:text="@string/kc_camera_listen_for_sound"
+            style="@style/CheckBoxTitleText"/>
+        <com.tplink.hellotp.ui.SilentSwitch
+            android:id="@+id/kc_sound_detection_switch"
+            android:background="@android:color/transparent"
+            android:paddingRight="14dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.5"
+            app:theme="@style/SwitchView"/>
+    </LinearLayout>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <include
+        android:id="@+id/sound_sensitivity_choice_box"
+        android:visibility="gone"
+        layout="@layout/view_detection_sensitivity_panel"/>
+</LinearLayout>

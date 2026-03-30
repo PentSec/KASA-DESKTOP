@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:tag="layout/layout_toolbar_trv_left_arrow_center_title_right_iv_0"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    app:layout_constraintTop_toTopOf="parent">
+    <ImageView
+        android:id="@+id/back_iv"
+        android:background="?attr/actionBarItemBackground"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/common_back_selector"
+        android:scaleType="fitXY"
+        android:contentDescription="@null"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="14dp"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:ellipsize="end"
+        android:gravity="center"
+        android:id="@+id/name_tv"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:singleLine="true"
+        android:layout_weight="1"
+        style="@style/kasa_text_toolbar_title_252525_20sp_regular"/>
+    <ImageView
+        android:id="@+id/tool_bar_right_iv"
+        android:background="?attr/actionBarItemBackground"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/ic_dark_copy"
+        android:scaleType="fitXY"
+        android:contentDescription="@null"
+        android:layout_marginStart="13dp"
+        android:layout_marginEnd="20dp"/>
+</LinearLayout>

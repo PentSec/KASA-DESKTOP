@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_wifi_switch_light_on_off_gradually_kasa_style_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar_kasa"/>
+    <TextView
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="17dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginBottom="40dp"
+        android:text="@string/slowly_turn_the_light_on_off_to_reduce_the_strain_on_your_eyes"
+        android:layout_marginHorizontal="20dp"
+        style="@style/common_text_secondary_regular_16dp"/>
+    <com.tplink.iot.widget.trv.ItemSettingLayout2
+        android:id="@+id/item_light_on_gradually"
+        android:tag="binding_1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_bottom_divider_visible="true"
+        app:item_right_annotation="2 seconds"
+        app:item_right_arrow_visible="true"
+        app:item_set_title_hint="@string/fade_on"/>
+    <com.tplink.iot.widget.trv.ItemSettingLayout2
+        android:id="@+id/item_light_off_gradually"
+        android:tag="binding_2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:item_bottom_divider_visible="true"
+        app:item_right_annotation="2 seconds"
+        app:item_right_arrow_visible="true"
+        app:item_set_title_hint="@string/fade_off"/>
+</LinearLayout>

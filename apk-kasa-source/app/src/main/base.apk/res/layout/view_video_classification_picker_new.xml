@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.activitycenterold.list.filterpickernew.pickers.videoclassificationpicker.VideoClassificationPicker xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <View
+        android:id="@+id/top_divider"
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        app:layout_constraintTop_toBottomOf="@+id/title"/>
+    <include
+        android:id="@+id/motion_filter_row_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginStart="10dp"
+        app:layout_constraintTop_toBottomOf="@+id/top_divider"
+        layout="@layout/layout_setting_control_row_view_template"/>
+    <View
+        android:id="@+id/second_divider"
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        app:layout_constraintTop_toBottomOf="@+id/motion_filter_row_view"/>
+</com.tplink.hellotp.features.activitycenterold.list.filterpickernew.pickers.videoclassificationpicker.VideoClassificationPicker>

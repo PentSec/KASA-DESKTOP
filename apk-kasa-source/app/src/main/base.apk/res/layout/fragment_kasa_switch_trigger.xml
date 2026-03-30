@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/fragment_kasa_switch_trigger_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/card_view_under_toolbar_margin_top"
+    style="@style/CustomCardView.CommonWhite">
+    <RadioGroup
+        android:orientation="vertical"
+        android:id="@+id/rg_turn_device"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <RadioButton
+            android:id="@+id/rb_turn_on"
+            android:checked="true"
+            android:text="@string/smart_action_device_turn_on"
+            style="@style/CustomRadioButton.RightBlueCheck"/>
+        <RadioButton
+            android:id="@+id/rb_turn_off"
+            android:text="@string/smart_action_device_turn_off"
+            style="@style/CustomRadioButton.RightBlueCheck.NoDivider"/>
+    </RadioGroup>
+</androidx.cardview.widget.CardView>

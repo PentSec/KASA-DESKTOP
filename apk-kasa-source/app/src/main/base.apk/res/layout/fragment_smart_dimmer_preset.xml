@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/light_gray_5"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:id="@+id/tool_bar_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.ui.ToolbarPlus
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:navigationContentDescription="@string/talkback_back_previous_page"
+            app:tbp_nav_icon="0x7f080d9f"
+            app:tbp_nav_icon_enable_exit_on_click="true"
+            style="@style/AppToolbar">
+            <com.tplink.hellotp.ui.TextViewPlus
+                android:layout_gravity="center"
+                android:id="@+id/toolbar_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/device_detail_presets"
+                app:customFont="Roboto/Roboto-Regular.ttf"
+                style="@style/Toolbar.TitleText"/>
+        </com.tplink.hellotp.ui.ToolbarPlus>
+    </LinearLayout>
+    <View
+        android:id="@+id/drop_shadow"
+        android:background="@drawable/horizontal_drop_shadow_thin"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+    <include
+        android:id="@+id/preset_selector_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        layout="@layout/view_light_preset_selector"/>
+</LinearLayout>

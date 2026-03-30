@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="642" height="642" viewBox="0 0 642 642">
+    <defs>
+        <linearGradient id="a" x1="50%" x2="50%" y1=".554%" y2="100%">
+            <stop offset="0%" stop-color="#B4B4B4"/>
+            <stop offset="100%" stop-color="#4A4A4A"/>
+        </linearGradient>
+        <linearGradient id="b" x1="50%" x2="50%" y1="0%" y2="91.05%">
+            <stop offset="0%" stop-color="#7FE5D9"/>
+            <stop offset="100%" stop-color="#B6F4EE" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="c" x1="50%" x2="50%" y1="90.758%" y2="-13.133%">
+            <stop offset="0%" stop-color="#F2FCFB" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#E0F8F6"/>
+        </linearGradient>
+        <ellipse id="d" cx="92.789" cy="35.736" rx="92.789" ry="35.736"/>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <g transform="translate(227.846 166.143)">
+            <ellipse cx="93.154" cy="297.803" fill="url(#a)" fill-opacity=".3" rx="92.789" ry="35.736"/>
+            <path stroke="#00CCB4" stroke-dasharray="3" stroke-linecap="round" stroke-linejoin="round" stroke-width=".75" d="M100.759 192.475l-6.716 3.848-6.716-3.848-19.616 11.241 26.332 15.09 26.332-15.09-19.616-11.241zM94.067 219.158v30.332l26.288-15.166v-30.331M67.73 203.897v30.395l26.312 15.198"/>
+        </g>
+        <path fill="url(#b)" fill-opacity=".4" d="M52.664 86.938V0L26.332 15.256v86.937z" transform="matrix(1 0 0 -1 295.295 489.023)"/>
+        <path fill="url(#c)" fill-opacity=".5" d="M0 94.043l26.332 15.047V15.047L0 0z" transform="matrix(1 0 0 -1 295.295 489.023)"/>
+        <path fill="#00CCB4" fill-opacity=".5" d="M374.488 347.54v-98.577l-26.287 15.166v98.577z"/>
+        <path fill="#7FE5D9" d="M321.89 362.379v-15.047l13.165 7.523z"/>
+        <path fill="#BFF2EC" d="M295.557 301.564l26.332 15.047v-30.093zM374.553 248.744l-78.996-45.611-26.332 15.203 78.996 45.611z"/>
+        <path fill="#E0F8F6" d="M348.2 263.812l-78.937-45.593v30.395l52.625 30.395v37.994l-26.312-15.198v45.592l26.312 15.198v-15.198l26.313 15.198z"/>
+        <g transform="translate(228.21 428.209)">
+            <mask id="e" fill="#ffffff">
+                <use xlink:href="#d"/>
+            </mask>
+            <use fill="url(#a)" fill-opacity=".3" xlink:href="#d"/>
+            <path fill="#BFF2EC" d="M93.416 45.14L67.084 60.79l26.332 15.071 26.332-15.07z" mask="url(#e)"/>
+            <path fill="#7FE5D9" d="M119.748 91.326V60.814L93.416 76.07v30.512z" mask="url(#e)"/>
+            <path fill="#E0F8F6" d="M67.084 91.326l26.332 15.256V76.07L67.084 60.814z" mask="url(#e)"/>
+        </g>
+    </g>
+</svg>

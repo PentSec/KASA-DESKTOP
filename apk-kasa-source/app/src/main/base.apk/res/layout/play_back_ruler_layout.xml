@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/play_back_ruler_layout_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include
+        android:id="@+id/play_back_ruler"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        layout="@layout/play_back_time_ruler"/>
+</RelativeLayout>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/fragment_switch_custom_action_setting_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/toolbar"
+        android:tag="binding_1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_title="Custom Action"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar">
+        <LinearLayout
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:tag="binding_2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <com.tplink.hellotp.ui.TextViewPlus
+                android:gravity="center_horizontal"
+                android:id="@+id/special_action_description"
+                android:minHeight="100dp"
+                android:text="@string/dimmer_settings_double_tap_description"
+                style="@style/DeviceSettingsDescription"/>
+            <include
+                android:id="@+id/none"
+                layout="@layout/view_settings_cell_with_radio_button"/>
+            <View
+                android:background="@drawable/list_divider_with_margin_20"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"/>
+            <include
+                android:id="@+id/instant_on_off"
+                layout="@layout/view_settings_cell_with_radio_button"/>
+            <View
+                android:background="@drawable/list_divider_with_margin_20"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"/>
+            <include
+                android:id="@+id/gentle_off"
+                layout="@layout/view_settings_cell_with_radio_button"/>
+            <View
+                android:background="@drawable/list_divider_with_margin_20"
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"/>
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

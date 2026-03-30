@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape>
+            <corners android:radius="@dimen/corner_radius_floating_button"/>
+            <solid android:color="@color/button_primary_disabled"/>
+        </shape>
+    </item>
+    <item android:state_checked="false">
+        <layer-list>
+            <item>
+                <shape>
+                    <corners android:radius="@dimen/corner_radius_floating_button"/>
+                    <solid android:color="#80cdcdcd"/>
+                </shape>
+            </item>
+            <item
+                android:left="2dp"
+                android:top="2dp"
+                android:right="2dp"
+                android:bottom="2dp">
+                <shape>
+                    <corners android:radius="38dp"/>
+                    <solid android:color="@color/white"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_checked="true">
+        <shape>
+            <corners android:radius="@dimen/corner_radius_floating_button"/>
+            <solid android:color="@color/button_primary"/>
+        </shape>
+    </item>
+</selector>

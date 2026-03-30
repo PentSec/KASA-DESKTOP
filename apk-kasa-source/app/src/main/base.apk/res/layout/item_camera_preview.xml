@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/item_camera_preview_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <FrameLayout
+        android:id="@+id/video_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="10dp"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="H, 16:9"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+        <com.tplink.libbaseui.base.widget.RoundImageView
+            android:id="@+id/defaultBgImageView"
+            android:tag="binding_1"
+            android:background="@drawable/bg_camera_preview_item"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@mipmap/camera_preview_default_cover"
+            android:scaleType="centerInside"/>
+        <com.tplink.iot.widget.camerapreview.PreviewDisplayView
+            android:id="@+id/previewDisplayView"
+            android:tag="binding_2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

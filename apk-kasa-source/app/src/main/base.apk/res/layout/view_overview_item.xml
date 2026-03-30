@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.camera.activityzone.overview.ActivityZoneOverviewItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="40dp">
+    <FrameLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:gravity="center"
+            android:id="@+id/iv_snapshot"
+            android:layout_width="@dimen/activity_zone_overview_item_width"
+            android:layout_height="@dimen/activity_zone_overview_item_height"
+            android:src="@drawable/ic_overview_place_holder"/>
+        <com.tplink.hellotp.features.devicesettings.camera.activityzone.viewport.ViewPortLayout
+            android:id="@+id/layout_viewport"
+            android:visibility="invisible"
+            android:layout_width="@dimen/activity_zone_overview_item_width"
+            android:layout_height="@dimen/activity_zone_overview_item_height"
+            app:vpl_disable_touch_event="true"/>
+    </FrameLayout>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:gravity="center"
+        android:id="@+id/tv_viewpoint_alias"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        style="@style/TextActivityZoneOverviewAlias"/>
+</com.tplink.hellotp.features.devicesettings.camera.activityzone.overview.ActivityZoneOverviewItemView>

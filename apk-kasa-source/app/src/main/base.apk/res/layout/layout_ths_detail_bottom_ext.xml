@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/item_smart_scene"
+    android:tag="layout/layout_ths_detail_bottom_ext_0"
+    android:background="?attr/selectableItemBackground"
+    android:layout_width="match_parent"
+    android:layout_height="56dp">
+    <TextView
+        android:text="@string/smart_scene_recommend"
+        android:layout_toStartOf="@+id/arrow_smart_scene"
+        style="@style/GuardModeItemTitleText"/>
+    <ImageView
+        android:id="@+id/arrow_smart_scene"
+        android:contentDescription="@null"
+        style="@style/GuardModeItemArrow"/>
+    <View
+        android:layout_alignParentBottom="true"
+        style="@style/common_divider_1dp_margin_start_20dp"/>
+</RelativeLayout>

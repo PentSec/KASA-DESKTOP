@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.ui.CheckableContainerLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="5dp"
+    android:layout_marginBottom="5dp"
+    android:minHeight="@dimen/min_height_body_text_cell">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/text_control_name"
+        android:layout_marginTop="0dp"
+        android:layout_marginBottom="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/text_control_subtext"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
+        style="@style/CheckBoxTitleText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/text_control_subtext"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/text_control_name"
+        app:layout_constraintVertical_chainStyle="packed"
+        style="@style/CheckBoxSubText2"/>
+    <com.tplink.hellotp.ui.CheckableImageView
+        android:layout_gravity="center_vertical"
+        android:id="@+id/checkable"
+        android:paddingLeft="@dimen/padding_left_checkable"
+        android:paddingRight="@dimen/padding_right_checkable"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/radio_button_teal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:id="@+id/progress_control_view"
+        android:visibility="invisible"
+        android:layout_marginRight="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        style="@style/SettingItemControlProgressView"/>
+</com.tplink.hellotp.ui.CheckableContainerLayout>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_kasa_softap_connecting_progress_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.svg.AppSVGImageView
+        android:id="@+id/image_svg_background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"/>
+    <com.tplink.hellotp.ui.lottie.KasaLottieAnimationView
+        android:id="@+id/view_animation"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"/>
+    <com.tplink.hellotp.ui.svg.AppSVGImageView
+        android:id="@+id/image_svg_foreground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"/>
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:layout_gravity="start"
+            android:id="@+id/image_nav_back"
+            android:tag="binding_1"
+            android:visibility="invisible"
+            android:src="@drawable/ic_close_cross"
+            style="@style/NavBackImage"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:id="@+id/text_title"
+            android:layout_marginTop="0dp"
+            style="@style/TitleText"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:id="@+id/text_subtitle"
+            style="@style/BodyText"/>
+    </LinearLayout>
+</FrameLayout>

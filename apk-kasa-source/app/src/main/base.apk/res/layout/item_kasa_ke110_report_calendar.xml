@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.ui.TextViewPlus xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:id="@+id/tv_day_num"
+    android:layout_width="match_parent"
+    android:layout_height="44dp"
+    android:layout_marginLeft="2dp"
+    android:layout_marginTop="5dp"
+    android:layout_marginRight="2dp"
+    android:layout_marginHorizontal="2dp"
+    style="@style/kasa_text_toolbar_title_1d2529_18sp_regular"/>

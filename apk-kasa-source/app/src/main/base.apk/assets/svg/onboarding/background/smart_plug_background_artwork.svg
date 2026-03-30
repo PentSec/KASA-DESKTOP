@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024px" height="1024px" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: sketchtool 52.2 (67145) - http://www.bohemiancoding.com/sketch -->
+    <title>B4048C79-3202-473A-B078-DE5FC0481E6D</title>
+    <desc>Created with sketchtool.</desc>
+    <defs>
+        <rect id="path-1" x="0" y="0" width="1024" height="1024"></rect>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="149.212267%" id="linearGradient-3">
+            <stop stop-color="#EFEFEF" offset="0%"></stop>
+            <stop stop-color="#FFFFFF" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="Background/plug">
+            <g id="Group">
+                <mask id="mask-2" fill="white">
+                    <use xlink:href="#path-1"></use>
+                </mask>
+                <g id="Rectangle-5"></g>
+                <g id="Background" mask="url(#mask-2)">
+                    <g transform="translate(-2246.000000, -2349.000000)">
+                        <g id="wall">
+                            <polygon id="Rectangle-4" fill="url(#linearGradient-3)" points="1204.02583 2608 5902.98131 2608 5902.98131 4329.59424 1204.02583 4329.59424"></polygon>
+                            <g id="fills">
+                                <polygon id="Fill-1" fill="#FAFAFA" points="6149.84511 3126.75695 6149.84511 3260.68299 2600.19483 3265.67058 2600.19483 3131.00564 2609.05603 3131.00564"></polygon>
+                                <polygon id="Fill-3" fill="#FFFFFF" points="2609.97908 2797.75887 2617.91724 0.274894332 2625.48618 0.274894332 6149.84511 0.274894332 6149.84511 3125.83148 6149.84511 3126.7551 2609.05603 3131.00379 2609.05603 3111.97706 2609.79447 2879.96175"></polygon>
+                                <polygon id="Fill-5" fill="#FAFAFA" points="2617.9117 0.276741587 2609.97354 2797.76072 1794.00442 2798.49962 1794.00442 707.036758 1794.00442 680.805728 370.30445 677.665393 370.30445 2799.42325 0.349219591 2799.7927 0.349219591 2799.42325 0.349219591 0.276741587"></polygon>
+                                <polygon id="Fill-7" fill="#FAFAFA" points="2609.97908 2797.75887 2609.79447 2879.96175 1794.00996 2880.70065 1794.00996 2798.49777"></polygon>
+                                <polygon id="Fill-9" fill="#EAEAEA" points="2609.0505 3111.97336 2609.0505 3130.188 2600.18929 3130.188"></polygon>
+                            </g>
+                            <g id="inner-line" transform="translate(0.000000, 2795.001287)" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1794.02472,2.29181216 L2609.56892,1.687525" id="Stroke-50" stroke="#EAEAEA"></path>
+                                <path d="M2600.25494,335.689617 L6149.90523,331.416325" id="Stroke-51" stroke="#CFCFCF"></path>
+                            </g>
+                            <g id="outer-line" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2617.92093,0.339176486 L2608.98588,3129.99647" id="Stroke-63"></path>
+                                <polyline id="Stroke-65" points="2609.33772 2879.06087 1085.61584 2880.34631 0.284606652 2881.26966 0.284606652 2798.538 0.284606652 0.342869863 2625.47141 0.342869863 6149.88573 0.342869863 6149.88573 3124.7925 6149.88573 3259.65618 2600.23544 3264.60531 2600.23544 3130.00017 2609.04127 3111.07161"></polyline>
+                            </g>
+                        </g>
+                        <g id="Big-Lamp" transform="translate(2130.000000, 1558.000000)">
+                            <polygon id="Fill-87" fill="#E8E8E8" points="478.934208 1519.78493 478.934208 1553.79996 477.253574 1556.72154 289.512343 541.530346 293.716528 438.21013"></polygon>
+                            <polygon id="Fill-89" fill="#FFFFFF" points="478.934208 1416.46707 478.934208 1519.78728 293.716528 438.212478 293.716528 435.159835 311.233963 435.864291"></polygon>
+                            <polygon id="Fill-93" fill="#FFFFFF" points="291.385541 434.218212 241.869591 1633.43717 221.549367 1633.90681 229.957736 688.292016 232.059828 457.230442 232.293394 434.68785 232.293394 433.513756"></polygon>
+                            <polygon id="Fill-99" fill="#FFFFFF" points="232.298065 434.68785 232.064499 457.230442 69.0355703 1593.28318 53.6202275 1592.3439 219.685512 434.922668"></polygon>
+                            <polygon id="Fill-101" fill="#F0F0F0" points="232.059828 457.228094 229.957736 688.289668 81.4098864 1591.16746 69.030899 1593.28083"></polygon>
+                            <path d="M241.902291,1633.39725 L244.564941,1630.95514" id="Stroke-726" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M221.521339,1633.81053 L241.911633,1633.38786" id="Stroke-727" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M81.3024462,1591.14633 L230.013791,688.292016" id="Stroke-728" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M232.083184,457.286799 L68.9841859,1593.24561" id="Stroke-729" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M53.657598,1592.45427 L219.629456,434.986069" id="Stroke-730" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <polyline id="Stroke-733" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round" points="289.435267 541.445811 477.308858 1556.92175 478.848402 1553.82061"></polyline>
+                            <path d="M293.679157,438.311102 L244.560269,1630.95514" id="Stroke-734" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M311.299361,435.789149 L478.952893,1416.43889" id="Stroke-744" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M232.298065,433.633514 L221.530681,1633.81523" id="Stroke-746" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M239.36774,1630.95077 L288.535996,436.670027" id="Stroke-748" stroke="#F0F0F0" stroke-linejoin="round"></path>
+                            <path d="M478.945886,1519.77319 L293.874514,437.609499" id="Stroke-760" stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

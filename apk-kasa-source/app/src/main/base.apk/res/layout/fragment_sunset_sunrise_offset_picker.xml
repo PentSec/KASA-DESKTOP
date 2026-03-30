@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/fragment_sunset_sunrise_offset_picker_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="17dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp">
+        <TextView
+            android:textSize="17sp"
+            android:textColor="@color/color_00CCB4"
+            android:gravity="start"
+            android:layout_gravity="start"
+            android:id="@+id/tv_cancel"
+            android:background="?attr/selectableItemBackground"
+            android:layout_width="103dp"
+            android:layout_height="wrap_content"
+            android:text="@string/common_cancel"
+            android:includeFontPadding="false"
+            style="@style/common_text_main_dark_medium_16dp"/>
+        <TextView
+            android:textSize="17sp"
+            android:textColor="@color/color_00CCB4"
+            android:gravity="end"
+            android:layout_gravity="end"
+            android:id="@+id/tv_done"
+            android:background="?attr/selectableItemBackground"
+            android:layout_width="103dp"
+            android:layout_height="wrap_content"
+            android:text="@string/common_done"
+            android:includeFontPadding="false"/>
+    </FrameLayout>
+    <include
+        android:id="@+id/offset_pick_ll"
+        android:visibility="visible"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="21dp"
+        android:layout_marginBottom="84dp"
+        layout="@layout/layout_trv_sunrise_offset_pick"/>
+</LinearLayout>

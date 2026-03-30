@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.activitycenterold.list.filterpicker.pickers.devicefilterpicker.item.DeviceFilterItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/min_height_body_text_cell">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/device_alias"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        style="@style/CheckBoxTitleText"/>
+    <com.tplink.hellotp.ui.CheckableImageView
+        android:id="@+id/checkbox"
+        android:paddingLeft="@dimen/default_android_margin"
+        android:paddingRight="@dimen/default_android_margin"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/selector_check_box_teal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+</com.tplink.hellotp.features.activitycenterold.list.filterpicker.pickers.devicefilterpicker.item.DeviceFilterItemView>

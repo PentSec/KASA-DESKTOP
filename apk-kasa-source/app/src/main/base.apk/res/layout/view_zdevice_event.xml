@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.detail.zdevice.view.ZDeviceLastEventView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:background="@color/pale_grey"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="36dp">
+        <me.grantland.widget.AutofitLayout
+            android:layout_gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="36dp">
+            <com.tplink.hellotp.ui.TextViewPlus
+                android:textSize="15sp"
+                android:gravity="center"
+                android:id="@+id/last_event_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="36dp"
+                android:text="@string/device_last_event"
+                app:customFont="Roboto/Roboto-Medium.ttf"/>
+        </me.grantland.widget.AutofitLayout>
+        <me.grantland.widget.AutofitLayout
+            android:layout_gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="36dp">
+            <com.tplink.hellotp.ui.TextViewPlus
+                android:textSize="15sp"
+                android:textColor="@color/theme_lt_blue"
+                android:gravity="center"
+                android:id="@+id/event_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="36dp"
+                android:text="Opened at 9:20 am"
+                app:customFont="Roboto/Roboto-Medium.ttf"/>
+        </me.grantland.widget.AutofitLayout>
+    </LinearLayout>
+</com.tplink.hellotp.features.device.detail.zdevice.view.ZDeviceLastEventView>

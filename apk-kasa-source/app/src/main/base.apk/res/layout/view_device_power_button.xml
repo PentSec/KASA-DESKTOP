@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.DevicePowerButtonView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:id="@+id/switch_progress"
+        android:visibility="gone"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true"
+        app:cpv_color="@color/mid_gray"
+        app:cpv_indeterminate="true"
+        app:cpv_thickness="3dp"/>
+    <com.tplink.hellotp.ui.CheckableImageView
+        android:id="@+id/device_switch"
+        android:clickable="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/icon_power_button"
+        android:scaleType="centerCrop"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentEnd="true"/>
+</com.tplink.hellotp.features.device.DevicePowerButtonView>

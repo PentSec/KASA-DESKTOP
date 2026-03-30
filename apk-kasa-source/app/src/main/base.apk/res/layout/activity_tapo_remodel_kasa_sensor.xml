@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/fl_content_ext"
+    android:tag="layout/activity_tapo_remodel_kasa_sensor_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"/>

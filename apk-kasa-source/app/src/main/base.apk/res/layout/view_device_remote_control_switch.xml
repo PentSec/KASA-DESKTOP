@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.common.remotecontrol.RemoteControlSwitchView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <FrameLayout
+        android:layout_gravity="right"
+        android:id="@+id/switch_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.ui.SilentSwitch
+            android:id="@+id/bind_switch"
+            android:background="@android:color/transparent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:theme="@style/SwitchView"/>
+    </FrameLayout>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="16sp"
+        android:textColor="@color/warm_grey"
+        android:id="@+id/disable_text"
+        android:visibility="visible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="8dp"
+        android:text="@string/device_settings_remote_control_disabled"
+        android:layout_weight="0.5"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/switch_progress"
+        android:visibility="visible"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        app:cpv_color="@color/mid_gray"
+        app:cpv_indeterminate="true"
+        app:cpv_thickness="3dp"/>
+</com.tplink.hellotp.features.devicesettings.common.remotecontrol.RemoteControlSwitchView>

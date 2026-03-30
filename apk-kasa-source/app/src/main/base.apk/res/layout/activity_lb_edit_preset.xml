@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_gravity="center"
+        android:id="@+id/tool_bar"
+        android:background="@color/white"
+        android:layout_width="match_parent"
+        android:layout_height="54.8dp">
+        <ImageView
+            android:layout_gravity="center"
+            android:id="@+id/back_exit"
+            android:paddingLeft="16dp"
+            android:paddingRight="33dp"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:src="0x7f080d55"
+            android:paddingStart="16dp"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="20sp"
+            android:textColor="@color/dark_gray"
+            android:layout_gravity="center_vertical"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/device_settings_light_presets"
+            android:layout_weight="1"
+            app:customFont="Roboto/Roboto-Regular.ttf"/>
+    </LinearLayout>
+    <View
+        android:id="@+id/shadow"
+        android:background="@drawable/gradient_shadow"
+        android:layout_width="match_parent"
+        android:layout_height="5dp"
+        android:layout_below="@+id/tool_bar"/>
+    <ListView
+        android:id="@+id/activity_lb_edit_preset_listview"
+        android:clickable="false"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/shadow"/>
+</RelativeLayout>

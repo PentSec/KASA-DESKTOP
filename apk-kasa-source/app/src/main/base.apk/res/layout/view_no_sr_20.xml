@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:id="@+id/no_sr20_view"
+    android:background="@color/white_f2"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <include layout="@layout/view_no_sr_20_diagram"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="16sp"
+            android:gravity="center"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:maxWidth="300dp"
+            android:text="@string/smart_action_no_sr20_text_msg"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+        <com.tplink.hellotp.ui.ButtonPlus
+            android:textColor="@drawable/forgot_button_text_selector"
+            android:id="@+id/learn_more_button"
+            android:background="@drawable/button_blue_rounded_corner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="49dp"
+            android:layout_marginTop="29dp"
+            android:layout_marginRight="49dp"
+            android:text="@string/button_learn_more_uppercase"
+            app:customFont="Roboto/Roboto-Regular.ttf"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textColor="@color/dark_blue_highlight"
+            android:id="@+id/add_smart_router_text"
+            android:paddingBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="21dp"
+            android:text="@string/smart_action_no_sr20_add_smart_home"
+            app:customFont="Roboto/Roboto-Medium.ttf"/>
+    </LinearLayout>
+</ScrollView>

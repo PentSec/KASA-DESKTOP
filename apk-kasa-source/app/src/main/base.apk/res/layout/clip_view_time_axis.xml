@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/color_404040"
+    android:layout_width="match_parent"
+    android:layout_height="144dp">
+    <com.tplink.iot.view.ipcamera.widget.timeaxis.TimeAxisHorizontalScrollView
+        android:id="@+id/time_axis_scrollview"
+        android:scrollbars="none"
+        android:layout_width="match_parent"
+        android:layout_height="134dp"
+        android:fillViewport="false"
+        android:layout_alignParentBottom="true">
+        <com.tplink.iot.view.ipcamera.widget.timeaxis.TimeAxisScaleView
+            android:id="@+id/time_axis_scaleview"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            app:backgroundColor="@color/color_404040"
+            app:blankColor="@color/color_8e9dad"
+            app:defaultZoomRatio="4"
+            app:maxZoomRatio="72"
+            app:recordAreaHeight="56dp"
+            app:recordAreaMarginBottom="4dp"
+            app:recordAreaMarginTop="64dp"
+            app:scaleMarkColor="@color/color_404040"
+            app:scaleMarkHeight="24dp"
+            app:scaleMarkMinorColor="@color/color_404040"
+            app:scaleMarkWidth="1dp"
+            app:scaleTextColor="@color/playback_time_axis_text"
+            app:scaleTextLineMode="true"
+            app:scaleTextMarginTop="2dp"
+            app:scaleTextSize="12dp"/>
+    </com.tplink.iot.view.ipcamera.widget.timeaxis.TimeAxisHorizontalScrollView>
+    <com.tplink.iot.view.ipcamera.widget.timeaxis.SelectionRect
+        android:id="@+id/selection_rect_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:borderColor="@color/white"
+        app:borderWidth="2dp"
+        app:horizontalSpace="12dp"/>
+</RelativeLayout>

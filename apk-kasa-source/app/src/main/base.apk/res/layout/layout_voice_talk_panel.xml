@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/layout_voice_talk_panel_0"
+    android:layout_width="190dp"
+    android:layout_height="92dp">
+    <ImageView
+        android:id="@+id/call_button"
+        android:tag="binding_1"
+        android:layout_width="76dp"
+        android:layout_height="76dp"
+        android:src="0x7f08091e"
+        android:layout_centerInParent="true"/>
+    <com.tplink.libbaseui.base.widget.RippleLayout
+        android:id="@+id/ripple_layout"
+        android:tag="binding_2"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_centerInParent="true"
+        app:speradius="50dp">
+        <ImageButton
+            android:id="@+id/talk_button"
+            android:tag="binding_3"
+            android:background="@drawable/talk_button_background"
+            android:layout_width="76dp"
+            android:layout_height="76dp"
+            android:layout_centerInParent="true"/>
+    </com.tplink.libbaseui.base.widget.RippleLayout>
+    <ImageView
+        android:id="@+id/speaker_button"
+        android:tag="binding_4"
+        android:layout_width="41dp"
+        android:layout_height="41dp"
+        android:button="@null"
+        android:layout_centerVertical="true"/>
+    <ImageView
+        android:id="@+id/microphone_button"
+        android:tag="binding_5"
+        android:layout_width="41dp"
+        android:layout_height="41dp"
+        android:button="@null"
+        android:layout_centerVertical="true"/>
+</RelativeLayout>

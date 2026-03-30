@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/titleBarView"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tbv_nav_action_text="@string/button_skip"
+        app:tbv_title="@string/smart_control"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <com.tplink.hellotp.ui.lottie.KasaLottieAnimationView
+        android:id="@+id/view_animation"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:scaleType="centerCrop"
+        android:adjustViewBounds="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/text_subtitle"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/text_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="38dp"
+        android:layout_marginTop="83dp"
+        android:layout_marginRight="38dp"
+        android:text="@string/smart_control_empty_msg"
+        android:lineSpacingExtra="7sp"
+        app:layout_constraintTop_toTopOf="parent"
+        style="@style/ScheduleListEmptyText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_primary"
+        android:layout_marginBottom="30dp"
+        android:text="@string/create_rule"
+        android:maxLines="1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        style="@style/FloatingButton"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

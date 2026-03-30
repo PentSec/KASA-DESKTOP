@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textSize="17sp"
+        android:textColor="@color/blue_robins_egg"
+        android:layout_gravity="start"
+        android:id="@+id/tv_cancel"
+        android:padding="5dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11dp"
+        android:text="@string/button_cancel"
+        android:fontFamily="sans-serif-medium"
+        android:layout_marginStart="15dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <TextView
+        android:textSize="17sp"
+        android:textColor="@color/blue_robins_egg"
+        android:layout_gravity="end"
+        android:id="@+id/tv_done"
+        android:padding="5dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11dp"
+        android:text="@string/button_done"
+        android:fontFamily="sans-serif-medium"
+        android:layout_marginEnd="15dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <com.tplink.hellotp.features.device.schedule.builder.ui.timepicker.TimePickerSlidingPanel
+        android:orientation="vertical"
+        android:id="@+id/time_picker_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@+id/tv_cancel">
+        <include layout="@layout/layout_time_picker_panel"/>
+    </com.tplink.hellotp.features.device.schedule.builder.ui.timepicker.TimePickerSlidingPanel>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <View
+        android:background="@color/warm_grey_50"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="54dp">
+        <CheckBox
+            android:id="@+id/check_box"
+            android:layout_width="28dp"
+            android:layout_height="22dp"
+            android:layout_marginLeft="@dimen/default_android_margin"
+            android:button="@drawable/check_box_big_blue_check"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textColor="@color/black"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/default_android_margin"
+            android:text="@string/wan_manual_setup_clone_mac"
+            app:customFont="Roboto/Roboto-Regular.ttf"/>
+    </LinearLayout>
+    <View
+        android:background="@color/warm_grey_50"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+</LinearLayout>

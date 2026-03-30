@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="72dp"
+    android:width="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M16,25.922a20,19.922 0,1 0,40 0a20,19.922 0,1 0,-40 0z"
+        android:strokeColor="#828283"
+        android:strokeWidth="1"
+        android:fillType="nonZero"/>
+    <path
+        android:fillColor="@drawable/_ic_tapo_bulb_kasa_style__0_res_0x7f0800f2"
+        android:pathData="M35.421,9.26C36.071,9.26 36.712,9.301 37.34,9.381C28.683,10.345 21.753,17.005 20.416,25.512C20.381,25.099 20.364,24.681 20.364,24.259C20.364,15.975 27.105,9.26 35.421,9.26Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:strokeAlpha="0.5"
+        android:fillAlpha="0.5"
+        android:fillType="nonZero"/>
+    <path
+        android:fillColor="#f5f5f5"
+        android:pathData="M42.78,58.134L41.814,62.193C41.734,62.533 41.593,62.855 41.399,63.145L41.399,63.145L40.979,63.773C40.754,64.11 40.374,64.313 39.968,64.313L39.968,64.313L32.574,64.313C32.178,64.313 31.807,64.12 31.579,63.796L31.579,63.796L31.167,63.21C30.935,62.879 30.773,62.503 30.693,62.107L30.693,62.107L29.886,58.134L42.78,58.134Z"
+        android:strokeColor="#828283"
+        android:strokeWidth="1"
+        android:fillType="nonZero"/>
+    <path
+        android:fillColor="#f5f5f5"
+        android:pathData="M20.553,38.055C22.748,41.588 24.114,44.188 24.651,45.854C26.146,50.498 26.269,53.852 26.566,55.27C26.566,55.461 27.095,56.4 28.154,58.087L44.306,58.087C45.238,56.409 45.72,55.47 45.75,55.27C45.953,53.917 45.985,52.49 47.558,45.854C47.955,44.178 49.263,41.578 51.48,38.055L20.553,38.055Z"
+        android:strokeColor="#828283"
+        android:strokeWidth="1"
+        android:fillType="nonZero"/>
+</vector>

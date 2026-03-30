@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.camera.resolution.view.KCResolutionChoiceView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/image_preview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="0x7f0804a4"
+        android:scaleType="fitXY"/>
+    <include
+        android:id="@+id/best_quality"
+        layout="@layout/layout_setting_control_row_view_with_checkable_template"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <include
+        android:id="@+id/better_quality"
+        layout="@layout/layout_setting_control_row_view_with_checkable_template"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+    <include
+        android:id="@+id/good_quality"
+        layout="@layout/layout_setting_control_row_view_with_checkable_template"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+</com.tplink.hellotp.features.devicesettings.camera.resolution.view.KCResolutionChoiceView>

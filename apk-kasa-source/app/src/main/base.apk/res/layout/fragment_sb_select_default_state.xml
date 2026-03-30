@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/screen_background"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/titleBarView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/list_view_default_states"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/titleBarView"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:id="@+id/tvEmptyPresets"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:text="@string/scene_empty_preset"
+        app:customFont="Roboto/Roboto-Regular.ttf"
+        app:layout_constraintTop_toBottomOf="@+id/list_view_default_states"
+        style="@style/SettingBodyDescription"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

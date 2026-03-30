@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/activity_kasa_login_0"
+    android:background="@color/screen_background"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/title_bar_view"
+        android:tag="binding_1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_title="@string/cloud_onboarding_log_in_title"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <include
+        android:id="@+id/layout_register_email"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/title_bar_view"
+        layout="@layout/view_user_email"/>
+    <include
+        android:id="@+id/layout_register_password"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_register_email"
+        layout="@layout/view_user_password"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:gravity="end"
+        android:id="@+id/tv_forgot_password"
+        android:padding="20dp"
+        android:layout_width="wrap_content"
+        android:text="@string/cloud_forgot_password"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layout_register_password"
+        style="@style/HighlightedText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:enabled="false"
+        android:layout_gravity="center"
+        android:id="@+id/login_button"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginRight="20dp"
+        android:layout_marginBottom="20dp"
+        android:text="@string/cloud_log_in_button"
+        app:layout_constraintBottom_toBottomOf="parent"
+        style="@style/FloatingButton"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

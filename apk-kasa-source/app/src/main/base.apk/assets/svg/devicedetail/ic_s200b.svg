@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024px" height="1024px" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>S200B</title>
+    <defs>
+        <linearGradient x1="0%" y1="106.762603%" x2="0%" y2="0%" id="linearGradient-1">
+            <stop stop-color="#F9F9F9" offset="0%"></stop>
+            <stop stop-color="#E4E4E4" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="S200B" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="编组-4" transform="translate(437.000000, 437.000000)">
+            <g id="编组">
+                <rect id="矩形" fill="#FFFFFF" x="0" y="0" width="150" height="150" rx="75"></rect>
+                <path d="M75,-0.35 C33.3853441,-0.35 -0.35,33.3853441 -0.35,75 C-0.35,116.614656 33.3853441,150.35 75,150.35 C116.614656,150.35 150.35,116.614656 150.35,75 C150.35,33.3853441 116.614656,-0.35 75,-0.35 Z M75,0.35 C116.228057,0.35 149.65,33.7719434 149.65,75 C149.65,116.228057 116.228057,149.65 75,149.65 C33.7719434,149.65 0.35,116.228057 0.35,75 C0.35,33.7719434 33.7719434,0.35 75,0.35 Z" id="矩形" fill="#828283" fill-rule="nonzero"></path>
+            </g>
+            <circle id="椭圆形" fill="url(#linearGradient-1)" cx="74.9999991" cy="74.9999991" r="53.9772719"></circle>
+        </g>
+    </g>
+</svg>

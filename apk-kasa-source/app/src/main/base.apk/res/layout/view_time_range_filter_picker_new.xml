@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.activitycenterold.list.filterpickernew.pickers.timerangepicker.TimeRangeFilterPicker xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/min_height_body_text_cell"
+            android:text="@string/text_basic_uppercase"
+            style="@style/SectionHeaderText"/>
+        <View
+            android:id="@+id/top_divider"
+            android:background="@drawable/list_divider_with_margin_20"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"/>
+        <include
+            android:id="@+id/view_time_filter_row"
+            layout="@layout/layout_setting_control_row_view_template"/>
+    </LinearLayout>
+</com.tplink.hellotp.features.activitycenterold.list.filterpickernew.pickers.timerangepicker.TimeRangeFilterPicker>

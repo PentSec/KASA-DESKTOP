@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/text_title"
+        style="@style/BottomSheetTitleText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/text_subtitle"
+        style="@style/BottomSheetSubText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:layout_gravity="center"
+        android:id="@+id/button_primary"
+        android:layout_width="match_parent"
+        style="@style/FloatingButtonWithBorder"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/button_secondary"
+        style="@style/BottomSheetButtonTextNegative"/>
+</LinearLayout>

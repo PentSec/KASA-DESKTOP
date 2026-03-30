@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:duration="500"
+        android:drawable="@drawable/t315_connect_kasa"/>
+    <item
+        android:duration="500"
+        android:drawable="@drawable/t315_disconnect_kasa"/>
+</animation-list>

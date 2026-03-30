@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:padding="8dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <com.tplink.libbaseui.base.widget.SelectableColorPointView
+        android:layout_gravity="center"
+        android:id="@+id/selectable_color_point"
+        android:visibility="gone"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        app:gap_width="2dp"
+        app:halo_width="2dp"/>
+    <com.tplink.iot.devices.lightstrip.widget.ColorPaintingRingView
+        android:layout_gravity="center"
+        android:id="@+id/color_painting_ring"
+        android:visibility="gone"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        app:gap_width="2dp"
+        app:halo_width="2dp"
+        app:ring_width="6dp"/>
+    <com.tplink.iot.devices.lightstrip.widget.ColorEffectPlateView
+        android:layout_gravity="center"
+        android:id="@+id/color_effect_plate"
+        android:visibility="gone"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        app:gap_width="2dp"
+        app:halo_width="2dp"/>
+    <com.tplink.iot.devices.lightstrip.widget.CircleEffectImageView
+        android:layout_gravity="center"
+        android:id="@+id/circle_effect_image"
+        android:visibility="gone"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        app:gap_width="2dp"
+        app:halo_width="2dp"/>
+</FrameLayout>

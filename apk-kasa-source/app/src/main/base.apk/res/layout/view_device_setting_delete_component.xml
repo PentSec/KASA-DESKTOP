@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.devicesettings.common.deletedevice.DeleteDeviceComponentView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="23dp"
+    android:layout_marginBottom="9dp">
+    <View
+        android:background="@color/mid_gray"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+    <FrameLayout
+        android:layout_gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="16sp"
+            android:textColor="@color/scarlet"
+            android:gravity="center"
+            android:id="@+id/delete_button_text"
+            android:background="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:text="@string/device_settings_delete_device"
+            app:customFont="Roboto/Roboto-Light.ttf"/>
+        <com.github.rahatarmanahmed.cpv.CircularProgressView
+            android:layout_gravity="center"
+            android:id="@+id/progress_indicator"
+            android:visibility="gone"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            app:cpv_animAutostart="true"
+            app:cpv_color="@color/mid_gray"
+            app:cpv_indeterminate="true"
+            app:cpv_thickness="4dp"/>
+    </FrameLayout>
+    <View
+        android:background="@color/mid_gray"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+</com.tplink.hellotp.features.devicesettings.common.deletedevice.DeleteDeviceComponentView>

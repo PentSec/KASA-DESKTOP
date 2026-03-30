@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_kasa_trv_set_boost_temperature_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.tplink.hellotp.ui.titlebar.TitleBarView
+        android:id="@+id/titleBarView"
+        android:tag="binding_1"
+        app:tbv_nav_action_text="@string/common_save"
+        app:tbv_nav_icon="@drawable/ic_arrow_back"
+        app:tbv_nav_icon_enable_exit_on_click="true"
+        app:tbv_title="@string/boost_duration"
+        style="@style/TitleBarView">
+        <include layout="@layout/layout_common_title_bar_template"/>
+    </com.tplink.hellotp.ui.titlebar.TitleBarView>
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_kasa_ke110_boost_setting_guide"
+                android:scaleType="fitXY"
+                android:contentDescription="@null"/>
+            <TextView
+                android:textSize="13sp"
+                android:textColor="@color/color_B4B4B4"
+                android:id="@+id/tv_guide_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="20dp"
+                android:text="@string/boost_guide_content"
+                android:layout_marginHorizontal="20dp"
+                style="@style/common_light_gray_regular_text_14dp"/>
+            <TextView
+                android:textSize="13sp"
+                android:textColor="@color/color_00CCB4"
+                android:id="@+id/tv_how_to_start"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginHorizontal="20dp"
+                style="@style/common_light_gray_regular_text_14dp"/>
+            <TextView
+                android:textSize="13sp"
+                android:textColor="@color/color_7C7C7C"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="40dp"
+                android:layout_marginRight="20dp"
+                android:text="@string/boost_duration"
+                android:layout_marginHorizontal="20dp"
+                style="@style/common_light_gray_regular_text_14dp"/>
+            <View
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginRight="20dp"
+                android:layout_marginHorizontal="20dp"
+                style="@style/common_divider_1dp"/>
+            <RadioGroup
+                android:orientation="vertical"
+                android:id="@+id/rg_sensor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <com.tplink.libtpcontrols.materialnormalcompat.radio.TPRadioButton
+                    android:id="@+id/sensor_10_min"
+                    android:checked="true"
+                    android:drawableEnd="@drawable/common_rb_bg_kasa_style"
+                    style="@style/TPRadioButtonStyle"/>
+                <View style="@style/common_divider_1dp_margin_start_20dp"/>
+                <com.tplink.libtpcontrols.materialnormalcompat.radio.TPRadioButton
+                    android:id="@+id/sensor_20_min"
+                    android:drawableEnd="@drawable/common_rb_bg_kasa_style"
+                    style="@style/TPRadioButtonStyle"/>
+                <View style="@style/common_divider_1dp_margin_start_20dp"/>
+                <com.tplink.libtpcontrols.materialnormalcompat.radio.TPRadioButton
+                    android:id="@+id/sensor_30_min"
+                    android:drawableEnd="@drawable/common_rb_bg_kasa_style"
+                    style="@style/TPRadioButtonStyle"/>
+                <View style="@style/common_divider_1dp_margin_start_20dp"/>
+                <com.tplink.libtpcontrols.materialnormalcompat.radio.TPRadioButton
+                    android:id="@+id/sensor_45_min"
+                    android:drawableEnd="@drawable/common_rb_bg_kasa_style"
+                    style="@style/TPRadioButtonStyle"/>
+                <View style="@style/common_divider_1dp_margin_start_20dp"/>
+                <com.tplink.libtpcontrols.materialnormalcompat.radio.TPRadioButton
+                    android:id="@+id/sensor_60_min"
+                    android:drawableEnd="@drawable/common_rb_bg_kasa_style"
+                    style="@style/TPRadioButtonStyle"/>
+                <View style="@style/common_divider_1dp_margin_start_20dp"/>
+                <com.tplink.libtpcontrols.materialnormalcompat.radio.TPRadioButton
+                    android:id="@+id/sensor_120_min"
+                    android:drawableEnd="@drawable/common_rb_bg_kasa_style"
+                    style="@style/TPRadioButtonStyle"/>
+                <View style="@style/common_divider_1dp_margin_start_20dp"/>
+            </RadioGroup>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

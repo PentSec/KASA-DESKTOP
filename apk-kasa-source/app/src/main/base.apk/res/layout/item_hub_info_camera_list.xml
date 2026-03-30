@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="60dp">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="17sp"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/tv_alias"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:text="@string/wifi_setup_multiple_devices_title"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="20dp"
+        style="@style/SettingControlNameText"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="17sp"
+        android:layout_gravity="center_vertical"
+        android:id="@+id/tv_online_state"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="20dp"
+        android:text="@string/device_offline"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="20dp"
+        style="@style/SettingControlValueText"/>
+</RelativeLayout>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <size
+                android:height="150dp"
+                android:width="150dp"/>
+            <stroke
+                android:width="10dp"
+                android:color="@color/button_swipe_audio_alert_thumb_border"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <padding
+                android:left="2dp"
+                android:top="2dp"
+                android:right="2dp"
+                android:bottom="2dp"/>
+            <solid android:color="#00cccccc"/>
+            <size
+                android:height="126dp"
+                android:width="126dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <padding
+                android:left="2dp"
+                android:top="2dp"
+                android:right="2dp"
+                android:bottom="2dp"/>
+            <solid android:color="#10cccccc"/>
+            <size
+                android:height="126dp"
+                android:width="126dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <padding
+                android:left="2dp"
+                android:top="2dp"
+                android:right="2dp"
+                android:bottom="2dp"/>
+            <solid android:color="#20cccccc"/>
+            <size
+                android:height="126dp"
+                android:width="126dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <padding
+                android:left="2dp"
+                android:top="2dp"
+                android:right="2dp"
+                android:bottom="2dp"/>
+            <solid android:color="#30cccccc"/>
+            <size
+                android:height="126dp"
+                android:width="126dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <padding
+                android:left="2dp"
+                android:top="2dp"
+                android:right="2dp"
+                android:bottom="2dp"/>
+            <solid android:color="#50cccccc"/>
+            <size
+                android:height="126dp"
+                android:width="126dp"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <size
+                android:height="126dp"
+                android:width="126dp"/>
+            <solid android:color="@color/button_swipe_audio_alert_thumb"/>
+        </shape>
+    </item>
+    <item
+        android:gravity="center"
+        android:drawable="@drawable/ic_audio_alert"
+        android:left="45dp"
+        android:top="45dp"
+        android:right="45dp"
+        android:bottom="45dp">
+        <size
+            android:height="36dp"
+            android:width="39dp"/>
+    </item>
+</layer-list>

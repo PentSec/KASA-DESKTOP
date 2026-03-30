@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <view
+        android:layout_gravity="top"
+        android:id="@+id/snackbar"
+        android:background="@color/transparent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        class="com.tplink.iot.view.ipcamera.widget.topsnackbar.TNotificationSnackbar$SnackbarLayout"
+        style="@style/Widget.Design.Snackbar"/>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

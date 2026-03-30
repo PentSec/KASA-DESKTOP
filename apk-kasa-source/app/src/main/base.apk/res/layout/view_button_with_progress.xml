@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.ui.ButtonWithProgressView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/button_lt_blue_background"
+    android:layout_width="match_parent"
+    android:layout_height="60dp">
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="18sp"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:id="@+id/button_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="@string/button_save_uppercase"
+        android:layout_centerInParent="true"
+        app:customFont="Roboto/Roboto-Medium.ttf"/>
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:id="@+id/progress_indicator"
+        android:visibility="gone"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_centerInParent="true"
+        app:cpv_animAutostart="true"
+        app:cpv_color="@color/muted_blue"
+        app:cpv_indeterminate="true"
+        app:cpv_thickness="4dp"/>
+</com.tplink.hellotp.ui.ButtonWithProgressView>

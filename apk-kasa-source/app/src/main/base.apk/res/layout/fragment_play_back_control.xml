@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rv_control_container"
+    android:tag="layout/fragment_play_back_control_0"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include
+        android:id="@+id/play_back_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/play_back_top_bar"/>
+    <include
+        android:id="@+id/play_back_ruler_layout"
+        android:layout_width="match_parent"
+        android:layout_height="89dp"
+        android:layout_below="@+id/play_back_top_bar"
+        layout="@layout/play_back_ruler_layout"/>
+    <include
+        android:id="@+id/play_back_date_selector"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/play_back_top_bar"
+        android:layout_alignParentBottom="true"
+        layout="@layout/play_back_date_selector"/>
+    <include
+        android:id="@+id/snapshot_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/play_back_ruler_layout"
+        layout="@layout/layout_playback_snapshot_list"/>
+    <include
+        android:id="@+id/record_type_hint"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/play_back_ruler_layout"
+        layout="@layout/layout_playback_record_type_hint"/>
+    <com.tplink.libbaseui.base.widget.CameraLoadingView
+        android:id="@+id/loading_view"
+        android:tag="binding_1"
+        android:background="@color/loading_progress_background"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="46dp"/>
+</RelativeLayout>

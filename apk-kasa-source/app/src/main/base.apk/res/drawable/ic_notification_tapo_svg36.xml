@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="36dp"
+    android:width="36dp"
+    android:viewportWidth="36"
+    android:viewportHeight="36">
+    <path
+        android:fillColor="@drawable/_ic_notification_tapo_svg36__0_res_0x7f080086"
+        android:pathData="M9.1557,13.2883L18,7L18,7L18.5784,7.4126L23.4068,10.9148L13.7541,18.4134C13.3791,18.7047 13.1597,19.1529 13.1597,19.6278L13.1597,29L13.1597,29L8.4646,29C7.6557,29 7,28.3443 7,27.5354L7,17.466C7,15.8066 7.8033,14.2498 9.1557,13.2883Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+    <path
+        android:fillColor="@drawable/_ic_notification_tapo_svg36__1_res_0x7f080087"
+        android:pathData="M26.8417,13.2766L18.6238,7.4416L18.6238,7.4416L17.8382,8.2585C15.9602,10.2114 16.0209,13.3168 17.9737,15.1948C18.0976,15.3139 18.2276,15.4264 18.3632,15.5319L22.0717,18.4149C22.4467,18.7064 22.6659,19.1548 22.6657,19.6297L22.661,29L22.661,29L27.5354,29C28.3443,29 29,28.3443 29,27.5354L29,17.4562C29,15.7957 28.1956,14.238 26.8417,13.2766Z"
+        android:strokeColor="#00000000"
+        android:strokeWidth="1"
+        android:fillType="evenOdd"/>
+</vector>

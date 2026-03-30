@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <layer-list>
+            <item>
+                <shape>
+                    <stroke
+                        android:width="@dimen/pill_button_border_thickness"
+                        android:color="@color/black_20"/>
+                    <corners android:radius="@dimen/pill_button_corner_radius"/>
+                </shape>
+            </item>
+            <item
+                android:id="@+id/fill_shape"
+                android:left="@dimen/pill_button_border_thickness"
+                android:top="@dimen/pill_button_border_thickness"
+                android:right="@dimen/pill_button_border_thickness"
+                android:bottom="@dimen/pill_button_border_thickness">
+                <shape>
+                    <solid android:color="@color/white"/>
+                    <corners android:radius="@dimen/pill_button_corner_radius"/>
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

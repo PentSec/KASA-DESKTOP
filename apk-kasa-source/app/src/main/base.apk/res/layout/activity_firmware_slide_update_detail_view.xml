@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <View style="@style/common_divider_block_8dp"/>
+    <LinearLayout
+        android:orientation="vertical"
+        android:id="@+id/ll_update_header"
+        android:visibility="visible"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:orientation="horizontal"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp">
+            <ImageView
+                android:layout_gravity="top"
+                android:id="@+id/iv_header_icon"
+                android:visibility="gone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:layout_marginEnd="8dp"/>
+            <TextView
+                android:textColor="@color/common_iot_green"
+                android:layout_gravity="center_vertical"
+                android:id="@+id/tv_update_part_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/firmware_update_success"
+                style="@style/common_text_secondary_regular_14dp"/>
+        </LinearLayout>
+        <TextView
+            android:textColor="@color/common_iot_light_black"
+            android:id="@+id/tv_updated_failed_tips"
+            android:paddingBottom="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/firmware_update_fail_desc"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            style="@style/common_text_secondary_regular_14dp"/>
+        <View style="@style/common_divider_1dp_margin_start_20dp"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_view"
+        android:scrollbars="none"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:state_checked="false"
+        android:drawable="@drawable/avd_button_mid_siren_primed"
+        app:state_progress="true"/>
+    <item
+        android:state_checked="true"
+        android:drawable="@drawable/ic_button_mid_siren_primed_on"
+        app:state_progress="true"/>
+    <item
+        android:state_checked="true"
+        android:state_pressed="true"
+        android:drawable="@drawable/ic_button_mid_siren_primed_on_pressed"/>
+    <item
+        android:state_checked="true"
+        android:drawable="@drawable/ic_button_mid_siren_primed_on"/>
+    <item
+        android:state_pressed="true"
+        android:drawable="@drawable/ic_button_mid_siren_primed_pressed"/>
+    <item android:drawable="@drawable/avd_button_mid_siren_primed"/>
+</selector>

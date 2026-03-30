@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.activitycenterold.list.items.cameraclipitem.SnapshotImageView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="16dp">
+    <ImageView
+        android:id="@+id/snapshot_image_view"
+        android:background="@drawable/notification_iamgeview_background"
+        android:layout_width="match_parent"
+        android:layout_height="154dp"
+        android:scaleType="fitXY"/>
+    <com.github.rahatarmanahmed.cpv.CircularProgressView
+        android:id="@+id/progress_indicator"
+        android:visibility="gone"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_centerInParent="true"
+        app:cpv_animAutostart="true"
+        app:cpv_color="@color/white"
+        app:cpv_indeterminate="true"
+        app:cpv_thickness="3dp"/>
+    <ImageView
+        android:id="@+id/load_succeed_view"
+        android:visibility="gone"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:src="0x7f080d7f"
+        android:layout_centerInParent="true"/>
+</com.tplink.hellotp.features.activitycenterold.list.items.cameraclipitem.SnapshotImageView>

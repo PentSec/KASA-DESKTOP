@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.quickresponse.QuickResponseMessageView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:btnClickPlayAnimAssets="lottie/quickresponse/qrm_button_white_shape_transition.json"
+    app:btnClickStopAnimAssets="lottie/quickresponse/qrm_button_gray_shape_transition.json"
+    app:normalBackground="@drawable/bg_quick_response_text_normal"
+    app:normalTextColor="@color/white"
+    app:normalTextSize="13sp"
+    app:playingBackground="@drawable/bg_quick_response_text_playing"
+    app:playingTextColor="@color/gray_matterhorn"/>

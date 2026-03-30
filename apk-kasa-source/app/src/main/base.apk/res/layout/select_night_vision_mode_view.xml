@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/screen_background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/ContentScrollView">
+    <LinearLayout
+        android:orientation="vertical"
+        android:paddingBottom="32dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.tplink.hellotp.ui.SelectModeView
+            android:id="@+id/infrared_mode"
+            app:select_mode_image="svg/onboarding/nightvision/infrared_night_vision.svg"
+            app:select_mode_text="@string/infrared_night_vision_mode_text"
+            app:select_mode_title="@string/infrared_night_vision_mode_title"
+            style="@style/SelectModeStyle"/>
+        <com.tplink.hellotp.ui.SelectModeView
+            android:id="@+id/full_color_mode"
+            app:select_mode_image="svg/onboarding/nightvision/full_color_night_vision.svg"
+            app:select_mode_text="@string/full_color_night_vision_mode_text"
+            app:select_mode_title="@string/full_color_night_vision_mode_title"
+            style="@style/SelectModeStyle"/>
+        <com.tplink.hellotp.ui.SelectModeView
+            android:id="@+id/smart_mode"
+            app:select_mode_image="svg/onboarding/nightvision/smart_night_vision.svg"
+            app:select_mode_text="@string/smart_night_vision_mode_text"
+            app:select_mode_title="@string/smart_night_vision_mode_title"
+            style="@style/SelectModeStyle"/>
+    </LinearLayout>
+</ScrollView>

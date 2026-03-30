@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@mipmap/reset_filter"
+        android:id="@+id/memories_reset_filter"
+        android:orderInCategory="100"
+        android:title="@string/common_edit"
+        app:showAsAction="always"/>
+</menu>

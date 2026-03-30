@@ -1,0 +1,478 @@
+{
+  "extensions":{
+    "strictChecking":{
+      "DeviceControl":false,
+      "DeviceInfo":false
+    }
+  },
+  "enums":{
+    "NetworkType":{
+      "attributes":[
+        {
+          "name":"id",
+          "type":"int"
+        }
+      ],
+      "values":[
+        {
+          "attributes": [0],
+          "key": "DEFAULT"
+        },
+        {
+          "attributes": [1],
+          "key": "ZIGBEE"
+        },
+        {
+          "attributes": [2],
+          "key": "ZWAVE_IP"
+        },
+        {
+          "attributes": [3],
+          "key": "BLUETOOTH"
+        },
+        {
+          "attributes": [4],
+          "key": "WIFI2G"
+        },
+        {
+          "attributes": [5],
+          "key": "WIFI5G"
+        },
+        {
+          "attributes": [6],
+          "key": "NFC"
+        },
+        {
+          "attributes": [7],
+          "key": "ALLJOYN"
+        }
+      ]
+    },
+    "ControlCategory":{
+      "attributes":[
+        {
+          "name":"id",
+          "type":"int"
+        }
+      ],
+      "values":[
+        {
+          "attributes": [0],
+          "key": "CONTROL_ACT_DEFAULT"
+        },
+        {
+          "attributes": [1],
+          "key": "CONTROL_GET_DEV_LIST"
+        },
+        {
+          "attributes": [2],
+          "key": "CONTROL_GET_DEV_INFO"
+        },
+        {
+          "attributes": [3],
+          "key": "CONTROL_GET_DEV_STATUS"
+        },
+        {
+          "attributes": [4],
+          "key": "CONTROL_ON_OFF"
+        },
+        {
+          "attributes": [5],
+          "key": "CONTROL_LEVEL"
+        },
+        {
+          "attributes": [6],
+          "key": "CONTROL_COLOR"
+        },
+        {
+          "attributes": [7],
+          "key": "CONTROL_SATURATION"
+        },
+        {
+          "attributes": [8],
+          "key": "CONTROL_OPEN_CLOSE"
+        },
+        {
+          "attributes": [9],
+          "key": "CONTROL_DOOR_LOCK"
+        },
+        {
+          "attributes": [10],
+          "key": "CONTROL_USER_CODE"
+        },
+        {
+          "attributes": [11],
+          "key": "CONTROL_ID_GET_DEV_CONTROL"
+        },
+        {
+          "attributes": [12],
+          "key": "CONTROL_ID_CLOUD_CLIENT_UPDATE_TO_HOST"
+        },
+        {
+          "attributes": [13],
+          "key": "CONTROL_ID_CLOUD_CLIENT_NOTIFY_FROM_HOST"
+        },
+        {
+          "attributes": [14],
+          "key": "CONTROL_ID_14"
+        },
+        {
+          "attributes": [15],
+          "key": "CONTROL_ID_13"
+        },
+        {
+          "attributes": [16],
+          "key": "CONTROL_NETWORK_START"
+        },
+        {
+          "attributes": [17],
+          "key": "CONTROL_GET_NETWORK_INFO"
+        },
+        {
+          "attributes": [18],
+          "key": "CONTROL_DISCOVER_DEVICE"
+        },
+        {
+          "attributes": [19],
+          "key": "CONTROL_PRMT_JOIN"
+        },
+        {
+          "attributes": [20],
+          "key": "CONTROL_REMOVE_DEV"
+        },
+        {
+          "attributes": [21],
+          "key": "CONTROL_SET_DEV_NAME"
+        },
+        {
+          "attributes": [22],
+          "key": "CONTROL_ID_DOOR_LOCK_SPECIFIC"
+        },
+        {
+          "attributes": [23],
+          "key": "CONTROL_ID_COLOR_TEMP"
+        },
+        {
+          "attributes": [24],
+          "key": "CONTROL_ID_BATTERY"
+        },
+        {
+          "attributes": [25],
+          "key": "CONTROL_ID_25"
+        },
+        {
+          "attributes": [26],
+          "key": "CONTROL_ID_26"
+        },
+        {
+          "attributes": [27],
+          "key": "CONTROL_ID_REMOVE_FAILED_DEVICE"
+        },
+        {
+          "attributes": [28],
+          "key": "CONTROL_ID_MOTION"
+        },
+        {
+          "attributes": [29],
+          "key": "CONTROL_ID_29"
+        },
+        {
+          "attributes": [30],
+          "key": "CONTROL_ID_FACTORY_RESET_IOT_MODULE"
+        },
+        {
+          "attributes": [31],
+          "key": "CONTROL_ID_31"
+        },
+        {
+          "attributes": [32],
+          "key": "CONTROL_ID_THERMOSTAT"
+        },
+        {
+          "attributes": [33],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_STATUS_READ_WRITE"
+        },
+        {
+          "attributes": [34],
+          "key": "CONTROL_ID_HVAC_FAN_STATUS_READ_WRITE"
+        },
+        {
+          "attributes": [35],
+          "key": "CONTROL_ID_HVAC_DEHUMIDIFICATION_STATUS_READ_WRITE"
+        },
+        {
+          "attributes": [36],
+          "key": "CONTROL_ID_HVAC_USER_INTERFACE_CONFIG_READ_WRITE"
+        },
+        {
+          "attributes": [37],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_SETPOINT_ADJUST"
+        },
+        {
+          "attributes": [38],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_COOLING_SETPOINT"
+        },
+        {
+          "attributes": [39],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_HEATING_SETPOINT"
+        },
+        {
+          "attributes": [40],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_UNOCCUPIED_COOLING_SETPOINT"
+        },
+        {
+          "attributes": [41],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_UNOCCUPIED_HEATING_SETPOINT"
+        },
+        {
+          "attributes": [42],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_SYSTEM_MODE"
+        },
+        {
+          "attributes": [43],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_WEEKLY_SCHEDULE"
+        },
+        {
+          "attributes": [44],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_HOLD_SETTING"
+        },
+        {
+          "attributes": [45],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_HOLD_DURATION"
+        },
+        {
+          "attributes": [46],
+          "key": "CONTROL_ID_HVAC_DEHUMIDIFICATION_RELATIVE_HUM_SETPOINT"
+        },
+        {
+          "attributes": [47],
+          "key": "CONTROL_ID_HVAC_DEHUMIDIFICATION_ALLOWED"
+        },
+        {
+          "attributes": [48],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_UI_CONFIG_TEMP_DISPLAY_MODE"
+        },
+        {
+          "attributes": [49],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_UI_CONFIG_KEYPAD_LOCKOUT"
+        },
+        {
+          "attributes": [50],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_UI_LOCAL_PROGRAMMING_VISIBILITY"
+        },
+        {
+          "attributes": [51],
+          "key": "CONTROL_ID_HVAC_FAN_CONFIG"
+        },
+        {
+          "attributes": [52],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_LOCAL_TEMPERATURE"
+        },
+        {
+          "attributes": [53],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_OUTDOOR_TEMPERATURE"
+        },
+        {
+          "attributes": [54],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_OCCUPANCY"
+        },
+        {
+          "attributes": [55],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_ABS_MIN_HEAT_SETPOINT_LIMIT"
+        },
+        {
+          "attributes": [56],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_ABS_MAX_HEAT_SETPOINT_LIMIT"
+        },
+        {
+          "attributes": [57],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_ABS_MIN_COOL_SETPOINT_LIMIT"
+        },
+        {
+          "attributes": [58],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_ABS_MAX_COOL_SETPOINT_LIMIT"
+        },
+        {
+          "attributes": [59],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_PI_COOLING_DEMAND"
+        },
+        {
+          "attributes": [60],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_PI_HEATING_DEMAND"
+        },
+        {
+          "attributes": [61],
+          "key": "CONTROL_ID_HVAC_THERMOSTAT_SYSTEM_TYPE_CONFIGURATION"
+        },
+        {
+          "attributes": [62],
+          "key": "CONTROL_ID_HEATING_COOLING_UNIT"
+        },
+        {
+          "attributes": [63],
+          "key": "CONTROL_ID_63"
+        },
+        {
+          "attributes": [64],
+          "key": "CONTROL_ID_ZONE_CONTROLLER"
+        },
+        {
+          "attributes": [65],
+          "key": "CONTROL_ID_SHADE"
+        },
+        {
+          "attributes": [66],
+          "key": "CONTROL_ID_WINDOW_COVERING"
+        },
+        {
+          "attributes": [67],
+          "key": "CONTROL_ID_PUMP"
+        },
+        {
+          "attributes": [68],
+          "key": "CONTROL_ID_SENSOR"
+        },
+        {
+          "attributes": [69],
+          "key": "CONTROL_ID_TEMP_SENSOR"
+        },
+        {
+          "attributes": [70],
+          "key": "CONTROL_ID_OCCUPANCY_SENSOR"
+        },
+        {
+          "attributes": [71],
+          "key": "CONTROL_ID_LIGHT_SENSOR"
+        },
+        {
+          "attributes": [72],
+          "key": "CONTROL_ID_LIGHT_SENSING_CONFIG"
+        },
+        {
+          "attributes": [73],
+          "key": "CONTROL_ID_HUMIDITY_SENSOR"
+        },
+        {
+          "attributes": [74],
+          "key": "CONTROL_ID_PRESSURE_SENSOR"
+        },
+        {
+          "attributes": [75],
+          "key": "CONTROL_ID_FLOW_SENSOR"
+        },
+        {
+          "attributes": [76],
+          "key": "CONTROL_ID_ALARM"
+        },
+        {
+          "attributes": [77],
+          "key": "CONTROL_ID_ALARM_SMOKE"
+        },
+        {
+          "attributes": [78],
+          "key": "CONTROL_ID_ALARM_CO"
+        },
+        {
+          "attributes": [79],
+          "key": "CONTROL_ID_ALARM_INTRUDER_DET"
+        },
+        {
+          "attributes": [80],
+          "key": "CONTROL_ID_ALARM_SS_IAS_ZONE"
+        },
+        {
+          "attributes": [81],
+          "key": "CONTROL_ID_ALARM_SS_IAS_ACE"
+        },
+        {
+          "attributes": [82],
+          "key": "CONTROL_ID_ALARM_SS_IAS_WD"
+        },
+        {
+          "attributes": [83],
+          "key": "CONTROL_ID_METER"
+        },
+        {
+          "attributes": [84],
+          "key": "CONTROL_ID_SMART_PLUG"
+        },
+        {
+          "attributes": [85],
+          "key": "CONTROL_ID_MONITOR"
+        },
+        {
+          "attributes": [86],
+          "key": "CONTROL_ID_BIND_UNBIND"
+        },
+        {
+          "attributes": [87],
+          "key": "CONTROL_ID_GROUP_ADD_REMOVE"
+        },
+        {
+          "attributes": [88],
+          "key": "CONTROL_ID_SCENE_STORE_REMOVE"
+        },
+        {
+          "attributes": [89],
+          "key": "CONTROL_ID_SCENE_RECALL"
+        },
+        {
+          "attributes": [256],
+          "key": "CONTROL_DOOR_LOCK_SPECIFIC"
+        },
+        {
+          "attributes": [512],
+          "key": "CONTROL_THERMOSTAT"
+        },
+        {
+          "attributes": [513],
+          "key": "CONTROL_HVAC_FAN_STATUS_READ_WRITE"
+        },
+        {
+          "attributes": [529],
+          "key": "CONTROL_HVAC_THERMOSTAT_COOLING_SETPOINT"
+        },
+        {
+          "attributes": [530],
+          "key": "CONTROL_HVAC_THERMOSTAT_HEATING_SETPOINT"
+        },
+        {
+          "attributes": [540],
+          "key": "CONTROL_HVAC_THERMOSTAT_SYSTEM_MODE"
+        },
+        {
+          "attributes": [2064],
+          "key": "CONTROL_TEMP_SENSOR"
+        },
+        {
+          "attributes": [2080],
+          "key": "CONTROL_OCCUPANCY_SENSOR"
+        },
+        {
+          "attributes": [2096],
+          "key": "CONTROL_LIGHT_SENSOR"
+        },
+        {
+          "attributes": [2112],
+          "key": "CONTROL_HUMIDITY_SENSOR"
+        },
+        {
+          "attributes": [2304],
+          "key": "CONTROL_ALARM"
+        },
+        {
+          "attributes": [5151],
+          "key": "CONTROL_SUNSETSUNRISE"
+        },
+        {
+          "attributes": [61440],
+          "key": "CONTROL_LAST_ONLINE_TIMESTAMP"
+        },
+        {
+          "attributes": [16746753],
+          "key": "CONTROL_TP_SENSITIVITY"
+        }
+      ]
+    }
+  }
+}

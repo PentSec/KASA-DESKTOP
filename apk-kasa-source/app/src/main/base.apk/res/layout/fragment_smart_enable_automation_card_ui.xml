@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="@color/kasa_common_background"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar_grey_backgroud"/>
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/card_view_under_toolbar_margin_top"
+        style="@style/CustomCardView.CommonWhite">
+        <RadioGroup
+            android:orientation="vertical"
+            android:id="@+id/rg_enable_radio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <RadioButton
+                android:id="@+id/enable_rb"
+                android:checked="true"
+                android:text="@string/smart_action_enable"
+                style="@style/common_text_main_dark_regular_16dp_radio_button"/>
+            <View style="@style/common_divider_1dp_margin_start_20dp"/>
+            <RadioButton
+                android:id="@+id/disable_rb"
+                android:text="@string/smart_action_disable"
+                style="@style/common_text_main_dark_regular_16dp_radio_button"/>
+        </RadioGroup>
+    </androidx.cardview.widget.CardView>
+</LinearLayout>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_sensor_alarm_volume_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_alarm_volume"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+    <TextView
+        android:id="@+id/tv_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/note_water_leak_detected"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        style="@style/common_text_secondary_regular_14dp"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/note_double_press_to_adjust_volume"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        style="@style/common_text_secondary_regular_14dp"/>
+</LinearLayout>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/fragment_color_light_setting_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="vertical"
+        android:background="@color/white"
+        android:paddingBottom="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <com.tplink.libbaseui.base.widget.colorbulb.ColorPlateWrapView
+            android:id="@+id/color_plate_wrap_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+        <TextView
+            android:text="@string/brightness"
+            style="@style/common_divider_text_view"/>
+        <com.tplink.libbaseui.base.widget.BrightnessSeekBar
+            android:id="@+id/brightness_seek_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"/>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

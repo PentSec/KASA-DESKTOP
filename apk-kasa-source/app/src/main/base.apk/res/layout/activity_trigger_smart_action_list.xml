@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_trigger_smart_action_list_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/common_toolbar_kasa_new"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/smart_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:gravity="center_vertical"
+        android:id="@+id/item_add_smart"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="@string/smart_create_smart_action"
+        android:drawablePadding="12dp"
+        android:drawableStart="@drawable/ic_green_add"
+        android:paddingHorizontal="20dp"
+        style="@style/kasa_text_select_00ccb4_17sp_regular"/>
+    <View
+        android:background="@drawable/list_divider_with_margin_20"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"/>
+</LinearLayout>

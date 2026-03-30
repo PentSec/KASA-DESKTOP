@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+    <defs>
+        <path id="b" d="M73.507 742.546v19.582h-31.23v-23.975z"/>
+        <filter id="a" width="215.3%" height="251.4%" x="-57.6%" y="-76.3%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="d" d="M73.507 625.778v38.935l-31.23-3.598v-38.48z"/>
+        <filter id="c" width="215.3%" height="186.6%" x="-57.6%" y="-43.3%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="f" d="M73.507 509.01v38.935l-31.23-2.349v-38.48z"/>
+        <filter id="e" width="215.3%" height="188.9%" x="-57.6%" y="-44.4%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="h" d="M72.145 391.749l.87 38.935-31.191-.152-.87-38.48z"/>
+        <filter id="g" width="212.6%" height="192.5%" x="-56.3%" y="-46.3%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="j" d="M66.278 274.185l8.026 37.458-30.965 2.613-8.101-37.041z"/>
+        <filter id="i" width="194.4%" height="190.6%" x="-47.2%" y="-45.3%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="l" d="M26.644 169.158l14.31 31.663-26.461-6.477-14.46-31.322z"/>
+        <filter id="k" width="195.4%" height="200%" x="-47.7%" y="-49.9%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="n" d="M57.874 70.115l16.732 35.413-34.864 19.279L23.237 89.43z"/>
+        <filter id="m" width="172.4%" height="168.7%" x="-36.2%" y="-34.4%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="p" d="M187.941 54.814l-3.407 40.715-40.201-3.295 3.331-40.678z"/>
+        <filter id="o" width="183.3%" height="182.6%" x="-41.6%" y="-41.3%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="r" d="M294.464 56.631v41.89l-36.075 2.613v-41.36z"/>
+        <filter id="q" width="199.8%" height="181.6%" x="-49.9%" y="-40.9%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="t" d="M407.951 46.86v43.366l-38.725 2.803V50.193z"/>
+        <filter id="s" width="193%" height="178.7%" x="-46.5%" y="-39.4%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="v" d="M529.88 36.331V81.29l-41.64 3.067V39.93z"/>
+        <filter id="u" width="186.5%" height="175.7%" x="-43.2%" y="-37.9%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+        <path id="x" d="M661.272 24.969v46.737l-44.895 3.258V28.832z"/>
+        <filter id="w" width="180.2%" height="172.7%" x="-40.1%" y="-36.4%" filterUnits="objectBoundingBox">
+            <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="shadowSpreadOuter1"/>
+            <feOffset in="shadowSpreadOuter1" result="shadowOffsetOuter1"/>
+            <feGaussianBlur in="shadowOffsetOuter1" result="shadowBlurOuter1" stdDeviation="5"/>
+            <feColorMatrix in="shadowBlurOuter1" values="0 0 0 0 1 0 0 0 0 0.945098039 0 0 0 0 0.501960784 0 0 0 1 0"/>
+        </filter>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <path fill="#F5F5F5" d="M700.799 398.897c216.863-13.822 433.726-27.644 650.59-41.428v3.787l-638.466 40.027c-39.478 2.462-78.426-2.878-117.676-3.484-18.072-.265-52.966.909-81.419 6.93-13.487 2.84-25.535 6.779-33.605 12.194-7.388 4.96-15.799 15.413-9.775 24.766 2.728 4.28 6.706 7.158 9.926 10.869.493.606.985 1.212 1.44 1.818 2.576 3.256 4.698 6.778 6.516 10.527 8.942 18.177 11.897 37.225 15.307 56.652 6.781 38.816 11.82 77.442 11.896 117.015v394.558h-13.601V639.025c-.076-34.764-6.1-86.076-12.654-120.083-1.895-9.96-3.713-19.73-7.805-29.159-4.32-9.884-11.593-16.132-19.398-22.721-11.934-10.036-16.556-19.01-10.343-34.5 2.69-6.778 6.706-12.117 11.972-17.078 16.708-15.64 34.742-18.29 55.807-19.92 20.194-1.552 40.312-1.249 60.505-.567 40.274 1.401 80.206 6.438 120.783 3.9"/>
+        <path fill="#FCFCFC" d="M595.247 397.799c39.25.606 78.198 5.945 117.676 3.484-141.81 14.693-193.336 105.351-197.39 237.287-.075-39.573-5.114-78.2-11.896-117.015-3.41-19.427-6.365-38.475-15.306-56.652-1.819-3.75-3.94-7.271-6.517-10.528h.038c9.017-17.685 19.474-34.12 31.977-49.57v-.076c28.452-6.021 63.346-7.195 81.418-6.93"/>
+        <path fill="#FFFFFF" d="M1351.39 322.1v35.37a3748396.469 3748396.469 0 0 0-650.59 41.428c-40.577 2.537-80.51-2.5-120.783-3.9-20.194-.682-40.311-.985-60.505.568-21.065 1.628-39.1 4.279-55.807 19.919-5.266 4.96-9.282 10.3-11.972 17.079-6.214 15.488-1.592 24.463 10.343 34.498 7.804 6.59 15.079 12.838 19.398 22.722 4.092 9.43 5.91 19.2 7.804 29.159 6.555 34.006 12.579 85.319 12.655 120.083v394.103h-75.016V638.04c-.152-41.997-10.57-108.192-20.232-148.712-5.796-24.35-13.336-48.169-16.026-73.352-2.917-27.53.304-48.283 20.762-69.262 34.553-35.408 94.982-45.405 139.082-48.132 25.12-1.59 50.086-.947 75.167-.076 25.043.91 49.973 2.31 75.13-.038 216.863-20.752 433.726-41.466 650.59-62.18V322.1z"/>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#a)" xlink:href="#b"/>
+            <use fill="#FFF180" xlink:href="#b"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#c)" xlink:href="#d"/>
+            <use fill="#FFF180" xlink:href="#d"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#e)" xlink:href="#f"/>
+            <use fill="#FFF180" xlink:href="#f"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#g)" xlink:href="#h"/>
+            <use fill="#FFF180" xlink:href="#h"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#i)" xlink:href="#j"/>
+            <use fill="#FFF180" xlink:href="#j"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#k)" xlink:href="#l"/>
+            <use fill="#FFF180" xlink:href="#l"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#m)" xlink:href="#n"/>
+            <use fill="#FFF180" xlink:href="#n"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#o)" xlink:href="#p"/>
+            <use fill="#FFF180" xlink:href="#p"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#q)" xlink:href="#r"/>
+            <use fill="#FFF180" xlink:href="#r"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#s)" xlink:href="#t"/>
+            <use fill="#FFF180" xlink:href="#t"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#u)" xlink:href="#v"/>
+            <use fill="#FFF180" xlink:href="#v"/>
+        </g>
+        <g transform="translate(406.89 271)">
+            <use fill="#000000" filter="url(#w)" xlink:href="#x"/>
+            <use fill="#FFF180" xlink:href="#x"/>
+        </g>
+        <g stroke="#EAEAEA" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M501.385 1033.142v-394.23M501.385 638.913c-.072-34.781-6.085-86.085-12.655-120.127-1.918-9.924-3.711-19.72-7.82-29.144-4.319-9.905-11.59-16.129-19.411-22.716-11.946-10.057-16.552-19.038-10.365-34.508 2.722-6.81 6.714-12.14 12.01-17.099 16.711-15.659 34.772-18.314 55.847-19.932 20.21-1.553 40.326-1.242 60.528-.545 40.285 1.398 80.273 6.436 120.865 3.898M712.522 401.13c-141.9 14.679-193.479 105.376-197.535 237.344M513.288 404.624c-12.496 15.481-22.97 31.887-31.99 49.599M700.385 398.739l651.004-41.47"/>
+        </g>
+        <g stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1351.89 271.349v89.65l-638.692 40.053c-39.511 2.432-78.47-2.9-117.735-3.492-26.66-.401-89.942 2.3-115.055 19.135-7.39 4.95-15.808 15.389-9.786 24.774 2.721 4.242 6.724 7.132 9.922 10.851 3.248 3.78 5.788 7.875 7.97 12.329 8.923 18.214 11.894 37.25 15.294 56.68 6.792 38.83 11.825 77.443 11.905 117.042V1033H427.07V637.814c-.144-41.97-10.57-108.19-20.224-148.717-5.806-24.365-13.36-48.188-16.028-73.383-2.914-27.528.273-48.29 20.736-69.247 34.584-35.417 95.032-45.42 139.16-48.159 25.105-1.56 50.109-.946 75.187-.053 25.068.894 50.003 2.307 75.162-.056L1351.89 236v35.349z"/>
+        </g>
+    </g>
+</svg>

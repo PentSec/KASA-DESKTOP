@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640">
+    <defs>
+        <linearGradient id="a" x1="50%" x2="50%" y1="0%" y2="149.212%">
+            <stop offset="0%" stop-color="#EFEFEF"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+        </linearGradient>
+    </defs>
+    <g fill="none" fill-rule="evenodd">
+        <path fill="url(#a)" d="M905.464 1961.295h3533.757v1294.691H905.464z" transform="translate(-1761.25 -1803.125)"/>
+        <path fill="#FAFAFA" d="M2863.62 548.291v100.717l-2669.444 3.75V551.487h6.663z"/>
+        <path fill="#FFFFFF" d="M201.534 300.875l5.97-2103.793H2863.62V548.29l-2662.78 3.195v-14.309l.555-174.482z"/>
+        <path fill="#FAFAFA" d="M207.5-1802.917l-5.97 2103.793-613.634.556V-1291.138l-1070.666-2.362V302.126l-278.217.278v-2105.321z"/>
+        <path fill="#FAFAFA" d="M201.534 300.875l-.14 61.819-613.494.555V301.43z"/>
+        <path fill="#EAEAEA" d="M200.835 537.174v13.698h-6.664z"/>
+        <g stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#EAEAEA" d="M-412.089 300.525l613.314-.455"/>
+            <path stroke="#CFCFCF" d="M194.221 551.25l2669.445-3.214"/>
+        </g>
+        <g stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M207.506-1802.87l-6.719 2353.597M201.051 362.016l-1145.885.967-816.202.694v-2166.544h4624.687V648.236l-2669.445 3.721V550.73l6.622-14.235"/>
+        </g>
+        <g>
+            <path fill="#E8E8E8" d="M200.748 511.463v25.58l-1.264 2.197L58.297-224.214l3.162-77.7z"/>
+            <path fill="#FFFFFF" d="M200.748 433.765v77.7L61.458-301.913v-2.295l13.174.53zM59.706-304.916L22.468 596.933l-15.281.353 6.323-711.131 1.58-173.765.176-16.953v-.883z"/>
+            <path fill="#FFFFFF" d="M15.27-304.563l-.176 16.953-122.602 854.346-11.593-.707L5.785-304.387z"/>
+            <path fill="#F0F0F0" d="M15.09-287.612l-1.58 173.765-111.713 678.992-9.309 1.589z"/>
+            <path stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round" d="M22.493 596.902l2.002-1.836M7.166 597.213l15.334-.318M-98.283 565.128L13.552-113.845M15.109-287.568l-122.656 854.275M-119.073 566.112L5.743-304.338M58.239-224.278l141.287 763.669 1.157-2.332M61.43-301.839L24.493 595.066M74.682-303.735l126.08 737.478M15.27-305.356L7.173 597.217"/>
+            <path stroke="#F0F0F0" stroke-linejoin="round" d="M20.587 595.063l36.976-898.136"/>
+            <path stroke="#CFCFCF" stroke-linecap="round" stroke-linejoin="round" d="M200.757 511.454l-139.18-813.82"/>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/off_white"
+    android:clickable="true"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:id="@+id/tool_bar_container"
+        android:background="@color/light_gray_5"
+        android:layout_width="match_parent"
+        android:layout_height="54.8dp">
+        <com.tplink.hellotp.ui.ToolbarPlus
+            android:id="@+id/tool_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:tbp_nav_icon="0x7f080d55"
+            app:tbp_title="@string/smart_action_create_a_smart_action"
+            style="@style/AppToolbar"/>
+    </LinearLayout>
+    <View
+        android:id="@+id/divider"
+        android:background="@drawable/divider_grey"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:textSize="12sp"
+        android:textColor="@color/brownish_grey"
+        android:gravity="center"
+        android:paddingLeft="10dp"
+        android:paddingRight="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="@dimen/default_android_margin"
+        android:layout_marginTop="27dp"
+        android:layout_marginRight="@dimen/default_android_margin"
+        android:layout_marginBottom="27dp"
+        android:text="@string/smart_action_choose_type_text"
+        app:customFont="Roboto/Roboto-Light.ttf"/>
+    <include
+        android:id="@+id/rule_type_choose_list_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/view_smart_action_action_list"/>
+</LinearLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:duration="1000"
+        android:drawable="@drawable/check_the_led_green_c325"/>
+    <item
+        android:duration="1000"
+        android:drawable="@drawable/check_the_led_red_c325"/>
+</animation-list>

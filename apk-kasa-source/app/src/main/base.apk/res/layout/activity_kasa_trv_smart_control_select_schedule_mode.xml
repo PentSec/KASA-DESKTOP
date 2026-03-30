@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:tag="layout/activity_kasa_trv_smart_control_select_schedule_mode_0"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include
+        android:id="@+id/top_toolbar"
+        layout="@layout/layout_toolbar_trv_left_arrow_center_title_right_save"/>
+    <include
+        android:id="@+id/everyday_cl"
+        layout="@layout/layout_item_trv_left_text_right_checkmark"/>
+    <include
+        android:id="@+id/weekday_cl"
+        layout="@layout/layout_item_trv_left_text_right_checkmark"/>
+    <include
+        android:id="@+id/single_day_cl"
+        layout="@layout/layout_item_trv_left_text_right_checkmark"/>
+    <com.tplink.hellotp.ui.TextViewPlus
+        android:id="@+id/tips_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/trv_select_schedule_mode_tips1"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        style="@style/kasa_text_secondary_b4b4b4_13sp_regular"/>
+</LinearLayout>

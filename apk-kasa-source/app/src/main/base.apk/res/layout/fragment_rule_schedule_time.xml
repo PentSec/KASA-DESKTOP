@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:background="@color/off_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <include layout="@layout/view_toolbar_with_drop_shadow"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="12sp"
+            android:textColor="@color/warm_grey"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/default_android_margin"
+            android:layout_marginTop="@dimen/default_android_margin"
+            android:text="@string/schedule_time_picker_at"
+            app:customFont="Roboto/Roboto-Medium.ttf"/>
+        <include
+            android:id="@+id/schedule_time_picker"
+            layout="@layout/view_schedule_time_picker"/>
+        <com.tplink.hellotp.ui.TextViewPlus
+            android:textSize="12sp"
+            android:textColor="@color/warm_grey"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/default_android_margin"
+            android:layout_marginTop="@dimen/default_android_margin"
+            android:text="@string/schedule_time_picker_repeat"
+            app:customFont="Roboto/Roboto-Medium.ttf"/>
+        <include
+            android:id="@+id/schedule_repetition_box"
+            layout="@layout/view_repetition_box"/>
+    </LinearLayout>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:background="@drawable/button_lt_blue_background"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:weightSum="2"
+        android:layout_alignParentBottom="true">
+        <include
+            android:id="@+id/save_button"
+            layout="@layout/view_button_with_progress"/>
+    </LinearLayout>
+</RelativeLayout>

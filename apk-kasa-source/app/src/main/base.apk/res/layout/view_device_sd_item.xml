@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tplink.hellotp.features.device.devicelist.item.dimmer.SmartDimmerListItemView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/button_white_no_selection_bgd"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <include layout="@layout/view_light_common_item"/>
+</com.tplink.hellotp.features.device.devicelist.item.dimmer.SmartDimmerListItemView>
