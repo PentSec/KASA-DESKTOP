@@ -4,8 +4,12 @@ camera:
   password: "you need encrypted password(not plain text)"
 
 stream:
+  use_https: true
   port: 19443
+  http_port: 8080
   path: "/https/stream/mixed"
+  http_path: "/stream/mixed"
+  mpv_path: "C:/Program Files/MPV Player/mpv.exe"
   params:
     video: "h264"
     audio: "g711"
