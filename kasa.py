@@ -562,7 +562,10 @@ def mic_chunk_generator(stop_event: threading.Event):
             print("Micrófono abierto — hablando...")
             while not stop_event.is_set():
                 pcm_data, _ = mic.read(CHUNK_SAMPLES)
-                g711 = pcm16_to_ulaw(pcm_data.tobytes())
+                gain = 8.0
+                pcm_amplified = pcm_data.astype(np.float32) * gain
+                pcm_amplified = np.clip(pcm_amplified, -32768, 32767).astype(np.int16)
+                g711 = pcm16_to_ulaw(pcm_amplified.tobytes())
                 header = (
                     f"--{AUDIO_BOUNDARY}\r\n"
                     f"Content-Type: audio/basic\r\n"
